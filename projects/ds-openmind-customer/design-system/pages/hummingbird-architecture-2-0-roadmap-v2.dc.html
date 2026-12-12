@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../colors-and-type.css">
+<style>
+  /* Direction 1b — landscape briefing, 1280x720 per slide. Tokens from the OPEN MIND Customer Materials DS. */
+  :root {
+    --cust: var(--om-steel); --cust-2: var(--om-orange);
+    --t-hero: 68px; --t-title: 40px; --t-sub: 26px; --t-body: 20px; --t-small: 17px; --t-min: 16px;
+    --pad-x: 56px; --pad-top: 44px; --pad-bottom: 34px; --gap: 22px;
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { background: var(--om-bg-muted); }
+  a { color: var(--om-navy); } a:hover { color: var(--om-orange-600); }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: #fff; position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: var(--gap); padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+    box-shadow: 0 2px 14px rgba(20,36,48,.12); }
+  @media print {
+    html, body { background: #fff; }
+    .slide { margin: 0; box-shadow: none; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  .hd { display: flex; flex-direction: column; gap: 6px; }
+  .eb { font-size: var(--t-min); font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--om-orange-600); }
+  .slide h2 { font-size: var(--t-title); line-height: 1.1; letter-spacing: -.02em; color: var(--om-navy); }
+  .lead { font-size: var(--t-body); color: var(--om-fg-muted); max-width: 68ch; }
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    border-top: 1px solid var(--om-border); padding-top: 10px; font-size: var(--t-min); color: var(--om-fg-subtle); }
+  .foot .brandmark { height: 18px; }
+  .foot .l { display: flex; align-items: center; gap: 14px; }
+  .foot .n { font-family: var(--om-font-mono); color: var(--om-navy); }
+  .k { font-family: var(--om-font-mono); font-size: var(--t-min); color: var(--om-navy); }
+  .muted { color: var(--om-fg-subtle); }
+
+  /* chips */
+  .chip { display: inline-block; font-size: 14px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; white-space: nowrap; }
+  .chip.done { background: var(--om-success-bg); color: var(--om-success); }
+  .chip.wip { background: var(--om-info-bg); color: var(--om-navy); }
+  .chip.prop { background: var(--om-warning-bg); color: var(--om-warning); }
+  .chip.gap { background: var(--om-danger-bg); color: var(--om-danger); }
+
+  /* tables */
+  table.t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--t-min); }
+  table.t th { text-align: left; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--om-fg-subtle);
+    padding: 0 12px 8px 0; border-bottom: 2px solid var(--om-navy); }
+  table.t td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--om-border); vertical-align: top; color: var(--om-fg-muted); line-height: 1.35; }
+  table.t td strong { color: var(--om-navy); }
+  table.t tr:last-child td { border-bottom: none; }
+
+  /* cover */
+  .cover { padding: 0; display: grid; grid-template-columns: 1.2fr 1fr; background: var(--om-navy); gap: 0; }
+  .cover .l { padding: 48px 64px 40px; display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+  .cover .l .brandmark { height: 30px; align-self: flex-start; }
+  .cover .eb { color: var(--om-orange); margin-top: auto; }
+  .cover h1 { color: #fff; font-size: 62px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+  .cover .sub { color: var(--om-fg-on-dark); font-size: 24px; max-width: 36ch; }
+  .cover .meta { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 12px 48px; border-top: 1px solid rgba(255,255,255,.16); padding: 16px 0 0; }
+  .cover .meta div { display: flex; flex-direction: column; gap: 2px; }
+  .cover .meta .mk { font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--om-fg-on-dark); }
+  .cover .meta .mv { font-size: var(--t-min); color: #fff; }
+  .cover .r { position: relative; }
+  .ring { position: absolute; border-radius: 50%; }
+  .cover .r1 { width: 700px; height: 700px; right: -200px; top: 10px; border: 78px solid var(--om-orange); }
+  .cover .r2 { width: 392px; height: 392px; right: -46px; top: 164px; background: var(--om-navy-2); }
+  .cover .r3 { width: 150px; height: 150px; right: 75px; top: 285px; background: var(--om-orange-50); }
+  .cover .hb { position: absolute; left: 0; bottom: 44px; background: #fff; border-radius: 10px; padding: 10px 16px; }
+  .cover .hb .brandmark { height: 44px; }
+
+  /* contents */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 56px; margin-top: 8px; }
+  .toc .row { display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--om-border); }
+  .toc .n { font: 800 26px var(--om-font-sans); color: var(--om-orange); }
+  .toc .tt { font-size: var(--t-body); color: var(--om-navy); font-weight: 600; }
+  .toc .pg { font-family: var(--om-font-mono); font-size: var(--t-small); color: var(--om-fg-subtle); }
+
+  /* tiles */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--om-border); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .tile .tn { font-size: var(--t-body); font-weight: 700; color: var(--om-navy); line-height: 1.2; }
+  .tile .td { font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.35; }
+  .tile .k { margin-top: auto; padding-top: 4px; }
+  .tile.core { background: var(--om-navy); border-color: var(--om-navy); }
+  .tile.core .tn { color: #fff; } .tile.core .td { color: var(--om-fg-on-dark); } .tile.core .k { color: var(--om-orange); }
+  .tile.hot { background: var(--om-orange-50); border-color: #F5CB81; }
+  .tile.next { background: var(--om-info-bg); border-color: var(--om-info-border); }
+
+  /* big statement panels */
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; }
+  .panel { border-radius: 12px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; }
+  .panel .pl { font-size: var(--t-min); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .panel .pt { font-size: var(--t-sub); font-weight: 700; line-height: 1.2; }
+  .panel p { font-size: var(--t-body); line-height: 1.45; }
+  .panel.navy { background: var(--om-navy); } .panel.navy .pl { color: var(--om-orange); } .panel.navy .pt { color: #fff; } .panel.navy p { color: var(--om-fg-on-dark); }
+  .panel.light { background: var(--om-bg-subtle); border: 1px solid var(--om-border); } .panel.light .pl { color: var(--om-orange-600); } .panel.light .pt { color: var(--om-navy); }
+  .panel.warm { background: var(--om-orange-50); border: 1px solid #F5CB81; } .panel.warm .pl { color: var(--om-warning); } .panel.warm .pt { color: var(--om-navy); }
+  .panel .tags { margin-top: auto; font-family: var(--om-font-mono); font-size: var(--t-min); }
+  .panel.navy .tags { color: var(--om-orange); } .panel.light .tags, .panel.warm .tags { color: var(--om-navy); }
+  .arrowcol { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 0; flex: 1; align-items: stretch; }
+  .arrowcol .ar { align-self: center; text-align: center; font-size: 44px; font-weight: 800; color: var(--om-orange); }
+
+  /* architecture ring */
+  .archwrap { position: relative; flex: 1; }
+  .arc-o { width: 340px; height: 340px; left: 390px; top: 4px; border: 52px solid var(--om-orange); }
+  .arc-i { width: 236px; height: 236px; left: 442px; top: 56px; background: var(--om-navy); }
+  .arc-c { width: 84px; height: 84px; left: 518px; top: 182px; background: var(--om-orange-50); }
+  .rl { position: absolute; text-align: center; }
+  .rl.core { left: 448px; top: 92px; width: 224px; color: #fff; }
+  .rl.core b { display: block; font-size: 24px; }
+  .rl.core span { font-size: var(--t-min); color: var(--om-fg-on-dark); }
+  .rl.db { left: 512px; top: 214px; width: 96px; font-size: 14px; font-weight: 700; color: var(--om-navy); }
+  .rl.svc { left: 410px; top: 305px; width: 300px; font-size: var(--t-small); font-weight: 800; color: var(--om-navy); }
+  .rl.svs { left: 380px; top: 352px; width: 360px; font-size: var(--t-min); color: var(--om-fg-muted); }
+  .box { position: absolute; border-radius: 10px; padding: 10px 14px; font-size: var(--t-min); line-height: 1.3; }
+  .box b { display: block; font-size: var(--t-small); color: var(--om-navy); }
+  .box.old { border: 1.5px dashed var(--om-border-strong); background: #fff; color: var(--om-fg-muted); }
+  .box.new { background: var(--om-info-bg); border: 1px solid var(--om-info-border); color: var(--om-fg-muted); }
+  .box.mw { background: var(--om-orange-50); border: 1.5px solid var(--om-orange); color: var(--om-fg-muted); }
+  .box.hm { background: var(--om-bg-subtle); border: 1px solid var(--om-border); color: var(--om-fg-muted); }
+  .cap { position: absolute; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--om-fg-subtle); }
+  .wire { position: absolute; background: var(--om-border-strong); height: 2px; }
+  .wire.o { background: var(--om-orange); }
+
+  /* stages */
+  .stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; flex: 1; }
+  .stage { border-radius: 12px; border: 1px solid var(--om-border); display: flex; flex-direction: column; overflow: hidden; }
+  .stage .sh { padding: 14px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .stage .sh .sl { font-size: var(--t-min); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .stage .sh .st { font-size: var(--t-body); font-weight: 700; }
+  .stage .sb { padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.4; flex: 1; }
+  .stage .kk { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+  .stage .kk div { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .stage.s1 .sh { background: var(--om-bg-muted); } .stage.s1 .sl { color: var(--om-fg-subtle); } .stage.s1 .st { color: var(--om-navy); }
+  .stage.s2 .sh { background: var(--om-orange-50); } .stage.s2 .sl { color: var(--om-warning); } .stage.s2 .st { color: var(--om-navy); }
+  .stage.s3 .sh { background: var(--om-navy); } .stage.s3 .sl { color: var(--om-orange); } .stage.s3 .st { color: #fff; }
+
+  /* release lanes */
+  .lanes { display: grid; grid-template-columns: 170px repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .lanes .yr { background: var(--om-navy); color: #fff; font-size: 22px; font-weight: 700; padding: 10px 16px; border-radius: 8px; }
+  .lanes .lh { font-size: var(--t-min); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--om-fg-subtle); align-self: center; }
+  .lanes .c { border-radius: 8px; padding: 10px 14px; font-size: var(--t-min); color: var(--om-fg-muted); border: 1px solid var(--om-border); line-height: 1.3; }
+  .lanes .c b { display: block; font-size: var(--t-small); color: var(--om-navy); }
+  .lanes .c.core { background: var(--om-orange); border-color: var(--om-orange); color: var(--om-navy); }
+  .lanes .c.svc { background: var(--om-orange-50); border-color: #F5CB81; }
+  .lanes .c.e { border-style: dashed; background: transparent; }
+  .note { background: var(--om-warning-bg); border-radius: 10px; padding: 12px 16px; font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.4; }
+  .note b { color: var(--om-warning); }
+  .note.info { background: var(--om-info-bg); } .note.info b { color: var(--om-navy); }
+
+  /* AI tracks */
+  .ai { display: grid; grid-template-columns: 300px repeat(3, minmax(0, 1fr)); gap: 10px 10px; align-items: stretch; }
+  .ai .yr { background: var(--om-navy); color: #fff; font-size: 20px; font-weight: 700; padding: 8px 14px; border-radius: 8px; }
+  .ai .base { grid-column: 2 / 3; background: var(--om-orange); border-radius: 8px; padding: 8px 14px; font-size: var(--t-min); color: var(--om-navy); font-weight: 700; }
+  .ai .bl { font-size: var(--t-min); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--om-fg-subtle); align-self: center; }
+  .ai .tn { display: flex; flex-direction: column; gap: 2px; align-self: center; }
+  .ai .tn b { font-size: var(--t-body); color: var(--om-navy); line-height: 1.2; }
+  .ai .tn span { font-size: var(--t-min); color: var(--om-fg-subtle); }
+  .ai .bar { grid-column: 2 / 5; border-radius: 8px; border: 1.5px solid var(--om-orange); padding: 10px 14px; font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.35;
+    background: repeating-linear-gradient(135deg, var(--om-orange-50) 0 10px, #fff 10px 20px); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .ai .bar .k { white-space: nowrap; }
+
+  /* phases */
+  .phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .ph { border-radius: 12px; border: 1px solid var(--om-border); padding: 16px; display: flex; flex-direction: column; gap: 8px; border-top: 6px solid var(--om-border-strong); }
+  .ph .pn { font-family: var(--om-font-mono); font-size: var(--t-min); color: var(--om-fg-subtle); }
+  .ph .pt { font-size: var(--t-body); font-weight: 700; color: var(--om-navy); line-height: 1.2; }
+  .ph .pc { font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.35; }
+  .ph .chip { align-self: flex-start; margin-top: auto; }
+  .ph.done { border-top-color: var(--om-success); } .ph.wip { border-top-color: var(--om-orange); } .ph.next { border-top-color: var(--om-steel); }
+  .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .stat { background: var(--om-bg-subtle); border-radius: 10px; padding: 12px 16px; }
+  .stat .sn { font-size: 34px; font-weight: 800; color: var(--om-navy); line-height: 1; }
+  .stat .sl { font-size: var(--t-min); color: var(--om-fg-subtle); }
+
+  /* gates */
+  .gates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; flex: 1; }
+  .gate { display: flex; flex-direction: column; gap: 8px; border-top: 4px solid var(--om-orange); padding-top: 12px; }
+  .gate .gn { font-size: 34px; font-weight: 800; color: var(--om-orange); line-height: 1; }
+  .gate .gt { font-size: var(--t-small); font-weight: 700; color: var(--om-navy); line-height: 1.2; }
+  .gate .gd { font-size: var(--t-min); color: var(--om-fg-muted); line-height: 1.35; }
+  .gate.last { border-top-color: var(--om-navy); } .gate.last .gn { color: var(--om-navy); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; font-size: var(--t-body); color: var(--om-fg-muted); padding-bottom: 10px; border-bottom: 1px solid var(--om-border); }
+  .list li:last-child { border-bottom: none; }
+  .colh { font-size: var(--t-small); font-weight: 700; color: var(--om-navy); margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex: 1; }
+  .addr { font-size: var(--t-sub); color: var(--om-navy); line-height: 1.5; }
+</style>
+</helmet>
+
+<!-- ===== 1 · COVER (deck slide 1) ===== -->
+<section class="slide cover" data-screen-label="01 Cover">
+  <div class="l">
+    <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="eb">Overview &amp; Roadmap &middot; completed edition</span>
+    <h1>Hummingbird Architecture 2.0</h1>
+    <div class="sub">From CoreDaemon to CoreDaemon v2 &mdash; elements, decisions, requirements and roadmap</div>
+    <div class="meta">
+      <div><span class="mk">Basis</span><span class="mv">Deck of 1 October 2026</span></div>
+      <div><span class="mk">Edition</span><span class="mv">7 October 2026</span></div>
+      <div><span class="mk">Jira</span><span class="mv">HBDEV-1837</span></div>
+      <div><span class="mk">Status</span><span class="mv">Draft for discussion</span></div>
+    </div>
+  </div>
+  <div class="r">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="hb"><img class="brandmark" src="../assets/assets/hummingbird-logo.svg" alt="Hummingbird"></div>
+  </div>
+</section>
+
+<!-- ===== 2 · CONTENTS ===== -->
+<section class="slide" data-screen-label="02 Contents">
+  <div class="hd"><span class="eb">Contents</span><h2>What this edition covers</h2></div>
+  <div class="toc">
+    <div class="row"><span class="n">1</span><span class="tt">Main elements, decisions and requirements</span><span class="pg">3</span></div>
+    <div class="row"><span class="n">6</span><span class="tt">Roadmap &mdash; releases, AI tracks, v2 migration</span><span class="pg">15</span></div>
+    <div class="row"><span class="n">2</span><span class="tt">Architecture structure</span><span class="pg">7</span></div>
+    <div class="row"><span class="n">7</span><span class="tt">Per-customer cutover and rollback</span><span class="pg">19</span></div>
+    <div class="row"><span class="n">3</span><span class="tt">From API to services &mdash; and the data model</span><span class="pg">9</span></div>
+    <div class="row"><span class="n">8</span><span class="tt">Open decisions and gaps</span><span class="pg">21</span></div>
+    <div class="row"><span class="n">4</span><span class="tt">Transformation to a framework-based frontend</span><span class="pg">12</span></div>
+    <div class="row"><span class="n">9</span><span class="tt">Sources and contact</span><span class="pg">23</span></div>
+    <div class="row"><span class="n">5</span><span class="tt">Building block categories</span><span class="pg">14</span></div>
+    <div class="row"><span class="n">&nbsp;</span><span class="tt muted">Claim-by-claim trace: separate table</span><span class="pg"></span></div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">2</span></div>
+</section>
+
+<!-- ===== 3 · MAIN ELEMENTS (deck slide 2) ===== -->
+<section class="slide" data-screen-label="03 Main elements">
+  <div class="hd"><span class="eb">1 &middot; Main elements</span><h2>Compatibility first, then modernisation</h2>
+    <p class="lead">CoreDaemon v2 replaces the legacy CoreDaemon (Java&nbsp;17, ObjectDB, embedded Jetty) on Spring Boot with PostgreSQL as default. Customers switch without losing data, workflows, permissions, integrations, files or operations.</p></div>
+  <div class="tiles">
+    <div class="tile core"><span class="tn">CoreDaemon v2</span><span class="td">One cohesive runtime; Hummingbird Java subsystems integrated, no separate module deployments.</span><span class="k">ARD &middot; CDV2-04</span></div>
+    <div class="tile core"><span class="tn">PostgreSQL</span><span class="td">Default adapter; vendor SQL isolated. SQL Server&nbsp;2022 is the selected second engine.</span><span class="k">CDV2-03 &middot; Dec. 005</span></div>
+    <div class="tile hot"><span class="tn">Legacy compatibility middleware</span><span class="td">Separate proxy/map outside v2 for Web6, Web7, API and WebSocket until every customer cuts over.</span><span class="k">DRAFT-EXT &middot; HBDEV-3169</span></div>
+    <div class="tile"><span class="tn">Services</span><span class="td">High-level functions that replace many low-level API calls.</span><span class="k">Deck slide 4</span></div>
+    <div class="tile next"><span class="tn">Admin dashboard</span><span class="td">Versioned, audited configuration; takes over Web6 operator workflows.</span><span class="k">CDV2-05/06 &middot; HBDEV-2981</span></div>
+    <div class="tile next"><span class="tn">React Web7</span><span class="td">Separate frontend; every visible element from approved design system artifacts.</span><span class="k">CDV2-07/08 &middot; HBDEV-2982</span></div>
+    <div class="tile"><span class="tn">User Manager</span><span class="td">Authentication delegated via the v2 bridge; v2 keeps canonical authorisation.</span><span class="k">Cutover plan &middot; HBDEV-3023</span></div>
+    <div class="tile"><span class="tn">NativeFrame</span><span class="td">Separate project, reimplemented in Rust; no client change needed in phase one.</span><span class="k">CDV2-09 &middot; HBDEV-1268</span></div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">3</span></div>
+</section>
+
+<!-- ===== 4 · DECISIONS ===== -->
+<section class="slide" data-screen-label="04 Decisions">
+  <div class="hd"><span class="eb">1.1 &middot; Decisions</span><h2>What is decided, and what is still proposed</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 13%;">State</th><th>Decision</th><th style="width: 24%;">Source</th></tr></thead>
+    <tbody>
+      <tr><td><span class="chip done">Approved</span></td><td>Phase&nbsp;1 runs a compatible runtime first; PostgreSQL is the default adapter, not the required database; separately delivered Java subsystems are transitional. Supersedes the scope of ADR-0032/0033.</td><td class="k">PRD &middot; ARD, 2026-09-12</td></tr>
+      <tr><td><span class="chip done">Recorded</span></td><td>Command-file dispatch, filesystem sync and portable Python stay as explicit integrations; E-Learning moves to the user dashboard; SQL Server&nbsp;2022 is the second engine.</td><td class="k">Decisions 001&ndash;005</td></tr>
+      <tr><td><span class="chip done">Fixed</span></td><td>Legacy model and protocol translation lives outside v2, between v2 and the clients, until every customer has cut over.</td><td class="k">DRAFT-EXT &middot; HBDEV-3169</td></tr>
+      <tr><td><span class="chip prop">Proposed</span></td><td>Seven draft ADRs: external boundary (EXT), installation semantics (SEM), stable identity (ID), canonical vs legacy projections (PROJ), transactions and events (TX), DB-owned configuration (CFG), cutover (CUT).</td><td class="k">ADR drafts &middot; HBDEV-3166&ndash;3173</td></tr>
+      <tr><td><span class="chip prop">Open</span></td><td>Target data model: candidates A, B and C remain unselected.</td><td class="k">Data-model candidates</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">4</span></div>
+</section>
+
+<!-- ===== 5 · REQUIREMENTS ===== -->
+<section class="slide" data-screen-label="05 Requirements">
+  <div class="hd"><span class="eb">1.2 &middot; Requirements</span><h2>Eleven programme requirements</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 10%;">ID</th><th style="width: 33%;">Requirement</th><th>Acceptance evidence (abridged)</th><th style="width: 9%;">Phase</th></tr></thead>
+    <tbody>
+      <tr><td class="k">CDV2-01</td><td><strong>No customer regression during switching</strong></td><td>Paired legacy/v2 tests on identical disposable fixtures</td><td class="k">P1</td></tr>
+      <tr><td class="k">CDV2-02</td><td><strong>Current filesystem and legacy frontend in phase one</strong></td><td>Unmodified clients; Windows, macOS/native, Docker</td><td class="k">P1</td></tr>
+      <tr><td class="k">CDV2-03</td><td><strong>Database independence, PostgreSQL default</strong></td><td>Vendor SQL isolated; second-adapter contract suite</td><td class="k">P1</td></tr>
+      <tr><td class="k">CDV2-04</td><td><strong>All applicable Java functionality integrated</strong></td><td>Inventory mapped to owners and tests; external runtimes removed</td><td class="k">P1</td></tr>
+      <tr><td class="k">CDV2-05</td><td><strong>Database-owned configuration</strong></td><td>Lossless import, precedence, audit, rollback, admin API</td><td class="k">P2</td></tr>
+      <tr><td class="k">CDV2-06</td><td><strong>Web6 retirement through the admin dashboard</strong></td><td>Routes, actions, roles, states on approved designs</td><td class="k">P2</td></tr>
+      <tr><td class="k">CDV2-07</td><td><strong>React Web7, design-derived components</strong></td><td>No objectNode UI generation; cutover and rollback tested</td><td class="k">P2</td></tr>
+      <tr><td class="k">CDV2-08</td><td><strong>design system as source of truth</strong></td><td>Artifact identity, hash, source mapping, accessibility</td><td class="k">P2</td></tr>
+      <tr><td class="k">CDV2-09</td><td><strong>NativeFrame in Rust remains independent</strong></td><td>Contract census; bridge, launch, transfer tests</td><td class="k">Sep.</td></tr>
+      <tr><td class="k">CDV2-10</td><td><strong>Integrate open v2 branches and PRs</strong></td><td>Independent review, migration lineage, post-merge proof</td><td class="k">All</td></tr>
+      <tr><td class="k">CDV2-11</td><td><strong>Executable architecture assurance</strong></td><td>Dependency, storage, security, design-provenance gates</td><td class="k">All</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">5</span></div>
+</section>
+
+<!-- ===== 6 · RELEASE GATE ===== -->
+<section class="slide" data-screen-label="06 Release gate">
+  <div class="hd"><span class="eb">1.2 &middot; Requirements</span><h2>What makes a customer ready</h2></div>
+  <div class="panels">
+    <div class="panel navy">
+      <span class="pl">Release gate</span>
+      <span class="pt">Evidence, not green builds</span>
+      <p>A green unit suite, an embedded JAR, an approved design or a merged pull request alone is not customer readiness.</p>
+      <p>Required: representative customer journeys, concurrency, authentication and authorisation, file metadata and binary preservation, configuration, upgrade and rollback, performance budgets from measured legacy workloads, verified native and Docker installation.</p>
+      <span class="tags">PRD &middot; Release gate</span>
+    </div>
+    <div class="panel warm">
+      <span class="pl">Sequencing rule</span>
+      <span class="pt">Phase&nbsp;1 compatibility comes first</span>
+      <p>Phase&nbsp;1 compatibility blockers take precedence over frontend replacement. Future work may be designed and tested in isolation but cannot invalidate Phase&nbsp;1.</p>
+      <span class="tags">PRD &middot; Scope and sequencing</span>
+    </div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">6</span></div>
+</section>
+
+<!-- ===== 7 · ARCHITECTURE STRUCTURE (deck slide 3) ===== -->
+<section class="slide" data-screen-label="07 Architecture structure">
+  <div class="hd"><span class="eb">2 &middot; Architecture structure</span><h2>One core, two client generations, one boundary</h2></div>
+  <div class="archwrap">
+    <div class="ring arc-o"></div><div class="ring arc-i"></div><div class="ring arc-c"></div>
+    <div class="rl core"><b>CoreDaemon v2</b><span>Hummingbird objects + filesystem</span></div>
+    <div class="rl db">PostgreSQL</div>
+    <div class="rl svc">Services</div>
+    <div class="rl svs">DocumentManagement, Workplace &hellip;</div>
+
+    <span class="cap" style="left: 0; top: 4px;">Integration</span>
+    <div class="box hm" style="left: 0; top: 30px; width: 250px;"><b>hyperMILL</b>CAM integration</div>
+    <div class="wire" style="left: 250px; top: 58px; width: 190px;"></div>
+
+    <span class="cap" style="left: 0; top: 150px;">Boundary &middot; outside v2</span>
+    <div class="box mw" style="left: 0; top: 176px; width: 300px;"><b>Legacy compatibility middleware</b>Translates legacy HTTP / JSON-RPC, WebSocket and TCP framing to canonical calls until every customer cuts over</div>
+    <div class="wire o" style="left: 300px; top: 232px; width: 92px;"></div>
+
+    <span class="cap" style="left: 820px; top: 4px;">Existing clients</span>
+    <div class="box old" style="left: 820px; top: 30px; width: 348px;"><b>Existing web applications</b>Web6, Web7 &mdash; unchanged in phase one</div>
+    <div class="box old" style="left: 820px; top: 104px; width: 348px;"><b>Existing stand-alone applications</b>Native client and connectors</div>
+    <span class="cap" style="left: 820px; top: 192px;">Next generation</span>
+    <div class="box new" style="left: 820px; top: 218px; width: 348px;"><b>Next-generation web applications</b>React Web7, admin dashboard &rarr; services</div>
+    <div class="box new" style="left: 820px; top: 292px; width: 348px;"><b>Next-generation stand-alone applications</b>NativeFrame in Rust</div>
+    <div class="wire" style="left: 712px; top: 260px; width: 108px;"></div>
+  </div>
+  <div class="note info"><b>Change against the 1 October deck.</b> The deck draws the API inside the CoreDaemon ring. The HBDEV-1837 direction moves legacy translation into a separate middleware outside v2; existing clients reach v2 through it. v2 keeps canonical authorisation, domain invariants, transactions and persistence.</div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">7</span></div>
+</section>
+
+<!-- ===== 8 · LAYERS ===== -->
+<section class="slide" data-screen-label="08 Layers">
+  <div class="hd"><span class="eb">2.1 &middot; Responsibilities</span><h2>Who owns what inside 2.0</h2></div>
+  <div class="tiles" style="grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1;">
+    <div class="tile hot"><span class="tn">Transport and compatibility</span><span class="td">Preserve request/reply envelopes, errors, ordering and side effects. Never the sole place where authorisation happens.</span><span class="k">ARD &middot; DRAFT-EXT</span></div>
+    <div class="tile"><span class="tn">Application services</span><span class="td">Own use-case orchestration, transactions and authorisation enforcement.</span><span class="k">ARD Boundaries</span></div>
+    <div class="tile"><span class="tn">Domain capabilities</span><span class="td">Own business rules. No dependency on controllers, frontends, vendor drivers or module launchers.</span><span class="k">ARD Boundaries</span></div>
+    <div class="tile core"><span class="tn">Persistence and files</span><span class="td">Vendor SQL, migrations and locks stay in adapters. Current paths, permissions and sidecars are preserved in phase one.</span><span class="k">ARD &middot; CDV2-03</span></div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">8</span></div>
+</section>
+
+<!-- ===== 9 · API TO SERVICES (deck slide 4) ===== -->
+<section class="slide" data-screen-label="09 API to services">
+  <div class="hd"><span class="eb">3 &middot; Transformation of applications</span><h2>From API calls to services</h2></div>
+  <div class="arrowcol">
+    <div class="panel light">
+      <span class="pl">Current architecture</span>
+      <span class="pt">CoreDaemon on an object database</span>
+      <p>A low-level API is called by heavy frontends &mdash; massive API calls per screen.</p>
+      <span class="tags">ObjectDB &middot; API &middot; heavy frontend</span>
+    </div>
+    <div class="ar">&rarr;</div>
+    <div class="panel navy">
+      <span class="pl">Future architecture</span>
+      <span class="pt">CoreDaemon on a relational database</span>
+      <p>High-level services serve slim frontends &mdash; minimum service calls.</p>
+      <span class="tags">PostgreSQL &middot; services &middot; slim frontend</span>
+    </div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">9</span></div>
+</section>
+
+<!-- ===== 10 · DATA MODEL STATUS ===== -->
+<section class="slide" data-screen-label="10 Data model status">
+  <div class="hd"><span class="eb">3.1 &middot; Data model</span><h2>The relational move is done; the target model is open</h2></div>
+  <div class="two" style="flex: 1;">
+    <div>
+      <div class="colh"><span class="chip done">Delivered</span></div>
+      <ul class="list">
+        <li><span>Relational schema and Hibernate persistence for the object graph</span><span class="k">HBDEV-1839</span></li>
+        <li><span>ObjectDB migrated to PostgreSQL with parity validation</span><span class="k">HBDEV-1840</span></li>
+        <li><span>Migration deliverable: single entry point, FK checks, end-to-end test</span><span class="k">HBDEV-2458</span></li>
+        <li><span>Wire-protocol parity oracle and WebSocket conformance gate</span><span class="k">HBDEV-1838 &middot; 2116</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="colh"><span class="chip prop">Open &middot; backlog</span></div>
+      <ul class="list">
+        <li><span>Installation semantics and booking participant provenance</span><span class="k">HBDEV-3167</span></li>
+        <li><span>Stable identities, aliases and ordered graph memberships</span><span class="k">HBDEV-3168</span></li>
+        <li><span>Mutation commit, partial failure, durable and live events</span><span class="k">HBDEV-3170</span></li>
+        <li><span>Persistence portability and adapter contract tests</span><span class="k">HBDEV-3173</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">10</span></div>
+</section>
+
+<!-- ===== 11 · DATA MODEL CANDIDATES ===== -->
+<section class="slide" data-screen-label="11 Data model candidates">
+  <div class="hd"><span class="eb">3.2 &middot; Target data model</span><h2>Three candidates &mdash; none selected</h2></div>
+  <div class="tiles" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+    <div class="tile"><span class="tn">A &middot; Compatible graph plus explicit semantic facts</span><span class="td">Keep the object graph; add versioned semantic bindings and participant facts beside it.</span></div>
+    <div class="tile"><span class="tn">B &middot; Typed capability model plus legacy graph extension</span><span class="td">Typed domain capabilities; the legacy graph survives as a preserved extension boundary.</span></div>
+    <div class="tile"><span class="tn">C &middot; Canonical fact ledger with projections</span><span class="td">Effective and historical facts; current state and legacy shapes are projections.</span></div>
+  </div>
+  <div class="panel navy" style="flex: 0 0 auto;">
+    <span class="pl">Invariants for every candidate</span>
+    <p>Stable imported IDs and immutable migration lineage, ordered and repeated memberships, independent legacy relation pairs, raw, typed and null values, and ObjectType property inheritance. Customer data inconsistencies are never normalised away silently.</p>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">11</span></div>
+</section>
+
+<!-- ===== 12 · FRONTEND (deck slide 5) ===== -->
+<section class="slide" data-screen-label="12 Frontend transformation">
+  <div class="hd"><span class="eb">4 &middot; Frontend</span><h2>Transformation to a framework-based frontend</h2></div>
+  <div class="stages">
+    <div class="stage s1">
+      <div class="sh"><span class="sl">Current</span><span class="st">Existing applications &mdash; vanilla JS, API</span></div>
+      <div class="sb">
+        <span>v2 serves the unchanged Web6 and Web7 bundles and their API and WebSocket calls. End-to-end coverage of every Web6/Web7 part and bundle publication are in review.</span>
+        <div class="kk"><div><span class="k">HBDEV-1930, 1938</span><span class="chip done">Done</span></div><div><span class="k">HBDEV-3080, 3084</span><span class="chip wip">Review</span></div></div>
+      </div>
+    </div>
+    <div class="stage s2">
+      <div class="sh"><span class="sl">Intermediate</span><span class="st">New apps ramp up, existing ramp down</span></div>
+      <div class="sb">
+        <span>The admin dashboard takes over Web6 operator workflows; React Web7 is built from the design system design system. Legacy clients are served through the external middleware under versioned compatibility profiles.</span>
+        <div class="kk"><div><span class="k">HBDEV-2981, 2982</span><span class="chip prop">Backlog</span></div><div><span class="k">HBDEV-3082</span><span class="chip wip">Review</span></div><div><span class="k">HBDEV-3166, 3169</span><span class="chip prop">Backlog</span></div></div>
+      </div>
+    </div>
+    <div class="stage s3">
+      <div class="sh"><span class="sl">Future</span><span class="st">Framework, TypeScript, services</span></div>
+      <div class="sb">
+        <span>Web6 retires only when its complete operator workflows run in the admin dashboard. Filesystem-resident JSON, JS and HTML runtime artifacts retire behind the configuration mode switch, after per-customer cutover.</span>
+        <div class="kk"><div><span class="k">HBDEV-3078</span><span class="chip wip">Review</span></div><div><span class="k">HBDEV-3081</span><span class="chip wip">In progress</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">12</span></div>
+</section>
+
+<!-- ===== 13 · FRONTEND RULES ===== -->
+<section class="slide" data-screen-label="13 Frontend rules">
+  <div class="hd"><span class="eb">4.1 &middot; Frontend rules</span><h2>Two rules for every new frontend</h2></div>
+  <div class="panels">
+    <div class="panel navy">
+      <span class="pl">Design rule</span>
+      <span class="pt">No UI from JSON; design from design system</span>
+      <p>No objectNode.json, database JSON or module loader may generate frontend markup or executable UI definitions. Domain JSON stays legitimate data. Visible structure and styles come from approved design system output; missing designs go back to design system, with no manual fallback.</p>
+      <span class="tags">PRD &middot; CDV2-07/08</span>
+    </div>
+    <div class="panel warm">
+      <span class="pl">Ramp-down condition</span>
+      <span class="pt">Per customer, not by date</span>
+      <p>Existing applications are not ramped down by date. Each customer moves only after its replacement cutover and rollback are verified; until then the middleware keeps serving the legacy contracts.</p>
+      <span class="tags">Cutover plan &middot; DRAFT-CUT</span>
+    </div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">13</span></div>
+</section>
+
+<!-- ===== 14 · BUILDING BLOCKS (deck slide 6) ===== -->
+<section class="slide" data-screen-label="14 Building blocks">
+  <div class="hd"><span class="eb">5 &middot; Building blocks</span><h2>Three categories &mdash; and where each stands</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 15%;">Category</th><th style="width: 19%;">Building block</th><th>Status in the CoreDaemon v2 programme</th><th style="width: 22%;">Jira</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core</strong></td><td><strong>CoreDaemon</strong></td><td>Spring runtime, transport, business logic, cross-cutting ported; P1 blockers in review</td><td><span class="k">HBDEV-1841&ndash;1844</span> <span class="chip done">Done</span></td></tr>
+      <tr><td><strong>Services</strong></td><td><strong>DocumentManagement</strong></td><td>Legacy document API compatible under v2; no separate service ticket yet</td><td><span class="k">HBDEV-2083, 2391</span> <span class="chip done">Done</span></td></tr>
+      <tr><td></td><td><strong>CAM Integration</strong></td><td>No ADR, PRD item or HBDEV-1837 ticket yet</td><td><span class="chip gap">Not planned</span></td></tr>
+      <tr><td></td><td><strong>Tool DB Integration</strong></td><td>No ADR, PRD item or HBDEV-1837 ticket yet</td><td><span class="chip gap">Not planned</span></td></tr>
+      <tr><td></td><td><strong>InProcess Measure</strong></td><td>No ADR, PRD item or HBDEV-1837 ticket yet</td><td><span class="chip gap">Not planned</span></td></tr>
+      <tr><td><strong>Service + frontend</strong></td><td><strong>Workplace</strong></td><td>Legacy Workplace action flows run on v2 (action START)</td><td><span class="k">HBDEV-2118, 2120</span> <span class="chip done">Done</span></td></tr>
+      <tr><td></td><td><strong>Scheduler</strong></td><td>Capacity portfolio and auto-schedule replies match legacy</td><td><span class="k">HBDEV-2387, 2388</span> <span class="chip done">Done</span></td></tr>
+      <tr><td></td><td><strong>Taskboard</strong></td><td>Web7 TaskBoard flows checked against the reference daemon</td><td><span class="k">HBDEV-2078, 2298</span> <span class="chip done">Done</span></td></tr>
+      <tr><td></td><td><strong>Dashboards</strong></td><td>Web6 create-message flow verifiable; admin-dashboard surface integrated</td><td><span class="k">HBDEV-2067, 2459</span> <span class="chip done">Done</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note"><b>How to read &ldquo;Done&rdquo;.</b> These rows prove that existing applications&rsquo; API calls behave as on legacy CoreDaemon. They are not the deck&rsquo;s new services or frontends, none of which has a decision record or ticket yet.</div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">14</span></div>
+</section>
+
+<!-- ===== 15 · PRODUCT RELEASES (deck slide 7) ===== -->
+<section class="slide" data-screen-label="15 Product releases">
+  <div class="hd"><span class="eb">6 &middot; Roadmap</span><h2>Product releases 2027&ndash;2029</h2></div>
+  <div class="lanes">
+    <span></span><div class="yr">Release 2027</div><div class="yr">Release 2028</div><div class="yr">Release 2029</div>
+    <span class="lh">Core</span>
+    <div class="c core"><b>CoreDaemon V2</b>Internal optimisations &middot; PostgreSQL</div>
+    <div class="c core"><b>CoreDaemon V3.0</b>Internal optimisations</div>
+    <div class="c core"><b>CoreDaemon V3.1</b>Internal optimisations</div>
+    <span class="lh">Service</span>
+    <div class="c"><b>DocumentManagement</b>Service</div>
+    <div class="c"><b>CAM Integration</b>Service</div>
+    <div class="c"><b>To be defined</b>Service</div>
+    <span class="lh">Service + frontend</span>
+    <div class="c e"></div>
+    <div class="c svc"><b>Workplace</b>Service + frontend</div>
+    <div class="c svc"><b>To be defined</b>Service + frontend</div>
+    <span class="lh">Service + frontend</span>
+    <div class="c e"></div>
+    <div class="c svc"><b>Scheduler, Shopfloor Scheduler</b>Service + frontend &middot; AI under consideration</div>
+    <div class="c e"></div>
+  </div>
+  <div class="note"><b>Traceability.</b> Release years, CoreDaemon V3.0/V3.1 and the service order come from the 1 October deck only; no PRD, ARD, decision record or HBDEV-1837 ticket assigns a release year. The PRD gates on evidence: Phase&nbsp;1 compatibility, then Phase&nbsp;2, then per-customer cutover.</div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">15</span></div>
+</section>
+
+<!-- ===== 16 · AI TRACKS (person's direction 2026-10-07) ===== -->
+<section class="slide" data-screen-label="16 AI tracks">
+  <div class="hd"><span class="eb">6.1 &middot; AI tracks from 2027</span><h2>Four AI tracks on the CoreDaemon v2 base</h2>
+    <p class="lead">Direction set on 7 October 2026. All four are <strong>proposed, not yet specified</strong>: they start after CoreDaemon V2 and build on its runtime and service API.</p></div>
+  <div class="ai">
+    <span></span><div class="yr">2027</div><div class="yr">2028</div><div class="yr">2029</div>
+    <span class="bl">Base</span><div class="base">CoreDaemon V2 &middot; runtime + service API</div><span></span><span></span>
+    <div class="tn"><b>Full AI integration</b><span>across the platform</span></div>
+    <div class="bar"><span>Existing item: AI-generated instruction lists (Backlog)</span><span class="k">HBDEV-3005</span></div>
+    <div class="tn"><b>Agentic e-learning</b><span>on the E-Learning base</span></div>
+    <div class="bar"><span>Base: E-Learning endpoint on v2, moving to the user dashboard</span><span class="k">HBDEV-2330 &middot; Dec. 003</span></div>
+    <div class="tn"><b>Agentic customer support</b><span>for Hummingbird customers</span></div>
+    <div class="bar"><span>No existing ticket or decision record</span><span class="k">Direction 2026-10-07</span></div>
+    <div class="tn"><b>Super planning</b><span>predictive + generative</span></div>
+    <div class="bar"><span>Base: Scheduler service (deck: &ldquo;AI?&rdquo;), legacy auto-schedule (BETA)</span><span class="k">Deck slide 7 &middot; HBDEV-2388</span></div>
+  </div>
+  <div class="note info"><b>Prior art in Hivemill, a separate product:</b> AI assistant platform (HBDEV-1120) and AI capabilities with predictive quality and maintenance (HBDEV-1544, 1546, 1547). Reusable as reference, not as Hummingbird scope.</div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">16</span></div>
+</section>
+
+<!-- ===== 17 · MIGRATION PHASES ===== -->
+<section class="slide" data-screen-label="17 Migration phases">
+  <div class="hd"><span class="eb">6.2 &middot; CoreDaemon v2 migration</span><h2>Five phases behind &ldquo;CoreDaemon V2&rdquo;</h2></div>
+  <div class="phases">
+    <div class="ph done"><span class="pn">PHASE 0</span><span class="pt">Foundation</span><span class="pc">Parity oracle, schema, data migration, Spring port</span><span class="chip done">Done</span></div>
+    <div class="ph wip"><span class="pn">P1a</span><span class="pt">Compatible runtime</span><span class="pc">Unchanged Web6/Web7, access rights, sessions</span><span class="chip wip">In review</span></div>
+    <div class="ph next"><span class="pn">P1b</span><span class="pt">Canonical model + middleware</span><span class="pc">HBDEV-3166&ndash;3173</span><span class="chip prop">Backlog</span></div>
+    <div class="ph next"><span class="pn">P2</span><span class="pt">DB configuration + new frontends</span><span class="pc">Admin dashboard, React Web7</span><span class="chip prop">Backlog</span></div>
+    <div class="ph next"><span class="pn">CUTOVER</span><span class="pt">Every customer, then retire</span><span class="pc">Rollback proven per customer</span><span class="chip prop">Backlog</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="sn">111</div><div class="sl">Done</div></div>
+    <div class="stat"><div class="sn">12</div><div class="sl">Needs review</div></div>
+    <div class="stat"><div class="sn">3</div><div class="sl">In progress</div></div>
+    <div class="stat"><div class="sn">23</div><div class="sl">Backlog</div></div>
+    <div class="stat"><div class="sn">14</div><div class="sl">Archived</div></div>
+  </div>
+  <p class="lead" style="font-size: var(--t-min);">163 child issues of HBDEV-1837 (epic: in progress), read from Jira on 7 October 2026. Also open: non-portable WebSocket register (HBDEV-2106), operator migration documentation (HBDEV-2462), createTree measurement and review (HBDEV-2905, 2906), package import naming (HBDEV-2976), two red pipeline runs (HBDEV-3106, 3181).</p>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">17</span></div>
+</section>
+
+<!-- ===== 18 · PHASE DETAIL ===== -->
+<section class="slide" data-screen-label="18 Phase detail">
+  <div class="hd"><span class="eb">6.3 &middot; Phases, tickets and exit gates</span><h2>What closes each phase</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 17%;">Phase</th><th style="width: 30%;">Scope</th><th>Tickets</th><th style="width: 22%;">Exit gate</th></tr></thead>
+    <tbody>
+      <tr><td><strong>0 &middot; Foundation</strong></td><td>SP0&ndash;SP6, Docker service, Web6/Web7 through v2, legacy issue sweep</td><td class="k">HBDEV-1838&ndash;1844, 1846, 1929, 1930, 1938, 2077, 2116, 2458&ndash;2461, 3079</td><td>Met; not customer readiness</td></tr>
+      <tr><td><strong>P1a &middot; Compatible runtime</strong></td><td>Bundles, access rights, end-to-end, reconnect, delegated login, mode switch, integration, fitness gates</td><td class="k">HBDEV-3084, 3085, 3080, 3086, 3023, 3024, 3053, 3078, 2986, 3042, 3008, 3004, 2984, 2983</td><td>CDV2-01/02 on matched fixtures</td></tr>
+      <tr><td><strong>P1b &middot; Model + middleware</strong></td><td>Profiles, semantics, identities, middleware, events, configuration, cutover, portability</td><td class="k">HBDEV-3166, 3167, 3168, 3169, 3170, 3171, 3172, 3173</td><td>Reviewed ADRs; middleware serves legacy</td></tr>
+      <tr><td><strong>P2 &middot; Config + frontends</strong></td><td>Config authority, revisions, artifact retirement, admin dashboard, Web7, NativeFrame</td><td class="k">HBDEV-2980, 2777, 3081, 2981, 2982, 3082, 1268</td><td>CDV2-05&ndash;09 per route and role</td></tr>
+      <tr><td><strong>Cutover &middot; Retirement</strong></td><td>Lossless migration, per-customer cutover and rollback</td><td class="k">HBDEV-3172</td><td>Every customer verified</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">18</span></div>
+</section>
+
+<!-- ===== 19 · CUTOVER GATES ===== -->
+<section class="slide" data-screen-label="19 Cutover gates">
+  <div class="hd"><span class="eb">7 &middot; Cutover and rollback</span><h2>Every customer, one at a time</h2>
+    <p class="lead">The legacy path retires only when every affected customer has verified replacement cutover and rollback. A pilot, a merged branch or a customer marked Done never retires it.</p></div>
+  <div class="gates">
+    <div class="gate"><span class="gn">1</span><span class="gt">Characterise</span><span class="gd">Inventory real customer consumers, source and ticket scope first.</span></div>
+    <div class="gate"><span class="gn">2</span><span class="gt">Rehearse in isolation</span><span class="gd">v2 plus middleware against legacy on identical copied fixtures.</span></div>
+    <div class="gate"><span class="gn">3</span><span class="gt">Reconcile before writes</span><span class="gd">Snapshot, lineage, IDs, config, files; a lossy field blocks switching.</span></div>
+    <div class="gate"><span class="gn">4</span><span class="gt">Single writer</span><span class="gd">Reviewed ownership per phase and resource.</span></div>
+    <div class="gate"><span class="gn">5</span><span class="gt">Authorise and observe</span><span class="gd">Scoped actor applies the reviewed plan; smoke, negative, concurrent journeys.</span></div>
+    <div class="gate"><span class="gn">6</span><span class="gt">Verify return path</span><span class="gd">Restore on copies, including post-cutover writes and files.</span></div>
+    <div class="gate last"><span class="gn">7</span><span class="gt">Keep the rest supported</span><span class="gd">A missing gate keeps that customer on translated legacy contracts.</span></div>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">19</span></div>
+</section>
+
+<!-- ===== 20 · ROLLBACK CASES ===== -->
+<section class="slide" data-screen-label="20 Rollback cases">
+  <div class="hd"><span class="eb">7.1 &middot; Rollback</span><h2>Four rollback cases &mdash; strategies not yet selected</h2></div>
+  <div class="tiles">
+    <div class="tile"><span class="tn">RB-A &middot; Before new canonical writes</span><span class="td">Snapshot plus compatible former binary, schema, configuration, files and profile. An old binary on a migrated schema is not rollback.</span></div>
+    <div class="tile hot"><span class="tn">RB-B &middot; After new canonical writes</span><span class="td">Return without losing new bookings, edits, configuration or history: reversible transformation, reconciled transfer or forward repair.</span></div>
+    <div class="tile"><span class="tn">RB-C &middot; Files, processes, native, external</span><span class="td">A database restore cannot undo a moved file, a process launch or an acknowledged booking; compensation is planned and rehearsed.</span></div>
+    <div class="tile"><span class="tn">RB-D &middot; Configuration, identities, security</span><span class="td">Restore one compatible authority unit; secrets stay separate; denied cases still deny.</span></div>
+  </div>
+  <div class="panel light" style="flex: 0 0 auto;">
+    <span class="pl">Per-customer evidence record</span>
+    <p>Scope, exact identity, single-writer authority, baseline snapshot, loss reconciliation, behaviour, recovery, budgets and sign-off. Today the customer inventory and every eligibility value are unknown.</p>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">20</span></div>
+</section>
+
+<!-- ===== 21 · OPEN DECISIONS AND GAPS ===== -->
+<section class="slide" data-screen-label="21 Open decisions">
+  <div class="hd"><span class="eb">8 &middot; Open decisions and gaps</span><h2>What the roadmap still needs</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 6%;">#</th><th style="width: 34%;">Gap</th><th>Why it matters</th><th style="width: 20%;">Record</th></tr></thead>
+    <tbody>
+      <tr><td class="k">G1</td><td><strong>Release years and CoreDaemon V3.0/V3.1</strong></td><td>Stated only in the deck; no requirement or ticket carries a date</td><td class="k">Deck slide 7</td></tr>
+      <tr><td class="k">G2</td><td><strong>New services: DocumentManagement, CAM, Tool DB, InProcess Measure</strong></td><td>No ADR, PRD item or ticket defines scope, API or owner</td><td class="k">Deck slides 6&ndash;7</td></tr>
+      <tr><td class="k">G3</td><td><strong>Service + frontend blocks</strong></td><td>Only legacy-API parity exists; React Web7 is the nearest vehicle</td><td class="k">HBDEV-2982</td></tr>
+      <tr><td class="k">G4</td><td><strong>AI for the Scheduler</strong></td><td>A question in the deck; now part of super planning (8.1)</td><td class="k">Deck slide 7</td></tr>
+      <tr><td class="k">G5</td><td><strong>Target data model A / B / C</strong></td><td>Blocks the canonical contracts the middleware maps to</td><td class="k">HBDEV-3167, 3168, 3170</td></tr>
+      <tr><td class="k">G6</td><td><strong>Seven draft ADRs</strong></td><td>Need independent architecture, security and data review</td><td class="k">HBDEV-3166&ndash;3173</td></tr>
+      <tr><td class="k">G7</td><td><strong>Middleware runtime</strong></td><td>45-row compatibility matrix exists; no running component yet</td><td class="k">HBDEV-3169</td></tr>
+      <tr><td class="k">G8</td><td><strong>Customer inventory and budgets</strong></td><td>Cutover order, performance and downtime budgets depend on it</td><td class="k">HBDEV-3172</td></tr>
+      <tr><td class="k">G9</td><td><strong>HBDEV-3137 Rev2.0 proposal sheets</strong></td><td>Not yet read into the ADR drafts</td><td class="k">ADR drafts</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">21</span></div>
+</section>
+
+<!-- ===== 22 · AI GAPS + NEXT STEPS ===== -->
+<section class="slide" data-screen-label="22 AI tracks needs">
+  <div class="hd"><span class="eb">8.1 &middot; AI tracks</span><h2>What each AI track still needs</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 6%;">#</th><th style="width: 26%;">Track</th><th>Still needed before it can be dated</th></tr></thead>
+    <tbody>
+      <tr><td class="k">G10</td><td><strong>Full AI integration</strong></td><td>Platform-wide scope, owner and decision record; HBDEV-3005 covers one use (instruction lists) only</td></tr>
+      <tr><td class="k">G11</td><td><strong>Agentic e-learning</strong></td><td>Requirement and ticket; depends on E-Learning moving to the user dashboard (Decision 003)</td></tr>
+      <tr><td class="k">G12</td><td><strong>Agentic customer support</strong></td><td>Requirement, ticket, owner and data-access boundary; nothing exists yet</td></tr>
+      <tr><td class="k">G13</td><td><strong>Super planning</strong></td><td>Requirement and ticket for predictive and generative planning on top of the Scheduler service</td></tr>
+    </tbody>
+  </table>
+  <div class="panel navy" style="flex: 0 0 auto;">
+    <span class="pl">Proposed next steps</span>
+    <p>Give each deck service and each AI track a decision record and a Jira ticket under its own epic; select the data model through the ADR review; build the middleware against HBDEV-3169; collect the customer inventory for HBDEV-3172; then date the releases against measured evidence.</p>
+  </div>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">22</span></div>
+</section>
+
+<!-- ===== 23 · SOURCES ===== -->
+<section class="slide" data-screen-label="23 Sources">
+  <div class="hd"><span class="eb">9 &middot; Sources</span><h2>Where each statement comes from</h2></div>
+  <table class="t">
+    <thead><tr><th style="width: 36%;">Source</th><th>Content</th><th style="width: 20%;">State</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Deck, 1 October 2026</strong></td><td>Structure, transformations, building blocks, release plan</td><td><span class="chip done">Basis</span></td></tr>
+      <tr><td><strong>CoreDaemon v2 PRD and ARD</strong></td><td>Outcome, phases, CDV2-01&hellip;11, boundaries, release gate</td><td><span class="chip done">Approved 2026-09-12</span></td></tr>
+      <tr><td><strong>Decision records 001&ndash;005</strong></td><td>Integrations kept or moved; second database engine</td><td><span class="chip done">Recorded</span></td></tr>
+      <tr><td><strong>HBDEV-1837 research drafts</strong></td><td>PRD, ARD, ADR drafts, data-model candidates, cutover worksheet</td><td><span class="chip prop">Proposed</span></td></tr>
+      <tr><td><strong>Jira HBDEV-1837, 163 children</strong></td><td>Delivered work, open work, status</td><td><span class="chip wip">Read 2026-10-07</span></td></tr>
+      <tr><td><strong>Jira AI-related items</strong></td><td>HBDEV-3005; Hivemill HBDEV-1120, 1544, 1546, 1547</td><td><span class="chip wip">Read 2026-10-07</span></td></tr>
+      <tr><td><strong>Direction, 7 October 2026</strong></td><td>Four AI tracks from 2027</td><td><span class="chip prop">Not yet specified</span></td></tr>
+    </tbody>
+  </table>
+  <p class="lead" style="font-size: var(--t-min);">Confluence project pages could not be read while this edition was assembled. A claim-by-claim trace table accompanies this document.</p>
+  <div class="foot"><span class="l"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span>Hummingbird Architecture 2.0 &middot; Overview &amp; Roadmap</span></span><span class="n">23</span></div>
+</section>
+
+<!-- ===== 24 · CONTACT (deck slide 8) ===== -->
+<section class="slide cover" data-screen-label="24 Contact">
+  <div class="l">
+    <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="eb">Contact</span>
+    <h1 style="font-size: 52px;">Hummingbird Systems GmbH</h1>
+    <div class="sub">Einsteinstrasse 6a &middot; 91074 Herzogenaurach<br>www.hummingbird-systems.com</div>
+    <div class="meta"><div><span class="mv">&copy; Hummingbird Systems GmbH. All rights reserved. &middot; 24</span></div></div>
+  </div>
+  <div class="r">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="hb"><img class="brandmark" src="../assets/assets/hummingbird-logo.svg" alt="Hummingbird"></div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+  class Component extends DCLogic {
+    renderVals() { return {}; }
+  }
+</script>
+</body>
+</html>

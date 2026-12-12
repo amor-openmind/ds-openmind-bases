@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../colors-and-type.css">
+<style>
+  /* Internal document: no customer brand. Re-point the active customer pair to neutral vendor tokens. */
+  :root { --cust: var(--om-steel); --cust-2: var(--om-orange); }
+  a:hover { color: var(--om-orange-600); }
+  .pill.best { background: var(--om-success-bg); color: var(--om-success); border: 1px solid var(--om-success-border); }
+  .cover-toc { padding: 0 var(--doc-margin); margin-top: -6mm; }
+  .fixed { table-layout: fixed; }
+  .c-id { width: 7%; }
+  .c-lvl { width: 10%; }
+  .c-note { width: 36%; }
+  .c-dec { width: 23%; }
+  .c-opt { width: 31%; }
+  .c-ph { width: 16%; }
+  .nowrap { white-space: nowrap; }
+  .c-att { width: 22%; }  .c-shows { width: 27%; }
+  .c-where { width: 22%; }  .c-stage { width: 20%; }  .c-min { width: 12%; }
+  .c-prod { width: 19%; }  .c-pr { width: 26%; }  .c-art { width: 25%; }
+  .c-level { width: 16%; }  .c-when { width: 30%; }
+  .due { display: block; font-weight: 400; color: var(--om-orange-600); }
+  .c-exit { width: 30%; }
+  .c-own { width: 19%; }
+  .four .node { min-width: 0; }
+  .fixed caption { padding-left: 4px; }
+  .c-reach { width: 30%; }
+  .url { text-decoration: underline; }
+  .dia { margin: 10px 0 6px; }
+  .dia img { display: block; width: 100%; height: auto; }
+  .dia.w86 { width: 86%; margin-left: auto; margin-right: auto; }
+  .dia-side { display: flex; gap: 16px; align-items: flex-start; }
+  .dia-side .dia { flex: 0 0 300px; margin: 4px 0; }
+  .dia-side .side { flex: 1 1 auto; min-width: 0; }
+  .dia-side .side table.om { margin-top: 0; }
+</style>
+</helmet>
+<!-- Hummingbird platform — QA / Staging-Demo infrastructure — requirements, options, phase plan -->
+
+<!-- ============ COVER ============ -->
+<section class="sheet cover" data-screen-label="Cover">
+  <div class="band">
+    <div class="top">
+      <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+      <span class="product-badge"><span class="dot"></span> Hummingbird MES platform</span>
+    </div>
+    <div class="eyebrow">Infrastructure Requirements</div>
+    <h1>Infrastructure for QA and demo</h1>
+    <div class="subtitle">The Hummingbird product family &mdash; requirements, evaluated options and a phase plan that starts with a local server</div>
+    <div class="for-cust">
+      <span class="lbl">Prepared by</span>
+      <span class="chip"><img class="brandmark" src="../assets/assets/hummingbird-logo.svg" alt="Hummingbird"></span>
+      <span class="site">Hummingbird development &mdash; for <b>OPEN MIND IT &amp; management</b></span>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="kv"><span class="k">Products</span><span class="v">Hummingbird &middot; Hummingbird v2 &middot; Hivemill &middot; Admin Dashboard &middot; BigDataConnector &middot; User Management &middot; CAMDepot</span></div>
+    <div class="kv"><span class="k">Environments</span><span class="v">QA &middot; Staging / Demo</span></div>
+    <div class="kv"><span class="k">Document</span><span class="v mono">HB-INFRA-REQ-01</span></div>
+    <div class="kv"><span class="k">Jira</span><span class="v mono">HBDEV-2651</span></div>
+    <div class="kv"><span class="k">Audience</span><span class="v">Hummingbird team lead &middot; OPEN MIND IT &middot; OPEN MIND management</span></div>
+    <div class="kv"><span class="k">Status</span><span class="v">Draft for discussion &middot; 22 September 2026</span></div>
+  </div>
+  <div class="cover-toc">
+    <div class="toc">
+      <div class="row"><span class="n">1</span><span>Summary and decisions requested</span><span class="dots"></span><span>2</span></div>
+      <div class="row"><span class="n">2</span><span>Scope &mdash; products and infrastructure profiles</span><span class="dots"></span><span>3</span></div>
+      <div class="row"><span class="n">3</span><span>Environment model, build and release</span><span class="dots"></span><span>4</span></div>
+      <div class="row"><span class="n">4</span><span>Requirements</span><span class="dots"></span><span>13</span></div>
+      <div class="row"><span class="n">5</span><span>Options evaluated</span><span class="dots"></span><span>15</span></div>
+      <div class="row"><span class="n">6</span><span>Phase plan</span><span class="dots"></span><span>17</span></div>
+      <div class="row"><span class="n">7</span><span>Open questions, next steps, contacts</span><span class="dots"></span><span>18</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — SUMMARY + DECISIONS ============ -->
+<section class="sheet" data-screen-label="Summary">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">1 &middot; Summary</span>
+    <h2>Why this is needed now</h2>
+    <p class="lead">QA and demos run today mostly on individual computers; the only shared host is
+    a Mac Studio (M1, 64&nbsp;GB) with deployment and reference VMs. No environment exists where all
+    products run together, where a release candidate is tested before it ships, or where a stable
+    demo is maintained.</p>
+    <table class="om fixed">
+      <caption>Two earlier attempts</caption>
+      <thead><tr><th class="c-att">Attempt</th><th>Result</th><th class="c-shows">What it shows</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Internal VM</strong><br><span class="mono">HBDEV-1238</span> &middot; requested April 2026</td><td>Requested: Linux server with Docker, SSH and HTTPS. Agreed: internal system without public hostname, TLS or inbound traffic, restricted outbound, VPN-only access. As delivered it is administered as an office client, without SSH; the applications cannot be hosted or served.</td><td>These tiers need a separate server environment that the team administers (R13, R32, R33).</td></tr>
+        <tr><td><strong>AWS trial</strong><br><span class="mono">HBDEV-2651</span> &middot; reported July 2026</td><td>A VM borrowed from the hyperMILL training environment was at least <strong>1.5&times; slower</strong> on key numbers of the standard performance test. VM type, storage and the reference machine are not recorded; no pass tolerance is agreed.</td><td>No result is comparable until reference and tolerance are agreed (R7&ndash;R9).</td></tr>
+      </tbody>
+    </table>
+    <p>Which configuration is fast enough &mdash; the question HBDEV-2651 asks &mdash; is answered the
+    same way for every candidate, AWS included: the standard test against the agreed reference and
+    tolerance, run during provider selection. This document closes these gaps, then proposes where
+    each environment runs and in which order.</p>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">1.1 &middot; Decisions requested</span>
+    <h2>Nine decisions, one recommendation each</h2>
+    <table class="om fixed">
+      <thead><tr><th class="center c-id">#</th><th class="c-dec">Decision</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">D1</td><td>Phase 1 host (now)</td><td>Existing Mac Studio for the Linux container stack, plus one x86-64 host for SQL Server and the Windows installation</td></tr>
+        <tr><td class="center mono">D2</td><td>Hosted QA and demo (Phase 2)</td><td>Dedicated servers at an ISO/IEC 27001-certified hosting provider in Germany</td></tr>
+        <tr><td class="center mono">D3</td><td>Operating model</td><td>OPEN MIND contracts and pays; the Hummingbird team administers; OPEN MIND IT reviews security</td></tr>
+        <tr><td class="center mono">D4</td><td>Environment structure</td><td>One integrated Hummingbird stack per tier from a release manifest; Hivemill from its own</td></tr>
+        <tr><td class="center mono">D5</td><td>Partner and prospect isolation</td><td>Shared multi-tenant demo; a dedicated VM only for partners who need integration access</td></tr>
+        <tr><td class="center mono">D6</td><td>Build and delivery</td><td>Jenkins builds every pull request and merge; QA pulls each green build by manifest</td></tr>
+        <tr><td class="center mono">D7</td><td>Performance acceptance</td><td>A named reference machine and the standard performance test on every tier, within an agreed tolerance</td></tr>
+        <tr><td class="center mono">D8</td><td>Start of Phase 2</td><td>Provider selection in parallel with Phase 1; go-live when Phase 1 exit criteria are met</td></tr>
+        <tr><td class="center mono">D9</td><td>Access from the internet</td><td>Check Point VPN only; the hosted demo tier is the one public exception (&sect;3.5)</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">How the options were assessed</span>
+      <p>Options and trade-offs are in &sect;5 (D9 in &sect;3.5), best first, judged on coverage of all
+      products, fidelity to customer installations, time to start, cost, operating effort and security;
+      a recommendation is made only where one option is clearly ahead.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 2</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 — SCOPE ============ -->
+<section class="sheet" data-screen-label="Scope">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">2 &middot; Scope</span>
+    <h2>Seven products, three infrastructure profiles</h2>
+    <p>Every product below, with its modules and extensions, needs a QA and a staging/demo
+    environment.</p>
+    <table class="om">
+      <thead><tr><th>Product</th><th>What runs</th><th>Stack</th><th class="center">Profile</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hummingbird</strong> 7.45</td><td>CoreDaemon server (embedded object database, licence check; also runs as a container) and the Hummingbird file system: about 59 connector modules (CNC, OPC&nbsp;UA, ERP, tool presetters, CAM), about 140 web applications, 290 plugins, DesktopAppPlus client</td><td>Java&nbsp;17 &middot; ObjectDB &middot; CodeMeter &middot; Windows installer; Windows x64 for connectors and client</td><td class="center mono">A&nbsp;+&nbsp;B&nbsp;+&nbsp;C</td></tr>
+        <tr><td><strong>Hummingbird v2</strong></td><td>CoreDaemon v2 and the Hummingbird file system under refactoring; exactly the features of 7.45, parity-tested against it</td><td>Spring Boot &middot; PostgreSQL&nbsp;17 &middot; Docker</td><td class="center mono">A&nbsp;+&nbsp;C</td></tr>
+        <tr><td><strong>Hivemill</strong></td><td>Separate MES with its own architecture, independent of Hummingbird &mdash; machines, planning, ERP connector; offers exactly the features of Hummingbird 7.45</td><td>Kotlin &middot; Go &middot; Helm chart</td><td class="center mono">A&nbsp;+&nbsp;C</td></tr>
+        <tr><td><strong>Admin Dashboard</strong></td><td>Control plane that starts and monitors Hummingbird and BigDataConnector containers, manages users and takes over the connection settings and configuration</td><td>Kotlin &middot; web UI &middot; PostgreSQL&nbsp;17 &middot; Docker</td><td class="center mono">A&nbsp;+&nbsp;C</td></tr>
+        <tr><td><strong>BigDataConnector</strong></td><td>Mirrors Hummingbird change events into a reporting database</td><td>Spring Boot &middot; Kafka&nbsp;3.7 &middot; PostgreSQL &middot; SQL&nbsp;Server&nbsp;2022</td><td class="center mono">A&nbsp;+&nbsp;B</td></tr>
+        <tr><td><strong>User Management</strong></td><td>Tenants, roles, single sign-on into Hummingbird, MFA, SCIM, LDAP / AD / Azure&nbsp;AD</td><td>Java API &middot; React UI &middot; PostgreSQL&nbsp;17</td><td class="center mono">A</td></tr>
+        <tr><td><strong>CAMDepot</strong></td><td>Store for hyperMILL CAM packages of 20&ndash;30&nbsp;GB each, with PLM link</td><td>Kotlin &middot; nginx &middot; PostgreSQL&nbsp;16 &middot; large storage</td><td class="center mono">A&nbsp;+&nbsp;C</td></tr>
+      </tbody>
+    </table>
+    <div class="arch">
+      <div class="node bdc">
+        <div class="title">A &middot; Linux container platform</div>
+        <div class="sub">CoreDaemon container (Hummingbird), Hummingbird v2, Hivemill, Admin Dashboard, BigDataConnector, User Management, CAMDepot</div>
+        <div class="port">Docker &middot; arm64 + amd64 images</div>
+      </div>
+      <div class="node stay">
+        <div class="title">B &middot; Customer-shaped Windows install</div>
+        <div class="sub">Hummingbird installer with DesktopAppPlus and connector modules, CodeMeter; SQL Server for BigDataConnector</div>
+        <div class="port">Windows Server &middot; x86-64 only</div>
+      </div>
+      <div class="node cust">
+        <div class="title">C &middot; CAD-adjacent tests</div>
+        <div class="sub">hyperMILL, WorkNC and TopSolid connectors of Hummingbird, Hummingbird v2 and Hivemill, with settings from the Admin Dashboard; CAMDepot with real CAM packages</div>
+        <div class="port">Windows x64 workstation &middot; GPU</div>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="label">Why profiles, not seven separate environments</span>
+      <p>The Hummingbird products call each other: User Management signs users into Hummingbird, the Admin
+      Dashboard starts Hummingbird and BigDataConnector, and BigDataConnector consumes Hummingbird
+      events. Tested apart, the faults customers meet at these seams stay hidden. So every tier runs
+      the products together; the profile only decides which hardware each piece needs.</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Not decided here</span>
+      <p>Development environments, hosting of customer production systems, hyperMILL training
+      environments, and prices &mdash; quotes are requested in Phase 0 once the requirements in
+      &sect;4 are agreed.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 3</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — ENVIRONMENT MODEL ============ -->
+<section class="sheet" data-screen-label="Environments">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3 &middot; Environment model</span>
+    <h2>Two tiers, one manifest per stack</h2>
+    <p class="lead">Each tier runs the integrated Hummingbird stack from one versioned release
+    manifest &mdash; the list of product versions that belong together. Hivemill runs on the same
+    tiers from its own manifest and release cycle.</p>
+    <div class="arch">
+      <div class="node stay">
+        <div class="title">Build</div>
+        <div class="sub">Every green build with its manifest (&sect;3.3)</div>
+        <div class="port">on every merge</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">QA</div>
+        <div class="sub">System and parity tests; performance baseline</div>
+        <div class="port">every green build (&sect;3.4)</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node bdc">
+        <div class="title">Staging / Demo</div>
+        <div class="sub">Sales demos, partner access, training</div>
+        <div class="port">per release</div>
+      </div>
+    </div>
+    <table class="om">
+      <thead><tr><th>Tier</th><th>Purpose</th><th>Users</th><th>Data</th><th>Reach</th></tr></thead>
+      <tbody>
+        <tr><td><strong>QA</strong></td><td>System tests; parity of Hummingbird v2 and Hivemill with 7.45; CAD tests; installer tests on Windows; performance baseline</td><td>QA, developers</td><td>Synthetic and anonymised reference sets, reset per test cycle</td><td>Company network; from outside only through the VPN</td></tr>
+        <tr><td><strong>Staging / Demo</strong></td><td>Last release for sales demos, partner integration and training</td><td>Sales, partners, prospects</td><td>Curated demo tenants; never customer production data</td><td>Phase 1 as QA; once hosted, internet over HTTPS with sign-in (&sect;3.5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.1 &middot; Partners and prospects</span>
+    <h2>Shared demo, dedicated only where needed</h2>
+    <table class="om">
+      <thead><tr><th>Need</th><th>Where it runs</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Sales demo, prospect trial</td><td>Shared demo stack, one tenant per prospect</td><td>One update reaches every demo; tenants keep data apart</td></tr>
+        <tr><td>Partner integration &mdash; API, connectors, own data</td><td>Dedicated partner VM, updated centrally from the same manifest</td><td>Partners change configuration and load their own data</td></tr>
+        <tr><td>Reproducing a customer issue</td><td>QA, with anonymised data only</td><td>Customer data never leaves customer systems</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">One manifest, two tiers</span>
+      <p>A release moves forward by promoting its manifest from QA to Staging / Demo &mdash; never by
+      rebuilding. What was tested is exactly what is demonstrated, and every environment can report
+      the versions it runs.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 4</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 — BUILD AND RELEASE TODAY ============ -->
+<section class="sheet" data-screen-label="Build today">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.2 &middot; Build and release today</span>
+    <h2>Jenkins packages Hummingbird every three hours</h2>
+    <p class="lead">All sources are on GitHub. The central OPEN MIND Jenkins assembles, protects and
+    tests the Hummingbird installation on a timer and delivers it to the build share. CoreDaemon
+    releases are built by hand on the one licensed host.</p>
+    <div class="arch">
+      <div class="node stay">
+        <div class="title">GitHub</div>
+        <div class="sub">Six product repositories and the eight that make up the file system</div>
+        <div class="port">read every ~3 h</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node bdc">
+        <div class="title">Jenkins &middot; HB_Pipeline_2i</div>
+        <div class="sub">Agent OM-BUILD-MES: export, Maven build, AxProtector, API tests</div>
+        <div class="port">median 38 min</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">Build share</div>
+        <div class="sub">om-ws-01: one HummingBird ZIP per build</div>
+        <div class="port">per build</div>
+      </div>
+    </div>
+    <table class="om fixed">
+      <caption>3.2 &mdash; Where things run today</caption>
+      <thead><tr><th class="c-where">Where</th><th>What runs there</th></tr></thead>
+      <tbody>
+        <tr><td><strong>GitHub</strong><br>Hummingbird-Systems</td><td>447 repositories, 125 of them active software modules; about 19 workflows, mostly lint checks. BigDataConnector publishes images on release tags, to a registry outside the organisation account. Hummingbird v2 has no workflow there. Organisation billing is inactive.</td></tr>
+        <tr><td><strong>Jenkins</strong><br>om-build.mum.de</td><td>Internal only. View &ldquo;Hummingbird MES&rdquo;: HB_Pipeline_2i and seven more jobs &mdash; setup scripts, software modules, the hyperMILL interface, CNC connectors, a Cypress test container, Python-to-exe and a trigger. About 38 agents of the central OPEN MIND build system.</td></tr>
+        <tr><td><strong>Build share</strong><br>om-ws-01</td><td>One HummingBird ZIP per build (Build\workspace\MES).</td></tr>
+        <tr><td><strong>Release host</strong><br>om-amorabbi23</td><td>CoreDaemon releases &mdash; the OEM-signed jar for the ObjectDB licence and the Windows exe &mdash; built by hand; the only activated host.</td></tr>
+        <tr><td><strong>Mac Studio</strong><br>Apple M1, 64&nbsp;GB</td><td>Linux VMs as the team&rsquo;s private cloud: deployment and reference systems, and one hosted machine per API partner, reached through forwarded ports and updated centrally. Not part of the build chain; which VMs run on it today is not recorded (&sect;7).</td></tr>
+        <tr><td><strong>Developer computers</strong></td><td>Development, QA and demos for most products.</td></tr>
+      </tbody>
+    </table>
+    <table class="om fixed">
+      <caption>3.2 &mdash; Stages of HB_Pipeline_2i, build 1290 (22 September 2026)</caption>
+      <thead><tr><th class="c-stage">Stage</th><th>What happens</th><th class="center c-min">Minutes</th></tr></thead>
+      <tbody>
+        <tr><td>Set up and sync</td><td>Workspace cleaned; six repositories pulled and tagged with the build number in the workspace only (the tags are not pushed)</td><td class="center mono">0.6</td></tr>
+        <tr><td>Export</td><td>The Hummingbird file system assembled from eight repositories</td><td class="center mono">3.4</td></tr>
+        <tr><td>Build</td><td>Maven on JDK&nbsp;17 with unit tests; test environment prepared</td><td class="center mono">4.8</td></tr>
+        <tr><td>Protect</td><td>AxProtector on six components, then terser on 1,093 JavaScript files, one at a time and without a cache</td><td class="center mono">15.7</td></tr>
+        <tr><td>Package</td><td>Copied to the test location and zipped</td><td class="center mono">3.3</td></tr>
+        <tr><td>Test</td><td>CoreDaemon started; API test suite</td><td class="center mono">4.8</td></tr>
+        <tr><td>Deliver</td><td>ZIP (2.43&nbsp;GiB) to the build share, newest two kept; archived in Jenkins, newest ten kept</td><td class="center mono">3.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 5</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 — BUILD FINDINGS ============ -->
+<section class="sheet" data-screen-label="Build findings">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.2 &middot; Build and release today, continued</span>
+    <h2>Questions about today&rsquo;s builds, answered from the evidence</h2>
+    <p class="lead">Measured on 22 September 2026, read-only, from the Jenkins API, the build logs and
+    GitHub. Nothing was changed.</p>
+    <table class="om fixed">
+      <caption>3.2 &mdash; Eleven questions, answered from the evidence</caption>
+      <thead><tr><th class="c-where">Question</th><th>Answer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Why every three hours?</strong></td><td>A timer starts HB_Pipeline_2i at 06:44, 09:44, 12:44, 15:44 and 18:44 on weekdays; nothing runs at night or at weekends, so a merge waits up to 3&nbsp;h by day, 12&nbsp;h overnight and 60&nbsp;h over a weekend. The Jenkins host is internal and cannot receive GitHub events. Of the timer builds 1282 to 1290, five had no new commit in any of the 14 source repositories (about 3&nbsp;h of agent time); the four with new input started 1&nbsp;h&nbsp;42 to 1&nbsp;h&nbsp;57&nbsp;min after the commit.</td></tr>
+        <tr><td><strong>Why not on each merge?</strong></td><td>A change detector exists (HB_trigger) but starts nothing, and it watches only 4 of the 14 inputs: 8 of the 9 input commits in that window went to repositories it does not watch. The eight file-system repositories are read at master and the 13 module jars are taken from each job&rsquo;s last successful build, so &ldquo;build this merge&rdquo; is not defined until the inputs are pinned.</td></tr>
+        <tr><td><strong>Why no GitHub release?</strong></td><td>The pipeline has no release step, and its build tags never leave the build workspace. Pre-releases are published by hand from a personal account, and the 2.43&nbsp;GiB installation is above GitHub&rsquo;s limit of 2&nbsp;GiB per release asset.</td></tr>
+        <tr><td><strong>Can a build be reproduced?</strong></td><td>No. Input commits and module build numbers appear only in the console log, which Jenkins deletes after ten builds.</td></tr>
+        <tr><td><strong>Where does the build time go?</strong></td><td>Protection takes 15.7 of the 35.6&nbsp;min of build 1290: six AxProtector runs, then terser once per JavaScript file for 1,093 files, one at a time and without a cache.</td></tr>
+        <tr><td><strong>Which versions go into a build?</strong></td><td>Not the versioned manifest. The deployment repository maps each installation folder to a repository and a tagged release, with an export script and a system check built on it; the pipeline reads an unversioned list of eight repositories at master on a side branch instead. The versioned manifest also pins FileSystem_newStructure to 25.11.06-0, a version with no tag in that repository.</td></tr>
+        <tr><td><strong>Who can download a build?</strong></td><td>Anyone inside the network, without signing in: Jenkins keeps the ZIP of its last ten builds and serves the complete protected installation. On 22 September 2026 this link answered without sign-in with the 2.43&nbsp;GiB ZIP of build 1291 (checked with a header request; nothing was downloaded). It works only inside the network, and only until build 1301 replaces it, on 24 September at the current timer:<br><a class="mono url" href="http://om-build.mum.de/job/HB_Pipeline_2i/1291/artifact/HB_out/HummingBird_1291.zip">http://<span class="nowrap">om-build.mum.de</span>/job/<wbr>HB_Pipeline_2i/<wbr>1291/<wbr>artifact/<wbr>HB_out/<wbr>HummingBird_1291.zip</a></td></tr>
+        <tr><td><strong>Which tests run on each build?</strong></td><td>71 unit tests in the Maven build and 12 API scenarios against the installed build. The Cypress spec runs as a separate job, in a Docker container on the build system; it last ran for build 1271 on 17 September (of its last eight runs, six failed, one was aborted and one passed), and builds 1272 to 1291 did not start it.</td></tr>
+        <tr><td><strong>Is a build installed anywhere?</strong></td><td>Only for its own tests: each build installs itself on the build agent, runs the tests and deletes the installation. QA, demo and customer installations are made by hand (&sect;3.4).</td></tr>
+        <tr><td><strong>What else runs in the view?</strong></td><td>Two jobs are red: the hyperMILL interface in all seven runs since 11 September, the CNC connectors since 10 September. HB_Tools shows green but has not built since 26 September 2025; when it polled on 22 September, GitHub refused its credential (HTTP 403). The Python-to-exe job has been unused since April 2025, and the deployment repository&rsquo;s own Jenkinsfile belongs to no job and cannot run.</td></tr>
+        <tr><td><strong>What does it cost?</strong></td><td>About 3.1&nbsp;h of agent time per weekday, 75&nbsp;min of it protection. People&rsquo;s time goes to pipeline repair tickets, hand-built releases, at least 30 manual manifest edits since October 2025, and customer updates done with the partner in remote sessions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 6</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 7 — BUILD AUTOMATION ============ -->
+<section class="sheet" data-screen-label="Build automation">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.3 &middot; Build automation</span>
+    <h2>Jenkins checks every pull request and builds every merge</h2>
+    <p class="lead">Every repository gets checks on each pull request and a build on each merge, run by
+    the existing OPEN MIND Jenkins, which is free, open-source software. Jenkins asks GitHub for changes
+    every few minutes from inside the network, so nothing on the internet has to reach it. GitHub
+    Actions is not used; the Windows packaging of Hummingbird stays in its Jenkins job.</p>
+    <figure class="dia"><img src="../assets/assets/dia-3-3-build.svg" alt="How Jenkins, per repository reaches Alert: sequence of the build path"></figure>
+    <table class="om fixed">
+      <caption>3.3 &mdash; Pipeline per product</caption>
+      <thead><tr><th class="c-prod">Product</th><th class="c-pr">Every pull request</th><th>Every merge or tag</th><th class="c-art">Artefact</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hummingbird</strong> 7.45</td><td>Maven build with unit tests</td><td>Jenkins packaging: export, protection, API tests</td><td>ZIP on the build share; releases on the licensed host</td></tr>
+        <tr><td><strong>Software modules</strong></td><td>Lint, moved from GitHub workflows to Jenkins; tests where a module has them</td><td>Taken into the file system by the next packaging build</td><td>Part of the ZIP</td></tr>
+        <tr><td><strong>Hummingbird v2</strong></td><td>Gradle build; unit and web UI tests</td><td>Container image; parity and benchmark on QA</td><td>Image in the private registry</td></tr>
+        <tr><td><strong>BigDataConnector</strong></td><td>Build and tests</td><td>Image on release tag, built by Jenkins instead of its GitHub workflow</td><td>Image in the private registry</td></tr>
+        <tr><td><strong>User Management</strong></td><td>API and UI builds and tests</td><td>Container images</td><td>Images in the private registry</td></tr>
+        <tr><td><strong>Admin Dashboard</strong></td><td>Build and tests</td><td>Container image</td><td>Image in the private registry</td></tr>
+        <tr><td><strong>CAMDepot</strong></td><td>Build and tests</td><td>Container image</td><td>Image in the private registry</td></tr>
+        <tr><td><strong>Hivemill</strong></td><td>Its own pipeline, same pattern</td><td>Its own manifest and release cycle</td><td>Its own images and chart</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">Why Jenkins, and what it needs</span>
+      <p>The packaging works today &mdash; builds 1281 to 1290 all passed &mdash; and needs the AxProtector
+      licence and Windows agents already in Jenkins; 23 of 28 online agents were idle on 22 September.
+      Every HB build already fetches its sources from GitHub over outbound HTTPS. What to design out:
+      HB_Tools shows green, but GitHub refused its credential when it polled on 22 September and it has
+      not built since September 2025, so every job raises an alert when a scan fails. Results on the pull
+      request need the GitHub Branch Source plugin and a credential that may set commit status (&sect;7).</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 7</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 8 — PIPELINE CHANGES ============ -->
+<section class="sheet" data-screen-label="Pipeline changes">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.3 &middot; Build automation, continued</span>
+    <h2>Pin the inputs first, then build on change and release from Jenkins</h2>
+    <p class="lead">Six changes to HB_Pipeline_2i, in dependency order. Nothing has been changed yet;
+    each change runs on the central OPEN MIND Jenkins and needs the OPEN MIND build team.</p>
+    <table class="om fixed">
+      <caption>3.3 &mdash; Changes to the Hummingbird pipeline</caption>
+      <thead><tr><th class="c-id">#</th><th class="c-stage">Change</th><th>What changes</th><th class="c-shows">Effect</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td><strong>Release manifest first</strong></td><td>Every build writes a manifest: the commit of each of the 14 input repositories, the build number of the 13 module artefacts and the SHA-256 of the ZIP. It is archived with the ZIP, its tags are pushed, and it replaces the unversioned list, in the versioned format the deployment repository already defines.</td><td>Every build is reproducible; trigger, release and deployment read one file.</td></tr>
+        <tr><td class="mono">2</td><td><strong>Build on change</strong></td><td>HB_trigger watches all 14 inputs and starts HB_Pipeline_2i after a quiet period of about 15&nbsp;min; the module jobs become upstream; one nightly run stays as a safety net.</td><td>No idle runs; a merge starts building within about 15&nbsp;min, not 1&nbsp;h&nbsp;42 to 1&nbsp;h&nbsp;57&nbsp;min.</td></tr>
+        <tr><td class="mono">3</td><td><strong>Pre-release from Jenkins</strong></td><td>For each tagged release candidate, Jenkins, with its own least-privilege GitHub credential, pushes the tags and creates the pre-release with the manifest, the checksums and the component assets that fit, such as the CoreDaemon exe and jar. The ZIP stays in Jenkins (&sect;3.4); the OEM-signed build is added from the licensed host.</td><td>Releases no longer depend on one person&rsquo;s account.</td></tr>
+        <tr><td class="mono">4</td><td><strong>Faster protection</strong></td><td>Cache protected output by content hash; run terser in parallel or as one process.</td><td>Shorter builds; protection takes 15.7&nbsp;min today.</td></tr>
+        <tr><td class="mono">5</td><td><strong>Pipeline as code</strong></td><td>A Jenkinsfile in the BuildTools repository on GitHub, changed by pull request, replaces the job&rsquo;s inline script and the shared library in SVN.</td><td>Changes are reviewed and readable without a Jenkins administrator.</td></tr>
+        <tr><td class="mono">6</td><td><strong>Hygiene</strong></td><td>Module jobs build on change, not nightly; the two red jobs are fixed or disabled; the two unused jobs are retired; the deployment repository&rsquo;s Jenkinsfile is fixed or deleted; artefact downloads require sign-in; BuildTools is checked for a committed API key.</td><td>Fewer failure mails; a smaller attack surface.</td></tr>
+      </tbody>
+    </table>
+    <table class="om fixed">
+      <caption>3.3 &mdash; Test levels</caption>
+      <thead><tr><th class="c-level">Level</th><th class="c-when">When</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td>Unit</td><td>Every pull request</td><td>All repositories; a failed check blocks the merge</td></tr>
+        <tr><td>API</td><td>Every packaging build</td><td>Hummingbird today; Hummingbird v2 next</td></tr>
+        <tr><td>Parity</td><td>Every release candidate of Hummingbird v2 and Hivemill</td><td>Exactly the features of Hummingbird 7.45</td></tr>
+        <tr><td>CAD</td><td>Every release candidate, on profile C</td><td>hyperMILL, WorkNC and TopSolid connectors of Hummingbird, Hummingbird v2 and Hivemill, with settings from the Admin Dashboard</td></tr>
+        <tr><td>Performance</td><td>Every tier after a change (R8)</td><td>Standard test through the API against the reference</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">Carries over to the other products</span>
+      <p>The manifest and the release format apply unchanged to Hummingbird v2 and to the container
+      products, whose tiers already pull by release tag. The job configuration &mdash; timer and inline
+      script &mdash; needs a Jenkins account and was not read (&sect;7).</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 8</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 9 — AUTOMATED DEPLOYMENT ============ -->
+<section class="sheet" data-screen-label="Automated deployment">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.4 &middot; Automated deployment</span>
+    <h2>Every green build installs itself on QA; releases move forward by manifest</h2>
+    <p class="lead">Every build already installs itself once on the build agent, tests the installation
+    and deletes it; every other installation is made by hand. Kept instead of deleted, the same steps
+    give a standing QA installation, and the manifest carries it on to Staging / Demo.</p>
+    <div class="arch four">
+      <div class="node bdc">
+        <div class="title">Jenkins build</div>
+        <div class="sub">Manifest and protected ZIP</div>
+        <div class="port">every green build</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">Jenkins archive</div>
+        <div class="sub">Promoted builds kept; SHA-256 in the manifest; sign-in</div>
+        <div class="port">inside the network</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node stay">
+        <div class="title">QA host</div>
+        <div class="sub">Installs, tests, switches; keeps the previous installation</div>
+        <div class="port">pulls</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">Staging / Demo</div>
+        <div class="sub">The manifest that passed QA</div>
+        <div class="port">approved, not rebuilt</div>
+      </div>
+    </div>
+    <table class="om fixed">
+      <caption>3.4 &mdash; Deployment by manifest</caption>
+      <thead><tr><th class="c-where">Topic</th><th>Proposal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Unit</strong></td><td>The protected installation of one build, named by its manifest (&sect;3.3, change 1). The gate on the QA host and its rollback follow on the next page.</td></tr>
+        <tr><td><strong>Store</strong></td><td>Now the Jenkins archive, which already holds and serves each build&rsquo;s ZIP: a build that a manifest promotes (QA, release candidate, release) is kept, downloads require sign-in with a read-only account, and hosts verify the SHA-256. Later, when a tier outside the network exists or the Jenkins disk becomes the limit, the private registry of &sect;3.3, with the same manifest. GitHub holds the manifest and the checksums, not the 2.43&nbsp;GiB ZIP.</td></tr>
+        <tr><td><strong>QA, the first target</strong></td><td>Every green build, on a Windows x86-64 host inside the network: the Phase&nbsp;1 host; until then <span class="nowrap">OM-BUILD-MES2</span>, a second MES agent that the latest Hummingbird builds did not use, once the build team confirms it (Windows, free disk, nothing else on it), or otherwise a new Windows VM. After each green build, a Jenkins job on that host fetches the build, checks its SHA-256 against the manifest, installs it next to the current installation, runs the system check against the manifest, starts CoreDaemon from the new folder, runs the API tests and the Cypress spec against it, and only then switches.</td></tr>
+        <tr><td><strong>Staging / Demo</strong></td><td>Promoted by approving the manifest that passed QA, never by rebuilding (&sect;3). Once hosted outside the company network, the demo tier pulls it from the private registry, which the network fills one way (&sect;3.5).</td></tr>
+        <tr><td><strong>Customers</strong></td><td>Stay manual: partner updates use the same manifest and ZIP. Nothing is deployed to a customer system without a person approving it, and customer data never leaves customer systems.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 9</span>
+  </div>
+</section>
+
+<!-- ============ QA GATE ============ -->
+<section class="sheet" data-screen-label="QA gate">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.4 &middot; Automated deployment, continued</span>
+    <h2>The QA gate, step by step</h2>
+    <p class="lead">What the Jenkins job on the QA host does with each green build: every step must pass
+    before the switch, a failed step leaves the current installation running, and a fault after the
+    switch rolls back by itself.</p>
+    <div class="dia-side">
+      <figure class="dia"><img src="../assets/assets/dia-3-4-qa-gate.svg" alt="Lifecycle: Build fetched to Rolled back"></figure>
+      <div class="side">
+        <table class="om fixed">
+          <caption>3.4 &mdash; Tests and rollback</caption>
+          <thead><tr><th class="c-where">Topic</th><th>Proposal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tests today</strong></td><td>The tests behind this gate are 71 unit tests in the build, 12 API scenarios and one Cypress test, which no build has run since build 1271; the UI tests are restored before QA switches by itself.</td></tr>
+            <tr><td><strong>Rollback</strong></td><td>The previous installation folder and an ObjectDB backup taken before the switch. A failed check before the switch leaves the current installation running; a fault after the switch returns to the previous folder and the backup automatically.</td></tr>
+          </tbody>
+        </table>
+        <div class="callout">
+          <span class="label">Decided: the QA host pulls</span>
+          <p>The QA host takes each green build from the Jenkins archive itself: a Jenkins job runs on the host,
+          which is connected as a Jenkins agent, and nothing pushes the build to it. This matches &ldquo;tiers
+          pull by release tag&rdquo; and promotes Staging / Demo the same way (&sect;7). The host needs room
+          for two installations, the ZIP and an ObjectDB backup (at least 11&nbsp;GB). The Cypress job runs its spec
+          in a Docker container against a host address, so once it is restored it can be pointed at QA (&sect;3.2).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 10</span>
+  </div>
+</section>
+
+<!-- ============ SECURITY AND ACCESS ============ -->
+<section class="sheet" data-screen-label="Security and access">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.5 &middot; Security and access</span>
+    <h2>Only through the VPN, except the hosted demo</h2>
+    <p class="lead">Nothing on OPEN MIND&rsquo;s network is published to the internet: Jenkins, the build
+    share, QA, the Phase&nbsp;1 hosts and all administration are reached from outside only through
+    OPEN MIND&rsquo;s Check Point VPN with a personal account, or a site-to-site tunnel. The one exception
+    is the hosted demo tier of Phase&nbsp;2: public HTTPS with sign-in, curated data, no path into the
+    company network.</p>
+    <figure class="dia w86"><img src="../assets/assets/dia-3-5-access.svg" alt="Deployment: Administrators to Hosted demo tier"></figure>
+    <table class="om fixed">
+      <caption>3.5 &mdash; Who reaches what, and how</caption>
+      <thead><tr><th class="c-where">Who</th><th class="c-reach">Reaches</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Staff in the office</strong></td><td>Jenkins, build share, QA, Phase&nbsp;1 hosts</td><td>Company network, with a personal sign-in everywhere, Jenkins included</td></tr>
+        <tr><td><strong>Staff away from the office</strong></td><td>The same</td><td>The Check Point VPN with a personal account</td></tr>
+        <tr><td><strong>Administrators</strong></td><td>Every tier, the hosted one included</td><td>Only through the VPN or a site-to-site tunnel; never exposed publicly (R13)</td></tr>
+        <tr><td><strong>Partners with a VM</strong></td><td>Their partner VM</td><td>Today through forwarded ports on the Mac Studio; instead through a VPN account limited to that VM, until the VM moves to the hosted tier</td></tr>
+        <tr><td><strong>Sales, partners, prospects</strong></td><td>The hosted demo tier (Phase&nbsp;2)</td><td>Public HTTPS with sign-in; curated demo tenants only (R12, R17)</td></tr>
+        <tr><td><strong>Jenkins, QA host, tiers</strong></td><td>GitHub, registries, package sources</td><td>Outbound only, through an allow-list (R33); nothing on the internet calls in</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 11</span>
+  </div>
+</section>
+
+<!-- ============ SECURITY AND ACCESS, CONTINUED ============ -->
+<section class="sheet" data-screen-label="Security changes">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3.5 &middot; Security and access, continued</span>
+    <h2>What changes for access</h2>
+    <table class="om fixed">
+      <caption>3.5 &mdash; What changes</caption>
+      <thead><tr><th class="c-where">Topic</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Jenkins sign-in</strong></td><td>Anonymous read is switched off: today anyone inside the network reads job lists, build logs and the complete protected installation without an account (&sect;3.2). Hosts that pull use read-only accounts (&sect;3.3 change 6, &sect;3.4, R28).</td></tr>
+        <tr><td><strong>Forwarded ports</strong></td><td>The ports forwarded to the partner VMs on the Mac Studio close once those partners have VPN accounts (R14).</td></tr>
+        <tr><td><strong>GitHub credentials</strong></td><td>Owned by the organisation, never by a person: a GitHub App or a fine-grained token with the least rights, for polling, commit status and pre-releases. GitHub refused the credential of HB_Tools on 22 September (&sect;3.2); BuildTools is checked for a committed API key (&sect;3.3, change 6).</td></tr>
+        <tr><td><strong>Hosted demo tier</strong></td><td>Outside the company network. It pulls promoted builds from the private registry, which the network fills one way; administrators reach it only from inside the VPN, and nothing on it can open a connection into the company network.</td></tr>
+      </tbody>
+    </table>
+    <table class="om fixed">
+      <caption>3.5 &mdash; D9 &middot; Access from the internet: options, best first</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Only through the Check Point VPN; the hosted demo tier the one public exception</strong><br><span class="pill best">Recommended</span></td><td>Keeps the demo open to sales, partners and prospects and opens nothing at OPEN MIND; one public surface to secure and review; promoted builds reach it one way through the private registry.</td></tr>
+        <tr><td>Everything only through the VPN, the demo tier included</td><td>Smallest attack surface, as agreed for HBDEV-1238; every partner and prospect needs a filtered VPN account, which OPEN MIND IT noted limits customer demos.</td></tr>
+        <tr><td>VPN only in Phase 1; a public demo only after the security review</td><td>Starts from the agreed model; partners and prospects cannot use the demo themselves until Phase&nbsp;2 is reviewed.</td></tr>
+        <tr><td>Zero-trust access per application through an access broker</td><td>External users reach one application, not a network; a product and licence OPEN MIND would have to add, and the broker is still a public entry point.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">Why the demo tier is the one exception</span>
+      <p>It exists for people outside the company &mdash; HBDEV-2651 asks for a standardised demo system
+      &mdash; and OPEN MIND IT noted for HBDEV-1238 that access only through the VPN limits customer
+      demos. Hosted outside the company network, with curated data and no way back in, it opens nothing
+      at OPEN MIND. Everything else follows the model agreed for HBDEV-1238: no public inbound traffic
+      and no access without the VPN.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 12</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 10 — REQUIREMENTS (1/2) ============ -->
+<section class="sheet" data-screen-label="Requirements 1">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">4 &middot; Requirements</span>
+    <h2>What the infrastructure must provide</h2>
+    <p><span class="pill req">Req.</span> required &nbsp; <span class="pill rec">Rec.</span> recommended &nbsp; <span class="pill opt">Opt.</span> optional. Sizes are estimates, confirmed in Phase 1.</p>
+
+    <table class="om fixed">
+      <caption>4.1 &mdash; Compute and platform</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R1</td><td>Linux container hosts for profile A: Docker Engine with Compose v2</td><td class="center"><span class="pill req">Req.</span></td><td>The Admin platform needs at least 8&nbsp;GB RAM for Docker.</td></tr>
+        <tr><td class="center mono">R2</td><td>Container images built for arm64 and amd64</td><td class="center"><span class="pill req">Req.</span></td><td>The Phase 1 container host is a Mac Studio with Apple M1 (arm64).</td></tr>
+        <tr><td class="center mono">R3</td><td>x86-64 capacity for SQL Server 2022 and the Windows installation (profile B)</td><td class="center"><span class="pill req">Req.</span></td><td>SQL Server image is x86-64 only; emulated Windows on ARM is not representative.</td></tr>
+        <tr><td class="center mono">R4</td><td>Planning size per tier: 8&nbsp;vCPU, 32&nbsp;GiB RAM, 250&nbsp;GiB SSD, plus package storage</td><td class="center"><span class="pill rec">Rec.</span></td><td>Documented: BDC, Kafka and Admin Console need 4&nbsp;vCPU, 8&nbsp;GiB, 80&nbsp;GiB.</td></tr>
+        <tr><td class="center mono">R5</td><td>CAMDepot storage on the demo tier: at least 1&nbsp;TiB, snapshot-capable</td><td class="center"><span class="pill rec">Rec.</span></td><td>CAM packages are 20&ndash;30&nbsp;GB each.</td></tr>
+        <tr><td class="center mono">R6</td><td>Profile C: shared access to an existing Windows x64 workstation with GPU and hyperMILL</td><td class="center"><span class="pill req">Req.</span></td><td>CAD tests for all five profile C products (&sect;2); no new hardware.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>4.2 &mdash; Performance acceptance &mdash; &ldquo;compared to what?&rdquo;</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R7</td><td>A named reference machine behind the reference values (system requirements 2025-12)</td><td class="center"><span class="pill req">Req.</span></td><td>Without it, no result can be compared.</td></tr>
+        <tr><td class="center mono">R8</td><td>The standard performance test runs on every tier after provisioning and after each infrastructure change</td><td class="center"><span class="pill req">Req.</span></td><td>Results are stored with the release manifest.</td></tr>
+        <tr><td class="center mono">R9</td><td>Pass: each key number within an agreed tolerance of the reference &mdash; proposal: at most 10&nbsp;% slower</td><td class="center"><span class="pill req">Req.</span></td><td>Tolerance agreed with OPEN MIND IT in Phase 0.</td></tr>
+        <tr><td class="center mono">R10</td><td>Each run records single-core CPU speed, storage latency and memory</td><td class="center"><span class="pill req">Req.</span></td><td>The 7.45 embedded database serialises writes; single-core speed and disk latency are expected to dominate (verify in Phase 1).</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>4.3 &mdash; Network and access</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R11</td><td>Stable DNS names for every host; no literal IP addresses in configuration</td><td class="center"><span class="pill req">Req.</span></td><td>Address changes broke data connections in field installations.</td></tr>
+        <tr><td class="center mono">R12</td><td>Only the hosted demo tier is public: HTTPS, sign-in, a company domain, valid certificates</td><td class="center"><span class="pill req">Req.</span></td><td>From Phase 2; D9, &sect;3.5.</td></tr>
+        <tr><td class="center mono">R13</td><td>From outside, the company network and all administration only through the Check Point VPN or a site-to-site tunnel</td><td class="center"><span class="pill req">Req.</span></td><td>As agreed for HBDEV-1238; never exposed publicly.</td></tr>
+        <tr><td class="center mono">R14</td><td>No inbound access to developer computers; partner VMs through the VPN, not forwarded ports</td><td class="center"><span class="pill req">Req.</span></td><td>See &sect;3.1 and &sect;3.5.</td></tr>
+        <tr><td class="center mono">R32</td><td>Server hosts with administrator rights (SSH, Docker) for the Hummingbird team; no office-client management</td><td class="center"><span class="pill req">Req.</span></td><td>Added from HBDEV-1238 (&sect;1).</td></tr>
+        <tr><td class="center mono">R33</td><td>Outbound access from every tier to the container registry, GitHub and package sources, through an allow-list</td><td class="center"><span class="pill req">Req.</span></td><td>Added from HBDEV-1238; needed for image pulls and builds.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 13</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 11 — REQUIREMENTS (2/2) ============ -->
+<section class="sheet" data-screen-label="Requirements 2">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">4 &middot; Requirements, continued</span>
+    <h2>Identity, data, delivery, licences, security</h2>
+
+    <table class="om fixed">
+      <caption>4.4 &mdash; Identity and data</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R15</td><td>Staff sign in to QA and demo with company single sign-on</td><td class="center"><span class="pill rec">Rec.</span></td><td>One account per person.</td></tr>
+        <tr><td class="center mono">R16</td><td>A test directory (LDAP / AD) and MFA test accounts on QA</td><td class="center"><span class="pill req">Req.</span></td><td>For User Management tests.</td></tr>
+        <tr><td class="center mono">R17</td><td>No customer production data; synthetic or anonymised only</td><td class="center"><span class="pill req">Req.</span></td><td>All tiers and partner VMs.</td></tr>
+        <tr><td class="center mono">R18</td><td>Demo tenants can be reset to a curated dataset by script</td><td class="center"><span class="pill rec">Rec.</span></td><td>Every demo starts from a known state.</td></tr>
+        <tr><td class="center mono">R19</td><td>Backups for QA and demo</td><td class="center"><span class="pill req">Req.</span></td><td>Restore tested once per phase.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>4.5 &mdash; Build and delivery</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R20</td><td>Pull-request checks and builds on merge run on Jenkins, polling GitHub from inside; no GitHub Actions</td><td class="center"><span class="pill req">Req.</span></td><td>Free, already run by OPEN MIND; no inbound path (&sect;3.3).</td></tr>
+        <tr><td class="center mono">R21</td><td>Private registry; images tagged by version and commit</td><td class="center"><span class="pill req">Req.</span></td><td>Tiers pull by release tag.</td></tr>
+        <tr><td class="center mono">R22</td><td>One release manifest per stack and tier (Hummingbird stack, Hivemill); each tier reports its versions</td><td class="center"><span class="pill req">Req.</span></td><td>See &sect;3.</td></tr>
+        <tr><td class="center mono">R23</td><td>Infrastructure as code: compose, Helm and provisioning in Git</td><td class="center"><span class="pill req">Req.</span></td><td>Any tier can be rebuilt from scratch.</td></tr>
+        <tr><td class="center mono">R34</td><td>Every Jenkins job that polls GitHub raises an alert when a poll or scan fails, and shows its result on the pull request</td><td class="center"><span class="pill req">Req.</span></td><td>Needs the GitHub Branch Source plugin and a credential that may set commit status (&sect;3.3).</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>4.6 &mdash; Licences</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R24</td><td>CodeMeter licences for CoreDaemon test and demo instances</td><td class="center"><span class="pill req">Req.</span></td><td>Network licence server or one licence per host.</td></tr>
+        <tr><td class="center mono">R25</td><td>SQL Server edition confirmed per tier with OPEN MIND licensing</td><td class="center"><span class="pill req">Req.</span></td><td>Today: Developer edition.</td></tr>
+        <tr><td class="center mono">R26</td><td>QA and demo run official OEM-signed release builds</td><td class="center"><span class="pill req">Req.</span></td><td>Built on the one activated host, today <span class="nowrap">om-amorabbi23</span>.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>4.7 &mdash; Security and operations</caption>
+      <thead><tr><th class="center c-id">#</th><th>Requirement</th><th class="center c-lvl">Level</th><th class="c-note">Basis / note</th></tr></thead>
+      <tbody>
+        <tr><td class="center mono">R27</td><td>Phase 2 provider: ISO/IEC 27001, data centres in Germany</td><td class="center"><span class="pill req">Req.</span></td><td>See D2.</td></tr>
+        <tr><td class="center mono">R28</td><td>Personal accounts, sign-in on Jenkins for every read, access logs and a defined patch cycle</td><td class="center"><span class="pill req">Req.</span></td><td>No shared accounts; Jenkins is open without one today (&sect;3.2).</td></tr>
+        <tr><td class="center mono">R29</td><td>Controls documented so they can be mapped to TISAX</td><td class="center"><span class="pill rec">Rec.</span></td><td>Expected from customers in 2&ndash;3 years.</td></tr>
+        <tr><td class="center mono">R30</td><td>Named roles for contract, administration and security review</td><td class="center"><span class="pill req">Req.</span></td><td>See D3.</td></tr>
+        <tr><td class="center mono">R31</td><td>Availability monitoring and alerting for the demo tier</td><td class="center"><span class="pill rec">Rec.</span></td><td>Failures surface before a demo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 14</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 12 — OPTIONS (1/2) ============ -->
+<section class="sheet" data-screen-label="Options 1">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">5 &middot; Options evaluated</span>
+    <h2>Where it runs and who runs it</h2>
+    <p>Options are listed in order of preference, the recommended one first; criteria in &sect;1.1; D9&rsquo;s options are in &sect;3.5.</p>
+
+    <table class="om fixed">
+      <caption>5.1 &mdash; D1 &middot; Phase 1 host (now, local server)</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Mac Studio + one x86-64 host</strong><br><span class="pill best">Recommended</span></td><td>Starts now on existing hardware; the x86-64 host adds SQL Server, the Windows installation and connector tests. Two hosts to operate.</td></tr>
+        <tr><td>Mac Studio only</td><td>Starts now at no cost; SQL Server, the Windows installation and CAD-adjacent tests are missing or only emulated.</td></tr>
+        <tr><td>One x86-64 server only</td><td>Covers everything natively; waits for procurement and budget approval.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.2 &mdash; D2 &middot; Hosted QA and demo (Phase 2)</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Certified German hosting provider</strong><br><span class="pill best">Recommended</span></td><td>Dedicated servers at a fixed monthly price in ISO/IEC 27001-certified German data centres; administered by the Hummingbird team.</td></tr>
+        <tr><td>Shortlist two, measure, then choose</td><td>The German provider and OPEN MIND&rsquo;s AWS Dev-Org both run the standard test in Phase 1; the contract waits for the results.</td></tr>
+        <tr><td>AWS &mdash; OPEN MIND Dev-Org or own account</td><td>OPEN MIND IT named its AWS Dev-Org as workable for containers; usage-priced, so always-on demo servers are the expensive case. The single trial is not yet comparable (&sect;1).</td></tr>
+        <tr><td>Azure</td><td>Fits a Microsoft-centred IT; usage-priced like AWS for always-on servers.</td></tr>
+        <tr><td>Own servers on premises, opened to partners</td><td>Full control; the team carries hardware, power, uplink and physical security, and partners come into the company network (&sect;3.5).</td></tr>
+        <tr><td>OPEN MIND internal network</td><td>Company governance; as delivered for HBDEV-1238, VPN-only and administered as an office client without SSH (R32), so the demo cannot be offered to people outside.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.3 &mdash; D3 &middot; Operating model for the hosted tiers</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>OPEN MIND contracts, Hummingbird administers, OPEN MIND IT reviews</strong><br><span class="pill best">Recommended</span></td><td>Budget and contract sit with the budget owner; the product team changes its own environments; security has an independent reviewer.</td></tr>
+        <tr><td>Decide once the provider is chosen</td><td>Avoids an early commitment; access, roles and the security review wait for D2.</td></tr>
+        <tr><td>OPEN MIND IT operates, Hummingbird deploys only</td><td>Central operations; the product team waits for every infrastructure change.</td></tr>
+        <tr><td>Hummingbird contracts and operates alone</td><td>Fastest to set up; no independent security review and a separate contract to maintain.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.4 &mdash; D4 &middot; Environment structure</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Integrated stack per tier</strong><br><span class="pill best">Recommended</span></td><td>Tests the seams between the Hummingbird products; one manifest per release, Hivemill with its own.</td></tr>
+        <tr><td>Separate environments per product</td><td>Independent release cycles; hides integration faults and multiplies servers.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 15</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 13 — OPTIONS (2/2) ============ -->
+<section class="sheet" data-screen-label="Options 2">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">5 &middot; Options evaluated, continued</span>
+    <h2>How it is used, built, measured and started</h2>
+
+    <table class="om fixed">
+      <caption>5.5 &mdash; D5 &middot; Partner and prospect isolation</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Shared multi-tenant demo + dedicated VM for integration partners</strong><br><span class="pill best">Recommended</span></td><td>One update reaches every sales demo; partners who load their own data or connectors get isolation.</td></tr>
+        <tr><td>Shared multi-tenant demo only</td><td>Least effort; partners share configuration and load with prospects.</td></tr>
+        <tr><td>One VM per partner or prospect</td><td>Strongest isolation; update and resource effort grow with every prospect.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.6 &mdash; D6 &middot; Build and delivery</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Jenkins for every repository, asking GitHub for changes; the Windows packaging stays as it is</strong><br><span class="pill best">Recommended</span></td><td>Free and already run by OPEN MIND; keeps the AxProtector licence and the Windows agents; feedback within minutes of a merge; nothing on the internet reaches Jenkins. Needs jobs that scan on a schedule and alert on failure, and, for results on the pull request, the GitHub Branch Source plugin and a status credential (&sect;7).</td></tr>
+        <tr><td>Confirm with the Jenkins owners first</td><td>Settles the main feasibility question; taken as a Phase 0 item rather than a reason to wait.</td></tr>
+        <tr><td>Forgejo with Forgejo Actions inside the network</td><td>Free, with workflows in a syntax close to GitHub Actions; a second code host that mirrors the GitHub repositories, so checks run on the mirror, not on the pull request.</td></tr>
+        <tr><td>Woodpecker CI or another webhook-driven CI</td><td>Free; needs GitHub events to reach it, which is an inbound path from the internet (&sect;3.5).</td></tr>
+        <tr><td>Keep today&rsquo;s timers and hand-built releases</td><td>Least effort; no feedback per commit; releases stay manual.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.7 &mdash; D7 &middot; Performance acceptance</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Reference machine + standard test on every tier, agreed tolerance</strong><br><span class="pill best">Recommended</span></td><td>Answers &ldquo;compared to what&rdquo;; sizing follows measurement, not guesswork.</td></tr>
+        <tr><td>Size to the customer minimum requirements only</td><td>Simple; says nothing about whether the result is fast enough.</td></tr>
+        <tr><td>User-facing latency targets only</td><td>Close to user experience; not comparable with the existing reference values.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="om fixed">
+      <caption>5.8 &mdash; D8 &middot; Start of Phase 2</caption>
+      <thead><tr><th class="c-opt">Option</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Provider selection in parallel with Phase 1</strong><br><span class="pill best">Recommended</span></td><td>Approval lead time overlaps local work; go-live waits for measured sizing from Phase 1.</td></tr>
+        <tr><td>Start selection after Phase 1</td><td>Quotes are based on measurement; hosted demos start later.</td></tr>
+        <tr><td>Fixed go-live date now</td><td>Clear date; commits before sizing is known.</td></tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 16</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 14 — PHASE PLAN ============ -->
+<section class="sheet" data-screen-label="Phase plan">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">6 &middot; Phase plan</span>
+    <h2>Local first, then hosted</h2>
+    <p class="lead">Phase 1 starts on hardware the team already has. Provider selection for Phase 2
+    runs in parallel, so hosted QA and demo go live as soon as Phase 1 has produced measured
+    sizing. Two milestones set the pace: Phase 1 complete by the end of 2026, Phase 2 by the end of
+    March 2027.</p>
+    <div class="arch four">
+      <div class="node stay">
+        <div class="title">Phase 0 &middot; Agree</div>
+        <div class="sub">Requirements, reference and tolerance agreed; budget path named</div>
+        <div class="port">now</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node bdc">
+        <div class="title">Phase 1 &middot; Local</div>
+        <div class="sub">Mac Studio + x86-64 host; QA and internal demo; Jenkins jobs and registry</div>
+        <div class="port">due 31 Dec 2026</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">Phase 2 &middot; Hosted</div>
+        <div class="sub">QA and demo at a certified German provider</div>
+        <div class="port">due 31 Mar 2027</div>
+      </div>
+      <div class="flow">&rarr;</div>
+      <div class="node">
+        <div class="title">Phase 3 &middot; Harden</div>
+        <div class="sub">TISAX-ready controls; monitoring</div>
+        <div class="port">from April 2027</div>
+      </div>
+    </div>
+    <table class="om fixed">
+      <thead><tr><th class="c-ph">Phase</th><th>Deliverables</th><th class="c-exit">Exit criteria</th><th class="c-own">Owner</th></tr></thead>
+      <tbody>
+        <tr><td><strong>0 &middot; Agree</strong><span class="due">now</span></td><td>This document reviewed; reference machine and tolerance fixed (R7&ndash;R9); licences and budget path clarified; quotes requested</td><td>Sign-off by the Hummingbird team lead and OPEN MIND IT</td><td>Hummingbird development, OPEN MIND IT</td></tr>
+        <tr><td><strong>1 &middot; Local</strong><span class="due">due&nbsp;31&nbsp;Dec&nbsp;2026</span></td><td>QA and internal demo tiers on the Mac Studio; x86-64 host for SQL Server and the Windows installation; registry; Jenkins checks and builds for all products (&sect;3.3); QA installed from every green Hummingbird build (&sect;3.4); shared hyperMILL workstation for CAD tests (R6); access only through the VPN, Jenkins with sign-in (&sect;3.5)</td><td>All products deployed from their manifests; performance baseline recorded against the reference; measured sizing for Phase 2</td><td>Hummingbird team</td></tr>
+        <tr><td><strong>2 &middot; Hosted</strong><span class="due">due&nbsp;31&nbsp;Mar&nbsp;2027</span></td><td>Provider contracted (selection runs during Phase 1); QA and demo moved; demo public over HTTPS with sign-in, QA and administration through the VPN; partner VMs moved; backups in place</td><td>Demo reachable from outside over HTTPS only; performance within tolerance; partner access only through the demo tier</td><td>Hummingbird team; OPEN MIND contracts</td></tr>
+        <tr><td><strong>3 &middot; Harden</strong><span class="due">from&nbsp;April&nbsp;2027</span></td><td>Security controls mapped for TISAX; monitoring and alerting; operating model reviewed</td><td>Controls documented and reviewed by OPEN MIND IT</td><td>Hummingbird team, OPEN MIND IT</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <span class="label">Roadmap and milestones</span>
+      <p>The product roadmap moves the database to PostgreSQL, brings CoreDaemon 2.0 as Hummingbird v2
+      in 2027, then the API; tests run at unit level and, through the API, for performance and CI/CD.
+      End of 2026: Phase 1 complete, every product checked and built on change, performance baseline recorded.
+      End of March 2027: hosted QA and demo live, ready for Hummingbird v2.</p>
+    </div>
+    <div class="callout field">
+      <span class="label">Phase 1 limits</span>
+      <p>The Mac Studio is an Apple M1 (arm64) with 64&nbsp;GB: SQL Server and the Windows installation
+      run only on the added x86-64 host. At the planning size of R4, 32&nbsp;GiB per tier, QA and the
+      internal demo tier together need all 64&nbsp;GB before the VMs it already runs, so their real
+      footprint is measured first. Existing partner VMs stay where they are until Phase 2, reached
+      through the VPN instead of forwarded ports; new external access waits for the hosted demo tier.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 17</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 15 — OPEN QUESTIONS + NEXT STEPS + CONTACTS ============ -->
+<section class="sheet" data-screen-label="Open questions">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">Hummingbird &middot; QA / Demo Infrastructure</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">7 &middot; Please decide</span>
+    <h2>Open questions</h2>
+    <ul class="om">
+      <li><strong>Reference</strong> &mdash; which machine produced the reference values in the customer system requirements (2025-12), and which key numbers define a pass?</li>
+      <li><strong>x86-64 host for Phase 1</strong> &mdash; is an existing machine available, or should one be bought or leased?</li>
+      <li><strong>Budget and approval</strong> &mdash; who approves Phase 2 hosting at OPEN MIND, and which providers should quote?</li>
+      <li><strong>AWS Dev-Org</strong> &mdash; can OPEN MIND&rsquo;s AWS Dev-Org host the demo tier with public HTTPS and administrator access for the team, and at what monthly cost?</li>
+      <li><strong>Domain and certificates</strong> &mdash; which company domain serves the demo tier?</li>
+      <li><strong>Licences</strong> &mdash; CodeMeter licences and the SQL Server edition for QA and demo (R24, R25).</li>
+      <li><strong>Profile C</strong> &mdash; which existing hyperMILL workstation can be shared for CAD-adjacent connector tests (R6)?</li>
+      <li><strong>Security review</strong> &mdash; who in OPEN MIND IT reviews the controls and the public demo tier (R30, &sect;3.5)?</li>
+      <li><strong>VPN</strong> &mdash; can the Check Point VPN give partners accounts limited to their VM, so the forwarded ports on the Mac Studio can close, and carry the administration of the hosted tier (&sect;3.5)?</li>
+      <li><strong>Pipeline changes</strong> &mdash; will the OPEN MIND build team make the changes in &sect;3.3, starting with the manifest, add jobs per repository that scan GitHub and alert on failure, and confirm the GitHub Branch Source plugin (R20, R34)? Who can read the job configuration?</li>
+      <li><strong>GitHub credential</strong> &mdash; a GitHub App or a fine-grained token for Jenkins that polls, sets commit status and creates pre-releases, replacing the one GitHub refuses for HB_Tools (&sect;3.3)?</li>
+      <li><strong>Deployment</strong> &mdash; can <span class="nowrap">OM-BUILD-MES2</span> carry QA until the Phase&nbsp;1 host exists (Windows, at least 11&nbsp;GB free, no other job on it), or is a new Windows VM needed (&sect;3.4)?</li>
+      <li><strong>Cypress</strong> &mdash; who restores the Cypress spec, which no build has started since build 1271, before the QA check relies on it (&sect;3.2)?</li>
+      <li><strong>Mac Studio</strong> &mdash; which VMs run on it today, how much of its 64&nbsp;GB do they use, and which forwarded ports serve which partner?</li>
+      <li><strong>Free tools</strong> &mdash; which registry holds the images, and which open-source tools to add for dependency updates, image scanning, SBOM and signing (candidates: Renovate, Trivy, Syft, Cosign)?</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">7.1 &middot; Next steps</span>
+    <h2>From draft to Phase 1</h2>
+    <ul class="checklist">
+      <li><span class="box"></span> Review this draft within the Hummingbird team.</li>
+      <li><span class="box"></span> Present it to OPEN MIND IT and management; settle the Phase 0 items above.</li>
+      <li><span class="box"></span> Start Phase 1 on the Mac Studio; assign or order the x86-64 host.</li>
+      <li><span class="box"></span> Agree the Jenkins jobs, the GitHub credential and sign-in on Jenkins with the build team.</li>
+      <li><span class="box"></span> Request quotes from ISO/IEC 27001-certified German hosting providers.</li>
+      <li><span class="box"></span> Run the first performance baseline against the agreed reference.</li>
+    </ul>
+    <div class="contact-grid">
+      <div class="contact">
+        <div class="role">Owner</div>
+        <div class="who">Ali Mor</div>
+        <div class="org">Hummingbird development</div>
+      </div>
+      <div class="contact">
+        <div class="role">Review</div>
+        <div class="who">Hans-Georg Zwicker</div>
+        <div class="org">Hummingbird Systems</div>
+      </div>
+      <div class="contact cust">
+        <div class="role">OPEN MIND IT</div>
+        <div class="who">Guido Leistner</div>
+        <div class="org">with Markus Striegel &mdash; AWS evaluation, HBDEV-2651</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Infrastructure &middot; HB-INFRA-REQ-01 &middot; 18</span>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

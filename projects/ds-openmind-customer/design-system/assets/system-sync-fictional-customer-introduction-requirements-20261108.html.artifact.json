@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "system-sync-fictional-customer-introduction-requirements-20261108.html",
+  "entry": "system-sync-fictional-customer-introduction-requirements-20261108.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-08T21:45:10.359Z",
+  "updatedAt": "2026-11-08T21:45:10.359Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

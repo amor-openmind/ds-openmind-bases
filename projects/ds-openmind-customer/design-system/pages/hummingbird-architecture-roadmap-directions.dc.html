@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../colors-and-type.css">
+<style>
+  body { margin: 0; background: var(--om-bg-muted); }
+  a { color: var(--om-navy); } a:hover { color: var(--om-orange-600); }
+  .dv-turn { padding: 40px 44px 32px; border-bottom: 1px solid var(--om-border); }
+  .dv-thd { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; }
+  .dv-tid { font: 600 10px var(--om-font-mono); padding: 3px 7px; background: var(--om-navy); color: #fff; border-radius: 4px; text-decoration: none; }
+  .dv-tname { font: 600 14px/1.2 var(--om-font-sans); color: var(--om-navy); }
+  .dv-brief { max-width: 980px; font-size: 13px; color: var(--om-fg-muted); margin: 0 0 20px; }
+  .dv-opts { display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start; }
+  .dv-opt { flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .dv-oid { font: 600 10.5px var(--om-font-mono); padding: 3px 7px; background: var(--om-border); color: var(--om-navy); border-radius: 5px; text-decoration: none; }
+  .dv-olabel { display: flex; align-items: baseline; gap: 8px; font: 600 13px var(--om-font-sans); color: var(--om-navy); }
+  .dv-why { max-width: 560px; font-size: 12px; color: var(--om-fg-muted); }
+  .dv-frames { display: flex; gap: 14px; align-items: flex-start; }
+  .dv-next { margin: 24px 0 0; font-size: 12px; color: var(--om-fg-subtle); }
+  .mini { overflow: hidden; border-radius: 6px; box-shadow: 0 2px 10px rgba(20,36,48,.14); background: #fff; position: relative; }
+  .mini > .art { transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+
+  /* ---------- 1a · Report, refined (A4 portrait 794x1123, shown at .30) ---------- */
+  .m-a { width: 238px; height: 337px; } .m-a > .art { width: 794px; height: 1123px; transform: scale(.3); }
+  .a-cover { height: 100%; background: var(--om-navy); color: #fff; padding: 72px 64px; display: flex; flex-direction: column; gap: 28px; position: relative; }
+  .a-cover .num { font: 800 220px/0.8 var(--om-font-sans); color: var(--om-orange); letter-spacing: -.04em; margin-top: auto; }
+  .a-cover h1 { color: #fff; font-size: 64px; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; }
+  .a-cover .sub { color: var(--om-fg-on-dark); font-size: 24px; }
+  .a-cover .rule { height: 8px; background: var(--om-orange); width: 120px; }
+  .a-open { height: 100%; display: grid; grid-template-rows: 380px 1fr; }
+  .a-open .band { background: var(--om-navy); color: #fff; padding: 64px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .a-open .band .n { font: 800 120px/0.9 var(--om-font-sans); color: var(--om-orange); }
+  .a-open .band h2 { color: #fff; font-size: 48px; }
+  .a-open .body { padding: 56px 64px; display: flex; flex-direction: column; gap: 22px; }
+  .a-tl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 6px solid var(--om-orange); }
+  .a-tl > div { padding: 18px 16px 0 0; display: flex; flex-direction: column; gap: 10px; }
+  .a-tl .y { font: 800 34px var(--om-font-sans); color: var(--om-navy); }
+  .a-tl .c { font-size: 18px; color: var(--om-fg-muted); border-left: 3px solid var(--om-border-strong); padding-left: 10px; }
+
+  /* ---------- 1b · Landscape briefing (16:9 1280x720, shown at .42) ---------- */
+  .m-b { width: 538px; height: 302px; } .m-b > .art { width: 1280px; height: 720px; transform: scale(.42); }
+  .b-cover { height: 100%; background: var(--om-navy); color: #fff; display: grid; grid-template-columns: 1.25fr 1fr; }
+  .b-cover .l { padding: 64px 72px; display: flex; flex-direction: column; gap: 22px; }
+  .b-cover .eb { font: 700 15px var(--om-font-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--om-orange); margin-top: auto; }
+  .b-cover h1 { color: #fff; font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+  .b-cover .sub { color: var(--om-fg-on-dark); font-size: 26px; max-width: 22ch; }
+  .b-cover .r { position: relative; overflow: hidden; }
+  .ring { position: absolute; border-radius: 50%; }
+  .b-cover .r1 { width: 640px; height: 640px; right: -160px; top: 40px; border: 70px solid var(--om-orange); }
+  .b-cover .r2 { width: 360px; height: 360px; right: -20px; top: 180px; background: var(--om-navy-2); }
+  .b-cover .r3 { width: 140px; height: 140px; right: 90px; top: 290px; background: var(--om-orange-50); }
+  .b-slide { height: 100%; padding: 48px 64px 40px; display: flex; flex-direction: column; gap: 22px; background: #fff; }
+  .b-slide .eb { font: 700 15px var(--om-font-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--om-orange-600); }
+  .b-slide h2 { font-size: 42px; color: var(--om-navy); letter-spacing: -.02em; }
+  .b-lanes { display: grid; grid-template-columns: 150px repeat(3, 1fr); gap: 10px; }
+  .b-lanes .yr { background: var(--om-navy); color: #fff; font: 700 22px var(--om-font-sans); padding: 10px 16px; border-radius: 8px; }
+  .b-lanes .lh { font: 700 15px var(--om-font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--om-fg-subtle); align-self: center; }
+  .b-lanes .c { border-radius: 8px; padding: 12px 14px; font-size: 18px; color: var(--om-fg-muted); border: 1px solid var(--om-border); }
+  .b-lanes .c b { display: block; font-size: 20px; color: var(--om-navy); }
+  .b-lanes .core { background: var(--om-orange); border-color: var(--om-orange); color: var(--om-navy); }
+  .b-lanes .core b { color: var(--om-navy); }
+  .b-lanes .svc { background: var(--om-orange-50); border-color: #F5CB81; }
+  .b-lanes .e { border-style: dashed; }
+  .b-foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 13px; color: var(--om-fg-subtle); border-top: 1px solid var(--om-border); padding-top: 10px; }
+
+  /* ---------- 1c · Editorial rail (A4 landscape 1123x794, shown at .42) ---------- */
+  .m-c { width: 472px; height: 334px; } .m-c > .art { width: 1123px; height: 794px; transform: scale(.42); }
+  .c-page { height: 100%; display: grid; grid-template-columns: 250px 1fr; background: #fff; }
+  .c-rail { background: var(--om-bg-subtle); border-right: 1px solid var(--om-border); padding: 48px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .c-rail .it { font-size: 16px; color: var(--om-fg-subtle); display: flex; gap: 10px; }
+  .c-rail .it b { font-family: var(--om-font-mono); color: var(--om-fg-faint); }
+  .c-rail .it.on { color: var(--om-navy); font-weight: 700; }
+  .c-rail .it.on b { color: var(--om-orange-600); }
+  .c-main { padding: 56px 60px; display: flex; flex-direction: column; gap: 20px; position: relative; }
+  .c-main .big { position: absolute; right: 40px; top: 10px; font: 800 220px/1 var(--om-font-sans); color: var(--om-bg-muted); }
+  .c-main h1 { font-size: 60px; line-height: 1.02; color: var(--om-navy); letter-spacing: -.03em; position: relative; }
+  .c-main h2 { font-size: 40px; color: var(--om-navy); position: relative; }
+  .c-main .lead { font-size: 22px; max-width: 30ch; position: relative; }
+  .c-swim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
+  .c-swim > div { border-left: 2px solid var(--om-navy); padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .c-swim .y { font: 700 15px var(--om-font-mono); color: var(--om-orange-600); }
+  .c-swim .bar { height: 14px; border-radius: 7px; background: var(--om-navy); }
+  .c-swim .bar.s { background: var(--om-orange); width: 80%; }
+  .c-swim .bar.f { background: var(--om-border-strong); width: 60%; }
+  .c-swim .t { font-size: 17px; color: var(--om-fg-muted); }
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+  <div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Three directions for the Hummingbird Architecture 2.0 roadmap</span></div>
+  <p class="dv-brief">Brief: complete the 1 October deck (CoreDaemon &rarr; CoreDaemon v2) as a customer-material PDF. Content and source trace stay fixed; only the design changes. All three use the OPEN MIND Customer Materials tokens (navy, orange, Inter) and the OPEN MIND / Hummingbird marks.</p>
+  <div class="dv-opts">
+
+    <div class="dv-opt" id="1a">
+      <div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Report, refined &mdash; A4 portrait</div>
+      <p class="dv-why">The customer-material document format, with more air: a full navy cover, a navy chapter opener for each section, and the roadmap as a three-year timeline. Familiar to readers of the GEWO and AWM documents.</p>
+      <div class="dv-frames">
+        <div class="mini m-a"><div class="art">
+          <div class="a-cover">
+            <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" style="height: 34px; align-self: flex-start;">
+            <div class="num">2.0</div>
+            <div class="rule"></div>
+            <h1>Hummingbird Architecture</h1>
+            <div class="sub">Overview and roadmap &mdash; CoreDaemon to CoreDaemon v2</div>
+          </div>
+        </div></div>
+        <div class="mini m-a"><div class="art">
+          <div class="a-open">
+            <div class="band"><div class="n">06</div><h2>Roadmap</h2></div>
+            <div class="body">
+              <p style="font-size: 22px;">Product releases as presented on 1 October 2026.</p>
+              <div class="a-tl">
+                <div><span class="y">2027</span><span class="c">CoreDaemon V2 &middot; PostgreSQL</span><span class="c">DocumentManagement</span></div>
+                <div><span class="y">2028</span><span class="c">CoreDaemon V3.0</span><span class="c">CAM Integration</span><span class="c">Workplace</span><span class="c">Scheduler</span></div>
+                <div><span class="y">2029</span><span class="c">CoreDaemon V3.1</span><span class="c">To be defined</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1b">
+      <div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Landscape briefing &mdash; 16:9, mirrors the source deck</div>
+      <p class="dv-why">Keeps the deck&rsquo;s format and slide order, so the completed version reads as the next revision of the same deck. One idea per slide at presentation scale; dense trace material moves to appendix slides. The cover reinterprets the deck&rsquo;s concentric architecture ring.</p>
+      <div class="dv-frames">
+        <div class="mini m-b"><div class="art">
+          <div class="b-cover">
+            <div class="l">
+              <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" style="height: 30px; align-self: flex-start;">
+              <span class="eb">Overview &amp; Roadmap</span>
+              <h1>Hummingbird Architecture 2.0</h1>
+              <div class="sub">From CoreDaemon to CoreDaemon v2</div>
+            </div>
+            <div class="r"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+          </div>
+        </div></div>
+        <div class="mini m-b"><div class="art">
+          <div class="b-slide">
+            <span class="eb">6 &middot; Roadmap</span>
+            <h2>Product releases 2027&ndash;2029</h2>
+            <div class="b-lanes">
+              <span></span><div class="yr">2027</div><div class="yr">2028</div><div class="yr">2029</div>
+              <span class="lh">Core</span><div class="c core"><b>CoreDaemon V2</b>PostgreSQL</div><div class="c core"><b>CoreDaemon V3.0</b>Optimisations</div><div class="c core"><b>CoreDaemon V3.1</b>Optimisations</div>
+              <span class="lh">Service</span><div class="c"><b>DocumentManagement</b></div><div class="c"><b>CAM Integration</b></div><div class="c"><b>To be defined</b></div>
+              <span class="lh">Service + UI</span><div class="c e"></div><div class="c svc"><b>Workplace &middot; Scheduler</b></div><div class="c svc"><b>To be defined</b></div>
+            </div>
+            <div class="b-foot"><span>Hummingbird Architecture 2.0</span><span>&copy; Hummingbird Systems GmbH</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="dv-opt" id="1c">
+      <div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Editorial rail &mdash; A4 landscape</div>
+      <p class="dv-why">A reading document with a persistent section rail on the left and oversized section numerals. The roadmap becomes a horizontal swimlane with bars; tables are collected in an appendix.</p>
+      <div class="dv-frames">
+        <div class="mini m-c"><div class="art">
+          <div class="c-page">
+            <div class="c-rail">
+              <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" style="height: 22px; margin-bottom: 24px;">
+              <span class="it on"><b>00</b>Cover</span><span class="it"><b>01</b>Elements</span><span class="it"><b>02</b>Structure</span><span class="it"><b>03</b>Services</span><span class="it"><b>04</b>Frontend</span><span class="it"><b>05</b>Blocks</span><span class="it"><b>06</b>Roadmap</span>
+            </div>
+            <div class="c-main" style="justify-content: flex-end;">
+              <h1>Hummingbird Architecture 2.0</h1>
+              <p class="lead">Overview and roadmap &mdash; from CoreDaemon to CoreDaemon v2</p>
+            </div>
+          </div>
+        </div></div>
+        <div class="mini m-c"><div class="art">
+          <div class="c-page">
+            <div class="c-rail">
+              <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" style="height: 22px; margin-bottom: 24px;">
+              <span class="it"><b>00</b>Cover</span><span class="it"><b>01</b>Elements</span><span class="it"><b>02</b>Structure</span><span class="it"><b>03</b>Services</span><span class="it"><b>04</b>Frontend</span><span class="it"><b>05</b>Blocks</span><span class="it on"><b>06</b>Roadmap</span>
+            </div>
+            <div class="c-main">
+              <div class="big">06</div>
+              <h2>Product releases</h2>
+              <div class="c-swim">
+                <div><span class="y">2027</span><span class="bar"></span><span class="t">CoreDaemon V2</span><span class="bar s"></span><span class="t">DocumentManagement</span></div>
+                <div><span class="y">2028</span><span class="bar"></span><span class="t">CoreDaemon V3.0</span><span class="bar s"></span><span class="t">CAM &middot; Workplace &middot; Scheduler</span></div>
+                <div><span class="y">2029</span><span class="bar"></span><span class="t">CoreDaemon V3.1</span><span class="bar f"></span><span class="t">To be defined</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+  <p class="dv-next">Try next: &ldquo;build the full document as <a class="dv-oid" href="#1b">1b</a>&rdquo; &middot; &ldquo;<a class="dv-oid" href="#1a">1a</a> but with the ring cover from <a class="dv-oid" href="#1b">1b</a>&rdquo; &middot; &ldquo;new directions&rdquo;</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+  class Component extends DCLogic {
+    renderVals() { return {}; }
+  }
+</script>
+</body>
+</html>

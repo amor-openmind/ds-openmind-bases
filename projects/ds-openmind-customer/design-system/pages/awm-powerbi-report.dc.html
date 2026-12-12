@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../colors-and-type.css">
+<style>
+:root { --cust: var(--cust-awm); --cust-2: var(--cust-awm-2); }
+.fig { margin: var(--om-s-12) 0; border: 1px solid var(--om-border); border-radius: var(--om-r-md); overflow: hidden; background: var(--om-surface-alt); }
+.fig img { display: block; width: 100%; height: auto; }
+.fig.tall img { width: auto; max-height: 92mm; margin: 0 auto; }
+.fig .cap { display: flex; gap: 8px; align-items: baseline; padding: 7px 10px; border-top: 1px solid var(--om-border); font-size: 11px; color: var(--om-fg-subtle); background: var(--om-surface); }
+.fig .cap .n { font-family: var(--om-font-mono); font-weight: 700; color: var(--om-orange); white-space: nowrap; }
+.fig.short img { width: auto; max-height: 74mm; margin: 0 auto; }
+.fig.mid img { width: auto; max-height: 52mm; margin: 0 auto; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--om-s-16); align-items: start; }
+.two.wide-left { grid-template-columns: 1.25fr 1fr; }
+pre.sql { margin: var(--om-s-8) 0; padding: 10px 12px; border-radius: var(--om-r-md); background: var(--om-navy); color: #E6EDF3; font-family: var(--om-font-mono); font-size: 10.5px; line-height: 1.5; white-space: pre; overflow: hidden; }
+pre.sql .ln { display: block; white-space: pre; }
+pre.sql .c { color: #8FA3B3; }
+pre.sql .k { color: #FFB366; }
+.verdict { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; margin: var(--om-s-8) 0; font-size: 13px; color: var(--om-fg-muted); }
+.verdict .tag { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--om-r-sm); white-space: nowrap; text-align: center; }
+.tag.ok { background: var(--om-success-bg); color: var(--om-success); border: 1px solid var(--om-success-border); }
+.tag.gap { background: var(--om-danger-bg); color: var(--om-danger); border: 1px solid var(--om-danger-border); }
+.tag.chk { background: var(--om-warning-bg); color: var(--om-warning); border: 1px solid var(--om-warning-border); }
+.model { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--om-s-12); margin: var(--om-s-12) 0; }
+.model .node { border: 1px solid var(--om-border); border-radius: var(--om-r-lg); padding: 10px 12px; background: var(--om-surface); }
+.model .node .title { font-weight: 700; font-size: 12.5px; color: var(--om-navy); }
+.model .node .sub { font-size: 11px; color: var(--om-fg-subtle); margin-top: 2px; }
+.model .node .key { font-family: var(--om-font-mono); font-size: 10.5px; color: var(--cust); margin-top: 6px; }
+.model .node.fact { border-color: #F5CB81; background: var(--om-orange-50); }
+.model .node.dim { border-color: var(--om-info-border); background: var(--om-info-bg); }
+.model .node.pbi { border-style: dashed; }
+@media print {
+  .fig { margin: 8px 0; }
+  .fig.short img { max-height: 66mm; }
+  .fig.mid img { max-height: 50mm; }
+  pre.sql { font-size: 9.5px; padding: 8px 10px; }
+  .verdict { font-size: 11.5px; }
+  .model .node { padding: 8px 10px; }
+}
+</style>
+</helmet>
+
+<!-- ============ COVER ============ -->
+<section class="sheet cover" data-screen-label="Cover">
+  <div class="band">
+    <div class="top">
+      <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+      <span class="product-badge"><span class="dot"></span> BigDataConnector</span>
+    </div>
+    <div class="eyebrow">Power BI starter report</div>
+    <h1>Planned vs. actual times, and machine runtime per shift</h1>
+    <div class="subtitle">What the two views already answer, what is still missing, and what OPEN MIND will add to the mirror</div>
+    <div class="for-cust">
+      <span class="lbl">Prepared for</span>
+      <span class="chip"><img class="brandmark" src="../assets/assets/awm-logo.svg" alt="AWM"></span>
+      <span class="site">Sheet-metal &amp; machining &mdash; <b>AWM</b></span>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="kv"><span class="k">Customer</span><span class="v">AWM &mdash; Germany</span></div>
+    <div class="kv"><span class="k">Prepared by</span><span class="v">OPEN MIND Technologies AG</span></div>
+    <div class="kv"><span class="k">Product</span><span class="v">BigDataConnector &mdash; mirror database HB-BDC (SQL Server, schema dbo)</span></div>
+    <div class="kv"><span class="k">Document</span><span class="v mono">BDC-AWM-RPT-02 &middot; HBDEV-3269</span></div>
+    <div class="kv"><span class="k">Audience</span><span class="v">AWM reporting &amp; IT &middot; OPEN MIND delivery</span></div>
+    <div class="kv"><span class="k">Status</span><span class="v">Draft for discussion &middot; 16 October 2026 &middot; schema V13&ndash;V17</span></div>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — THE QUESTION ============ -->
+<section class="sheet" data-screen-label="The question">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">BigDataConnector &middot; Power BI starter report</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">1 &middot; The question</span>
+    <h2>Two reports to start with</h2>
+    <p class="lead">AWM is building its first Power BI dashboard on the BDC mirror and has loaded two views into Power Query: <code>v_structure_node_flat</code> and <code>v_time_recording</code>. The question is whether these two are enough for the two reports planned for the start.</p>
+
+    <table class="om">
+      <thead><tr><th style="width:34%">Report</th><th>What it compares</th><th style="width:28%">Source in Hummingbird</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1 &middot; Planned vs. actual</strong></td>
+          <td>Target times on the production order (PD) and its operations against the time actually booked.</td>
+          <td>Planning properties of the object tree, time recording.</td>
+        </tr>
+        <tr>
+          <td><strong>2 &middot; Machine runtime per shift / day</strong></td>
+          <td>Hours each milling machine ran, per shift and per day.</td>
+          <td>Machine sensors / interface &mdash; today shown live in &ldquo;Dashboard Milling WZB&rdquo;.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="fig">
+      
+      <div class="cap"><span class="n">Fig. 1</span><span>AWM&rsquo;s Power Query today: <code>v_time_recording</code> from HB-BDC &mdash; one row per booking with phase, state, start, end, duration and machine. Row 11 is the 2020 outlier discussed in section 5.</span></div>
+    </div>
+
+    <div class="callout cust">
+      <span class="label">Short answer</span>
+      <p><strong>For report 2 the two views are the right starting point.</strong> <strong>For report 1 they are not enough:</strong> the time-recording view carries no key that joins a booking to its operation in the structure half, the production order (PD) has to be found by walking the parent chain, and the PD-level target sums are not exposed in any view. Sections 2 and 3 show exactly what is where; section 6 lists what OPEN MIND adds so that report 1 becomes a single join.</p>
+    </div>
+
+    <div class="verdict">
+      <span class="tag ok">covered</span><span>Actual minutes per booking, phase (setup / operation / release), machine, operator &mdash; <code>v_time_recording</code>.</span>
+      <span class="tag ok">covered</span><span>Operation-level planning fields and dates, planned / done pieces &mdash; <code>v_structure_node_flat</code>.</span>
+      <span class="tag gap">gap</span><span>A unique key from a booking to its operation node (only <code>v_action_flat</code> has <code>operation_source_id</code>).</span>
+      <span class="tag gap">gap</span><span>The production order of an operation &mdash; needs the parent chain; <code>production_order_name</code> in the action views is the <em>project</em> (PR), not the PD.</span>
+      <span class="tag chk">verify</span><span>Units of the planning fields and the sensor state codes behind the machine dashboard.</span>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Power BI starter report &middot; AWM &middot; 2</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 3 — REPORT 1 ============ -->
+<section class="sheet" data-screen-label="Report 1 planned vs actual">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">BigDataConnector &middot; Power BI starter report</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">2 &middot; Report 1</span>
+    <h2>Planned vs. actual &mdash; where each number lives</h2>
+    <p class="lead">The mirror has two halves: the <strong>structure half</strong> (what exists: orders, operations, machines) and the <strong>action half</strong> (what happened: bookings). The one bridge between them is <code>structure_node.node_uuid = action_operand.operand_source_id</code>.</p>
+
+    <div>
+      <div>
+        <table class="om">
+          <thead><tr><th style="width:34%">Needed</th><th>Where it is</th><th style="width:24%">In the two views?</th></tr></thead>
+          <tbody>
+            <tr><td>Operation name, order hierarchy path</td><td class="mono">v_structure_node_flat.shown_name, node_path</td><td>yes</td></tr>
+            <tr><td>Planned pieces / done pieces</td><td class="mono">planned_pieces, done_pieces</td><td>yes</td></tr>
+            <tr><td>Operation target time (fine planning)</td><td class="mono">fine_planning_time (= intendedBases)</td><td>yes &mdash; unit, see below</td></tr>
+            <tr><td>Rough planning time, feedback time</td><td class="mono">rough_planning_time_ms, feedback_time</td><td>yes &mdash; unit, see below</td></tr>
+            <tr><td>PD-level target sums (setup / operation / release)</td><td class="mono">structure_node_property: sumIntended*</td><td><strong>no</strong> &mdash; only if mirrored</td></tr>
+            <tr><td>Actual minutes per booking and phase</td><td class="mono">v_time_recording.duration_minutes, action_sub_type</td><td>yes</td></tr>
+            <tr><td>Key booking &rarr; operation node</td><td class="mono">v_action_flat.operation_source_id</td><td><strong>no</strong> (not in v_time_recording)</td></tr>
+            <tr><td>Which PD an operation belongs to</td><td class="mono">parent_uuid chain, up to 12 levels</td><td><strong>no</strong> view does this</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="two wide-left">
+      <div class="callout warn">
+        <span class="label">Units &mdash; verify before the first comparison</span>
+        <p>In the source system <code>intendedBases</code> is stored in <strong>hours</strong> (the scheduler derives <code>estimatedRemainingTime = intendedBases &times; 3600</code>), while <code>estimatedRemainingTime</code> and the <code>feedback*Time</code> fields are in <strong>seconds</strong>. The view column is nevertheless named <code>rough_planning_time_ms</code>. Reconcile one known operation (Fig. 2) against the Hummingbird UI before publishing a planned-vs-actual chart; OPEN MIND confirms the units as part of HBDEV-3269.</p>
+      </div>
+      <div class="fig mid">
+        
+        <div class="cap"><span class="n">Fig. 2</span><span>The worked example: production order <strong>W10501-0101</strong> (PD) with operations <strong>40 Fr&auml;sen-WZB</strong> and <strong>60 Endkontrolle</strong> (OP). The report compares the PD&rsquo;s targets with the bookings on these two operations.</span></div>
+      </div>
+      </div>
+    </div>
+
+    <pre class="sql"><span class="ln"><span class="c">-- Report 1 skeleton: actual minutes per operation, joined over the bridge (not by name)</span></span><span class="ln"><span class="k">SELECT</span> op.node_path, op.shown_name <span class="k">AS</span> operation, op.fine_planning_time, op.planned_pieces, op.done_pieces,</span><span class="ln">       a.action_sub_type <span class="k">AS</span> phase, <span class="k">SUM</span>(<span class="k">DATEDIFF</span>(<span class="k">SECOND</span>, a.start_date, a.end_date)) / 60.0 <span class="k">AS</span> actual_minutes</span><span class="ln"><span class="k">FROM</span> v_structure_node_flat op</span><span class="ln"><span class="k">JOIN</span> action_operand ao <span class="k">ON</span> ao.operand_source_id = op.node_uuid <span class="k">AND</span> ao.class_identifier = <span class="c">'(OP)'</span></span><span class="ln"><span class="k">JOIN</span> action_mirror  a  <span class="k">ON</span> a.id = ao.action_id <span class="k">AND</span> a.action_type = <span class="c">'TIME_RECORDING'</span> <span class="k">AND</span> a.end_date <span class="k">IS NOT NULL</span></span><span class="ln"><span class="k">WHERE</span> op.class_identifier = <span class="c">'(OP)'</span> <span class="k">AND</span> op.node_path <span class="k">LIKE</span> <span class="c">'%(PD)W10501-0101%'</span></span><span class="ln"><span class="k">GROUP BY</span> op.node_path, op.shown_name, op.fine_planning_time, op.planned_pieces, op.done_pieces, a.action_sub_type;</span></pre>
+
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Power BI starter report &middot; AWM &middot; 3</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 4 — REPORT 2 ============ -->
+<section class="sheet" data-screen-label="Report 2 machine runtime">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">BigDataConnector &middot; Power BI starter report</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">3 &middot; Report 2</span>
+    <h2>Machine runtime per shift and day</h2>
+    <p class="lead">The six WZB milling machines report their state through sensors and the machine interface. In the mirror this arrives on two paths: <strong>time bookings</strong> on the machine (setup, operation, release) and <strong>DDC events</strong> (machine state changes with a detail code).</p>
+
+    <div class="fig short">
+      
+      <div class="cap"><span class="n">Fig. 3</span><span>&ldquo;Dashboard Milling WZB&rdquo; in Hummingbird: Fr&auml;sen-WZB-1 (C60-U, C40, C50) and Fr&auml;sen-WZB-2 (DMC-104, Fooke, SAMAG TFZ3-1500) with live state and the hours-per-day strip. Report 2 reproduces the hours-per-day strip in Power BI, per shift.</span></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>Sources</h3>
+        <ul class="om">
+          <li><code>v_time_recording</code>: <code>machine_name</code>, <code>action_sub_type</code> (PREPARATION / OPERATION / RELEASE), <code>duration_minutes</code>. Machine is resolved from (RE) / (WO) / (MA); workpieces (WP) are excluded since V16.</li>
+          <li><code>v_ddc_actions</code>: <code>ddc_detail_code</code> + label, <code>event_timestamp</code>, <code>machine_name</code>, <code>dictionary_json</code> &mdash; the sensor / interface state changes.</li>
+          <li><strong>No shift calendar in the mirror.</strong> The shift dimension is modelled in Power BI: a calendar table plus the AWM shift boundaries. Epoch-based times are UTC.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Check before trusting the codes</h3>
+        <ul class="om">
+          <li><code>v_enum_unresolved</code> must return no rows for <code>ddc_detail_code</code>: every WZB state code has a label.</li>
+          <li>Compare one reference day per machine with the hours strip of the dashboard (Fig. 3).</li>
+          <li>Exclude running bookings (<code>end_date IS NULL</code>) and cap implausible durations (section 5).</li>
+        </ul>
+      </div>
+    </div>
+
+    <pre class="sql"><span class="ln"><span class="c">-- Report 2 skeleton: booked minutes per machine, day and phase (last 30 days)</span></span><span class="ln"><span class="k">SELECT</span> <span class="k">CAST</span>(start_date <span class="k">AS DATE</span>) <span class="k">AS</span> day, machine_name, action_sub_type <span class="k">AS</span> phase,</span><span class="ln">       <span class="k">COUNT</span>(*) <span class="k">AS</span> bookings, <span class="k">SUM</span>(duration_minutes) <span class="k">AS</span> minutes</span><span class="ln"><span class="k">FROM</span> v_time_recording</span><span class="ln"><span class="k">WHERE</span> start_date &gt;= <span class="k">DATEADD</span>(<span class="k">DAY</span>, -30, <span class="k">SYSUTCDATETIME</span>()) <span class="k">AND</span> end_date <span class="k">IS NOT NULL</span></span><span class="ln"><span class="k">GROUP BY</span> <span class="k">CAST</span>(start_date <span class="k">AS DATE</span>), machine_name, action_sub_type</span><span class="ln"><span class="k">ORDER BY</span> day <span class="k">DESC</span>, minutes <span class="k">DESC</span>;</span><span class="ln"><span class="c">-- Shift: join day + start_date to the Power BI shift table (early / late / night boundaries) on the AWM side.</span></span></pre>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Power BI starter report &middot; AWM &middot; 4</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 5 — MODEL AND HYGIENE ============ -->
+<section class="sheet" data-screen-label="Model and data hygiene">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">BigDataConnector &middot; Power BI starter report</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">4 &middot; Power BI model</span>
+    <h2>A small star, not a wide table</h2>
+    <p class="lead">Load the facts and dimensions separately and relate them in Power BI. The two views AWM already has become two of the five tables.</p>
+    <div class="model">
+      <div class="node fact"><div class="title">Bookings</div><div class="sub">v_time_recording (today) &rarr; v_action_flat (adds the keys)</div><div class="key">operation_source_id &middot; machine_source_id</div></div>
+      <div class="node fact"><div class="title">Machine states</div><div class="sub">v_ddc_actions</div><div class="key">machine_name &middot; ddc_detail_code</div></div>
+      <div class="node dim"><div class="title">Operations &amp; orders</div><div class="sub">v_structure_node_flat, filtered to (OP) with a (PD) ancestor</div><div class="key">node_uuid &middot; parent_uuid</div></div>
+      <div class="node dim"><div class="title">Machines</div><div class="sub">v_structure_node_flat, class (RE) / (WO) / (MA)</div><div class="key">node_uuid</div></div>
+      <div class="node pbi"><div class="title">Calendar &amp; shifts</div><div class="sub">Power BI table: date, shift, shift start / end</div><div class="key">date &middot; shift_id</div></div>
+      <div class="node pbi"><div class="title">Measures</div><div class="sub">planned minutes, actual minutes, delta, runtime hours per shift</div><div class="key">DAX</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">5 &middot; Data hygiene</span>
+    <h2>Four filters before the first chart</h2>
+    <table class="om">
+      <thead><tr><th style="width:30%">Filter</th><th>Why</th><th style="width:30%">How</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Running bookings</strong></td><td>A booking without <code>end_date</code> has no duration yet; summing it skews the day.</td><td><code>end_date IS NOT NULL</code></td></tr>
+        <tr><td><strong>The 2020 outlier</strong></td><td>Fig. 1, row 11: a RELEASE booking left INTERRUPTED from 09.09.2020 to 10.12.2023 &mdash; about 1.7 million minutes in one row.</td><td><code>duration_minutes &lt; 24 &times; 60</code> (or a cap agreed with AWM)</td></tr>
+        <tr><td><strong>Artefact operations</strong></td><td>The mirror also holds (OP) nodes under (ME) message nodes; at AWM they outnumber real operations.</td><td>Keep only operations with a resolvable (PD) ancestor.</td></tr>
+        <tr><td><strong>Dates and time zones</strong></td><td>Scheduled dates in the structure view are text (ISO or epoch milliseconds); epoch values are UTC; 0 and -1 mean &ldquo;not set&rdquo;.</td><td>Use <code>scheduled_*_datetime_utc</code> (V11+) and convert to local time in Power BI.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout field">
+      <span class="label">One naming trap</span>
+      <p>In the action views <code>production_order_name</code> / <code>production_order_source_id</code> are filled from the <strong>(PR) operand &mdash; the project</strong>, not the (PD) production order. The names come from an earlier model assumption and were kept because existing reporting depends on them. Take the PD from the structure half.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Power BI starter report &middot; AWM &middot; 5</span>
+  </div>
+</section>
+
+<!-- ============ PAGE 6 — DELIVERY ============ -->
+<section class="sheet" data-screen-label="Delivery and next steps">
+  <div class="run-head">
+    <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND">
+    <span class="doc-ref">BigDataConnector &middot; Power BI starter report</span>
+  </div>
+
+  <div class="section">
+    <span class="eyebrow">6 &middot; Delivery</span>
+    <h2>What OPEN MIND adds to the mirror &mdash; HBDEV-3269</h2>
+    <p class="lead">The gaps in section 2 are closed in the mirror itself, so that report 1 becomes one join in Power BI and does not depend on a recursive query on the AWM side.</p>
+    <table class="om">
+      <thead><tr><th style="width:30%">Deliverable</th><th>Content</th><th style="width:18%">For</th></tr></thead>
+      <tbody>
+        <tr><td><strong>View <code>v_planning_report</code></strong></td><td>One row per productive operation: CR / PR / PD names from the parent chain, operation targets in minutes, actual minutes per phase over the bridge, planned / done pieces, machine, technology and user from <code>structure_edge</code>.</td><td>Report 1</td></tr>
+        <tr><td><strong>Keys in <code>v_time_recording</code></strong></td><td><code>operation_source_id</code> and <code>production_order_source_id</code> added, so the existing Power Query keeps working and gains the join.</td><td>Report 1</td></tr>
+        <tr><td><strong>View <code>v_machine_runtime_daily</code></strong></td><td>Runtime per machine and day from bookings and DDC states, with a documented hook for the shift assignment.</td><td>Report 2</td></tr>
+        <tr><td><strong>Unit table</strong></td><td>Verified units for <code>fine_planning_time</code>, <code>rough_planning_time_ms</code>, <code>feedback_time</code>; column renamed if wrong.</td><td>Report 1</td></tr>
+        <tr><td><strong>Mirror configuration check</strong></td><td>PD sum fields and <code>intendedPreparationTime</code> / <code>intendedOperationTime</code> added to the mirrored properties if missing (applies to rows mirrored from then on).</td><td>Report 1</td></tr>
+        <tr><td><strong>Guide addendum</strong></td><td>This report&rsquo;s findings and both SQL skeletons added to the data-model guide BDC-AWM-DOC-01.</td><td>Both</td></tr>
+      </tbody>
+    </table>
+
+    <div class="two">
+      <div>
+        <h3>Accepted when</h3>
+        <ul class="checklist">
+          <li><span class="box"></span><span><code>v_planning_report</code> returns planned and actual minutes for W10501-0101 (OP 40 / OP 60) that match the Hummingbird UI.</span></li>
+          <li><span class="box"></span><span>Runtime per day for the six WZB machines matches Dashboard Milling WZB for one reference day.</span></li>
+          <li><span class="box"></span><span><code>v_enum_unresolved</code> is empty for the WZB state codes.</span></li>
+          <li><span class="box"></span><span>Migration for SQL Server and PostgreSQL, integration test on both, guide updated.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Needed from AWM</h3>
+        <ul class="checklist">
+          <li><span class="box"></span><span>One production order to reconcile against (W10501-0101 is proposed).</span></li>
+          <li><span class="box"></span><span>The shift boundaries (early / late / night) for the calendar table.</span></li>
+          <li><span class="box"></span><span>A read-only SQL login on HB-BDC for the unit and code verification, or a session with AWM IT.</span></li>
+          <li><span class="box"></span><span>Confirmation which DDC codes the WZB sensors emit.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout cust">
+      <span class="label">Summary for the meeting</span>
+      <p>Report 2 can start today on <code>v_time_recording</code> and <code>v_ddc_actions</code> with a shift table in Power BI. Report 1 needs the bridge, the parent chain and the PD target sums &mdash; OPEN MIND delivers them as <code>v_planning_report</code> under HBDEV-3269, and verifies the units on a production order AWM names.</p>
+    </div>
+  </div>
+
+  <div class="footer-strip">
+    <span class="brands"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><span class="sep"></span><span>Hummingbird MES</span></span>
+    <span class="pg">Power BI starter report &middot; AWM &middot; 6</span>
+  </div>
+</section>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

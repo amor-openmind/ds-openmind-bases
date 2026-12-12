@@ -1,0 +1,305 @@
+{
+ "version": 1,
+ "product": "OPEN MIND — Customer Materials",
+ "odProjectId": "e679b0f7-322b-4ad1-98c4-3e7990ca170e",
+ "odDesignSystemId": "1dcb0ebd-cc34-4ce7-9853-1a8fbeb6f16b",
+ "sourcePath": "/Users/a.mor/Library/Application Support/design system/namespaces/release-stable/data/projects/e679b0f7-322b-4ad1-98c4-3e7990ca170e",
+ "migratedAt": "2026-12-12T20:51:11.391Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/adherence.oxlintrc.json",
+   "sha256": "99455f1ea077542ba859d62bd2f5a8d696a21a51b929a5f08a62ed5cc3277dc9",
+   "bytes": 3996,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/assets/assets/ateliers-pesch-logo-20261008-inline.svg",
+   "sha256": "f65a8b278828056c9f1085220b5b57835f001a79c8efe246b0b67beaa73d3c98",
+   "bytes": 16650,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/ateliers-pesch-logo-20261008.svg",
+   "sha256": "88bda5cefba087cc15919517306758eb17d6ee2c81db32799fa87efb2d080e40",
+   "bytes": 15892,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/awm-logo.svg",
+   "sha256": "ab8d1df5c489c851bc9e669058b2fe33471f44be719b723af7d75c07b33d99ba",
+   "bytes": 8387,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/dia-3-3-build.svg",
+   "sha256": "0d4f0c6270b03a42db1060d4a9d98710168c597fa7f5a667f562faf9d691a839",
+   "bytes": 63512,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/dia-3-4-qa-gate.svg",
+   "sha256": "2e1637b6df44dbb8a1ed6f6c01eb2524a2554bcf9bc0d4b139e02d763c03e165",
+   "bytes": 96084,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/dia-3-5-access.svg",
+   "sha256": "41648d426a1b4a9db4bd64202d97fd51159b88228fc1e5b44cc2bc8640a2a97b",
+   "bytes": 257102,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/gewo-logo.png",
+   "sha256": "467488328ca85f97f99a98c21117509baaf146f2919bdea8225a2718de29f6f2",
+   "bytes": 42334,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/hummingbird-logo.svg",
+   "sha256": "8ad8fe5fb2346e7c07c57e5fa0a6654a32d6909a4233b217b38c6b4bc90eb100",
+   "bytes": 43580,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/openmind-logo.svg",
+   "sha256": "c9dc2e321969b0df5829c6950a222b6eba248eb87f946c597a1cb1c743bb17e7",
+   "bytes": 15041,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fictional-customer-introduction-requirements-20261108-provenance.md",
+   "sha256": "867481bdbebcbd955318d925c69bf0260f42e9dd556bf12dc0cf2dd1f78dc08f",
+   "bytes": 4396,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fictional-customer-introduction-requirements-20261108.html",
+   "sha256": "f7ccd5d64c2f72f6cfa9f17d90f62ecca1b834ea6f418b980779ea4df4b1175b",
+   "bytes": 190091,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fictional-customer-introduction-requirements-20261108.html.artifact.json",
+   "sha256": "dc09063f90debaef7365313c07f69afe5e24591e81afa146eb19ae0cccbb25df",
+   "bytes": 433,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/gewo-bdc-incident-report-20261109.dc.html.artifact.json",
+   "sha256": "c4efcc0c598c954a5bf982b7a40182fe70083ed87a3c2a3e4f2a63c3a91bf802",
+   "bytes": 375,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/gewo-bdc-incident-report-20261109.pdf",
+   "sha256": "7edc27405392f643ff7f32a98af898657abeb413cfc4e61ebb1873478cb6bcea",
+   "bytes": 936685,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/pesch-bdc-20261008-content.json",
+   "sha256": "306ed051f02f62eb2cfb416b18503451e020373b82238427fc143aec4e96aa18",
+   "bytes": 91494,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/pesch-bdc-customer-20261008-v0-2-data.json",
+   "sha256": "f81fe70d312b758bfb4278f2deed2ecd2db3d2a4c22235559d3b8fc5118b93dd",
+   "bytes": 52143,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/ref/gewo-branding-reference.html",
+   "sha256": "5160490d297751a4749ac8f633b0cd73dd089bf513f9b8d25177358063340d11",
+   "bytes": 207785,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
+   "bytes": 61621,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-20261108-provenance.md",
+   "sha256": "5685e8932ed00fd1c7f137beaa76948942eb0184655f154fce48e8bf4b57d7e0",
+   "bytes": 4221,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-20261108.html",
+   "sha256": "7e52c39fcd7ce91935091839cb189cf670677dfe530a0085291ed8436a2b0b7e",
+   "bytes": 188740,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-20261108.html.artifact.json",
+   "sha256": "61ad2adb13df508a80881b3928875425f4f0ccc65b949858e0b7f7fef5f10715",
+   "bytes": 457,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-v0-2-20261108-provenance.md",
+   "sha256": "fe2318666b8854504b239e19fa3a49a159a679c67597839b47d719b91e3dae77",
+   "bytes": 5499,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-v0-2-20261108.html",
+   "sha256": "24f1f916e75ccb460e68272f8e9ab2b4e1f2ab5204d057d207ea6424b06a3a37",
+   "bytes": 376999,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/system-sync-fictional-customer-introduction-requirements-v0-2-20261108.html.artifact.json",
+   "sha256": "23e6596654a67c9e8c4e94af34d66158018a782657ffce99eae88083074ca898",
+   "bytes": 467,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/colors-and-type.css",
+   "sha256": "c0709d9b2194e400cb14b0e34f73dde34fff4aea54393d77fa2c3a6ec4d7952c",
+   "bytes": 16363,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-bundle.js",
+   "sha256": "13c63d3ac44b24c2189e793502cf9bd1b459069ccaecd5f9e71507e61701626e",
+   "bytes": 387,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-manifest.json",
+   "sha256": "2a5203aef19a5686696d50bfa6bb06c8774dc0e56990e124c8e043d22b72a93f",
+   "bytes": 6440,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/pages/awm-mirror-report.dc.html",
+   "sha256": "1286887b6a2ce564b0d14943b51f0ca164a830c482ea8c723a06164154ee2d8b",
+   "bytes": 150056,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/awm-powerbi-report.dc.html",
+   "sha256": "ee129fe795fc2ec01350947af0b4d133c89acc1baaf955b749ae4a1a8d71f42d",
+   "bytes": 26178,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-bdc-incident-report-20261109.dc.html",
+   "sha256": "707ece2897d5904ee1235edd275c85ccd12e3e4d44c405eaf730ecd0e164fac0",
+   "bytes": 44595,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-data-model-guide.dc.html",
+   "sha256": "c93719a92fa566027a6cc6d2c6aa3d14c5f3e7590a7d9ccacbae0a67d58f911b",
+   "bytes": 64090,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-datenmodell-leitfaden.dc.html",
+   "sha256": "f5da96cb2b9e3b22ba4e3dffb7c414599a12a87a9302dcd303d5a1c29c09f2ee",
+   "bytes": 51783,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-introduction.dc.html",
+   "sha256": "96256804586aaedd8a1d206557d2ffb0b6b084656ffb28dd572cf162131bf8c5",
+   "bytes": 191775,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-offline-mirror-report.dc.html",
+   "sha256": "1c6c0bb66856197cf1678fe5292b7c34696a1fe16d99edd2943cf19bca71d679",
+   "bytes": 32475,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-pointer-repair-report.dc.html",
+   "sha256": "202cc87a0e88368c4bd187274a074e26ee8748f2e95ed11a030e619313198929",
+   "bytes": 41298,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-requirements.dc.html",
+   "sha256": "14f53d07ebe672150f903ee1f90415f3321d14b1c17958885219b597cebb75c0",
+   "bytes": 225041,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hummingbird-architecture-2-0-roadmap-v2.dc.html",
+   "sha256": "286b6dd6f55cdbfc239fd0c6d3fb0b882a1bec7909cfd3ac4691517fa7ed8438",
+   "bytes": 62207,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hummingbird-architecture-2-0-roadmap.dc.html",
+   "sha256": "2e69e29ad5e0fc6ddb71c96d7fbcbd5f76dae16db697bea20d0f5b6bd5b93ab7",
+   "bytes": 51442,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hummingbird-architecture-roadmap-directions.dc.html",
+   "sha256": "7e5326e95ddcb719927b012be9ecf52d78d0c360f4e3f0df920b0eb0dbcd1913",
+   "bytes": 15381,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hummingbird-infrastructure.dc.html",
+   "sha256": "ea32afea37c245438205a7b722596f0bcf343325d841c15a02845f0bcaae90c7",
+   "bytes": 82883,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/introduction.dc.html",
+   "sha256": "6eaf3b786c6e12688758bf31503012e41172887bff3da031de78c1f68f55fe96",
+   "bytes": 144065,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pesch-bdc-20261008-ideas.dc.html",
+   "sha256": "394750cd6b66c792c2714ceaab5d6d69c4934fe798586f5a13087c9783138deb",
+   "bytes": 8548,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pesch-bdc-20261008-requirements.dc.html",
+   "sha256": "b90099f5631500c026528dcd929d39285e2602521394c46567de95f57bddd735",
+   "bytes": 63549,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pesch-bdc-customer-20261008-v0-2.dc.html",
+   "sha256": "e060f26a74503a03471bf050a5818db0174edc8269f6e86faf7c598f6f92b43b",
+   "bytes": 43127,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pesch-bdc-customer-20261009-v0-3.dc.html",
+   "sha256": "547f1078885755b360f1f8bf227594d3c094db6fcb11405d20d27af9d65cf76a",
+   "bytes": 31081,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pesch-bdc-customer-v0-3-ideas.dc.html",
+   "sha256": "989914ec0f9876761166da457c4d9e21b50d121e57b0dd55d98ad120d8698db0",
+   "bytes": 8560,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/requirements.dc.html",
+   "sha256": "246df3ba22209982aed9fdc13006a5e9ef9d72b7e23b70b5407f95117c763ac7",
+   "bytes": 177324,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/readme.md",
+   "sha256": "cfc4fafe2d40378e768b89d8df731e6fe3d620c671514188488e4d8a63b9f686",
+   "bytes": 3980,
+   "kind": "design-system"
+  }
+ ]
+}

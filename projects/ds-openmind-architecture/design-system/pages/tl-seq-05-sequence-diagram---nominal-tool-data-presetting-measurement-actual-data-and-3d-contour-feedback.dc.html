@@ -1,0 +1,17 @@
+<!DOCTYPE html><html><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><script src="../support.js"></script></head><body><x-dc><helmet data-dc-atomics><meta name="design_doc_mode" content="canvas" /><link rel="stylesheet" href="../architecture.css" /><script src="../connectors-uml-v3.js"></script></helmet><main class="single-canvas"><section class="frame single-frame" data-screen-label="TL-SEQ-05 · UML Sequence Diagram — Nominal Tool Data, Presetting Measurement, Actual Data, and Optional 3D-Contour Feedback"><div class="eyebrow">TL-SEQ-05 · UML Sequence Diagram</div><div class="uml-type-note">UML Sequence Diagram</div><h1>Sequence Diagram — Nominal Tool Data, Presetting Measurement, Actual Data, and Optional 3D-Contour Feedback</h1><p class="sub">Tool Logistics exchange · explicit bidirectional sequence from Hummingbird through the vendor adapter to downstream consumers.</p><div class="sequence-diagram" style="--participant-count:5">
+<div class="sequence-participants">
+<div class="sequence-participant component" data-node="p1"><div class="head">Tool Service</div>Hummingbird domain owner</div>
+<div class="sequence-participant component" data-node="p2"><div class="head">Presetter Adapter</div>PP-ToolPreset</div>
+<div class="sequence-participant component" data-node="p3"><div class="head">HAIMER / ZOLLER</div>Presetting device</div>
+<div class="sequence-participant component" data-node="p4"><div class="head">Tool Repository</div>Validated system of record</div>
+<div class="sequence-participant component" data-node="p5"><div class="head">Simulation / CNC</div>Downstream consumer</div>
+</div>
+<div class="sequence-messages">
+<div class="sequence-message" data-from="p1" data-to="p2">Provide nominal tool and target data</div>
+<div class="sequence-message" data-from="p2" data-to="p3">Send vendor-formatted nominal data</div>
+<div class="sequence-message" data-from="p3" data-to="p2" data-kind="return">Return measured actual dimensions</div>
+<div class="sequence-message" data-from="p2" data-to="p4">Validate and persist measurement record</div>
+<div class="sequence-message" data-from="p3" data-to="p2" data-kind="return">Optionally return 3D actual contour</div>
+<div class="sequence-message" data-from="p2" data-to="p4">Persist contour and source evidence</div>
+<div class="sequence-message" data-from="p4" data-to="p5">Publish validated dimensions and contour</div>
+</div></div><p class="diagram-caption">Canonical definitions: Connector and Tool Logistics Glossary. Relationship endpoints and directions are explicit; optional capability branches are labelled.</p><div class="foot"><span>Evidence: HBSYS-275 / HBSYS-277 · HAIMER v3 (2025-03-11) · ZOLLER rev 01 (2018-11-28)</span><span>TL-SEQ-05 · UML Sequence Diagram</span></div></section></main><script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1256,"height":756}}'>class Component extends DCLogic {componentDidMount(){const draw=()=>window.OpenmindArchitectureConnectors?.draw(document);draw();setTimeout(draw,80);setTimeout(draw,260)}renderVals(){return{}}}</script></x-dc></body></html>

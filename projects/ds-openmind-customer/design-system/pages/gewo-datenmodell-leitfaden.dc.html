@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GEWO — Leitfaden Datenmodell</title>
+    <script src="../assets/support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <link rel="stylesheet" href="../colors-and-type.css" />
+        <style>
+          a { color: var(--om-navy); text-decoration: underline; }
+          .band .top .brandmark { height: 28px; }
+          .run-head .brandmark { height: 17px; }
+          .footer-strip .brands .brandmark.gewo { height: 18px; opacity: 1; }
+          .section h3 { margin: var(--om-s-16) 0 var(--om-s-4); }
+          .big-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--om-s-16); margin: var(--om-s-16) 0; }
+          .big-stat .s { border: 1px solid var(--om-border); border-top: 3px solid var(--om-orange); border-radius: var(--om-r-md); padding: var(--om-s-12); background: var(--om-surface); }
+          .big-stat .s .v { font-size: 26px; font-weight: 800; color: var(--om-navy); line-height: 1.1; letter-spacing: -0.02em; }
+          .big-stat .s .k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--om-fg-subtle); margin-top: 4px; }
+          .caption { font-size: 11.5px; color: var(--om-fg-subtle); margin-top: 4px; }
+          table.om td.r, table.om th.r { text-align: right; font-variant-numeric: tabular-nums; }
+          table.om td.sm { font-size: 10.5px; }
+          .q { font-family: var(--om-font-mono); font-size: 10.5px; line-height: 1.45; color: var(--om-navy); background: var(--om-bg-subtle); border: 1px solid var(--om-border); border-radius: var(--om-r-sm); padding: 7px 10px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+          .res { border: 1px solid var(--om-border-strong); border-radius: var(--om-r-md); margin: var(--om-s-12) 0; overflow: hidden; background: var(--om-surface); }
+          .res-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; background: var(--om-navy); color: #fff; padding: 6px 10px; }
+          .res-bar .t { font-size: 11.5px; font-weight: 700; }
+          .res-bar .src { font-family: var(--om-font-mono); font-size: 9.5px; color: var(--om-fg-on-dark); white-space: nowrap; }
+          .res .q { margin: 0; border: 0; border-bottom: 1px solid var(--om-border); border-radius: 0; }
+          table.grid { display: table; width: 100%; border-collapse: collapse; font-size: 10px; }
+          table.grid th, table.grid td { white-space: nowrap; }
+          table.grid th:last-child, table.grid td:last-child { white-space: normal; width: 100%; }
+          table.grid th { background: var(--om-bg-muted); color: var(--om-fg); text-align: left; font-weight: 700; padding: 4px 6px; border-bottom: 1px solid var(--om-border-strong); border-right: 1px solid var(--om-border); font-family: var(--om-font-mono); font-size: 9.5px; }
+          table.grid td { padding: 3px 6px; border-bottom: 1px solid var(--om-border); border-right: 1px solid var(--om-border); color: var(--om-fg); vertical-align: top; }
+          table.grid td:last-child { word-break: break-word; }
+          table.grid td.m { font-family: var(--om-font-mono); font-size: 9.5px; }
+          table.grid tbody tr:nth-child(even) td { background: var(--om-surface-alt); }
+          table.grid .nul { color: var(--om-fg-subtle); font-style: italic; font-size: 9px; }
+          .gnote { font-size: 11px; color: var(--om-fg-muted); padding: 6px 10px; background: var(--om-bg-subtle); border-top: 1px solid var(--om-border); }
+          .erd { display: grid; grid-template-columns: 1fr 92px 1fr; gap: 10px; margin: var(--om-s-16) 0; align-items: stretch; }
+          .erd .col { display: flex; flex-direction: column; gap: 6px; }
+          .erd .half { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--om-fg-muted); }
+          .erd .tb { border: 1px solid #F5CB81; background: var(--om-orange-50); border-radius: var(--om-r-md); padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+          .erd .tb.s { border-color: var(--om-info-border); background: var(--om-info-bg); }
+          .erd .tb b { font-family: var(--om-font-mono); font-size: 11.5px; color: var(--om-navy); }
+          .erd .tb span { font-family: var(--om-font-mono); font-size: 9px; color: var(--om-fg-muted); line-height: 1.35; }
+          .erd .tb.main { border-width: 2px; }
+          .erd .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+          .erd .lnk { font-size: 9.5px; color: var(--om-fg-subtle); text-align: center; border-left: 2px solid var(--om-border-strong); margin-left: 50%; padding-left: 6px; text-align: left; }
+          .erd .bridge { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+          .erd .bridge .bl { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--om-navy); }
+          .erd .bridge .bx { border: 2px solid var(--om-navy); border-radius: var(--om-r-md); background: #fff; font-family: var(--om-font-mono); font-size: 9.5px; color: var(--om-navy); text-align: center; padding: 8px 4px; line-height: 1.4; }
+          .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--om-s-16); align-items: start; }
+          .pit { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--om-border); }
+          .pit .nr { width: 26px; height: 26px; border-radius: 999px; background: var(--om-navy); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+          .pit h3 { margin: 0 0 3px; font-size: 14.5px; }
+          .pit p { font-size: 12.5px; }
+          @media print {
+            .big-stat .s .v { font-size: 22px; }
+            .pit p { font-size: 11px; }
+            .pit h3 { font-size: 13px; }
+            .q { font-size: 9.5px; }
+          }
+        </style>
+      </helmet>
+
+      <div class="sheet cover" data-screen-label="Titel">
+        <div class="band">
+          <div class="top">
+            <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND Technologies AG" />
+            <div class="product-badge"><span class="dot"></span>BigDataConnector</div>
+          </div>
+          <div>
+            <span class="eyebrow">Leitfaden · Datenmodell</span>
+            <h1>Die Spiegel-Datenbank lesen</h1>
+          </div>
+          <div class="subtitle">Was aus Hummingbird gespiegelt ist, wie die Tabellen zusammenhängen und was die fünf Views enthalten</div>
+          <div class="for-cust">
+            <div class="lbl">Erstellt für</div>
+            <div class="chip"><img class="brandmark" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+            <div class="site">Reporting-Datenbank <b>sqldb-gew-hummingbird-prd</b> (Azure SQL)</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="kv"><div class="k">Kunde</div><div class="v">GEWO Feinmechanik GmbH &amp; Co. KG</div></div>
+          <div class="kv"><div class="k">Erstellt von</div><div class="v">OPEN MIND Technologies AG</div></div>
+          <div class="kv"><div class="k">Zielgruppe</div><div class="v">GEWO Automatisierung &amp; Auswertung</div></div>
+          <div class="kv"><div class="k">Dokument</div><div class="v mono">BDC-GEWO-DOC-01 · Rev. 1</div></div>
+          <div class="kv"><div class="k">Datenstand</div><div class="v">353.582 Aktionen · 02.10.2025 bis 09.09.2026</div></div>
+          <div class="kv"><div class="k">Schemastand</div><div class="v mono">V17 · alle Zahlen gemessen am 29.09.2026</div></div>
+          <div class="kv"><div class="k">Nicht Inhalt</div><div class="v">Bedienung von SQL Server, Azure oder Fabric</div></div>
+          <div class="kv"><div class="k">Beispiele</div><div class="v">T-SQL, direkt auf der Reporting-Datenbank ausführbar</div></div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Kurzantwort">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">1 — Kurzantwort</span>
+          <h2>Die flache Tabelle gibt es: sie heißt v_action_flat</h2>
+          <p class="lead">Die Spiegel-Datenbank speichert die Hummingbird-Daten bewusst <b>normalisiert</b> — eine Aktion, ihre beteiligten Objekte und ihre Zusatzdaten stehen in getrennten Tabellen. Für die Auswertung gibt es darüber <b>fünf Views</b>, die genau diese Tabellen wieder zu einer lesbaren Zeile zusammensetzen. Für eine Auswertung beginnen Sie immer bei einer View, nicht bei einer Tabelle.</p>
+          <div class="big-stat">
+            <div class="s"><div class="v">353.582</div><div class="k">Aktionen gespiegelt</div></div>
+            <div class="s"><div class="v">18.516</div><div class="k">Objekte im Strukturbaum</div></div>
+            <div class="s"><div class="v">5</div><div class="k">Views für die Auswertung</div></div>
+          </div>
+          <table class="om">
+  <thead><tr><th>Ihre Frage</th><th>View</th><th>Eine Zeile ist</th></tr></thead>
+  <tbody>
+    <tr><td>Was ist wann an welcher Maschine passiert, wer hat gebucht?</td><td class="mono">v_action_flat</td><td>ein Ereignis (Aktion)</td></tr>
+    <tr><td>Wie lange wurde an welchem Arbeitsgang gearbeitet?</td><td class="mono">v_time_recording</td><td>eine Zeitbuchung, mit Dauer in Minuten</td></tr>
+    <tr><td>Welche Maschinenzustände und Dokumentationen gab es?</td><td class="mono">v_ddc_actions</td><td>ein DDC-Ereignis, mit Klartext des Codes</td></tr>
+    <tr><td>Welche Aufträge, Arbeitsgänge, Werkstücke gibt es, mit Planwerten?</td><td class="mono">v_structure_node_flat</td><td>ein Objekt aus dem Hummingbird-Baum</td></tr>
+    <tr><td>Gibt es Codes ohne Klartext?</td><td class="mono">v_enum_unresolved</td><td>ein unbekannter Code — bei GEWO derzeit <b>keiner</b></td></tr>
+  </tbody>
+</table>
+          <div class="callout warn">
+            <div class="label">Warum Sie in Fabric (LH_Silver) nur Tabellen sehen</div>
+            <p>Die fünf Views liegen in der Azure-SQL-Datenbank <span class="mono">sqldb-gew-hummingbird-prd</span>, Schema <span class="mono">dbo</span>. In das Lakehouse <span class="mono">LH_Silver</span> wurden nur die <b>Tabellen</b> übernommen, die Views nicht — deshalb sehen Sie dort ausschließlich die normalisierten Tabellen. Zwei Wege führen zur flachen Sicht: (a) Power BI oder die Abfrage liest die Views direkt aus der Azure-SQL-Datenbank; (b) die Views werden zusätzlich nach Fabric übernommen. Welcher Weg für GEWO passt, stimmen wir gemeinsam ab (Abschnitt 7).</p>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">2</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Was gespiegelt ist">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">2 — Inhalt</span>
+          <h2>Was gespiegelt ist</h2>
+          <p class="lead">Der Spiegel hat <b>zwei Hälften</b>. Die Aktionshälfte beantwortet „was ist passiert?“, die Strukturhälfte „was existiert?“. Beide stammen aus derselben Hummingbird-Installation (MESSRV1), gelesen aus der Sicherung vom 09.09.2026, 23:00.</p>
+          <div class="arch">
+            <div class="node bdc"><div class="title">Aktionshälfte — Ereignisse</div><div class="sub">action_mirror · action_operand · operand_property · action_dictionary</div><div class="port">eine Zeile = ein Ereignis · 353.582</div></div>
+            <div class="flow">⇄</div>
+            <div class="node cust"><div class="title">Strukturhälfte — Objekte</div><div class="sub">structure_node · structure_node_property · structure_edge · object_class</div><div class="port">eine Zeile = ein Objekt · 18.516</div></div>
+          </div>
+          <div class="callout">
+            <div class="label">Die eine Brücke zwischen beiden Hälften</div>
+            <p><span class="mono">action_operand.operand_source_id = structure_node.node_uuid</span> — beide Spalten tragen dieselbe Objekt-ID aus Hummingbird. Bei GEWO findet jede Aktion, die einen Arbeitsgang, Fertigungsauftrag, ein Werkstück oder eine Maschine nennt, ihr Objekt in der Strukturhälfte wieder (gemessen: 874 von 874 Arbeitsgängen, 193 von 193 Aufträgen, 3.451 von 3.451 Werkstücken).</p>
+          </div>
+          <h3>Die Aktionen nach Art</h3>
+          <table class="om">
+            <thead><tr><th>Art (action_type)</th><th class="r">Anzahl</th><th class="r">Anteil</th></tr></thead>
+            <tbody><tr><td>DDC — Maschinen- und Dokumentationsereignisse</td><td class='r'>348.819</td><td class='r'>99 %</td></tr><tr><td>TIME_RECORDING — Zeitbuchungen</td><td class='r'>4.763</td><td class='r'>1 %</td></tr></tbody>
+          </table>
+          <table class="om">
+            <caption>Die häufigsten DDC-Codes (ddc_detail_code mit Klartext aus der View)</caption>
+            <thead><tr><th>Code</th><th>Bedeutung</th><th class="r">Anzahl</th></tr></thead>
+            <tbody><tr><td class='mono'>1</td><td>operating</td><td class='r'>241.295</td></tr><tr><td class='mono'>3</td><td>intervention needed</td><td class='r'>86.065</td></tr><tr><td class='mono'>10061</td><td>file upload, objectsInCharge: (ID), the object of the document, (US) t…</td><td class='r'>6.349</td></tr><tr><td class='mono'>100111</td><td>write Action to (IT), (IE)MediaSingle, objectsInCharge: (IL), (IT),(IG…</td><td class='r'>4.918</td></tr><tr><td class='mono'>0</td><td>UNDEFINED</td><td class='r'>3.777</td></tr><tr><td class='mono'>2</td><td>error</td><td class='r'>2.411</td></tr></tbody>
+          </table>
+          <div class="callout cust">
+            <div class="label">Zeitraum und Aktualität</div>
+            <p>Erste Aktion <b>02.10.2025</b>, letzte Aktion <b>09.09.2026, 22:59 Uhr</b> (Ortszeit). Der Spiegel wurde einmalig aus der Sicherung gefüllt; neue Buchungen kommen erst hinzu, wenn die laufende Übertragung eingeschaltet ist — das ist eine eigene Freigabe (Abschnitt 7).</p>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">3</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Tabellen und Beziehungen">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">3 — Tabellen</span>
+          <h2>Wie die Tabellen zusammenhängen</h2>
+          <p class="lead">Acht Tabellen tragen Fachdaten, zwei dienen nur zum Nachschlagen. Alle Beziehungen laufen über die unten genannten Spalten — es gibt keine weiteren versteckten Verknüpfungen.</p>
+          <div class="erd">
+  <div class="col">
+    <div class="half a">Aktionshälfte</div>
+    <div class="tb main"><b>action_mirror</b><span>id · source_id · action_type · action_sub_type · action_state · start_date · end_date · ddc_detail_code</span></div>
+    <div class="lnk">1 : n über action_id</div>
+    <div class="pair">
+      <div class="tb"><b>action_operand</b><span>action_id · class_identifier · position · object_name · operand_source_id</span></div>
+      <div class="tb"><b>action_dictionary</b><span>action_id · entry_key · entry_value</span></div>
+    </div>
+    <div class="lnk">1 : n über operand_id</div>
+    <div class="tb"><b>operand_property</b><span>operand_id · name · string_value · double_value</span></div>
+  </div>
+  <div class="bridge"><div class="bl">Brücke</div><div class="bx">operand_source_id<br/>=<br/>node_uuid</div></div>
+  <div class="col">
+    <div class="half s">Strukturhälfte</div>
+    <div class="tb main s"><b>structure_node</b><span>id · node_uuid · class_identifier · node_path · object_name · parent_uuid · node_state</span></div>
+    <div class="lnk">1 : n über node_id · Kanten über from_uuid</div>
+    <div class="pair">
+      <div class="tb s"><b>structure_node_property</b><span>node_id · name · string_value · double_value</span></div>
+      <div class="tb s"><b>structure_edge</b><span>from_uuid · to_uuid · edge_kind · to_class_identifier</span></div>
+    </div>
+    <div class="lnk">Nachschlagen</div>
+    <div class="pair">
+      <div class="tb s"><b>object_class</b><span>class_identifier · class_full_name</span></div>
+      <div class="tb s"><b>enum_label</b><span>field_key · code · label</span></div>
+    </div>
+  </div>
+</div>
+          <table class="om">
+            <thead><tr><th>Von</th><th>Nach</th><th>Bedingung</th><th>Bedeutung</th></tr></thead>
+            <tbody><tr><td class='mono'>action_mirror</td><td class='mono'>action_operand</td><td class='mono sm'>action_operand.action_id = action_mirror.id</td><td>1 : n — die beteiligten Objekte einer Aktion (Maschine, Arbeitsgang, Benutzer, Werkstücke …)</td></tr><tr><td class='mono'>action_operand</td><td class='mono'>operand_property</td><td class='mono sm'>operand_property.operand_id = action_operand.id</td><td>1 : n — Eigenschaften des Objekts zum Buchungszeitpunkt</td></tr><tr><td class='mono'>action_mirror</td><td class='mono'>action_dictionary</td><td class='mono sm'>action_dictionary.action_id = action_mirror.id</td><td>1 : n — Zusatzdaten der Aktion als Schlüssel/Wert</td></tr><tr><td class='mono'>action_operand</td><td class='mono'>structure_node</td><td class='mono sm'>structure_node.node_uuid = action_operand.operand_source_id</td><td>die Brücke — vom Ereignis zum Objekt im Baum</td></tr><tr><td class='mono'>structure_node</td><td class='mono'>structure_node</td><td class='mono sm'>Eltern.node_uuid = Kind.parent_uuid</td><td>Baum nach oben, z. B. Arbeitsgang → Fertigungsauftrag</td></tr><tr><td class='mono'>structure_node</td><td class='mono'>structure_node_property</td><td class='mono sm'>structure_node_property.node_id = structure_node.id</td><td>1 : n — Planwerte und Zustände des Objekts</td></tr><tr><td class='mono'>structure_node</td><td class='mono'>structure_edge</td><td class='mono sm'>structure_edge.from_uuid = structure_node.node_uuid</td><td>Kinder (CHILD) und Verknüpfungen (LINKED), z. B. Technologie</td></tr><tr><td class='mono'>structure_node</td><td class='mono'>object_class</td><td class='mono sm'>object_class.class_identifier = structure_node.class_identifier</td><td>Klartext des Klassenkürzels</td></tr><tr><td class='mono'>jede Code-Spalte</td><td class='mono'>enum_label</td><td class='mono sm'>enum_label.field_key + enum_label.code</td><td>Klartext der Zahlencodes — die Views lösen ihn bereits auf</td></tr></tbody>
+          </table>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">4</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Eine Aktion im Detail">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">3 — Tabellen</span>
+          <h2>Warum eine Aktion auf mehrere Zeilen verteilt ist</h2>
+          <p class="lead">Eine Buchung nennt beliebig viele Objekte: den Arbeitsgang, den Benutzer, den Arbeitsplatz und oft ein Dutzend Werkstücke. Eine feste Spaltenzahl kann das nicht abbilden — deshalb steht jedes beteiligte Objekt als eigene Zeile in <span class="mono">action_operand</span>, sortiert nach <span class="mono">position</span>.</p>
+          <div class="res">
+  <div class="res-bar"><span class="t">action_operand — die Objekte einer Zeitbuchung</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT class_identifier, position, object_name, operand_source_id FROM action_operand WHERE action_id = 353694 ORDER BY position;</div>
+  <table class="grid"><thead><tr><th>class_identifier</th><th>position</th><th>object_name</th><th>operand_source_id</th></tr></thead><tbody><tr><td class="m">(OP)</td><td class="m">0</td><td>025 ARMH</td><td class="m">8ca883da-8973…</td></tr><tr><td class="m">(US)</td><td class="m">1</td><td>Benutzer A</td><td class="m">743d3047-6d01…</td></tr><tr><td class="m">(WS)</td><td class="m">2</td><td>Montage MGC</td><td class="m">37b92e5d-de7c…</td></tr><tr><td class="m">(WP)</td><td class="m">3</td><td>15</td><td class="m">9f4dda70-0203…</td></tr><tr><td class="m">(WO)</td><td class="m">4</td><td>Assembling_36</td><td class="m">ff049143-4aec…</td></tr><tr><td class="m">(WP)</td><td class="m">5</td><td>16</td><td class="m">95837af8-ea7d…</td></tr><tr><td class="m">(WP)</td><td class="m">6</td><td>17</td><td class="m">871c7815-0bdd…</td></tr><tr><td class="m">(WP)</td><td class="m">7</td><td>18</td><td class="m">80fb0e1a-63c5…</td></tr><tr><td class="m">(WP)</td><td class="m">8</td><td>19</td><td class="m">7eb3c4f2-4c07…</td></tr></tbody></table>
+  <div class="gnote">Eine Zeitbuchung vom 09.09.2026: Arbeitsgang <b>025 ARMH</b>, ein Benutzer, die Arbeitsstation, der Arbeitsplatz und die Werkstücke 15, 16, 17 … (gekürzt auf 9 von 12 Zeilen).</div>
+</div>
+          <div class="res">
+  <div class="res-bar"><span class="t">action_dictionary — die Zusatzdaten einer DDC-Aktion</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT entry_key, entry_value FROM action_dictionary WHERE action_id = 354741;</div>
+  <table class="grid"><thead><tr><th>entry_key</th><th>entry_value</th></tr></thead><tbody><tr><td class="m">(MA)</td><td class="m">/(MA)100043</td></tr><tr><td class="m">(MA).foreignUuid</td><td class="m">BE$DAB330:100043</td></tr><tr><td class="m">(US)</td><td class="m">/(US)API</td></tr><tr><td class="m">(US).foreignUuid</td><td class="m"><span class=nul>leer</span></td></tr></tbody></table>
+  <div class="gnote">So sieht auch Ihr Screenshot aus Fabric aus: <span class=mono>(MA)</span> → <span class=mono>/(MA)100043</span> ist der Pfad der Maschine in Hummingbird, <span class=mono>(MA).foreignUuid</span> ihre ERP-Kennung.</div>
+</div>
+          <div class="callout cust">
+            <div class="label">Was v_action_flat daraus macht</div>
+            <p>Die View wählt aus diesen Zeilen je Aktion <b>eine</b> Maschine, <b>einen</b> Arbeitsgang und <b>einen</b> Benutzer aus und schreibt die Zusatzdaten als JSON in eine Spalte (<span class="mono">dictionary_json</span>). Wer alle Werkstücke einer Buchung braucht, liest <span class="mono">action_operand</span> direkt.</p>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">5</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="v_action_flat">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">4 — Views</span>
+          <h2>v_action_flat — eine Zeile je Ereignis</h2>
+          <p class="lead">Die zentrale View: alle 353.582 Aktionen, jede mit den wichtigsten beteiligten Objekten aufgelöst. Die Spalte „Füllgrad“ ist bei GEWO gemessen.</p>
+          <table class="om">
+            <thead><tr><th>Spalten</th><th>Herkunft</th><th>Füllgrad bei GEWO</th></tr></thead>
+            <tbody><tr><td class='mono sm'>source_id, action_type, action_sub_type, action_state, start_date, end_date</td><td>action_mirror</td><td>immer gefüllt; end_date leer, solange eine Buchung läuft</td></tr><tr><td class='mono sm'>ddc_detail_code, ddc_detail_code_label</td><td>action_mirror + enum_label</td><td>Code und Klartext; alle Codes bei GEWO aufgelöst</td></tr><tr><td class='mono sm'>machine_name, machine_source_id</td><td>Operand (RE)/(WO)/(MA)</td><td>DDC 91 % · Zeitbuchung 84 %</td></tr><tr><td class='mono sm'>operation_name, operation_source_id</td><td>Operand (OP)</td><td>DDC 1 % · Zeitbuchung 80 %</td></tr><tr><td class='mono sm'>operation_is_static, operation_is_blocking</td><td>Eigenschaften des (OP)</td><td>gefüllt, wenn ein Arbeitsgang genannt ist</td></tr><tr><td class='mono sm'>production_order_name, …_source_id, …_quantity</td><td>Operand (PR)</td><td><b>bei GEWO leer</b> — siehe Hinweis unten</td></tr><tr><td class='mono sm'>user_name, user_source_id</td><td>Operand (US)</td><td>DDC 3 % · Zeitbuchung 90 %</td></tr><tr><td class='mono sm'>dictionary_json</td><td>action_dictionary</td><td>praktisch immer gefüllt</td></tr><tr><td class='mono sm'>transferred_at, source_created_at, source_modified_at</td><td>action_mirror</td><td>Verwaltungsdaten des Spiegels</td></tr></tbody>
+          </table>
+          <div class="res">
+  <div class="res-bar"><span class="t">v_action_flat — die letzten Ereignisse im Spiegel</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT TOP 5 source_id, action_type, action_sub_type, action_state, start_date, machine_name, dictionary_json FROM v_action_flat ORDER BY start_date DESC;</div>
+  <table class="grid"><thead><tr><th>source_id</th><th>action_type</th><th>sub_type</th><th>state</th><th>start_date (UTC)</th><th>machine_name</th><th>dictionary_json</th></tr></thead><tbody><tr><td class="m">16423831</td><td>DDC</td><td>OPERATION</td><td>STARTED</td><td class="m">2026-09-09 20:59</td><td>C40U-M36_W2</td><td class="m">[{"key":"(MA)","value":"\/…</td></tr><tr><td class="m">16423830</td><td>DDC</td><td>OPERATION</td><td>STARTED</td><td class="m">2026-09-09 20:59</td><td>DMU50-M114_W2</td><td class="m">[{"key":"(MA)","value":"\/…</td></tr><tr><td class="m">16423829</td><td>DDC</td><td>OPERATION</td><td>STARTED</td><td class="m">2026-09-09 20:58</td><td>FZ12W3A-M190_W2</td><td class="m">[{"key":"(MA)","value":"\/…</td></tr><tr><td class="m">16423828</td><td>DDC</td><td>OPERATION</td><td>STARTED</td><td class="m">2026-09-09 20:58</td><td>DMC635V-M87_W2</td><td class="m">[{"key":"(MA)","value":"\/…</td></tr><tr><td class="m">16423827</td><td>DDC</td><td>OPERATION</td><td>FINISHED</td><td class="m">2026-09-09 20:58</td><td>C40U-M36_W2</td><td class="m">[{"key":"(MA)","value":"\/…</td></tr></tbody></table>
+  <div class="gnote">Die letzten Einträge sind Maschinenzustände (DDC) — sie haben keinen Arbeitsgang und keinen Benutzer, deshalb sind diese Spalten dort leer.</div>
+</div>
+          <div class="callout warn">
+            <div class="label">Bei GEWO leer: der Fertigungsauftrag in v_action_flat</div>
+            <p>Die Spalten <span class="mono">production_order_*</span> werden aus einem Operanden der Klasse <span class="mono">(PR)</span> gefüllt. Bei GEWO nennt <b>keine</b> Aktion ein <span class="mono">(PR)</span>-Objekt — Fertigungsaufträge sind hier <span class="mono">(PD)</span>. Deshalb sind diese Spalten für alle Zeilen leer. Den Auftrag erhalten Sie über den Arbeitsgang (Hinweis 2 in Abschnitt 6). Eine Erweiterung der View um <span class="mono">(PD)</span> schlagen wir vor (Abschnitt 7).</p>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">6</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Zeitbuchungen und DDC">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">4 — Views</span>
+          <h2>v_time_recording und v_ddc_actions</h2>
+          <p class="lead">Beide Views sind Ausschnitte aus <span class="mono">v_action_flat</span>, gefiltert nach <span class="mono">action_type</span>. <span class="mono">v_time_recording</span> rechnet zusätzlich die Dauer in Minuten aus.</p>
+          <div class="big-stat">
+            <div class="s"><div class="v">4.763</div><div class="k">Zeitbuchungen</div></div>
+            <div class="s"><div class="v">5.532 h</div><div class="k">gebuchte Zeit gesamt</div></div>
+            <div class="s"><div class="v">25</div><div class="k">Arbeitsplätze / Maschinen</div></div>
+          </div>
+          <div class="res">
+  <div class="res-bar"><span class="t">v_time_recording — Zeitbuchungen mit Dauer</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT TOP 7 start_date, end_date, duration_minutes, phase_name, state_name, machine_name, operation_name, user_name FROM v_time_recording WHERE end_date IS NOT NULL ORDER BY start_date DESC;</div>
+  <table class="grid"><thead><tr><th>start_date (UTC)</th><th>end_date (UTC)</th><th>Minuten</th><th>phase_name</th><th>state_name</th><th>machine_name</th><th>operation_name</th><th>user_name</th></tr></thead><tbody><tr><td class="m">2026-09-09 13:31</td><td class="m">2026-09-09 13:31</td><td class="m">0,0</td><td>RELEASE</td><td>FINISHED</td><td>Assembling_36</td><td>025 ARMH</td><td>Benutzer A</td></tr><tr><td class="m">2026-09-09 13:31</td><td class="m">2026-09-09 13:31</td><td class="m">0,1</td><td>OPERATION</td><td>FINISHED</td><td>Assembling_36</td><td>025 ARMH</td><td>Benutzer A</td></tr><tr><td class="m">2026-09-09 13:30</td><td class="m">2026-09-09 13:30</td><td class="m">0,0</td><td>RELEASE</td><td>FINISHED</td><td>Assembling_36</td><td>025 ARMH</td><td>Benutzer A</td></tr><tr><td class="m">2026-09-09 12:09</td><td class="m">2026-09-09 12:10</td><td class="m">0,3</td><td>RELEASE</td><td>FINISHED</td><td>Assembling_3E</td><td>044 AMP</td><td>Benutzer B</td></tr><tr><td class="m">2026-09-09 12:09</td><td class="m">2026-09-09 12:09</td><td class="m">0,2</td><td>OPERATION</td><td>FINISHED</td><td>Assembling_3E</td><td>044 AMP</td><td>Benutzer B</td></tr><tr><td class="m">2026-09-09 12:09</td><td class="m">2026-09-09 12:09</td><td class="m">0,0</td><td>RELEASE</td><td>FINISHED</td><td>Assembling_3E</td><td>042 AELEK</td><td>Benutzer B</td></tr><tr><td class="m">2026-09-09 12:00</td><td class="m">2026-09-09 13:17</td><td class="m">76,4</td><td>OPERATION</td><td>INTERRUPTED</td><td>Assembling_36</td><td>017 ARMH</td><td>Benutzer C</td></tr></tbody></table>
+  <div class="gnote">Benutzernamen sind in diesem Dokument ersetzt; in der Datenbank steht der Hummingbird-Benutzer. RELEASE ist die Freigabe, OPERATION die Bearbeitung, PREPARATION das Rüsten.</div>
+</div>
+          <div class="res">
+  <div class="res-bar"><span class="t">v_ddc_actions — Maschinenzustände und Dokumentation</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT TOP 5 source_id, ddc_detail_code, ddc_detail_code_label, event_timestamp, machine_name FROM v_ddc_actions ORDER BY event_timestamp DESC;</div>
+  <table class="grid"><thead><tr><th>source_id</th><th>code</th><th>ddc_detail_code_label</th><th>event_timestamp (UTC)</th><th>machine_name</th></tr></thead><tbody><tr><td class="m">16423831</td><td class="m">3</td><td>intervention needed</td><td class="m">2026-09-09 20:59</td><td>C40U-M36_W2</td></tr><tr><td class="m">16423830</td><td class="m">3</td><td>intervention needed</td><td class="m">2026-09-09 20:59</td><td>DMU50-M114_W2</td></tr><tr><td class="m">16423829</td><td class="m">1</td><td>operating</td><td class="m">2026-09-09 20:58</td><td>FZ12W3A-M190_W2</td></tr><tr><td class="m">16423828</td><td class="m">3</td><td>intervention needed</td><td class="m">2026-09-09 20:58</td><td>DMC635V-M87_W2</td></tr><tr><td class="m">16423827</td><td class="m">1</td><td>operating</td><td class="m">2026-09-09 20:58</td><td>C40U-M36_W2</td></tr></tbody></table>
+  <div class="gnote">Code 1 „operating“ (241.295×) und Code 3 „intervention needed“ (86.065×) sind der Großteil Ihrer Daten: die Zustandswechsel der Maschinen.</div>
+</div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">7</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="v_structure_node_flat">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">4 — Views</span>
+          <h2>v_structure_node_flat — eine Zeile je Objekt</h2>
+          <p class="lead">Die Strukturhälfte flach: jedes Objekt mit Anzeigename, Pfad, Zustand und den Planwerten, die in <span class="mono">structure_node_property</span> als Schlüssel/Wert stehen — hier als echte Spalten und mit Klartext zu den Zustandscodes.</p>
+          <div class="res">
+  <div class="res-bar"><span class="t">v_structure_node_flat — Arbeitsgänge eines Fertigungsauftrags</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT TOP 6 class_identifier, shown_name, node_state_label, planned_pieces, done_pieces, scheduled_start_datetime_utc, feedback_state_label, node_path FROM v_structure_node_flat WHERE class_identifier = '(OP)' ORDER BY mirrored_at DESC;</div>
+  <table class="grid"><thead><tr><th>class</th><th>shown_name</th><th>node_state_label</th><th>planned</th><th>done</th><th>geplanter Start (UTC)</th><th>feedback_state_label</th><th>node_path</th></tr></thead><tbody><tr><td>(OP)</td><td>013 AMP</td><td>ACTIVE</td><td class="m">0</td><td class="m">0</td><td class="m">2026-08-31 13:00</td><td>ALLENDED</td><td class="m">/(PD)2334488/(OP)013 AMP</td></tr><tr><td>(OP)</td><td>027 AGL</td><td>ACTIVE</td><td class="m">0</td><td class="m">0</td><td class="m">2026-09-02 13:00</td><td>NOACTION</td><td class="m">/(PD)2334488/(OP)027 AGL</td></tr><tr><td>(OP)</td><td>048 ARGA</td><td>UNUSED</td><td class="m">0</td><td class="m">0</td><td class="m">2026-09-29 13:00</td><td>NOACTION</td><td class="m">/(PD)2334488/(OP)048 ARGA</td></tr><tr><td>(OP)</td><td>016 ARMPH</td><td>ACTIVE</td><td class="m">0</td><td class="m">0</td><td class="m">2026-08-31 12:00</td><td>ALLENDED</td><td class="m">/(PD)2334488/(OP)016 ARMPH</td></tr><tr><td>(OP)</td><td>025 ARMH</td><td>ACTIVE</td><td class="m">0</td><td class="m">1</td><td class="m">2026-08-31 13:00</td><td>ANYSTARTED</td><td class="m">/(PD)2334488/(OP)025 ARMH</td></tr><tr><td>(OP)</td><td>029 AELEKRH</td><td>ACTIVE</td><td class="m">0</td><td class="m">0</td><td class="m">2026-09-04 13:00</td><td>NOACTION</td><td class="m">/(PD)2334488/(OP)029 AELEKRH</td></tr></tbody></table>
+  <div class="gnote"><span class=mono>node_path</span> zeigt den Baum in einer Spalte: der Arbeitsgang <b>013 AMP</b> gehört zum Fertigungsauftrag <b>(PD)2334488</b>.</div>
+</div>
+          <div class="two">
+            <table class="om">
+              <caption>Klassen im Strukturbaum bei GEWO (Abfrage 1)</caption>
+              <thead><tr><th>Kürzel</th><th>class_full_name</th><th class="r">Objekte</th></tr></thead>
+              <tbody><tr><td class='mono'>(WP)</td><td class='mono'>(WP)WorkPiece</td><td class='r'>6.249</td></tr><tr><td class='mono'>(TC)</td><td class='mono'>(TC)Technology</td><td class='r'>4.508</td></tr><tr><td class='mono'>(OP)</td><td class='mono'>(OP)Operation</td><td class='r'>4.464</td></tr><tr><td class='mono'>(IL)</td><td class='mono'>(IL)InstructionList</td><td class='r'>1.547</td></tr><tr><td class='mono'>(AT)</td><td class='mono'>(AT)Article</td><td class='r'>404</td></tr><tr><td class='mono'>(PD)</td><td class='mono'>(PD)ProductionOrder</td><td class='r'>353</td></tr><tr><td class='mono'>(AS)</td><td class='mono'>(AS)Assembly</td><td class='r'>352</td></tr><tr><td class='mono'>(MA)</td><td class='mono'>(MA)Machine</td><td class='r'>248</td></tr><tr><td class='mono'>(US)</td><td class='mono'>(US)User</td><td class='r'>146</td></tr><tr><td class='mono'>(WO)</td><td class='mono'>(WO)WorkPlace</td><td class='r'>121</td></tr><tr><td class='mono'>(SI)</td><td class='mono'>(SI)StandardInstruction</td><td class='r'>72</td></tr><tr><td class='mono'>(GR)</td><td class='mono'>(GR)Group</td><td class='r'>50</td></tr><tr><td class='mono'>(AX)</td><td class='mono'>(AX)ArticleType</td><td class='r'>2</td></tr></tbody>
+            </table>
+            <div>
+              <div class="callout cust">
+                <div class="label">So ist der Baum bei GEWO aufgebaut</div>
+                <p>Ein Arbeitsgang <span class="mono">(OP)</span> hängt direkt unter seinem Fertigungsauftrag <span class="mono">(PD)</span>; bei 4.234 von 4.464 Arbeitsgängen steht der Auftrag im Pfad. Werkstücke <span class="mono">(WP)</span> hängen unter dem Arbeitsgang. Kundenaufträge <span class="mono">(CR)</span> und Projekte <span class="mono">(PR)</span> kommen bei GEWO nicht vor.</p>
+              </div>
+              <div class="callout">
+                <div class="label">Welche Objekte im Baum stehen</div>
+                <p>Die Strukturhälfte enthält die Objekte, die in den gespiegelten Aktionen vorkommen, mit ihrer Umgebung — nicht den gesamten Hummingbird-Bestand. Planwerte stehen vor allem an Arbeitsgängen (geplanter Start, Stückzahlen, Rückmeldezustand).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">8</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Beispielabfragen">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">5 — Abfragen</span>
+          <h2>Drei Abfragen für den Einstieg</h2>
+          <p class="lead">Alle drei laufen unverändert auf <span class="mono">sqldb-gew-hummingbird-prd</span>. Die Ergebnisse unten sind echte Ausgaben vom 29.09.2026, gekürzt.</p>
+          <h3>Abfrage 1 — Was steckt drin?</h3>
+          <div class="q">SELECT n.class_identifier, c.class_full_name, COUNT(*) AS anzahl FROM structure_node n LEFT JOIN object_class c ON c.class_identifier = n.class_identifier GROUP BY n.class_identifier, c.class_full_name ORDER BY anzahl DESC;</div>
+          <p class="caption">Ergebnis: die Klassentabelle auf der vorigen Seite. Kürzel bedeuten nicht in jeder Installation dasselbe — <span class="mono">class_full_name</span> sagt, was sie bei GEWO heißen.</p>
+          <h3>Abfrage 2 — Zuletzt gebuchte Arbeitsgänge mit ihrem Auftrag</h3>
+          <div class="res">
+  <div class="res-bar"><span class="t">über die Brücke von der Aktion in den Baum</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT TOP 6 a.start_date, a.action_type, a.action_state, o.object_name, n.node_path FROM action_mirror a JOIN action_operand o ON o.action_id = a.id AND o.class_identifier = '(OP)' LEFT JOIN structure_node n ON n.node_uuid = o.operand_source_id ORDER BY a.start_date DESC;</div>
+  <table class="grid"><thead><tr><th>start_date (UTC)</th><th>action_type</th><th>state</th><th>Arbeitsgang</th><th>node_path</th></tr></thead><tbody><tr><td class="m">2026-09-09 13:31</td><td>TIME_RECORDING</td><td>FINISHED</td><td>025 ARMH</td><td class="m">/(PD)2334488/(OP)025 ARMH</td></tr><tr><td class="m">2026-09-09 13:31</td><td>TIME_RECORDING</td><td>FINISHED</td><td>025 ARMH</td><td class="m">/(PD)2334488/(OP)025 ARMH</td></tr><tr><td class="m">2026-09-09 13:31</td><td>DDC</td><td>FINISHED</td><td>025 ARMH</td><td class="m">/(PD)2334488/(OP)025 ARMH</td></tr><tr><td class="m">2026-09-09 13:30</td><td>TIME_RECORDING</td><td>FINISHED</td><td>025 ARMH</td><td class="m">/(PD)2334488/(OP)025 ARMH</td></tr><tr><td class="m">2026-09-09 13:27</td><td>DDC</td><td>FINISHED</td><td>010 AMON</td><td class="m">/(PD)2362182/(OP)010 AMON</td></tr><tr><td class="m">2026-09-09 12:27</td><td>DDC</td><td>FINISHED</td><td>014 AELEK</td><td class="m">/(PD)2370207/(OP)014 AELEK</td></tr></tbody></table>
+  
+</div>
+          <h3>Abfrage 3 — Maschinenauslastung je Tag</h3>
+          <div class="res">
+  <div class="res-bar"><span class="t">gebuchte Minuten je Tag, Arbeitsplatz und Phase</span><span class="src">sqldb-gew-hummingbird-prd · gelesen am 29.09.2026</span></div>
+  <div class="q">SELECT CAST(start_date AS DATE) AS tag, machine_name, action_sub_type, COUNT(*) AS buchungen, SUM(duration_minutes) AS minuten FROM v_time_recording WHERE end_date IS NOT NULL GROUP BY CAST(start_date AS DATE), machine_name, action_sub_type ORDER BY tag DESC, minuten DESC;</div>
+  <table class="grid"><thead><tr><th>tag</th><th>machine_name</th><th>phase</th><th>buchungen</th><th>minuten</th></tr></thead><tbody><tr><td class="m">2026-09-09</td><td>Assembling_3E</td><td>OPERATION</td><td class="m">12</td><td class="m">1243</td></tr><tr><td class="m">2026-09-09</td><td>Assembling_36</td><td>OPERATION</td><td class="m">19</td><td class="m">533</td></tr><tr><td class="m">2026-09-09</td><td>Assembling_33</td><td>OPERATION</td><td class="m">7</td><td class="m">399</td></tr><tr><td class="m">2026-09-09</td><td>Assembling_3T</td><td>OPERATION</td><td class="m">2</td><td class="m">194</td></tr><tr><td class="m">2026-09-09</td><td>Assembling_3E</td><td>RELEASE</td><td class="m">8</td><td class="m">1</td></tr><tr><td class="m">2026-09-09</td><td>Assembling_36</td><td>RELEASE</td><td class="m">12</td><td class="m">0</td></tr></tbody></table>
+  
+</div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">9</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Hinweise">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">6 — Hinweise</span>
+          <h2>Was eine Auswertung still falsch macht</h2>
+          <p class="lead">Keiner dieser Punkte erzeugt eine Fehlermeldung — die Abfrage liefert einfach ein falsches oder leeres Ergebnis. Bitte vor der ersten Auswertung lesen.</p>
+          <div class="pit"><div class="nr">1</div><div><h3>Alle Zeitstempel sind UTC</h3><p><span class="mono">start_date</span>, <span class="mono">end_date</span>, <span class="mono">event_timestamp</span> und <span class="mono">*_datetime_utc</span> sind Weltzeit. Die letzte Aktion steht als <span class="mono">2026-09-09 20:59</span> in der Datenbank und war 22:59 Uhr Ortszeit. Für Tagesauswertungen erst umrechnen, z. B. <span class="mono">start_date AT TIME ZONE 'UTC' AT TIME ZONE 'W. Europe Standard Time'</span>.</p></div></div>
+          <div class="pit"><div class="nr">2</div><div><h3>Der Fertigungsauftrag steht nicht in v_action_flat</h3><p>Die Spalten <span class="mono">production_order_*</span> sind bei GEWO leer (Abschnitt 4). Den Auftrag holen Sie über den Arbeitsgang: <span class="mono">operation_source_id</span> → <span class="mono">v_structure_node_flat</span> → dessen Eltern-<span class="mono">(PD)</span>. So findet sich der Auftrag für 7.252 von 7.255 Arbeitsgang-Nennungen.</p><div class="q">SELECT a.start_date, a.action_type, op.shown_name AS arbeitsgang,
+       pd.shown_name AS fertigungsauftrag
+FROM v_action_flat a
+JOIN v_structure_node_flat op ON op.node_uuid = a.operation_source_id
+LEFT JOIN v_structure_node_flat pd ON pd.node_uuid = op.parent_uuid
+                                  AND pd.class_identifier = '(PD)'
+ORDER BY a.start_date DESC;</div></div></div>
+          <div class="pit"><div class="nr">3</div><div><h3>Die meisten Zeilen sind Maschinenzustände</h3><p>99 % der Aktionen sind DDC-Ereignisse, überwiegend Zustandswechsel „operating“ / „intervention needed“. Sie tragen eine Maschine, aber keinen Arbeitsgang. Wer Arbeitsgänge auswertet, filtert auf <span class="mono">operation_name IS NOT NULL</span> oder nutzt <span class="mono">v_time_recording</span>.</p></div></div>
+          <div class="pit"><div class="nr">4</div><div><h3>Laufende Buchungen haben kein Ende</h3><p>Ist <span class="mono">end_date</span> leer, läuft die Buchung noch (bei GEWO 3 Zeitbuchungen) — <span class="mono">duration_minutes</span> ist dann leer. Summen daher mit <span class="mono">end_date IS NOT NULL</span> bilden.</p></div></div>
+          <div class="pit"><div class="nr">5</div><div><h3>Eine Aktion nennt mehrere Werkstücke</h3><p><span class="mono">v_action_flat</span> zeigt je Aktion eine Maschine, einen Arbeitsgang, einen Benutzer. Werkstücke stehen nur in <span class="mono">action_operand</span> (Klasse <span class="mono">(WP)</span>) — ein Join dorthin vervielfacht die Zeilen, Summen also vorher bilden.</p></div></div>
+          <div class="pit"><div class="nr">6</div><div><h3>Nicht jede Tabelle ist Fachdaten</h3><p><span class="mono">transfer_checkpoint</span>, <span class="mono">transfer_log</span>, <span class="mono">mirror_run</span>, <span class="mono">mirror_lease</span>, <span class="mono">structure_backfill_checkpoint</span>, <span class="mono">flyway_schema_history</span> und das Schema <span class="mono">hm_migration</span> steuern den Spiegel selbst. Für Auswertungen bitte ignorieren.</p></div></div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">10</div>
+        </div>
+      </div>
+      <div class="sheet" data-screen-label="Nächste Schritte">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector · Leitfaden Datenmodell · GEWO</div>
+        </div>
+        
+        <div class="section">
+          <span class="eyebrow">7 — Nächste Schritte</span>
+          <h2>Was wir gemeinsam klären</h2>
+          <ul class="checklist">
+            <li><span class="box"></span><span><b>Zugriffsweg für die Auswertung</b> — Views direkt aus der Azure-SQL-Datenbank lesen, oder die Views zusätzlich in Fabric (<span class="mono">LH_Silver</span>) bereitstellen.</span></li>
+            <li><span class="box"></span><span><b>Freigabe der laufenden Übertragung</b> — nach Ihrer Prüfung der Daten. Bis dahin endet der Datenstand am 09.09.2026.</span></li>
+            <li><span class="box"></span><span><b>Fertigungsauftrag in v_action_flat</b> — Erweiterung der View um <span class="mono">(PD)</span>, damit der Auftrag ohne Umweg in der flachen Zeile steht.</span></li>
+            <li><span class="box"></span><span><b>Zielauswertungen</b> — welche Fragen soll GEWO am Ende beantworten? Danach richtet sich, ob eine weitere View (z. B. je Arbeitsgang mit Auftrag und Ist-Zeiten) sinnvoll ist.</span></li>
+            <li><span class="box"></span><span><b>Ein Beispiel gemeinsam durchgehen</b> — ein konkreter Fertigungsauftrag, einmal von der Buchung bis zum Baum.</span></li>
+          </ul>
+          <div class="callout cust">
+            <div class="label">Kurz zusammengefasst</div>
+            <p>Starten Sie mit <span class="mono">v_action_flat</span> (alles), <span class="mono">v_time_recording</span> (Zeiten) oder <span class="mono">v_ddc_actions</span> (Maschinenzustände). Den Auftrag und die Planwerte liefert <span class="mono">v_structure_node_flat</span>; verbunden werden beide über die Objekt-ID. Die Basistabellen brauchen Sie nur für Details wie alle Werkstücke einer Buchung.</p>
+          </div>
+          <div class="contact-grid">
+            <div class="contact"><div class="role">Technik · Datenmodell</div><div class="who">Ali Morabbi</div><div class="org">OPEN MIND Technologies AG</div><div class="mail">alireza.morabbi@openmind-tech.com</div></div>
+            <div class="contact"><div class="role">Projekt</div><div class="who">Hans-Georg Zwicker</div><div class="org">Hummingbird Systems</div></div>
+            <div class="contact cust"><div class="role">Kunde</div><div class="who">GEWO Feinmechanik</div><div class="org">Automatisierung</div></div>
+          </div>
+        </div>
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG — Hummingbird — BigDataConnector</span><span class="sep"></span><img class="brandmark gewo" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+          <div class="pg">11</div>
+        </div>
+      </div>
+    </x-dc>
+
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{}'
+    >
+      class Component extends DCLogic {
+        renderVals() { return {}; }
+      }
+    </script>
+  </body>
+</html>

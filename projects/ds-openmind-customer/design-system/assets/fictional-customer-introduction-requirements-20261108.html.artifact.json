@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "fictional-customer-introduction-requirements-20261108.html",
+  "entry": "fictional-customer-introduction-requirements-20261108.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-08T21:21:11.670Z",
+  "updatedAt": "2026-11-08T21:21:11.670Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

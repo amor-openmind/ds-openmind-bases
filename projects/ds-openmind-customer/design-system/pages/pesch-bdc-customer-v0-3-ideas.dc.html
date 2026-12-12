@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pesch BDC Ideas</title><script src="../assets/support.js"></script></head><body><x-dc><helmet data-dc-atomics><link rel="stylesheet" href="../colors-and-type.css"><script src="../ds-bundle.js"></script><style>
+.pesch { color:var(--om-fg); font-family:var(--om-font-sans); font-size:16px; line-height:1.45; }
+.pesch a { color:var(--om-navy); text-decoration:underline; overflow-wrap:anywhere; }
+.pesch a:hover { color:var(--om-warning); }
+.pesch .sheet { height:297mm; min-height:297mm; padding:16mm 17mm; overflow:hidden; }
+.pesch .sheet.cover { padding:0; }
+.pesch .section { flex:1; min-height:0; margin:0; font-size:16px; }
+.pesch .section p,.pesch .section li,.pesch .section code { font-size:16px; line-height:1.45; }
+.pesch .section p { margin:0 0 var(--om-s-12); }
+.pesch .section ul,.pesch .section ol { margin:0 0 var(--om-s-12); padding-left:24px; color:var(--om-fg-muted); }
+.pesch h2 { font-size:25px; margin:0 0 var(--om-s-16); }
+.pesch h3 { font-size:19px; margin:var(--om-s-16) 0 var(--om-s-12); }
+.pesch .section table { table-layout:fixed; font-size:16px; margin:var(--om-s-12) 0; }
+.pesch .section table th,.pesch .section table td { font-size:16px; line-height:1.4; padding:8px 9px; overflow-wrap:anywhere; }
+.pesch .section table th { text-transform:none; letter-spacing:0; }
+.pesch .run-head { font-size:16px; margin-bottom:var(--om-s-24); color:var(--om-fg-muted); }
+.pesch .run-head .doc-ref { font-family:var(--om-font-sans); font-size:16px; color:var(--om-fg-muted); }
+.pesch .footer-strip { flex:0 0 auto; margin-top:var(--om-s-24); font-size:16px; color:var(--om-fg-muted); }
+.pesch .eyebrow { color:var(--om-navy); font-size:16px; }
+.pesch .cover .eyebrow { color:var(--om-fg-on-dark); }
+.pesch .cover .band { background-image:none; gap:var(--om-s-24); padding-bottom:18mm; }
+.pesch .cover .band::after { background:var(--om-orange); }
+.pesch .cover .subtitle { font-size:20px; }
+.pesch .cover .meta { gap:var(--om-s-24); padding:var(--doc-margin); }
+.pesch .cover .meta .k,.pesch .cover .meta .v,.pesch .cover .product-badge { font-size:16px; }
+.pesch .cover .meta .v.mono { font-family:var(--om-font-sans); }
+.pesch .cover .for-cust .lbl,.pesch .cover .for-cust .site { font-size:16px; }
+.pesch .toc .row { font-size:16px; margin-bottom:8px; color:var(--om-fg); }
+.pesch .toc .row .n { color:var(--om-navy); }
+.pesch .callout .label { font-size:16px; color:var(--om-warning); }
+.pesch .callout p { font-size:16px; }
+@media print {
+ html,body { background:var(--om-bg); }
+ .pesch .sheet { margin:0; padding:16mm 17mm; height:297mm; min-height:297mm; overflow:hidden; box-shadow:none; break-after:page; }
+ .pesch .sheet:last-child { break-after:auto; }
+ .pesch .sheet.cover { padding:0; }
+ .pesch .section p,.pesch .section li,.pesch .section code,.pesch table.om,.pesch table.om th,.pesch table.om td,.pesch .toc .row,.pesch .run-head,.pesch .footer-strip { font-size:16px; }
+ .pesch h2 { font-size:25px; }
+ .pesch h3 { font-size:19px; }
+ .pesch .run-head { margin-bottom:24px; }
+ .pesch .footer-strip { margin-top:24px; }
+}
+</style></helmet><div class="pesch"><div class="sheet" data-screen-label="S1"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><div class="doc-ref">BDC-PESCH-REQ-03 · Ideas</div></div><div class="section"><span class="eyebrow">REQ-03 Ideas · S1</span><h2>Reference-order compact handover</h2><p>Target 8–10 A4 pages including cover; keep the REQ-02 reading order, delete the source-server chapter and re-number. Use existing table/checklist/worksheet blocks, with row-boundary continuation and no extra contents sheet.</p><h3>Reading route</h3><p>Cover → overview/source uncertainty → host → DB → live network → live scope → security/checklist/acceptance/responsibilities → questions/hand-back</p><table class="om"><thead><tr><th>Nested question</th><th>Options sent for selection</th></tr></thead><tbody><tr><td>Source-origin emphasis</td><td>E1 existing callout; E2 paragraph; E3 dedicated gate page.</td></tr><tr><td>Live flow figure</td><td>F0 none; F1 provisional Mermaid asset, unresolved edges.</td></tr></tbody></table><h3>All variants keep</h3><p>New customer, continuous updates only. Existing official Pesch logo and OPEN MIND brand. Connector host, DB, live network, field scope, security/operations, measured live pilot, responsibilities, questions and nonsecret return worksheet. No customer-source assumptions, copied sizing, SLA or readiness promise. No internal citations/tickets/tool narrative in the customer edition.</p><h3>Return contract</h3><p>File the selected choices in a new Design source; render and read back native bytes, then inject those bytes into the local editable edition and PDF. No existing customer edition is edited.</p></div><div class="footer-strip"><div>Internal choices · 9 October 2026</div><div class="pg">1</div></div></div><div class="sheet" data-screen-label="S2"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><div class="doc-ref">BDC-PESCH-REQ-03 · Ideas</div></div><div class="section"><span class="eyebrow">REQ-03 Ideas · S2</span><h2>Navigable full handover</h2><p>Target 10–12 A4 pages including cover and existing contents sheet; same REQ-02 section order. More separation and white space, but longer for the customer to return.</p><h3>Reading route</h3><p>Cover → contents → eight reduced sections → questions/hand-back</p><table class="om"><thead><tr><th>Nested question</th><th>Options sent for selection</th></tr></thead><tbody><tr><td>Source-origin emphasis</td><td>E1 existing callout; E2 paragraph; E3 dedicated gate page.</td></tr><tr><td>Live flow figure</td><td>F0 none; F1 provisional Mermaid asset, unresolved edges.</td></tr></tbody></table><h3>All variants keep</h3><p>New customer, continuous updates only. Existing official Pesch logo and OPEN MIND brand. Connector host, DB, live network, field scope, security/operations, measured live pilot, responsibilities, questions and nonsecret return worksheet. No customer-source assumptions, copied sizing, SLA or readiness promise. No internal citations/tickets/tool narrative in the customer edition.</p><h3>Return contract</h3><p>File the selected choices in a new Design source; render and read back native bytes, then inject those bytes into the local editable edition and PDF. No existing customer edition is edited.</p></div><div class="footer-strip"><div>Internal choices · 9 October 2026</div><div class="pg">2</div></div></div><div class="sheet" data-screen-label="S3"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"><div class="doc-ref">BDC-PESCH-REQ-03 · Ideas</div></div><div class="section"><span class="eyebrow">REQ-03 Ideas · S3</span><h2>Decision-led handover</h2><p>Target 8–10 A4 pages; move the source-origin decision and customer return questions before infrastructure. New ordering requires a deliberate selection; risks interrupting the familiar IT reading path.</p><h3>Reading route</h3><p>Cover → source decision/questions → host/DB/network → scope/security → pilot/operations → hand-back</p><table class="om"><thead><tr><th>Nested question</th><th>Options sent for selection</th></tr></thead><tbody><tr><td>Source-origin emphasis</td><td>E1 existing callout; E2 paragraph; E3 dedicated gate page.</td></tr><tr><td>Live flow figure</td><td>F0 none; F1 provisional Mermaid asset, unresolved edges.</td></tr></tbody></table><h3>All variants keep</h3><p>New customer, continuous updates only. Existing official Pesch logo and OPEN MIND brand. Connector host, DB, live network, field scope, security/operations, measured live pilot, responsibilities, questions and nonsecret return worksheet. No customer-source assumptions, copied sizing, SLA or readiness promise. No internal citations/tickets/tool narrative in the customer edition.</p><h3>Return contract</h3><p>File the selected choices in a new Design source; render and read back native bytes, then inject those bytes into the local editable edition and PDF. No existing customer edition is edited.</p></div><div class="footer-strip"><div>Internal choices · 9 October 2026</div><div class="pg">3</div></div></div></div></x-dc><script type="text/x-dc" data-dc-script data-props="{}">class Component extends DCLogic { renderVals() { return {}; } }</script></body></html>

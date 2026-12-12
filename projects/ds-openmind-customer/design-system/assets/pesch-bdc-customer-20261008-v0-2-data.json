@@ -1,0 +1,587 @@
+{
+  "refs": {},
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": "Installation requirements",
+      "html": "<h1>Installation requirements</h1>",
+      "id": "block-001"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Deployment overview",
+      "html": "<h2>1. Deployment overview</h2>",
+      "id": "block-002"
+    },
+    {
+      "kind": "paragraph",
+      "text": "BigDataConnector makes agreed Hummingbird production data available in a reporting database for Ateliers Pesch. Confirm the reporting questions, data scope, target tools and responsible owners before installation.",
+      "html": "<p>BigDataConnector makes agreed Hummingbird production data available in a reporting database for Ateliers Pesch. Confirm the reporting questions, data scope, target tools and responsible owners before installation.</p>",
+      "id": "block-003"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The deployment must identify three boundaries: the existing Hummingbird source, the connector and administration host, and the reporting database. Keep reporting access separate from the production system. OPEN MIND will confirm the supported release, component set and topology; Ateliers Pesch IT will confirm the hosts, network and database services.",
+      "html": "<p>The deployment must identify three boundaries: the existing Hummingbird source, the connector and administration host, and the reporting database. Keep reporting access separate from the production system. OPEN MIND will confirm the supported release, component set and topology; Ateliers Pesch IT will confirm the hosts, network and database services.</p>",
+      "id": "block-004"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The scope must distinguish historical import, continuous updates and object-structure data. Include the Admin Console and User Manager only as agreed for the selected delivery. Report/dashboard development, changes to production workflows, ERP or machine-control interfaces, and BI write-back require separate agreement.",
+      "html": "<p>The scope must distinguish historical import, continuous updates and object-structure data. Include the Admin Console and User Manager only as agreed for the selected delivery. Report/dashboard development, changes to production workflows, ERP or machine-control interfaces, and BI write-back require separate agreement.</p>",
+      "id": "block-005"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "What IT must prepare",
+      "html": "<h3>What IT must prepare</h3>",
+      "id": "block-006"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Provide an approved connector host, a reporting database with dedicated access, the required network paths and a safe source-data acquisition method. Agree installation access, security policy, licensing, retention and acceptance responsibilities before scheduling the pilot.",
+      "html": "<p>Provide an approved connector host, a reporting database with dedicated access, the required network paths and a safe source-data acquisition method. Agree installation access, security policy, licensing, retention and acceptance responsibilities before scheduling the pilot.</p>",
+      "id": "block-007"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Use stable, resolvable hostnames. Verify DNS and connectivity from the actual connector container or execution host, not only from an administrator's workstation.",
+      "html": "<p>Use stable, resolvable hostnames. Verify DNS and connectivity from the actual connector container or execution host, not only from an administrator&#x27;s workstation.</p>",
+      "id": "block-008"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Connector host",
+      "html": "<h2>2. Connector host</h2>",
+      "id": "block-009"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Infrastructure prerequisites",
+      "html": "<h3>Infrastructure prerequisites</h3>",
+      "id": "block-010"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Item</th><th>Requirement</th><th>Confirmation</th></tr></thead>",
+      "rows": [
+        "<tr><td>Deployment host</td><td>Dedicated VM or server for the agreed connector component set.</td><td>Confirm location, ownership and whether other workloads may coexist.</td></tr>",
+        "<tr><td>OS and runtime</td><td>A 64-bit OS and container runtime supported by the selected release.</td><td>OPEN MIND confirms compatibility before provisioning; no platform/version is assumed.</td></tr>",
+        "<tr><td>CPU and memory</td><td>Capacity for the connector, event transport, administration services and agreed peak load.</td><td>Agree values after source volume, workload and component inventory are known.</td></tr>",
+        "<tr><td>Local storage</td><td>Space for images, logs, event retention, metadata and a staged historical-data copy.</td><td>Measure a representative import, include growth headroom and define alerts.</td></tr>",
+        "<tr><td>Reporting storage</td><td>Capacity for retained history, relational structures, indexes and reporting load.</td><td>Size independently of the source file; agree quota, free-space monitoring and expansion ownership.</td></tr>",
+        "<tr><td>Runtime readiness</td><td>The daemon must be running and reachable; supported orchestration tools available.</td><td>Verify startup, actual service health and recovery after a host reboot.</td></tr>",
+        "<tr><td>DNS and time</td><td>Stable DNS names and synchronised clocks across source, connector and database.</td><td>Agree the time service and acceptable clock skew.</td></tr>",
+        "<tr><td>Engineer access</td><td>Approved installation/support access and appropriately privileged local account.</td><td>Define access method, duration, operators and audit requirements.</td></tr>",
+        "<tr><td>Delivery package</td><td>Version-pinned components with checksum/build identity and schema compatibility.</td><td>Verify service and offline importer compatibility; exclude demo sources and unintended sample services.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Item</th><th>Requirement</th><th>Confirmation</th></tr></thead><tbody><tr><td>Deployment host</td><td>Dedicated VM or server for the agreed connector component set.</td><td>Confirm location, ownership and whether other workloads may coexist.</td></tr><tr><td>OS and runtime</td><td>A 64-bit OS and container runtime supported by the selected release.</td><td>OPEN MIND confirms compatibility before provisioning; no platform/version is assumed.</td></tr><tr><td>CPU and memory</td><td>Capacity for the connector, event transport, administration services and agreed peak load.</td><td>Agree values after source volume, workload and component inventory are known.</td></tr><tr><td>Local storage</td><td>Space for images, logs, event retention, metadata and a staged historical-data copy.</td><td>Measure a representative import, include growth headroom and define alerts.</td></tr><tr><td>Reporting storage</td><td>Capacity for retained history, relational structures, indexes and reporting load.</td><td>Size independently of the source file; agree quota, free-space monitoring and expansion ownership.</td></tr><tr><td>Runtime readiness</td><td>The daemon must be running and reachable; supported orchestration tools available.</td><td>Verify startup, actual service health and recovery after a host reboot.</td></tr><tr><td>DNS and time</td><td>Stable DNS names and synchronised clocks across source, connector and database.</td><td>Agree the time service and acceptable clock skew.</td></tr><tr><td>Engineer access</td><td>Approved installation/support access and appropriately privileged local account.</td><td>Define access method, duration, operators and audit requirements.</td></tr><tr><td>Delivery package</td><td>Version-pinned components with checksum/build identity and schema compatibility.</td><td>Verify service and offline importer compatibility; exclude demo sources and unintended sample services.</td></tr></tbody></table>",
+      "id": "block-011"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The release package and the host's effective configuration must agree. Verify the active target, source mode and component identities after deployment; a successful connection test or a healthy process alone does not prove data has moved.",
+      "html": "<p>The release package and the host&#x27;s effective configuration must agree. Verify the active target, source mode and component identities after deployment; a successful connection test or a healthy process alone does not prove data has moved.</p>",
+      "id": "block-012"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Hummingbird and source data",
+      "html": "<h2>3. Hummingbird and source data</h2>",
+      "id": "block-013"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Existing server — confirmations",
+      "html": "<h3>Existing server — confirmations</h3>",
+      "id": "block-014"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Item</th><th>Requirement</th><th>How to confirm</th></tr></thead>",
+      "rows": [
+        "<tr><td>System identity</td><td>Record the plant/site, source host, installation root and system owner.</td><td>Confirm the actual deployment and authorised data boundary.</td></tr>",
+        "<tr><td>Versions</td><td>Record CoreDaemon and ObjectDB versions.</td><td>OPEN MIND confirms compatibility and the required publishing/import capability for the selected release.</td></tr>",
+        "<tr><td>Data volume</td><td>Record source size, history period, event rate and required object classes.</td><td>Use those readings to agree import scope and capacity.</td></tr>",
+        "<tr><td>Remote interfaces</td><td>Identify the required source HTTP, event and WebSocket interfaces.</td><td>Test the selected paths from the actual connector host.</td></tr>",
+        "<tr><td>Source settings</td><td>Apply the agreed source configuration and permissions.</td><td>Confirm the effective running configuration and that no simulator/sample source is active.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Item</th><th>Requirement</th><th>How to confirm</th></tr></thead><tbody><tr><td>System identity</td><td>Record the plant/site, source host, installation root and system owner.</td><td>Confirm the actual deployment and authorised data boundary.</td></tr><tr><td>Versions</td><td>Record CoreDaemon and ObjectDB versions.</td><td>OPEN MIND confirms compatibility and the required publishing/import capability for the selected release.</td></tr><tr><td>Data volume</td><td>Record source size, history period, event rate and required object classes.</td><td>Use those readings to agree import scope and capacity.</td></tr><tr><td>Remote interfaces</td><td>Identify the required source HTTP, event and WebSocket interfaces.</td><td>Test the selected paths from the actual connector host.</td></tr><tr><td>Source settings</td><td>Apply the agreed source configuration and permissions.</td><td>Confirm the effective running configuration and that no simulator/sample source is active.</td></tr></tbody></table>",
+      "id": "block-015"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Historical import — protect the production source",
+      "html": "<h3>Historical import — protect the production source</h3>",
+      "id": "block-016"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Use a verified consistent backup and a separate working copy on local storage at the connector host. Record its size, checksum and snapshot time. Keep the backup unchanged and do not point the importer at the only copy or a live production file.",
+      "html": "<p>Use a verified consistent backup and a separate working copy on local storage at the connector host. Record its size, checksum and snapshot time. Keep the backup unchanged and do not point the importer at the only copy or a live production file.</p>",
+      "id": "block-017"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Agree how the consistent copy will be obtained. If acquisition requires a maintenance window, obtain approval before any interruption; the subsequent import uses the isolated copy, not the live database. Verify the actual mount/path, file format and engine compatibility. A network share or mapped drive is not an acceptable substitute for a mountable local working copy where the selected importer requires one.",
+      "html": "<p>Agree how the consistent copy will be obtained. If acquisition requires a maintenance window, obtain approval before any interruption; the subsequent import uses the isolated copy, not the live database. Verify the actual mount/path, file format and engine compatibility. A network share or mapped drive is not an acceptable substitute for a mountable local working copy where the selected importer requires one.</p>",
+      "id": "block-018"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Account for lock files or transfer markers the importer may write to its working copy. Never resolve a lock conflict by casually stopping production. Define the history/live cutover point and how any gap will be reconciled.",
+      "html": "<p>Account for lock files or transfer markers the importer may write to its working copy. Never resolve a lock conflict by casually stopping production. Define the history/live cutover point and how any gap will be reconciled.</p>",
+      "id": "block-019"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Reporting database",
+      "html": "<h2>4. Reporting database</h2>",
+      "id": "block-020"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Target database prerequisites",
+      "html": "<h3>Target database prerequisites</h3>",
+      "id": "block-021"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Item</th><th>Requirement</th><th>Confirmation</th></tr></thead>",
+      "rows": [
+        "<tr><td>Vendor and version</td><td>Agree the target database vendor, edition, version and on-premises/cloud location.</td><td>OPEN MIND confirms support for the selected release and driver.</td></tr>",
+        "<tr><td>Database boundary</td><td>DBA provisions an empty target database or an explicitly approved schema boundary.</td><td>Agree ownership, migration procedure and protection of existing data.</td></tr>",
+        "<tr><td>Dedicated connector account</td><td>Use a dedicated account, not a general administrator or shared BI account.</td><td>Supply credentials through a separate approved secure channel.</td></tr>",
+        "<tr><td>Migration and runtime rights</td><td>Allow approved schema/table/index/view creation and required data operations.</td><td>Reader/writer rights alone do not initialise a schema. Agree DBA-run migrations or scoped migration rights and steady-state permissions.</td></tr>",
+        "<tr><td>Listener and naming</td><td>Use a stable hostname and the actual fixed database listener port.</td><td>For a named SQL Server instance, configure a fixed TCP port and test host:port; do not rely on instance discovery.</td></tr>",
+        "<tr><td>Encryption and trust</td><td>Agree TLS policy, certificate chain and hostname validation.</td><td>Validate the effective engine connection; do not assume an SSL-mode label proves certificate verification.</td></tr>",
+        "<tr><td>Reachability</td><td>Test the actual engine/container&#x27;s route and database login.</td><td>TCP success proves routing only; also prove authentication, required rights and target identity.</td></tr>",
+        "<tr><td>Backup and restore</td><td>Include reporting data in the agreed backup/restore policy.</td><td>Name the owner and agree recovery objectives and a restore check.</td></tr>",
+        "<tr><td>BI access</td><td>Provide separate read-only reporting access to the agreed views/data interface.</td><td>Confirm tool connectivity, permissions and refresh requirements.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Item</th><th>Requirement</th><th>Confirmation</th></tr></thead><tbody><tr><td>Vendor and version</td><td>Agree the target database vendor, edition, version and on-premises/cloud location.</td><td>OPEN MIND confirms support for the selected release and driver.</td></tr><tr><td>Database boundary</td><td>DBA provisions an empty target database or an explicitly approved schema boundary.</td><td>Agree ownership, migration procedure and protection of existing data.</td></tr><tr><td>Dedicated connector account</td><td>Use a dedicated account, not a general administrator or shared BI account.</td><td>Supply credentials through a separate approved secure channel.</td></tr><tr><td>Migration and runtime rights</td><td>Allow approved schema/table/index/view creation and required data operations.</td><td>Reader/writer rights alone do not initialise a schema. Agree DBA-run migrations or scoped migration rights and steady-state permissions.</td></tr><tr><td>Listener and naming</td><td>Use a stable hostname and the actual fixed database listener port.</td><td>For a named SQL Server instance, configure a fixed TCP port and test host:port; do not rely on instance discovery.</td></tr><tr><td>Encryption and trust</td><td>Agree TLS policy, certificate chain and hostname validation.</td><td>Validate the effective engine connection; do not assume an SSL-mode label proves certificate verification.</td></tr><tr><td>Reachability</td><td>Test the actual engine/container&#x27;s route and database login.</td><td>TCP success proves routing only; also prove authentication, required rights and target identity.</td></tr><tr><td>Backup and restore</td><td>Include reporting data in the agreed backup/restore policy.</td><td>Name the owner and agree recovery objectives and a restore check.</td></tr><tr><td>BI access</td><td>Provide separate read-only reporting access to the agreed views/data interface.</td><td>Confirm tool connectivity, permissions and refresh requirements.</td></tr></tbody></table>",
+      "id": "block-022"
+    },
+    {
+      "kind": "paragraph",
+      "text": "If a cloud database is selected, confirm its service-specific hostname, certificate requirements, egress and admission rules. An offline installation package removes registry-download dependence, not the network path to a cloud target.",
+      "html": "<p>If a cloud database is selected, confirm its service-specific hostname, certificate requirements, egress and admission rules. An offline installation package removes registry-download dependence, not the network path to a cloud target.</p>",
+      "id": "block-023"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Firewall and network",
+      "html": "<h2>5. Firewall and network</h2>",
+      "id": "block-024"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Ports the network team confirms",
+      "html": "<h3>Ports the network team confirms</h3>",
+      "id": "block-025"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Approve exact source/destination hosts, bindings and security before opening rules. The ports below are planning defaults only; enable the paths required by the selected topology and release. Restrict access to named hosts/subnets and do not expose administration interfaces publicly.",
+      "html": "<p>Approve exact source/destination hosts, bindings and security before opening rules. The ports below are planning defaults only; enable the paths required by the selected topology and release. Restrict access to named hosts/subnets and do not expose administration interfaces publicly.</p>",
+      "id": "block-026"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Path</th><th>Candidate port</th><th>Purpose / condition</th></tr></thead>",
+      "rows": [
+        "<tr><td>Source host → event listener</td><td>TCP 9094</td><td>Continuous change capture, if selected. Confirm event authentication/encryption and source allow-list.</td></tr>",
+        "<tr><td>Connector/Admin → source host</td><td>TCP 8090 / 12345</td><td>HTTP / WebSocket where required by the selected source/control topology.</td></tr>",
+        "<tr><td>Connector → reporting database</td><td>Actual fixed DB port; commonly TCP 1433 or 5432</td><td>Vendor/instance-specific; validate the configured listener and TLS policy.</td></tr>",
+        "<tr><td>Approved operator browser → Admin UI</td><td>TCP 8096</td><td>Authenticated operator interface; agree TLS termination and permitted clients.</td></tr>",
+        "<tr><td>Approved clients → Admin API</td><td>TCP 8095</td><td>Backend/control access only where required; restrict client and proxy paths.</td></tr>",
+        "<tr><td>Approved engineer → connector API</td><td>Deployment-specific; commonly TCP 8091 or its published mapping</td><td>Sensitive health/control surface; confirm binding and authentication, restrict triage access.</td></tr>",
+        "<tr><td>User Manager UI / API</td><td>TCP 8097 / 9443</td><td>Only if included; confirm exact clients, bindings and protection.</td></tr>",
+        "<tr><td>Host → time service</td><td>UDP 123 or managed equivalent</td><td>Time synchronisation.</td></tr>",
+        "<tr><td>Host → registry or cloud target</td><td>As selected</td><td>Registry access only for an online delivery path; cloud-target access remains necessary if used.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Path</th><th>Candidate port</th><th>Purpose / condition</th></tr></thead><tbody><tr><td>Source host → event listener</td><td>TCP 9094</td><td>Continuous change capture, if selected. Confirm event authentication/encryption and source allow-list.</td></tr><tr><td>Connector/Admin → source host</td><td>TCP 8090 / 12345</td><td>HTTP / WebSocket where required by the selected source/control topology.</td></tr><tr><td>Connector → reporting database</td><td>Actual fixed DB port; commonly TCP 1433 or 5432</td><td>Vendor/instance-specific; validate the configured listener and TLS policy.</td></tr><tr><td>Approved operator browser → Admin UI</td><td>TCP 8096</td><td>Authenticated operator interface; agree TLS termination and permitted clients.</td></tr><tr><td>Approved clients → Admin API</td><td>TCP 8095</td><td>Backend/control access only where required; restrict client and proxy paths.</td></tr><tr><td>Approved engineer → connector API</td><td>Deployment-specific; commonly TCP 8091 or its published mapping</td><td>Sensitive health/control surface; confirm binding and authentication, restrict triage access.</td></tr><tr><td>User Manager UI / API</td><td>TCP 8097 / 9443</td><td>Only if included; confirm exact clients, bindings and protection.</td></tr><tr><td>Host → time service</td><td>UDP 123 or managed equivalent</td><td>Time synchronisation.</td></tr><tr><td>Host → registry or cloud target</td><td>As selected</td><td>Registry access only for an online delivery path; cloud-target access remains necessary if used.</td></tr></tbody></table>",
+      "id": "block-027"
+    },
+    {
+      "kind": "paragraph",
+      "text": "BI tools connect to the reporting database, not to the connector. Internal metadata databases and the Docker socket must not become general LAN services. Review any administration component with a read-write Docker socket as root-equivalent host access.",
+      "html": "<p>BI tools connect to the reporting database, not to the connector. Internal metadata databases and the Docker socket must not become general LAN services. Review any administration component with a read-write Docker socket as root-equivalent host access.</p>",
+      "id": "block-028"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. Data source and scope",
+      "html": "<h2>6. Data source and scope</h2>",
+      "id": "block-029"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "How data reaches the reporting database",
+      "html": "<h3>How data reaches the reporting database</h3>",
+      "id": "block-030"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Mode</th><th>Intended use</th><th>Requirements</th></tr></thead>",
+      "rows": [
+        "<tr><td>Historical import</td><td>The agreed point-in-time history.</td><td>Verified consistent snapshot, isolated working copy, defined filters/period and count/checkpoint reconciliation.</td></tr>",
+        "<tr><td>Continuous updates</td><td>Keep the agreed reporting data current.</td><td>Supported publisher/consumer path, approved event security, tested updates and agreed freshness/recovery targets.</td></tr>",
+        "<tr><td>Object structure</td><td>Report object context, relationships and plan values.</td><td>Agree class/property selection and traversal; verify separately from action transfer where separate jobs are used.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Mode</th><th>Intended use</th><th>Requirements</th></tr></thead><tbody><tr><td>Historical import</td><td>The agreed point-in-time history.</td><td>Verified consistent snapshot, isolated working copy, defined filters/period and count/checkpoint reconciliation.</td></tr><tr><td>Continuous updates</td><td>Keep the agreed reporting data current.</td><td>Supported publisher/consumer path, approved event security, tested updates and agreed freshness/recovery targets.</td></tr><tr><td>Object structure</td><td>Report object context, relationships and plan values.</td><td>Agree class/property selection and traversal; verify separately from action transfer where separate jobs are used.</td></tr></tbody></table>",
+      "id": "block-031"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Candidate streams include operator time bookings and machine/process data collection (DDC). Confirm which action types, objects, properties and history periods are included; do not assume every object in the production system belongs in the reporting scope.",
+      "html": "<p>Candidate streams include operator time bookings and machine/process data collection (DDC). Confirm which action types, objects, properties and history periods are included; do not assume every object in the production system belongs in the reporting scope.</p>",
+      "id": "block-032"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Functional and reporting requirements",
+      "html": "<h3>Functional and reporting requirements</h3>",
+      "id": "block-033"
+    },
+    {
+      "kind": "list",
+      "text": "Preserve source record identity, action type/state, start/end timestamps, approved operand context and properties.",
+      "html": "<ul><li>Preserve source record identity, action type/state, start/end timestamps, approved operand context and properties.</li></ul>",
+      "id": "block-034"
+    },
+    {
+      "kind": "list",
+      "text": "Confirm local meanings and relationships for machines, operations, production orders, users, workplaces and workpieces; agree quantity-property and missing-context rules.",
+      "html": "<ul><li>Confirm local meanings and relationships for machines, operations, production orders, users, workplaces and workpieces; agree quantity-property and missing-context rules.</li></ul>",
+      "id": "block-035"
+    },
+    {
+      "kind": "list",
+      "text": "Document the reporting interface, units, UTC/local-time conversion, code labels and NULL meaning. One-to-many joins must not multiply reported totals.",
+      "html": "<ul><li>Document the reporting interface, units, UTC/local-time conversion, code labels and NULL meaning. One-to-many joins must not multiply reported totals.</li></ul>",
+      "id": "block-036"
+    },
+    {
+      "kind": "list",
+      "text": "Demonstrate create/start/finish/interrupt/update handling without unexplained duplicate events. If historical and live paths are used, equivalent events must produce equivalent approved values, including final states and end times.",
+      "html": "<ul><li>Demonstrate create/start/finish/interrupt/update handling without unexplained duplicate events. If historical and live paths are used, equivalent events must produce equivalent approved values, including final states and end times.</li></ul>",
+      "id": "block-037"
+    },
+    {
+      "kind": "list",
+      "text": "Expose the effective source/target, transfer progress, checkpoints and actionable failures. Verify committed target data, not only dashboard liveness.",
+      "html": "<ul><li>Expose the effective source/target, transfer progress, checkpoints and actionable failures. Verify committed target data, not only dashboard liveness.</li></ul>",
+      "id": "block-038"
+    },
+    {
+      "kind": "list",
+      "text": "Agree how the reporting tool accesses the views or equivalent data interface, including any lakehouse/view replication and refresh policy.",
+      "html": "<ul><li>Agree how the reporting tool accesses the views or equivalent data interface, including any lakehouse/view replication and refresh policy.</li></ul>",
+      "id": "block-039"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Before we schedule",
+      "html": "<h2>7. Before we schedule</h2>",
+      "id": "block-040"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Security and operational prerequisites",
+      "html": "<h3>Security and operational prerequisites</h3>",
+      "id": "block-041"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Area</th><th>Requirement</th></tr></thead>",
+      "rows": [
+        "<tr><td>Data protection</td><td>Agree an allowed field set, authorised consumers, operator/personal-data handling, retention/deletion and backup retention responsibilities.</td></tr>",
+        "<tr><td>Sensitive fields</td><td>Exclude credentials and sensitive properties from all transfer paths, logs and exported data; verify filtering consistently.</td></tr>",
+        "<tr><td>Identity and access</td><td>Separate connector, migration, administration and BI privileges; agree user/service identities and audit responsibilities.</td></tr>",
+        "<tr><td>Transport and exposure</td><td>Agree TLS/certificate verification, event authentication/encryption and API/network isolation. Unauthenticated or plaintext defaults require explicit security disposition, not automatic acceptance.</td></tr>",
+        "<tr><td>Host privilege</td><td>Assess Docker-socket access, installation privileges, host patching and compensating controls.</td></tr>",
+        "<tr><td>Capacity and monitoring</td><td>Measure representative growth; agree retention/headroom, database/disk limits, alarms and escalation contacts.</td></tr>",
+        "<tr><td>Reliability</td><td>Demonstrate checkpoints, update correctness, interrupted-run recovery, restart/reboot persistence and release/schema compatibility.</td></tr>",
+        "<tr><td>Licence and operations</td><td>OPEN MIND confirms customer entity, products/features, validity and issuance. Agree support, maintenance, backup/restore and incident ownership; a demo entitlement is not customer licensing.</td></tr>",
+        "<tr><td>Service objectives</td><td>Agree freshness/lag, import window, load profile and recovery-time/recovery-point targets before testing. No numeric service level or installation duration is assumed.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Area</th><th>Requirement</th></tr></thead><tbody><tr><td>Data protection</td><td>Agree an allowed field set, authorised consumers, operator/personal-data handling, retention/deletion and backup retention responsibilities.</td></tr><tr><td>Sensitive fields</td><td>Exclude credentials and sensitive properties from all transfer paths, logs and exported data; verify filtering consistently.</td></tr><tr><td>Identity and access</td><td>Separate connector, migration, administration and BI privileges; agree user/service identities and audit responsibilities.</td></tr><tr><td>Transport and exposure</td><td>Agree TLS/certificate verification, event authentication/encryption and API/network isolation. Unauthenticated or plaintext defaults require explicit security disposition, not automatic acceptance.</td></tr><tr><td>Host privilege</td><td>Assess Docker-socket access, installation privileges, host patching and compensating controls.</td></tr><tr><td>Capacity and monitoring</td><td>Measure representative growth; agree retention/headroom, database/disk limits, alarms and escalation contacts.</td></tr><tr><td>Reliability</td><td>Demonstrate checkpoints, update correctness, interrupted-run recovery, restart/reboot persistence and release/schema compatibility.</td></tr><tr><td>Licence and operations</td><td>OPEN MIND confirms customer entity, products/features, validity and issuance. Agree support, maintenance, backup/restore and incident ownership; a demo entitlement is not customer licensing.</td></tr><tr><td>Service objectives</td><td>Agree freshness/lag, import window, load profile and recovery-time/recovery-point targets before testing. No numeric service level or installation duration is assumed.</td></tr></tbody></table>",
+      "id": "block-042"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Pre-install checklist",
+      "html": "<h3>Pre-install checklist</h3>",
+      "id": "block-043"
+    },
+    {
+      "kind": "list",
+      "text": "Host/component set, supported release/runtime and capacity agreed.",
+      "html": "<ul><li>Host/component set, supported release/runtime and capacity agreed.</li></ul>",
+      "id": "block-044"
+    },
+    {
+      "kind": "list",
+      "text": "Source identity/version, allowed data scope and historical/live modes agreed.",
+      "html": "<ul><li>Source identity/version, allowed data scope and historical/live modes agreed.</li></ul>",
+      "id": "block-045"
+    },
+    {
+      "kind": "list",
+      "text": "Database boundary, dedicated access, migrations and read-only BI access agreed.",
+      "html": "<ul><li>Database boundary, dedicated access, migrations and read-only BI access agreed.</li></ul>",
+      "id": "block-046"
+    },
+    {
+      "kind": "list",
+      "text": "Actual DNS, listener, routing, authentication and permissions tested.",
+      "html": "<ul><li>Actual DNS, listener, routing, authentication and permissions tested.</li></ul>",
+      "id": "block-047"
+    },
+    {
+      "kind": "list",
+      "text": "Required subnets/interfaces and TLS/event/API security approved.",
+      "html": "<ul><li>Required subnets/interfaces and TLS/event/API security approved.</li></ul>",
+      "id": "block-048"
+    },
+    {
+      "kind": "list",
+      "text": "Consistent backup/working-copy method and any acquisition window approved.",
+      "html": "<ul><li>Consistent backup/working-copy method and any acquisition window approved.</li></ul>",
+      "id": "block-049"
+    },
+    {
+      "kind": "list",
+      "text": "Product entitlement, operational owners, retention/monitoring and rollback agreed.",
+      "html": "<ul><li>Product entitlement, operational owners, retention/monitoring and rollback agreed.</li></ul>",
+      "id": "block-050"
+    },
+    {
+      "kind": "list",
+      "text": "Bounded pilot data/target, acceptance criteria and signoff owners agreed.",
+      "html": "<ul><li>Bounded pilot data/target, acceptance criteria and signoff owners agreed.</li></ul>",
+      "id": "block-051"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Pilot and rollout acceptance",
+      "html": "<h3>Pilot and rollout acceptance</h3>",
+      "id": "block-052"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Use approved test data and target boundaries. Retain release identity, timestamps and the agreed evidence for each check; any full historical run or live cutover follows separate approval after pilot acceptance.",
+      "html": "<p>Use approved test data and target boundaries. Retain release identity, timestamps and the agreed evidence for each check; any full historical run or live cutover follows separate approval after pilot acceptance.</p>",
+      "id": "block-053"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Check</th><th>Pass condition / evidence</th></tr></thead>",
+      "rows": [
+        "<tr><td>Scope and ownership</td><td>Customer/site, modes, fields, exclusions, responsibilities and acceptance owners approved.</td></tr>",
+        "<tr><td>Release and schema</td><td>Service/importer/component identities and schema/migrations agree; no unintended demo source or sample service.</td></tr>",
+        "<tr><td>Infrastructure and network</td><td>Tests from the execution host/container prove target identity, login, required rights, approved network paths and reboot recovery.</td></tr>",
+        "<tr><td>Snapshot safety</td><td>Consistent snapshot identity/hash/time recorded; backup protected and working copy isolated; acquisition window approved if needed.</td></tr>",
+        "<tr><td>Historical slice</td><td>Target count and distinct source-ID count reconcile to the agreed source slice; zero unexplained missing/duplicate rows and no untriaged failures, including relevant child tables.</td></tr>",
+        "<tr><td>Business semantics</td><td>Agreed sample events/orders resolve correctly through the reporting interface; units, codes, NULLs, time conversion, relationships and fill-rate exceptions are explained.</td></tr>",
+        "<tr><td>Live/update parity</td><td>If selected, approved create/finish/interrupt/update and structure changes match historical-path values; end state/time update, no duplicates or sensitive-field leakage.</td></tr>",
+        "<tr><td>Interruption and recovery</td><td>Approved interruption, resume, restart and reboot recover without unexplained loss/duplication; checkpoints agree with committed rows.</td></tr>",
+        "<tr><td>Capacity and service targets</td><td>Measured storage/growth and agreed load/freshness/recovery thresholds pass over the agreed test window.</td></tr>",
+        "<tr><td>Security and BI</td><td>Approved identities perform only allowed actions; protected surfaces reject unauthorised access; BI reads intended data only; TLS/trust and minimisation checks pass.</td></tr>",
+        "<tr><td>Production handover</td><td>Approved full scope/cutover reconciles to the agreed snapshot/gap policy; operations receive runbook, alerts, backup/restore, rollback and entitlement record; joint acceptance recorded.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Check</th><th>Pass condition / evidence</th></tr></thead><tbody><tr><td>Scope and ownership</td><td>Customer/site, modes, fields, exclusions, responsibilities and acceptance owners approved.</td></tr><tr><td>Release and schema</td><td>Service/importer/component identities and schema/migrations agree; no unintended demo source or sample service.</td></tr><tr><td>Infrastructure and network</td><td>Tests from the execution host/container prove target identity, login, required rights, approved network paths and reboot recovery.</td></tr><tr><td>Snapshot safety</td><td>Consistent snapshot identity/hash/time recorded; backup protected and working copy isolated; acquisition window approved if needed.</td></tr><tr><td>Historical slice</td><td>Target count and distinct source-ID count reconcile to the agreed source slice; zero unexplained missing/duplicate rows and no untriaged failures, including relevant child tables.</td></tr><tr><td>Business semantics</td><td>Agreed sample events/orders resolve correctly through the reporting interface; units, codes, NULLs, time conversion, relationships and fill-rate exceptions are explained.</td></tr><tr><td>Live/update parity</td><td>If selected, approved create/finish/interrupt/update and structure changes match historical-path values; end state/time update, no duplicates or sensitive-field leakage.</td></tr><tr><td>Interruption and recovery</td><td>Approved interruption, resume, restart and reboot recover without unexplained loss/duplication; checkpoints agree with committed rows.</td></tr><tr><td>Capacity and service targets</td><td>Measured storage/growth and agreed load/freshness/recovery thresholds pass over the agreed test window.</td></tr><tr><td>Security and BI</td><td>Approved identities perform only allowed actions; protected surfaces reject unauthorised access; BI reads intended data only; TLS/trust and minimisation checks pass.</td></tr><tr><td>Production handover</td><td>Approved full scope/cutover reconciles to the agreed snapshot/gap policy; operations receive runbook, alerts, backup/restore, rollback and entitlement record; joint acceptance recorded.</td></tr></tbody></table>",
+      "id": "block-054"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Use DBA-approved isolation and settled-run readings for final reconciliation. Monitoring readings of uncommitted data, a health endpoint or a source counter of zero are not proof of completeness.",
+      "html": "<p>Use DBA-approved isolation and settled-run readings for final reconciliation. Monitoring readings of uncommitted data, a health endpoint or a source counter of zero are not proof of completeness.</p>",
+      "id": "block-055"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Responsibilities",
+      "html": "<h3>Responsibilities</h3>",
+      "id": "block-056"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Owner</th><th>Responsibilities</th></tr></thead>",
+      "rows": [
+        "<tr><td>Ateliers Pesch IT / network / DBA</td><td>Hosts/runtime, DNS/firewall, database/account/migration approvals, safe data acquisition, secret channel, backups and operational access.</td></tr>",
+        "<tr><td>Ateliers Pesch reporting / process / security owners</td><td>Reporting outcomes, field/class meanings, privacy/retention, representative data, security policy, service targets and acceptance.</td></tr>",
+        "<tr><td>OPEN MIND engineering / delivery</td><td>Supported release/topology, component/schema compatibility, approved configuration, transfer/filter/update tests, reporting interface, entitlement and handover.</td></tr>",
+        "<tr><td>Both parties</td><td>Pilot scope, maintenance/cutover approvals, reconciliation exceptions, responsibilities, support/escalation and final acceptance.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Owner</th><th>Responsibilities</th></tr></thead><tbody><tr><td>Ateliers Pesch IT / network / DBA</td><td>Hosts/runtime, DNS/firewall, database/account/migration approvals, safe data acquisition, secret channel, backups and operational access.</td></tr><tr><td>Ateliers Pesch reporting / process / security owners</td><td>Reporting outcomes, field/class meanings, privacy/retention, representative data, security policy, service targets and acceptance.</td></tr><tr><td>OPEN MIND engineering / delivery</td><td>Supported release/topology, component/schema compatibility, approved configuration, transfer/filter/update tests, reporting interface, entitlement and handover.</td></tr><tr><td>Both parties</td><td>Pilot scope, maintenance/cutover approvals, reconciliation exceptions, responsibilities, support/escalation and final acceptance.</td></tr></tbody></table>",
+      "id": "block-057"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Please decide",
+      "html": "<h2>8. Please decide</h2>",
+      "id": "block-058"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Open questions for Ateliers Pesch",
+      "html": "<h3>Open questions for Ateliers Pesch</h3>",
+      "id": "block-059"
+    },
+    {
+      "kind": "numbered",
+      "text": "What are the exact legal entity, site(s), installation and responsible IT/business owners?",
+      "number": 1,
+      "html": "<ol start=\"1\"><li>What are the exact legal entity, site(s), installation and responsible IT/business owners?</li></ol>",
+      "id": "block-060"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which working language is required for the specification, interface and handover?",
+      "number": 2,
+      "html": "<ol start=\"2\"><li>Which working language is required for the specification, interface and handover?</li></ol>",
+      "id": "block-061"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which reporting questions/tools and consumers must be supported?",
+      "number": 3,
+      "html": "<ol start=\"3\"><li>Which reporting questions/tools and consumers must be supported?</li></ol>",
+      "id": "block-062"
+    },
+    {
+      "kind": "numbered",
+      "text": "What are the source host/topology, CoreDaemon/ObjectDB versions, size/history and backup method?",
+      "number": 4,
+      "html": "<ol start=\"4\"><li>What are the source host/topology, CoreDaemon/ObjectDB versions, size/history and backup method?</li></ol>",
+      "id": "block-063"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which action types, object classes/properties and history period are required? Historical import, continuous updates or both; what freshness?",
+      "number": 5,
+      "html": "<ol start=\"5\"><li>Which action types, object classes/properties and history period are required? Historical import, continuous updates or both; what freshness?</li></ol>",
+      "id": "block-064"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which target database vendor/version/edition, location, hostname, fixed listener port and DBA owner are proposed?",
+      "number": 6,
+      "html": "<ol start=\"6\"><li>Which target database vendor/version/edition, location, hostname, fixed listener port and DBA owner are proposed?</li></ol>",
+      "id": "block-065"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which dedicated host, OS/container runtime, resources, DNS and installation/support access are available?",
+      "number": 7,
+      "html": "<ol start=\"7\"><li>Which dedicated host, OS/container runtime, resources, DNS and installation/support access are available?</li></ol>",
+      "id": "block-066"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which subnets, egress/proxy, TLS/certificate, event authentication and API exposure rules apply?",
+      "number": 8,
+      "html": "<ol start=\"8\"><li>Which subnets, egress/proxy, TLS/certificate, event authentication and API exposure rules apply?</li></ol>",
+      "id": "block-067"
+    },
+    {
+      "kind": "numbered",
+      "text": "How will a consistent protected backup and isolated working copy be provided? Is an acquisition maintenance window required?",
+      "number": 9,
+      "html": "<ol start=\"9\"><li>How will a consistent protected backup and isolated working copy be provided? Is an acquisition maintenance window required?</li></ol>",
+      "id": "block-068"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which data/backup retention, growth/headroom, recovery targets and deletion obligations apply?",
+      "number": 10,
+      "html": "<ol start=\"10\"><li>Which data/backup retention, growth/headroom, recovery targets and deletion obligations apply?</li></ol>",
+      "id": "block-069"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which dedicated connector/migration, read-only BI, operator and service accounts are required; which secure channel handles credentials?",
+      "number": 11,
+      "html": "<ol start=\"11\"><li>Which dedicated connector/migration, read-only BI, operator and service accounts are required; which secure channel handles credentials?</li></ol>",
+      "id": "block-070"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which representative pilot, field-quality/reconciliation criteria, load/freshness/recovery targets and signoff/cutover process should be agreed?",
+      "number": 12,
+      "html": "<ol start=\"12\"><li>Which representative pilot, field-quality/reconciliation criteria, load/freshness/recovery targets and signoff/cutover process should be agreed?</li></ol>",
+      "id": "block-071"
+    },
+    {
+      "kind": "numbered",
+      "text": "Which product/features, customer entitlement, support arrangements, operational owners and change windows are required?",
+      "number": 13,
+      "html": "<ol start=\"13\"><li>Which product/features, customer entitlement, support arrangements, operational owners and change windows are required?</li></ol>",
+      "id": "block-072"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Hand-back",
+      "html": "<h2>9. Hand-back</h2>",
+      "id": "block-073"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Information Ateliers Pesch provides",
+      "html": "<h3>Information Ateliers Pesch provides</h3>",
+      "id": "block-074"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Return the nonsecret information below with the checklist. Mark unknown, not applicable or to be agreed explicitly. Do not include passwords, tokens, signed licence files or production data; agree a separate approved channel for those items.",
+      "html": "<p>Return the nonsecret information below with the checklist. Mark unknown, not applicable or to be agreed explicitly. Do not include passwords, tokens, signed licence files or production data; agree a separate approved channel for those items.</p>",
+      "id": "block-075"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Field</th><th>Ateliers Pesch to complete</th></tr></thead>",
+      "rows": [
+        "<tr><td>Legal entity / site / system and IT owners</td><td></td></tr>",
+        "<tr><td>Working language / reporting owner, tools and outcomes</td><td></td></tr>",
+        "<tr><td>Source host / versions / root path / size / history / snapshot method</td><td></td></tr>",
+        "<tr><td>Connector host / OS / runtime / CPU, RAM, local storage / DNS</td><td></td></tr>",
+        "<tr><td>Target DB vendor, version, edition and location / host / fixed port / database</td><td></td></tr>",
+        "<tr><td>DBA, network, security and operations contacts</td><td></td></tr>",
+        "<tr><td>TLS/trust/event security / approved source and destination subnets</td><td></td></tr>",
+        "<tr><td>Data modes / action types / classes and properties / reporting access</td><td></td></tr>",
+        "<tr><td>Retention, growth/headroom, service and recovery targets</td><td></td></tr>",
+        "<tr><td>Backup / working-copy method / acquisition and change windows</td><td></td></tr>",
+        "<tr><td>Accounts and approved secret channel — names only, no credentials</td><td></td></tr>",
+        "<tr><td>Pilot scope / acceptance and cutover owners / entitlement requirements</td><td></td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Field</th><th>Ateliers Pesch to complete</th></tr></thead><tbody><tr><td>Legal entity / site / system and IT owners</td><td></td></tr><tr><td>Working language / reporting owner, tools and outcomes</td><td></td></tr><tr><td>Source host / versions / root path / size / history / snapshot method</td><td></td></tr><tr><td>Connector host / OS / runtime / CPU, RAM, local storage / DNS</td><td></td></tr><tr><td>Target DB vendor, version, edition and location / host / fixed port / database</td><td></td></tr><tr><td>DBA, network, security and operations contacts</td><td></td></tr><tr><td>TLS/trust/event security / approved source and destination subnets</td><td></td></tr><tr><td>Data modes / action types / classes and properties / reporting access</td><td></td></tr><tr><td>Retention, growth/headroom, service and recovery targets</td><td></td></tr><tr><td>Backup / working-copy method / acquisition and change windows</td><td></td></tr><tr><td>Accounts and approved secret channel — names only, no credentials</td><td></td></tr><tr><td>Pilot scope / acceptance and cutover owners / entitlement requirements</td><td></td></tr></tbody></table>",
+      "id": "block-076"
+    }
+  ]
+}

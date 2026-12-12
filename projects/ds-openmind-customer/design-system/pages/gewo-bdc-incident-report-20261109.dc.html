@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <link rel="stylesheet" href="../colors-and-type.css" />
+        <style>
+          .band .top .brandmark { height: 28px; }
+          .run-head .brandmark { height: 17px; }
+          .num { font-family: var(--om-font-mono); font-weight: 600; color: var(--om-navy); }
+          .big-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--om-s-16); margin: var(--om-s-16) 0; }
+          .big-stat .s { border: 1px solid var(--om-border); border-top: 3px solid var(--om-success); border-radius: var(--om-r-md); padding: var(--om-s-12); background: var(--om-surface); }
+          .big-stat .s .v { font-size: 26px; font-weight: 800; color: var(--om-success); line-height: 1.1; letter-spacing: -0.02em; }
+          .big-stat .s .k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--om-fg-subtle); margin-top: 4px; }
+          .big-stat .s.open { border-top-color: var(--om-orange); }
+          .big-stat .s.open .v { color: var(--om-navy); }
+          .caption { font-size: 11.5px; color: var(--om-fg-subtle); margin-top: 2px; }
+          .tl { display: flex; flex-direction: column; gap: 0; margin: var(--om-s-12) 0; }
+          .tl .ev { display: grid; grid-template-columns: 112px 1fr; gap: var(--om-s-16); padding: 8px 0; border-bottom: 1px solid var(--om-border); }
+          .tl .ev .when { font-family: var(--om-font-mono); font-size: 11.5px; color: var(--om-orange-600); font-weight: 600; }
+          .tl .ev .what { font-size: 13px; color: var(--om-fg-muted); }
+          .tl .ev .what b { color: var(--om-fg); }
+          .contd { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--om-fg-faint); }
+          .ask { border: 1px solid var(--om-orange); border-left: 4px solid var(--om-orange); border-radius: var(--om-r-md); background: var(--om-surface); padding: var(--om-s-16); margin: var(--om-s-16) 0; }
+          .ask .label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--om-orange-600); margin-bottom: 6px; }
+          .ask h3 { margin: 0 0 6px; }
+          table.om td.same { color: var(--om-success); font-weight: 600; }
+        </style>
+      </helmet>
+
+      <div class="sheet cover" data-screen-label="Cover">
+        <div class="band">
+          <div class="top">
+            <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND Technologies AG" />
+            <div class="product-badge"><span class="dot"></span>Hummingbird CoreDaemon</div>
+          </div>
+          <div>
+            <span class="eyebrow">Service Report</span>
+            <h1>The 100-instead-of-50 booking and the BigDataConnector: what happened, causes, fixes and monitoring</h1>
+          </div>
+          <div class="subtitle">Hummingbird MES &mdash; ticket HBDEV-3531, production order PD 2373739, workpiece 285922</div>
+          <div class="for-cust">
+            <div class="lbl">Prepared for</div>
+            <div class="chip"><img class="brandmark" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+            <div class="site">Sites <b>MESSRV1</b> (production), <b>MESDEMOSRV1</b> (evaluation) and <b>MESBDCSRV1</b> (BigDataConnector and Kafka)</div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="kv"><div class="k">Customer</div><div class="v">GEWO Feinmechanik &mdash; Germany</div></div>
+          <div class="kv"><div class="k">Prepared by</div><div class="v">OPEN MIND Technologies AG</div></div>
+          <div class="kv"><div class="k">Product</div><div class="v">Hummingbird CoreDaemon with BigDataConnector</div></div>
+          <div class="kv"><div class="k">Document</div><div class="v mono">BDC-GEWO-INCIDENT-01</div></div>
+          <div class="kv"><div class="k">State of the evidence</div><div class="v mono">2026-11-09, checks between 09:04 and 12:18 CET</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Summary">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">1 &mdash; Summary</span>
+          <h2>What we know, what we do not know, and what we changed</h2>
+          <p class="lead">On 4 November 2026 the booking table for production order PD 2373739 showed 100 pieces instead of 50. We have gone through the production traces from 26 October to 9 November, the SQL Server records, the Kafka topic and the daemon itself. This report separates what those records show from what is only a <b>hypothesis</b>, because the two are easy to mix up in this case.</p>
+
+          <div class="big-stat">
+            <div class="s open"><div class="v">2 &times; 50</div><div class="k">Separate saved bookings in your booking table, not one booking counted twice</div></div>
+            <div class="s open"><div class="v">Not yet known</div><div class="k">Why the workflow is reported not to have advanced after the first booking</div></div>
+            <div class="s open"><div class="v">2</div><div class="k">Publish failures since 6 Nov, 11:53 (both on 9 Nov, 13:39; section 4)</div></div>
+          </div>
+
+          <ul class="om">
+            <li><b>What happened (as shown in your booking table):</b> two end bookings of 50 pieces were saved for PD 2373739 on 4 November, action 22014059 at 11:11:25 and action 22020886 at 11:29:06 (times as shown in your table), about 18 minutes apart. Both show as transferred to your ERP. The 100 pieces are two bookings. The production trace has publish events for the same two action ids at matching times.</li>
+            <li><b>Why the second booking was made (not established):</b> the working explanation is that the first booking did not advance the workflow and that the BigDataConnector load caused this. <b>The records neither confirm nor rule this out.</b> Section 3 lists what points towards it, what points away, and what is not decisive.</li>
+            <li><b>What we changed:</b> the build running since 6 November sends oversized events without their structure instead of failing them (live; it did not prevent two failures on 9 November, see section 4). A new publisher that runs on its own thread, outside the booking&rsquo;s call path, is built, independently reviewed and tested against a real ObjectDB and a real Kafka broker. <b>It is not yet released.</b></li>
+            <li><b>What we monitor:</b> production memory and the BigDataConnector trace lines were sampled read-only nine times on 9 November. Section 5 says exactly which checks have been run and which we propose to automate.</li>
+          </ul>
+
+          <div class="callout cust">
+            <div class="label">What we need from you</div>
+            <p>Please send or confirm the following; the first three would show whether the first booking advanced the workflow: the <b>terminal client log</b>, the <b>ERP feedback log</b> and the <b>workflow state of PD 2373739 after 11:11 on 4 November</b>; confirmation of whether the <b>machine or DDC interface was changed, interrupted or restarted on 4 November between 08:30 and 10:00 local time</b>; whether the <b>BigDataConnector stays on</b> until the release; and a <b>release window</b> for the independent publisher. Section 7 has the details.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">2</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="What happened">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">2 &mdash; What happened</span>
+          <h2>Timeline from the production traces and your booking table</h2>
+          <div class="tl">
+            <div class="ev"><div class="when">2 Nov 01:01</div><div class="what"><b>BigDataConnector enabled on MESSRV1</b> (trace line &ldquo;publisher initialized&rdquo; at 01:01:31).</div></div>
+            <div class="ev"><div class="when">2 Nov 09:33</div><div class="what">First <b>oversized-event publish failure</b> in the trace: action 21511034, 1,497,296 bytes against the Kafka limit of 1,048,576 bytes.</div></div>
+            <div class="ev"><div class="when">3 Nov</div><div class="what">About <b>20,700</b> &ldquo;DDC OPERATION FINISHED&rdquo; actions reach the SQL sink (by modification date, UTC day), present in every hour of the day.</div></div>
+            <div class="ev"><div class="when">4 Nov 08:40</div><div class="what">In the daemon&rsquo;s own trace the count of action starts begins to fall. <b>The first oversized-event failure of the day is logged later, at 08:43:41</b> (events of 2.67 to 2.75 MB). In the sink the hourly count of &ldquo;DDC OPERATION FINISHED&rdquo; actions falls from 1,906 (07:00Z hour) to 985 (08Z) and 168 (09Z).</div></div>
+            <div class="ev"><div class="when">4 Nov 11:11</div><div class="what"><b>First 50-piece end booking</b> (action 22014059, end 11:11:25 in your table). The trace shows a publish failure for the action on size at 11:11:23 and again at 11:11:32; the first failure is 2 s before the recorded end time, possibly a clock difference between terminal and server (not checked). The log has no line between 11:11:25 and 11:11:32.</div></div>
+            <div class="ev"><div class="when">4 Nov 11:29</div><div class="what"><b>Second 50-piece end booking</b> (action 22020886, end 11:29:06 in your table). Its publish fails on size at 11:29:04 and 11:29:07.</div></div>
+            <div class="ev"><div class="when">4 Nov 18:35</div><div class="what"><b>BigDataConnector disabled</b> in the configuration (trace line at 18:35:12).</div></div>
+            <div class="ev"><div class="when">6 Nov 11:53</div><div class="what"><b>BigDataConnector enabled again</b> on the new build. Oversized events are now sent without their structure. No publish failure is logged until 9 Nov, 13:39, when two oversized events still failed after that fallback (section 4).</div></div>
+            <div class="ev"><div class="when">9 Nov</div><div class="what">Reporter&rsquo;s e-mail of 08:02 (local). Analysis of traces, SQL records and Kafka. <b>Our proposal for production:</b> the BigDataConnector stays on and is monitored read-only, and nothing in production is changed until the new publisher is reviewed and released. <b>Residual risk:</b> until then the current build still sends synchronously, which waited about 60 s per measured call in each of two tests (broker unreachable or hung), on the unchanged code we believe is deployed. Switching the BigDataConnector off until the release is your choice, and we support either. Please confirm (section 7).</div></div>
+          </div>
+          <div class="caption"><b>All times are server local time (CET, UTC+1)</b>, taken from the production trace files. The SQL sink stores UTC; where the report quotes sink hours they are marked &ldquo;Z&rdquo;. The booking quantities, the end times, the transfer status and the production order are taken from the booking table you sent. The trace contains publish events for the same action ids (22014059 and 22020886) at matching times.</div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">3</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Causes">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">3 &mdash; Causes</span>
+          <h2>Where the BigDataConnector touches the business logic, and what we can show</h2>
+          <p>In the production build the Kafka send runs <b>on the thread that processes the booking, inside the booking request, before its transaction is closed</b>. That is the single design fact that matters here: anything slow or failing in the BigDataConnector is felt by the request that triggered it.</p>
+          <div class="caption">Times in this section are server local time (CET) unless marked Z.</div>
+
+          <table class="om">
+            <thead><tr><th>Statement</th><th>Status</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr><td>Two separate end bookings of 50 pieces were saved for PD 2373739</td><td><b>Reported in your booking table</b>; the trace corroborates the action ids and times</td><td>E1, E2</td></tr>
+              <tr><td>Both bookings&rsquo; Kafka events failed on size (1,270,457 to 1,285,278 bytes against 1,048,576)</td><td><b>Established</b></td><td>Trace lines 11:11:23, 11:11:32, 11:29:04, 11:29:07 (E2)</td></tr>
+              <tr><td>In the production build the end-call on the booking thread took about 12 to 16 ms in our test (the Kafka send call itself about 0.5 ms; test events 128 KB; the oversized production events that failed were 1.2 to 2.7 MB), and about 60 s per call in each of two tests with an unreachable or hung broker (a broker that fails later was not tested)</td><td><b>Established in test</b></td><td>Real ObjectDB and real Kafka test on the unchanged code (E8)</td></tr>
+              <tr><td>The database content written by the new publisher is identical to that written by the current code</td><td><b>Established in test</b>, both with the BigDataConnector on</td><td>Same database digest in all seven runs (E8)</td></tr>
+              <tr><td>Total error lines per 10,000 trace lines in the first BigDataConnector window were within the range of the days without it</td><td><b>Established, with limits</b>: lock-related classes were higher on 2 and 4 Nov</td><td>Per-day error counts 26 Oct to 9 Nov (E3). Failures that are not logged are invisible.</td></tr>
+              <tr><td>The first booking did not advance the workflow because of the BigDataConnector</td><td><b>Hypothesis</b></td><td>Not decidable from the traces: normal bookings and workflow steps are not logged (E3)</td></tr>
+              <tr><td>The slow requests on 3 and 4 November were caused by the BigDataConnector</td><td><b>Not established</b></td><td>See below</td></tr>
+              <tr><td>The fall of &ldquo;DDC OPERATION FINISHED&rdquo; actions on 4 November was caused by the BigDataConnector</td><td><b>Not established</b>; the decline began before the first size failure, which argues against the size failures as the trigger but does not rule out other effects of the connector</td><td>Section 6 (E6)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">4</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Causes, evidence for and against">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="contd">3 &mdash; Causes, continued</span>
+          <h2 style="margin-top:var(--om-s-12)">What points towards the BigDataConnector, what points away, what is not decisive</h2>
+          <div class="caption">Times in this section are server local time (CET) unless marked Z.</div>
+
+          <h3>Pointing towards</h3>
+          <ul class="om">
+            <li>The send is synchronous on the booking thread, and 104 sends failed on size during the first window (39, 29 and 36 on the three days).</li>
+            <li>Slow websocket requests were about 200 per working hour on 3 and 4 November against 0 to 12 per hour on other days, except 5 November (about 29).</li>
+          </ul>
+
+          <h3>Pointing away</h3>
+          <ul class="om">
+            <li>2 November had the BigDataConnector on and normal request rates; 5 November had it off and about 29 slow requests per hour. In the 40 minutes around the bookings, 142 of 155 slow messages came from one client, 137 of them the same polling request.</li>
+            <li><b>The fall in machine events begins before the first failure.</b> In the daemon&rsquo;s own trace the decline in action-start events (counted from the trace line &ldquo;action publish skipped: the action has no id yet&rdquo;, written once per new action) begins at about 08:40, before the first oversized failure of 4 November (08:43:41). Across 08:30 to 09:15 the per-minute failure count and start-event count are not correlated (r = &minus;0.10; failures occurred in only 3 of 46 minutes). Starts had already fallen from about 85 per minute (08:30 to 08:39) to 16 at 08:41 and 9 at 08:42, before the first failure at 08:43:41; they reached 5 per minute at 08:44 and 1 at 08:45. The records show the decline starting before the first failure, but cannot show whether the failures contributed to its completion. Oversized events also failed on 2 November (up to 2.2 MB) and on 3 November (about 2.75 MB, at 06:29 and 11:29) without a drop in machine events.</li>
+            <li>Gaps in the log of 7 s or more also occur on days without the BigDataConnector (72 to 874 per working day on 26 to 30 October).</li>
+            <li>Pointer-update exceptions in the workflow code occurred on days without the BigDataConnector: 28 Oct (68), 29 Oct (9), 5 Nov (12) and 6 Nov before 11:53 (61). On 4 Nov there were 11, ten of them for one workflow object between 11:24 and 13:06. No workflow lines were logged on 2 and 3 Nov.</li>
+            <li>The only BigDataConnector-related error lines in the window are the publish failures; no Kafka exception text appears.</li>
+          </ul>
+
+          <h3>Not decisive</h3>
+          <ul class="om">
+            <li>For both bookings the first publish failure is logged 2 s before the recorded end time (11:11:23 against 11:11:25, 11:29:04 against 11:29:06). A clock difference between the terminal and the server could explain the offset; we have not checked the clocks.</li>
+            <li>Pause-like events per busy hour (a gap of several seconds followed by a burst of lines) were 1.9 in the first BigDataConnector window and 1.3 on the days without it before 2 November (p = 0.055); against the days when it was off again (5 November and 6 November until 11:52) the rate was 1.2 (p = 0.107), and the two connector-off periods compare at 1.3 against 1.2 (p = 0.885). All three are inconclusive.</li>
+            <li>On 2 November (connector on) there were also 195 &ldquo;could not be locked&rdquo; and 195 &ldquo;customization check failed&rdquo; lines. Lock-related error classes on 4 November were higher than on any day without the connector: 367 &ldquo;could not be locked&rdquo; lines against at most 189, and 360 &ldquo;customization check failed&rdquo; lines against at most 172. Lock-forced lines occur at 08:40:18 and at 11:29:02. The lines refer to API session objects, and we cannot tie them to a booking.</li>
+          </ul>
+
+          <div class="callout warn">
+            <div class="label">Why we do not claim a cause</div>
+            <p>A plausible account that later turns out wrong is worse for you than an acknowledged gap. The data cannot separate &ldquo;the BigDataConnector delayed the first booking&rdquo; from &ldquo;something else did&rdquo;. The logs listed in section 7 can.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">5</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="The claim that BDC breaks ERP">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="contd">3 &mdash; Causes, continued</span>
+          <h2 style="margin-top:var(--om-s-12)">Does enabling the BigDataConnector break ERP functionality?</h2>
+          <p>Your team&rsquo;s position is that enabling the BigDataConnector breaks ERP functions. This is what we can say today, in three parts.</p>
+          <table class="om">
+            <thead><tr><th>Question</th><th>Answer today</th></tr></thead>
+            <tbody>
+              <tr><td><b>Does it change the booking results?</b></td><td>In our test the database content written by the new publisher is identical to that written by the current code (same digest in all seven runs, both with the BigDataConnector on); a run with the connector switched off was not part of this test. Publish errors are caught and logged; none reached the booking code in any test, and no trace line shows one.</td></tr>
+              <tr><td><b>Does it change the timing of the request?</b></td><td><b>Yes, in our test of the current code; not measured in production.</b> The end-call on the booking thread took about 12 to 16 ms with the current code in our test (test events 128 KB; the oversized production events that failed were 1.2 to 2.7 MB), against 0.24 to 0.57 ms with the new publisher; the Kafka send call itself is about 0.5 ms. With an unreachable Kafka the end-call we measured waited about 60 s in each of two tests (broker unreachable, broker hung); the broker never answered in those tests, so a broker that fails later was not tested. A slow request can delay the steps that follow it, such as the next workflow step.</td></tr>
+              <tr><td><b>Did it break an ERP function on 4 November?</b></td><td><b>Not shown, not ruled out.</b> The machine-event fall on 4 November and the reporter&rsquo;s explanation are leads (section 6). Both need the logs in section 7.</td></tr>
+            </tbody>
+          </table>
+          <div class="callout cust">
+            <div class="label">Our reading</div>
+            <p>The risk we can demonstrate is a <b>timing and blocking</b> risk. We have found no data-corruption risk, but our test did not include a run with the connector switched off. That is why the fix in section 4 takes the publish off the booking&rsquo;s call path. In the failure cases we tested (broker unreachable, broker hung) a single call waited at most about 40 ms with the new publisher (64 ms in a supplementary run with a queue cap); stopping the publisher itself is the exception: with Kafka down it took up to 30 s in our test, while the daemon&rsquo;s own wait is limited to 5 s in the code (read in the code, not run).</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">6</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Fixes">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">4 &mdash; Fixes</span>
+          <h2>What is live, and what is built but not yet released</h2>
+          <table class="om">
+            <thead><tr><th>Fix</th><th>What it does</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><b>Size fallback</b></td><td>An event above the Kafka limit is sent without its structure instead of being rejected.</td><td><b>Live since 6 Nov, 11:53.</b> No publish failure until 9 Nov, 13:39 local, when two events (actions 22429670 and 22429671, 15.5 MB before the fallback) still came out at 1.41 and 1.45 MB, above the 1,048,576 byte limit, and failed; the failure is caught and logged. 84 &ldquo;sent without structure&rdquo; lines on 9 Nov at the last count (62 at 09:51Z).</td></tr>
+              <tr><td><b>Independent publisher</b></td><td>The business code only queues the action id, state and end date. A separate thread reads the committed action later and publishes it. A failure or delay in the publisher does not reach the caller.</td><td><b>Built, independently reviewed, tested. Not released.</b> Open: the final quality gate (system tests) and the merge.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>How the independent publisher was checked</h3>
+          <ul class="om">
+            <li><b>Independent review (E11):</b> five earlier versions were rejected for real defects, which were fixed; the review of the latest version passed with minor notes.</li>
+            <li><b>Real ObjectDB and real Kafka, seven runs of 3,000 actions each:</b> all 3,000 events delivered every time, event content and database content identical to the current code, and the end-call on the booking thread fell from 12 to 16 ms to <b>0.24 to 0.57 ms</b>. The test events were about 128 KB, smaller than the oversized production events that failed (1.2 to 2.7 MB).</li>
+            <li><b>Failure cases:</b> with an unreachable Kafka the booking waits <b>0.64 ms</b> per action on average (slowest single call about 38 ms); the current code waited about 60 s per measured call (the broker never answered in those tests). With a hung broker the average was 1.3 ms over 60 actions. A rolled-back booking publishes nothing.</li>
+            <li><b>Build and tests:</b> 1,435 tests pass on Java 17 and on Java 21 (0 failures, 1 skipped) on our Windows build machine; in a Linux container run one unrelated test fails, and it also fails on the unchanged base. <b>The final system-test gate has not yet been run.</b></li>
+          </ul>
+
+          <div class="callout warn">
+            <div class="label">Known limits of the independent publisher, stated now rather than found later</div>
+            <p><b>At shutdown</b> events still queued or held are dropped and counted: in one shutdown test 1,291 of 1,300 action events (991 queued, 300 held) were dropped when the publisher was stopped. <b>With Kafka down</b> stopping the publisher can take up to 30 s in our test; the code limits the daemon&rsquo;s own wait to 5 s (read in the code, not run). <b>Event order across different actions</b> can differ from the current code when a request is closed without its end signal; in our runs each action had exactly one event, but a follow-up event can be sent twice. <b>The failed-send log line is not rate-limited</b>: about one line every 2 s while Kafka is unreachable. <b>A rolled-back booking&rsquo;s event</b> is dropped with a log line that reads &ldquo;harmless&rdquo;. None of these changes booking results in our tests.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">7</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Monitors">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">5 &mdash; Monitoring</span>
+          <h2>What has been checked, and what we propose to automate</h2>
+          <p>Today&rsquo;s checks are <b>manual, read-only samples</b>; they are not an installed alerting system, and the thresholds below are not evaluated automatically. We state that plainly so the table is not read as more than it is.</p>
+          <table class="om">
+            <thead><tr><th>Check</th><th>Proposed threshold</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>CoreDaemon working set (MESSRV1)</td><td>alert at 16,000 MB</td><td><b>Sampled manually:</b> nine read-only samples, 09:57Z to 11:18Z, 11,045 to 11,076 MB. The figures in this report are cut off at 11:18Z; two later samples (11:55Z and 12:05Z) read 11,079 MB. No automatic threshold check.</td></tr>
+              <tr><td>Out-of-memory, heap-space and GC-overhead lines in the newest traces</td><td>any occurrence</td><td><b>Sampled with the memory samples.</b> 0 in every sample.</td></tr>
+              <tr><td>&ldquo;publish failed&rdquo; and &ldquo;publish error&rdquo; lines</td><td>any occurrence</td><td><b>Sampled with the memory samples.</b> 0 until 12:05Z on 9 Nov; 2 at 13:39 local (12:39Z), see section 4.</td></tr>
+              <tr><td>Kafka topic hummingbird.Action offset</td><td>offset not rising while the daemon is busy</td><td><b>Sampled with the memory samples.</b> +184 over about 80 minutes.</td></tr>
+              <tr><td>Host available memory</td><td>below 4,000 MB</td><td><b>Sampled with the memory samples.</b> Lowest available memory 13,084 MB.</td></tr>
+              <tr><td>SQL mirror freshness, duplicates and hourly counts per action type</td><td>lag above a few minutes; any duplicate source id</td><td><b>Checked once on 9 Nov</b> (lag 0 to 195 s, no duplicates since 2 Nov). <b>Proposed as an automatic hourly check.</b></td></tr>
+              <tr><td>Hourly count of &ldquo;DDC OPERATION FINISHED&rdquo; actions against a healthy baseline</td><td>below half of the baseline hour, with a minimum floor</td><td><b>Proposed.</b> Using the same hour of 3 November as baseline, such a rule would have flagged the fall at the end of the 09:00Z hour, about two hours after the hourly count began to fall. A baseline of the previous working day would not flag a fall that continues, so a healthy period should be used.</td></tr>
+              <tr><td>New publisher counters: queue depth, dropped events, &ldquo;dropped&rdquo; log line</td><td>any drop; queue growing for more than 10 minutes</td><td><b>Proposed</b>; exists once the independent publisher is released.</td></tr>
+            </tbody>
+          </table>
+          <div class="caption">One observation belongs here. On 9 November the working set was about 8.5 GB at 09:04 local (08:04Z) and 11.05 GB at 09:43Z in the first check (before the nine samples), while the daemon handled almost no client traffic. The working set has been flat since; available memory was 13,479 MB at 09:57Z and 13,084 MB at 11:08Z (it varied in between). The window is about 80 minutes, so we cannot say whether the rise has finished, and we did not look inside the JVM (heap or off-heap).</div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">8</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Machine events">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">6 &mdash; Evidence and latest situation</span>
+          <h2>The fall in machine events on 4 November</h2>
+          <p>The action type <b>&ldquo;DDC OPERATION FINISHED&rdquo;</b> had about 20,700 rows in the SQL sink on 3 November, present in every hour of the day (367 to 1,715 per hour). On 4 November it stayed high until the 07:00Z hour (1,906 rows) and then fell away.</p>
+          <table class="om">
+            <thead><tr><th>4 November, rows by source-modified hour (UTC)</th><th class="center">06</th><th class="center">07</th><th class="center">08</th><th class="center">09</th><th class="center">10</th><th class="center">11</th><th class="center">12</th><th class="center">13</th><th class="center">14</th><th class="center">15</th></tr></thead>
+            <tbody>
+              <tr><td>DDC OPERATION FINISHED rows in the sink</td><td class="center num">2,201</td><td class="center num">1,906</td><td class="center num">985</td><td class="center num">168</td><td class="center num">86</td><td class="center num">92</td><td class="center num">6</td><td class="center num">9</td><td class="center num">29</td><td class="center num">0</td></tr>
+            </tbody>
+          </table>
+          <ul class="om">
+            <li><b>Not dropped by the sink:</b> other action types (TIME_RECORDING, DDC RELEASE FINISHED) kept flowing.</li>
+            <li><b>Timing:</b> the hourly sink count falls from 1,906 (07Z) to 985 (08Z) and 168 (09Z); the last row modified in the 07Z hour ends at 07:44:22Z. The daemon&rsquo;s own count of action starts begins to fall at about 08:40 local (07:40Z), before the first oversized failure at 08:43:41, and the failures per minute do not track the decline. The count comes from the trace line &ldquo;action publish skipped: the action has no id yet&rdquo;. In that trace the starts are near zero from 08:46 to 09:36, then come in a burst of 69 to 200 per minute from 09:37 to 09:43 (30 at 09:44), then at low rates; about 1,030 start lines fall in the 09:00 to 09:59 clock hour, of the same order as the 985 rows in the 08Z hour (the start count covers all action types, so the match is approximate). By the bookings at 11:11 local (10:11Z) the decline was largely complete.</li>
+            <li><b>Not recovered:</b> by 9 November the stream had 0 to 1 rows per hour, while DDC RELEASE FINISHED and TIME_RECORDING together arrived at 48 to 93 per hour from 05Z to 10Z (each type 22 to 47), and the only publish failures since 6 November are the two oversized events of 9 November at 13:39 local (section 4).</li>
+            <li><b>Not established:</b> the cause. We read the daemon&rsquo;s trace around 08:40. The machine-event worker writes no log lines in that window, so the trace cannot show whether it stopped. Whether the interface was changed or interrupted is a question for your side (section 7).</li>
+          </ul>
+
+          <h2 style="margin-top:var(--om-s-16)">Latest situation, 9 November</h2>
+          <table class="om">
+            <thead><tr><th>Check</th><th>Result</th></tr></thead>
+            <tbody>
+              <tr><td>CoreDaemon on MESSRV1</td><td>Running since 6 Nov, 11:53:23, answering every sample. Working set 11,045 to 11,076 MB.</td></tr>
+              <tr><td>BigDataConnector</td><td>On. Two publish failures on 9 Nov at 13:39 local (oversized events that stayed above the limit after the fallback; section 4). Oversized events are otherwise sent without structure (84 lines on 9 Nov at the last count).</td></tr>
+              <tr><td>Kafka topic hummingbird.Action</td><td>Offset rising, +184 over about 80 minutes (09:57Z to 11:18Z).</td></tr>
+              <tr><td>SQL mirror table</td><td>At the check (about 10:53 CET) the newest write was 90 s old; lag 0 to 195 s; no duplicate source ids since 2 Nov; about 942,000 rows. The sink has no booking table, so the booking itself cannot be checked there. It does hold actions of PD 2373739 around the bookings, for example DDC RELEASE FINISHED 22016045 and TIME_RECORDING OPERATION STARTED 22016046 at 10:14Z (11:14 local), and 22020888 and 22020889 at 10:29:20Z, 14 s after the second booking. We have drawn no conclusion from them.</td></tr>
+              <tr><td>Traffic</td><td>Low since 6 Nov, apart from a burst of ERP bulk operations on 9 Nov around 13:39 (the two oversized events, section 4); behaviour under sustained normal load has not been observed with the current build.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">9</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Open items">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">7 &mdash; Open items</span>
+          <h2>What we need from you, and what happens next</h2>
+          <div class="ask">
+            <div class="label">Action requested</div>
+            <h3>Three logs, one question about the interface, and two confirmations.</h3>
+            <ul class="om">
+              <li><b>Logs:</b> the terminal client log, the ERP feedback log and the workflow state of PD 2373739 after 11:11 on 4 November. These can show whether the first booking advanced the workflow.</li>
+              <li><b>Interface:</b> were there any changes, interruptions or restarts of the machine or DDC interface, or of other systems connected to CoreDaemon, on 4 November between 08:30 and 10:00 local time?</li>
+              <li><b>Production setting:</b> please confirm our proposal that the BigDataConnector stays on and is monitored until the new publisher is released, or tell us if you prefer to switch it off until then. The current build still sends synchronously (section 3).</li>
+              <li><b>Release window:</b> when can the independent publisher be released to MESSRV1, once its final test gate has passed?</li>
+            </ul>
+          </div>
+
+          <h3>Next steps on our side</h3>
+          <table class="om">
+            <thead><tr><th>Step</th><th>Owner</th><th>State</th></tr></thead>
+            <tbody>
+              <tr><td>Run the final system-test gate for the independent publisher and merge it</td><td>OPEN MIND</td><td>The build and its 1,435 tests pass on Java 17 and 21; system tests still to run</td></tr>
+              <tr><td>Continue the read-only memory and trace watch</td><td>OPEN MIND</td><td>Nine samples taken up to 11:18Z (two later ones read 11,079 MB); further samples are needed to confirm the plateau holds</td></tr>
+              <tr><td>Install the proposed automatic checks in section 5</td><td>OPEN MIND, with your IT</td><td>To agree</td></tr>
+              <tr><td>Release the independent publisher on MESSRV1</td><td>OPEN MIND and GEWO</td><td>After the gate and your release window</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout">
+            <div class="label">If you see a booking that still looks wrong</div>
+            <p>Please send the production order, the workpiece and the time. The traces are kept, so any single booking can be compared against what the daemon logged around it.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">10</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Evidence index and scope">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">Hummingbird CoreDaemon &middot; BigDataConnector incident report</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">8 &mdash; Evidence index and scope</span>
+          <h2>Where each claim comes from</h2>
+          <table class="om">
+            <thead><tr><th>Ref</th><th>Evidence</th><th>Period</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">E1</td><td>Booking table and e-mail sent by the reporter (actions, end times, quantities, transfer status)</td><td>4 Nov bookings; e-mail 9 Nov 08:02 (local)</td></tr>
+              <tr><td class="mono">E2</td><td>Production trace files, BigDataConnector lines (initialized, disabled, publish failed with sizes, sent without structure)</td><td>26 Oct to 9 Nov</td></tr>
+              <tr><td class="mono">E3</td><td>Per-day error-class counts and workflow-exception pattern from the traces, split by BigDataConnector state</td><td>26 Oct to 9 Nov</td></tr>
+              <tr><td class="mono">E4</td><td>Log-gap analysis around the bookings (gaps of 5 s and longer per day and hour)</td><td>26 Oct to 9 Nov</td></tr>
+              <tr><td class="mono">E5</td><td>Read-only SQL checks of the mirror table: types, duplicates, lag, hourly counts</td><td>9 Nov, with data from 2 October 2025</td></tr>
+              <tr><td class="mono">E6</td><td>Hourly &ldquo;DDC OPERATION FINISHED&rdquo; counts in the sink, the daemon&rsquo;s action-start counts per minute and the machine-event worker trace around 08:40</td><td>2 to 9 Nov</td></tr>
+              <tr><td class="mono">E7</td><td>Read-only production memory and trace samples (nine, 09:57Z to 11:18Z) and the Kafka offsets</td><td>9 Nov</td></tr>
+              <tr><td class="mono">E8</td><td>Real ObjectDB and Kafka test of the independent publisher against the current code (seven runs of 3,000 actions, failure cases)</td><td>9 Nov</td></tr>
+              <tr><td class="mono">E9</td><td>Build and test runs of the independent publisher on Java 17 and Java 21 (1,435 tests, build success)</td><td>9 Nov</td></tr>
+              <tr><td class="mono">E10</td><td>Kafka topic configuration and retention (3 days)</td><td>9 Nov</td></tr>
+              <tr><td class="mono">E11</td><td>Independent review records of the independent publisher (OPEN MIND internal; available on request)</td><td>9 Nov</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Scope and limits</h3>
+          <ul class="om">
+            <li><b>Not examined:</b> the terminal client, the ERP side and the workflow state of PD 2373739 after the first booking. We had no access to them.</li>
+            <li><b>Not possible any more:</b> Kafka keeps only three days, so the broker cannot show what happened before 6 November. The sink holds no rows between 4 Nov 16:38Z and 6 Nov 10:55Z (the connector was off from 17:35Z to 10:53Z).</li>
+            <li><b>Not covered by the data:</b> failures that were never logged, and behaviour under sustained normal load with the current build (traffic since 6 November has been low, apart from the burst of 9 November around 13:39).</li>
+            <li><b>Not touched:</b> nothing in production was changed to produce this report; every production check was read-only.</li>
+          </ul>
+
+          <div class="callout cust">
+            <div class="label">In summary</div>
+            <p>The 100 pieces are two saved bookings in your booking table. The reason for the second one is <b>not yet established</b>; the BigDataConnector is a plausible contributor and is not ruled out. The risk it carries &mdash; delay on the booking thread &mdash; is designed to be removed from the booking&rsquo;s call path by the independent publisher, and it was in our tests. The publisher is built and tested and waits for its final gate and your release window.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BDC-GEWO-INCIDENT-01 &mdash; 9 November 2026</span></div>
+          <div class="pg">11</div>
+        </div>
+      </div>
+    </x-dc>
+
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{}'
+    >
+      class Component extends DCLogic {
+        renderVals() { return {}; }
+      }
+    </script>
+  </body>
+</html>

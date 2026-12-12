@@ -1,0 +1,682 @@
+{
+  "refs": {
+    "HBDEV-2643": "https://openmindtech.atlassian.net/browse/HBDEV-2643",
+    "HBDEV-2642": "https://openmindtech.atlassian.net/browse/HBDEV-2642",
+    "HBDEV-2692": "https://openmindtech.atlassian.net/browse/HBDEV-2692",
+    "D-GEWO-GUIDE": "https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html",
+    "D-GEWO-RPT": "https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html",
+    "C60.31": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM",
+    "C60.52": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680122370/60.52+Customer+Delivery+Readiness+Admin+Console+User+Manager+BigDataConnector",
+    "C20.1": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline",
+    "C60.54": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector",
+    "HBDEV-3132": "https://openmindtech.atlassian.net/browse/HBDEV-3132",
+    "HBDEV-2810": "https://openmindtech.atlassian.net/browse/HBDEV-2810",
+    "HBDEV-2811": "https://openmindtech.atlassian.net/browse/HBDEV-2811",
+    "HBDEV-3102": "https://openmindtech.atlassian.net/browse/HBDEV-3102",
+    "ISSUE-11030": "https://openmindtech.atlassian.net/browse/ISSUE-11030",
+    "D-AWM-RPT": "https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html",
+    "D-GEWO-REQ": "https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-requirements.dc.html",
+    "C60.56": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree",
+    "C60.42": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4653875223/60.42+BDC+CDC+Lag+Threshold+and+Response+Runbook",
+    "C-HBDEV1340": "https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4702176203/HBDEV-1340+Ops+runbook+BigDataConnector+CDC+lag+threshold+and+response",
+    "HG-01": "sources/HG-introduction.png"
+  },
+  "blocks": [
+    {
+      "kind": "heading",
+      "level": 1,
+      "text": "Ateliers Pesch — BigDataConnector requirements",
+      "html": "<h1>Ateliers Pesch — BigDataConnector requirements</h1>",
+      "id": "block-001"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Document:** BDC-PESCH-REQ-01 · Revision 0.1 · 8 October 2026   **Status:** Scoping draft — not customer-approved, not an installation authorization.   **Language:** English, provisionally selected to reuse English BDC preparations in an international Belgian engagement. Please confirm the working language; no language preference is inferred from location.   **Audience:** Ateliers Pesch IT and reporting owners; OPEN MIND / Hummingbird delivery engineering.",
+      "html": "<p><strong>Document:</strong> BDC-PESCH-REQ-01 · Revision 0.1 · 8 October 2026   <strong>Status:</strong> Scoping draft — not customer-approved, not an installation authorization.   <strong>Language:</strong> English, provisionally selected to reuse English BDC preparations in an international Belgian engagement. Please confirm the working language; no language preference is inferred from location.   <strong>Audience:</strong> Ateliers Pesch IT and reporting owners; OPEN MIND / Hummingbird delivery engineering.</p>",
+      "id": "block-002"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "1. Purpose and evidence boundaries",
+      "html": "<h2>1. Purpose and evidence boundaries</h2>",
+      "id": "block-003"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Prepare the decisions, prerequisites and acceptance evidence needed to scope BigDataConnector (BDC) at **Ateliers Pesch, Belgium**, using the GEWO and AWM preparations without copying their customer-specific infrastructure or promises.",
+      "html": "<p>Prepare the decisions, prerequisites and acceptance evidence needed to scope BigDataConnector (BDC) at <strong>Ateliers Pesch, Belgium</strong>, using the GEWO and AWM preparations without copying their customer-specific infrastructure or promises.</p>",
+      "id": "block-004"
+    },
+    {
+      "kind": "paragraph",
+      "text": "HG's supplied message introduces the IT contact, **philippe@sw-it.be**, and requests CC to **Tonny.Vermeulen@openmind-tech.com** and **tobias@atelierspesch.com**. It is shown as **September 28, 3:51 PM; no year is visible**. It does not specify a database, deployment, data set, deadline, licence or service level. [HG-01]",
+      "html": "<p>HG&#x27;s supplied message introduces the IT contact, <strong>philippe@sw-it.be</strong>, and requests CC to <strong>Tonny.Vermeulen@openmind-tech.com</strong> and <strong>tobias@atelierspesch.com</strong>. It is shown as <strong>September 28, 3:51 PM; no year is visible</strong>. It does not specify a database, deployment, data set, deadline, licence or service level. <a href=\"sources/HG-introduction.png\">[HG-01]</a></p>",
+      "id": "block-005"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "How to read this draft",
+      "html": "<h3>How to read this draft</h3>",
+      "id": "block-006"
+    },
+    {
+      "kind": "list",
+      "text": "**Source-backed fact:** stated in a retrieved record; its date and limitations still apply.",
+      "html": "<ul><li><strong>Source-backed fact:</strong> stated in a retrieved record; its date and limitations still apply.</li></ul>",
+      "id": "block-007"
+    },
+    {
+      "kind": "list",
+      "text": "**Proposed requirement:** an engineering scoping proposal for Pesch, not a customer commitment.",
+      "html": "<ul><li><strong>Proposed requirement:</strong> an engineering scoping proposal for Pesch, not a customer commitment.</li></ul>",
+      "id": "block-008"
+    },
+    {
+      "kind": "list",
+      "text": "**Missing evidence:** no accessible source establishes the value or deployment state.",
+      "html": "<ul><li><strong>Missing evidence:</strong> no accessible source establishes the value or deployment state.</li></ul>",
+      "id": "block-009"
+    },
+    {
+      "kind": "list",
+      "text": "**Decision to confirm:** must be agreed by the named customer/engineering owner before implementation.",
+      "html": "<ul><li><strong>Decision to confirm:</strong> must be agreed by the named customer/engineering owner before implementation.</li></ul>",
+      "id": "block-010"
+    },
+    {
+      "kind": "paragraph",
+      "text": "No Pesch BDC issue was found by the exhausted Jira `text ~ \"Pesch\"` query or the HBDEV `Pesch OR atelier` query. The targeted Confluence search found no Pesch page. This means **no match in the accessible search scope**, not proof that the customer or project does not exist. The legal entity, plant/site and contract reference remain unconfirmed.",
+      "html": "<p>No Pesch BDC issue was found by the exhausted Jira <code>text ~ &quot;Pesch&quot;</code> query or the HBDEV <code>Pesch OR atelier</code> query. The targeted Confluence search found no Pesch page. This means <strong>no match in the accessible search scope</strong>, not proof that the customer or project does not exist. The legal entity, plant/site and contract reference remain unconfirmed.</p>",
+      "id": "block-011"
+    },
+    {
+      "kind": "paragraph",
+      "text": "This is a requirements document, not evidence of a working Pesch installation. No customer systems were accessed or tested. No email was sent, Jira/Confluence record modified, or project sharing changed.",
+      "html": "<p>This is a requirements document, not evidence of a working Pesch installation. No customer systems were accessed or tested. No email was sent, Jira/Confluence record modified, or project sharing changed.</p>",
+      "id": "block-012"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "2. Verified reference engagements",
+      "html": "<h2>2. Verified reference engagements</h2>",
+      "id": "block-013"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Reference</th><th>Identity and project evidence</th><th>What the preparation establishes</th><th>Important limit</th></tr></thead>",
+      "rows": [
+        "<tr><td>GEWO</td><td>GEWO Feinmechanik; the model guide names <strong>GEWO Feinmechanik GmbH &amp; Co. KG</strong>, Germany. BDC epic <strong>HBDEV-2642</strong>, ID 114379, In Progress; preparation task <strong>HBDEV-2643</strong>, ID 114380, Done.</td><td>English introduction/requirements were prepared. The later report describes backup-based history import to Azure SQL; the September guide documents reporting views and customer-specific object meanings.</td><td>Task Done is not a complete rollout. Later source descriptions and Jira status can disagree; ongoing CDC and data-model work are separate.</td></tr>",
+        "<tr><td>AWM</td><td><strong>Arnstädter Werkzeug- und Maschinenbau GmbH</strong>, Arnstadt, Germany, from the signature in <strong>ISSUE-11030</strong>, ID 115826. BDC epic <strong>HBDEV-2692</strong>, ID 116512, In Progress.</td><td>An offline three-product stack and SQL Server historical mirror. <strong>BDC-AWM-RPT-01</strong> records completion on 8 July 2026, covering 2020-09-09 through 2026-06-15.</td><td>This is a historical measured report, not a fresh host inspection. Later re-mirroring and stale-image issues remain recorded.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Reference</th><th>Identity and project evidence</th><th>What the preparation establishes</th><th>Important limit</th></tr></thead><tbody><tr><td>GEWO</td><td>GEWO Feinmechanik; the model guide names <strong>GEWO Feinmechanik GmbH &amp; Co. KG</strong>, Germany. BDC epic <strong>HBDEV-2642</strong>, ID 114379, In Progress; preparation task <strong>HBDEV-2643</strong>, ID 114380, Done.</td><td>English introduction/requirements were prepared. The later report describes backup-based history import to Azure SQL; the September guide documents reporting views and customer-specific object meanings.</td><td>Task Done is not a complete rollout. Later source descriptions and Jira status can disagree; ongoing CDC and data-model work are separate.</td></tr><tr><td>AWM</td><td><strong>Arnstädter Werkzeug- und Maschinenbau GmbH</strong>, Arnstadt, Germany, from the signature in <strong>ISSUE-11030</strong>, ID 115826. BDC epic <strong>HBDEV-2692</strong>, ID 116512, In Progress.</td><td>An offline three-product stack and SQL Server historical mirror. <strong>BDC-AWM-RPT-01</strong> records completion on 8 July 2026, covering 2020-09-09 through 2026-06-15.</td><td>This is a historical measured report, not a fresh host inspection. Later re-mirroring and stale-image issues remain recorded.</td></tr></tbody></table>",
+      "id": "block-014"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Sources: [HBDEV-2642], [HBDEV-2643], [HBDEV-2692], [ISSUE-11030], [D-GEWO-GUIDE], [D-GEWO-RPT], [D-AWM-RPT]. The legal names are source identities, not independently verified company-register records.",
+      "html": "<p>Sources: <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2642\">[HBDEV-2642]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2643\">[HBDEV-2643]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2692\">[HBDEV-2692]</a>, <a href=\"https://openmindtech.atlassian.net/browse/ISSUE-11030\">[ISSUE-11030]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html\">[D-GEWO-RPT]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>. The legal names are source identities, not independently verified company-register records.</p>",
+      "id": "block-015"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "3. Reuse versus customer-specific work",
+      "html": "<h2>3. Reuse versus customer-specific work</h2>",
+      "id": "block-016"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Topic</th><th>GEWO preparation</th><th>AWM preparation</th><th>Reusable for Pesch / must be re-established</th></tr></thead>",
+      "rows": [
+        "<tr><td>Goal and data flow</td><td>Hummingbird data to reporting DB, with Power BI as a consumer.</td><td>Historical production data to customer SQL Server for reporting.</td><td>Reuse the separation of MES source, BDC transport, relational mirror and BI consumption. Confirm Pesch&#x27;s reports/BI tools; Power BI is not assumed.</td></tr>",
+        "<tr><td>Installation package</td><td>Separate-host prerequisites; later Azure SQL deployment.</td><td>Offline bundle: Admin Console, User Manager, BDC and infrastructure images.</td><td>Reuse a version-pinned, checksummed delivery and readiness checklist. Confirm current supported topology and whether all three products belong in Pesch&#x27;s scope.</td></tr>",
+        "<tr><td>Reporting target</td><td>Azure SQL; report describes a 2 GB size-limit stop and later 50 GB limit.</td><td>On-prem SQL Server; report records a 496.9 GB data file.</td><td>Select Pesch vendor/location/edition and capacity from its data and retention. Do not copy endpoints, quotas or Azure subscription assumptions.</td></tr>",
+        "<tr><td>Historical scope</td><td>Report: 353,582 actions from a September 2026 backup.</td><td>Report: 3,882,875 actions through June 2026.</td><td>Record snapshot identity, period, source counts and accepted exclusions. Neither number is a Pesch estimate.</td></tr>",
+        "<tr><td>Capacity</td><td>Report stopped at configured target size quota.</td><td>Report stopped twice on full disk; roughly 21 GB source became about 497 GB reporting data.</td><td>Measure expansion on a representative Pesch slice. AWM&#x27;s roughly 24× ratio is one observed case, <strong>not a sizing formula or guarantee</strong>.</td></tr>",
+        "<tr><td>Object meanings</td><td>Production order is <code>(PD)</code>; guide V17 showed empty order fields.</td><td>Jira describes <code>(PR)</code> as order and <code>(WP)</code> as WorkPiece.</td><td>Inventory Pesch class meanings and quantity properties; validate mappings against real examples, not abbreviations.</td></tr>",
+        "<tr><td>Current data</td><td>GEWO report/guide describe point-in-time history and a separate live-feed decision.</td><td>AWM report separately asks whether to enable live updates.</td><td>Agree historical-only, live CDC or both, plus a tested gap/cutover policy. Offline completion never proves live freshness.</td></tr>",
+        "<tr><td>Upgrade compatibility</td><td>GEWO follow-ups separate bundle, rights, install and verification.</td><td>HBDEV-2811 records a stale importer incompatible with migrated schema.</td><td>Require release identity and importer/schema compatibility proof; a matching tag or green health endpoint alone is insufficient.</td></tr>",
+        "<tr><td>Assurance</td><td>Independent source count and some completion readings remained open in Rev. 3.</td><td>July report records unique-ID/count/checkpoint reconciliation; later scope adds structure re-mirroring.</td><td>Use independent source/target reconciliation for the agreed scope, plus child-table uniqueness and update parity. Do not generalize an action-table unique index to every child table.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Topic</th><th>GEWO preparation</th><th>AWM preparation</th><th>Reusable for Pesch / must be re-established</th></tr></thead><tbody><tr><td>Goal and data flow</td><td>Hummingbird data to reporting DB, with Power BI as a consumer.</td><td>Historical production data to customer SQL Server for reporting.</td><td>Reuse the separation of MES source, BDC transport, relational mirror and BI consumption. Confirm Pesch&#x27;s reports/BI tools; Power BI is not assumed.</td></tr><tr><td>Installation package</td><td>Separate-host prerequisites; later Azure SQL deployment.</td><td>Offline bundle: Admin Console, User Manager, BDC and infrastructure images.</td><td>Reuse a version-pinned, checksummed delivery and readiness checklist. Confirm current supported topology and whether all three products belong in Pesch&#x27;s scope.</td></tr><tr><td>Reporting target</td><td>Azure SQL; report describes a 2 GB size-limit stop and later 50 GB limit.</td><td>On-prem SQL Server; report records a 496.9 GB data file.</td><td>Select Pesch vendor/location/edition and capacity from its data and retention. Do not copy endpoints, quotas or Azure subscription assumptions.</td></tr><tr><td>Historical scope</td><td>Report: 353,582 actions from a September 2026 backup.</td><td>Report: 3,882,875 actions through June 2026.</td><td>Record snapshot identity, period, source counts and accepted exclusions. Neither number is a Pesch estimate.</td></tr><tr><td>Capacity</td><td>Report stopped at configured target size quota.</td><td>Report stopped twice on full disk; roughly 21 GB source became about 497 GB reporting data.</td><td>Measure expansion on a representative Pesch slice. AWM&#x27;s roughly 24× ratio is one observed case, <strong>not a sizing formula or guarantee</strong>.</td></tr><tr><td>Object meanings</td><td>Production order is <code>(PD)</code>; guide V17 showed empty order fields.</td><td>Jira describes <code>(PR)</code> as order and <code>(WP)</code> as WorkPiece.</td><td>Inventory Pesch class meanings and quantity properties; validate mappings against real examples, not abbreviations.</td></tr><tr><td>Current data</td><td>GEWO report/guide describe point-in-time history and a separate live-feed decision.</td><td>AWM report separately asks whether to enable live updates.</td><td>Agree historical-only, live CDC or both, plus a tested gap/cutover policy. Offline completion never proves live freshness.</td></tr><tr><td>Upgrade compatibility</td><td>GEWO follow-ups separate bundle, rights, install and verification.</td><td>HBDEV-2811 records a stale importer incompatible with migrated schema.</td><td>Require release identity and importer/schema compatibility proof; a matching tag or green health endpoint alone is insufficient.</td></tr><tr><td>Assurance</td><td>Independent source count and some completion readings remained open in Rev. 3.</td><td>July report records unique-ID/count/checkpoint reconciliation; later scope adds structure re-mirroring.</td><td>Use independent source/target reconciliation for the agreed scope, plus child-table uniqueness and update parity. Do not generalize an action-table unique index to every child table.</td></tr></tbody></table>",
+      "id": "block-017"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Source basis: [D-GEWO-REQ], [D-GEWO-RPT], [D-GEWO-GUIDE], [D-AWM-RPT], [HBDEV-2810], [HBDEV-2811], [HBDEV-3132], [C60.54].",
+      "html": "<p>Source basis: <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-requirements.dc.html\">[D-GEWO-REQ]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html\">[D-GEWO-RPT]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2811\">[HBDEV-2811]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3132\">[HBDEV-3132]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>.</p>",
+      "id": "block-018"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "4. Conflicts and readiness gates",
+      "html": "<h2>4. Conflicts and readiness gates</h2>",
+      "id": "block-019"
+    },
+    {
+      "kind": "paragraph",
+      "text": "These sources cannot be turned into a fixed Pesch installation specification without engineering review:",
+      "html": "<p>These sources cannot be turned into a fixed Pesch installation specification without engineering review:</p>",
+      "id": "block-020"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Topology:** [C20.1] says the old BDC compose tree was retired and standalone local deployment changed. [C60.54] still documents a customer Docker bundle; September GEWO material describes such a delivery. These may be different deployment scopes, but the retrieved sources do not establish the exact current Pesch release. **Gate:** identify the customer-supported release, installation path, dependency inventory and signed-off topology.",
+      "number": 1,
+      "html": "<ol start=\"1\"><li><strong>Topology:</strong> <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a> says the old BDC compose tree was retired and standalone local deployment changed. <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a> still documents a customer Docker bundle; September GEWO material describes such a delivery. These may be different deployment scopes, but the retrieved sources do not establish the exact current Pesch release. <strong>Gate:</strong> identify the customer-supported release, installation path, dependency inventory and signed-off topology.</li></ol>",
+      "id": "block-021"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Live/offline parity and secrets:** [HBDEV-3102], **Needs Review**, records dropped end updates, missing structure/creation events and asymmetric sensitive-data handling. Do not claim those paths are equivalent or safe merely because a feature is documented. **Gate:** release-specific parity and sensitive-field tests, plus demonstrated deployed artefact identity.",
+      "number": 2,
+      "html": "<ol start=\"2\"><li><strong>Live/offline parity and secrets:</strong> <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a>, <strong>Needs Review</strong>, records dropped end updates, missing structure/creation events and asymmetric sensitive-data handling. Do not claim those paths are equivalent or safe merely because a feature is documented. <strong>Gate:</strong> release-specific parity and sensitive-field tests, plus demonstrated deployed artefact identity.</li></ol>",
+      "id": "block-022"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Reporting mappings:** [HBDEV-3132] is **Backlog**, although its body ticks tests and GEWO deployment measurements (4,010 of 4,763 time recordings resolving orders). The older German V17 guide still describes empty order fields. **Gate:** confirm the deployed schema/mapping and measure Pesch fill rates; do not use board status or older text as sole truth.",
+      "number": 3,
+      "html": "<ol start=\"3\"><li><strong>Reporting mappings:</strong> <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3132\">[HBDEV-3132]</a> is <strong>Backlog</strong>, although its body ticks tests and GEWO deployment measurements (4,010 of 4,763 time recordings resolving orders). The older German V17 guide still describes empty order fields. <strong>Gate:</strong> confirm the deployed schema/mapping and measure Pesch fill rates; do not use board status or older text as sole truth.</li></ol>",
+      "id": "block-023"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Lag thresholds:** [C60.42] uses 60 seconds / 10,000 messages; [C-HBDEV1340] uses 30-second warning / 60-second critical and another resolution gate. **Gate:** agree one Pesch metric, threshold, sample window and response; these are not a Pesch SLA.",
+      "number": 4,
+      "html": "<ol start=\"4\"><li><strong>Lag thresholds:</strong> <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4653875223/60.42+BDC+CDC+Lag+Threshold+and+Response+Runbook\">[C60.42]</a> uses 60 seconds / 10,000 messages; <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4702176203/HBDEV-1340+Ops+runbook+BigDataConnector+CDC+lag+threshold+and+response\">[C-HBDEV1340]</a> uses 30-second warning / 60-second critical and another resolution gate. <strong>Gate:</strong> agree one Pesch metric, threshold, sample window and response; these are not a Pesch SLA.</li></ol>",
+      "id": "block-024"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Restart persistence and stale imports:** AWM [HBDEV-2810] records Docker restart/session-lifetime problems; [HBDEV-2811] records a migrated target with an old importer. **Gate:** verify reboot recovery and the full release set on the approved topology.",
+      "number": 5,
+      "html": "<ol start=\"5\"><li><strong>Restart persistence and stale imports:</strong> AWM <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a> records Docker restart/session-lifetime problems; <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2811\">[HBDEV-2811]</a> records a migrated target with an old importer. <strong>Gate:</strong> verify reboot recovery and the full release set on the approved topology.</li></ol>",
+      "id": "block-025"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "5. Proposed functional and data requirements",
+      "html": "<h2>5. Proposed functional and data requirements</h2>",
+      "id": "block-026"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**All rows below are proposals for Pesch confirmation.** Their sources explain why they are proposed, not why the customer has accepted them.",
+      "html": "<p><strong>All rows below are proposals for Pesch confirmation.</strong> Their sources explain why they are proposed, not why the customer has accepted them.</p>",
+      "id": "block-027"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>ID</th><th>Proposed requirement</th><th>Basis and confirmation owner</th></tr></thead>",
+      "rows": [
+        "<tr><td>F01</td><td>Declare business questions, reports, consumers, plant/site boundaries and excluded use cases before selecting fields.</td><td>GEWO introduction/requirements and AWM report pattern. Customer reporting owner + OPEN MIND.</td></tr>",
+        "<tr><td>F02</td><td>Mirror the agreed manufacturing action types, preserving source identity, state, start/end timestamps, operand context and approved properties. Time recording and DDC are candidate streams, not automatically the entire Pesch scope.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2642\">[HBDEV-2642]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a>. Customer operations + engineering.</td></tr>",
+        "<tr><td>F03</td><td>Separately declare historical backfill, live change capture and structure/object mirroring. Specify included classes/properties and relation traversal; treat action and structure jobs as distinct where the selected release does.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree\">[C60.56]</a>. Engineering + customer data owner.</td></tr>",
+        "<tr><td>F04</td><td>Establish stable keys and customer-specific meanings for machine, operation, order, user, workplace and workpiece. Validate quantity-property mappings and missing-context rules.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3132\">[HBDEV-3132]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>. Customer process owner + engineering.</td></tr>",
+        "<tr><td>F05</td><td>Provide approved reporting views/data dictionary with units, UTC/local-time rules, code labels, NULL meaning and one-to-many join warnings. Confirm how the BI tool sees views, especially if Fabric/lakehouse replication is used.</td><td><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>. Reporting owner + engineering.</td></tr>",
+        "<tr><td>F06</td><td>Demonstrate create, finish, interrupt and update propagation without duplicated events; reconcile offline and live output for the same test actions if both modes are in scope.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a>. Engineering.</td></tr>",
+        "<tr><td>F07</td><td>Expose actionable transfer progress, checkpoint, failures and active target. Prove data movement by target readings, not only dashboard health or process liveness.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>. Engineering + operations.</td></tr>",
+        "<tr><td>F08</td><td>Provide an agreed read-only BI account/access path; separate reporting permissions from BDC write/schema privileges. Report/dashboard authoring is a separate deliverable unless explicitly included.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2643\">[HBDEV-2643]</a>. Customer DBA + reporting owner.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>ID</th><th>Proposed requirement</th><th>Basis and confirmation owner</th></tr></thead><tbody><tr><td>F01</td><td>Declare business questions, reports, consumers, plant/site boundaries and excluded use cases before selecting fields.</td><td>GEWO introduction/requirements and AWM report pattern. Customer reporting owner + OPEN MIND.</td></tr><tr><td>F02</td><td>Mirror the agreed manufacturing action types, preserving source identity, state, start/end timestamps, operand context and approved properties. Time recording and DDC are candidate streams, not automatically the entire Pesch scope.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2642\">[HBDEV-2642]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a>. Customer operations + engineering.</td></tr><tr><td>F03</td><td>Separately declare historical backfill, live change capture and structure/object mirroring. Specify included classes/properties and relation traversal; treat action and structure jobs as distinct where the selected release does.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree\">[C60.56]</a>. Engineering + customer data owner.</td></tr><tr><td>F04</td><td>Establish stable keys and customer-specific meanings for machine, operation, order, user, workplace and workpiece. Validate quantity-property mappings and missing-context rules.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3132\">[HBDEV-3132]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>. Customer process owner + engineering.</td></tr><tr><td>F05</td><td>Provide approved reporting views/data dictionary with units, UTC/local-time rules, code labels, NULL meaning and one-to-many join warnings. Confirm how the BI tool sees views, especially if Fabric/lakehouse replication is used.</td><td><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a>. Reporting owner + engineering.</td></tr><tr><td>F06</td><td>Demonstrate create, finish, interrupt and update propagation without duplicated events; reconcile offline and live output for the same test actions if both modes are in scope.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a>. Engineering.</td></tr><tr><td>F07</td><td>Expose actionable transfer progress, checkpoint, failures and active target. Prove data movement by target readings, not only dashboard health or process liveness.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>. Engineering + operations.</td></tr><tr><td>F08</td><td>Provide an agreed read-only BI account/access path; separate reporting permissions from BDC write/schema privileges. Report/dashboard authoring is a separate deliverable unless explicitly included.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2643\">[HBDEV-2643]</a>. Customer DBA + reporting owner.</td></tr></tbody></table>",
+      "id": "block-028"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Out of scope unless separately agreed: changing MES business processes, ERP/PDM/machine-control interfaces, writing back from BI, full Hivemill migration, bespoke dashboards, unsupported database/platform promises and automatic production cutover.",
+      "html": "<p>Out of scope unless separately agreed: changing MES business processes, ERP/PDM/machine-control interfaces, writing back from BI, full Hivemill migration, bespoke dashboards, unsupported database/platform promises and automatic production cutover.</p>",
+      "id": "block-029"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "6. IT and integration prerequisites",
+      "html": "<h2>6. IT and integration prerequisites</h2>",
+      "id": "block-030"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Historical baseline, not a certified Pesch configuration:** [C60.31] lists a dedicated 64-bit server VM, **4 vCPU, 8 GiB RAM, 80 GiB SSD**, Docker Engine 24.x+ / Compose v2, boot persistence and time skew below one second versus CoreDaemon. It lists CoreDaemon **7.45.0+** for its publisher. These are a starting point for release-specific validation; they are not Pesch sizing, an OS certification or a sufficiency promise. The three-product resource envelope must be checked separately. Windows/Linux runtime compatibility and licence terms must be approved by engineering/customer IT rather than copied from an old example.",
+      "html": "<p><strong>Historical baseline, not a certified Pesch configuration:</strong> <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a> lists a dedicated 64-bit server VM, <strong>4 vCPU, 8 GiB RAM, 80 GiB SSD</strong>, Docker Engine 24.x+ / Compose v2, boot persistence and time skew below one second versus CoreDaemon. It lists CoreDaemon <strong>7.45.0+</strong> for its publisher. These are a starting point for release-specific validation; they are not Pesch sizing, an OS certification or a sufficiency promise. The three-product resource envelope must be checked separately. Windows/Linux runtime compatibility and licence terms must be approved by engineering/customer IT rather than copied from an old example.</p>",
+      "id": "block-031"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>ID</th><th>Information / prerequisite to confirm</th><th>Owner</th></tr></thead>",
+      "rows": [
+        "<tr><td>I01</td><td>Source host/site, CoreDaemon/ObjectDB versions, topology, database path/size, current backup method and maintenance constraints. Never open the only live ObjectDB copy for an exploratory mirror.</td><td>Pesch IT + Hummingbird owner</td></tr>",
+        "<tr><td>I02</td><td>Selected BDC host OS/virtualisation/container runtime; CPU/RAM/disk envelope measured for history, Kafka retention, logs, images, staging and Admin metadata.</td><td>Pesch IT + engineering</td></tr>",
+        "<tr><td>I03</td><td>Target database vendor/edition/version/location; existing empty database or approved schema boundary, supported JDBC driver and release-specific migration plan.</td><td>Pesch DBA + engineering</td></tr>",
+        "<tr><td>I04</td><td>Stable DNS names resolvable from the actual container; fixed listener port for a named SQL Server instance; explicit target binding. Azure, if chosen, needs its FQDN/certificate and egress/firewall rules, not LAN-instance assumptions.</td><td>Pesch network/DBA</td></tr>",
+        "<tr><td>I05</td><td>Dedicated BDC account with documented install/migration and steady-state rights, plus separate read-only BI accounts. Scope DDL rights to the reporting database; do not assume reader/writer alone can run schema migrations.</td><td>Pesch DBA + engineering</td></tr>",
+        "<tr><td>I06</td><td>Safe delivery/installer channel, checksum and image digest/build manifest. Match service, offline importer, Admin components and schema; production source selection must be explicit, with demo/sample sources excluded.</td><td>OPEN MIND delivery</td></tr>",
+        "<tr><td>I07</td><td>A consistent snapshot and isolated staging copy on a local mountable drive; record source hash/size/date. Source acquisition may require an approved maintenance window or verified backup. The legacy job can write lock/transfer markers to its working copy.</td><td>Pesch IT + engineering</td></tr>",
+        "<tr><td>I08</td><td>Approved support access, named operational owners, boot/reboot plan, monitoring/alerts, backup/restore and rollback procedures. No credentials in this questionnaire.</td><td>Both parties</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>ID</th><th>Information / prerequisite to confirm</th><th>Owner</th></tr></thead><tbody><tr><td>I01</td><td>Source host/site, CoreDaemon/ObjectDB versions, topology, database path/size, current backup method and maintenance constraints. Never open the only live ObjectDB copy for an exploratory mirror.</td><td>Pesch IT + Hummingbird owner</td></tr><tr><td>I02</td><td>Selected BDC host OS/virtualisation/container runtime; CPU/RAM/disk envelope measured for history, Kafka retention, logs, images, staging and Admin metadata.</td><td>Pesch IT + engineering</td></tr><tr><td>I03</td><td>Target database vendor/edition/version/location; existing empty database or approved schema boundary, supported JDBC driver and release-specific migration plan.</td><td>Pesch DBA + engineering</td></tr><tr><td>I04</td><td>Stable DNS names resolvable from the actual container; fixed listener port for a named SQL Server instance; explicit target binding. Azure, if chosen, needs its FQDN/certificate and egress/firewall rules, not LAN-instance assumptions.</td><td>Pesch network/DBA</td></tr><tr><td>I05</td><td>Dedicated BDC account with documented install/migration and steady-state rights, plus separate read-only BI accounts. Scope DDL rights to the reporting database; do not assume reader/writer alone can run schema migrations.</td><td>Pesch DBA + engineering</td></tr><tr><td>I06</td><td>Safe delivery/installer channel, checksum and image digest/build manifest. Match service, offline importer, Admin components and schema; production source selection must be explicit, with demo/sample sources excluded.</td><td>OPEN MIND delivery</td></tr><tr><td>I07</td><td>A consistent snapshot and isolated staging copy on a local mountable drive; record source hash/size/date. Source acquisition may require an approved maintenance window or verified backup. The legacy job can write lock/transfer markers to its working copy.</td><td>Pesch IT + engineering</td></tr><tr><td>I08</td><td>Approved support access, named operational owners, boot/reboot plan, monitoring/alerts, backup/restore and rollback procedures. No credentials in this questionnaire.</td><td>Both parties</td></tr></tbody></table>",
+      "id": "block-032"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Candidate network matrix — activate only for selected components",
+      "html": "<h3>Candidate network matrix — activate only for selected components</h3>",
+      "id": "block-033"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The following are **documented baseline ports** in [C60.31]/[C60.54], not a request to open every port now. Confirm release, listener bindings, protocol/TLS and minimal source allow-lists first; local Kafka examples use a different port (9095).",
+      "html": "<p>The following are <strong>documented baseline ports</strong> in <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>/<a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>, not a request to open every port now. Confirm release, listener bindings, protocol/TLS and minimal source allow-lists first; local Kafka examples use a different port (9095).</p>",
+      "id": "block-034"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Path</th><th>Baseline port</th><th>Condition / purpose</th></tr></thead>",
+      "rows": [
+        "<tr><td>CoreDaemon → BDC Kafka listener</td><td>TCP 9094</td><td>Live CDC only; source-restricted. Baseline is unauthenticated/plaintext; security approval required.</td></tr>",
+        "<tr><td>BDC/Admin → CoreDaemon</td><td>TCP 8090, 12345</td><td>HTTP / WebSocket where this remote control/status topology is selected.</td></tr>",
+        "<tr><td>BDC → reporting DB</td><td>Actual fixed DB port; SQL Server often 1433, PostgreSQL often 5432</td><td>Vendor/instance dependent; encryption and certificate validation agreed. Not all SQL Server instances use 1433.</td></tr>",
+        "<tr><td>Operator browser → Admin UI</td><td>TCP 8096</td><td>Plant-internal authenticated UI; TLS/reverse-proxy policy must be agreed.</td></tr>",
+        "<tr><td>Approved operator/ops clients → Admin API</td><td>TCP 8095</td><td>Only needed exposure for selected client/proxy design; not public.</td></tr>",
+        "<tr><td>Engineer/triage → BDC API</td><td>TCP 8091 (other release bindings must be verified)</td><td>Sensitive operational surface; older docs say unauthenticated. Restrict tightly; do not expose to ordinary BI consumers.</td></tr>",
+        "<tr><td>User Manager UI/API</td><td>TCP 8097 / 9443</td><td>Only if included; verify API clients, bindings and security.</td></tr>",
+        "<tr><td>Host → approved time service</td><td>UDP 123 or managed equivalent</td><td>Time synchronisation.</td></tr>",
+        "<tr><td>Host → registry / cloud target</td><td>Conditional</td><td>Offline package removes registry pull need; a remote Azure SQL target still needs network access.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Path</th><th>Baseline port</th><th>Condition / purpose</th></tr></thead><tbody><tr><td>CoreDaemon → BDC Kafka listener</td><td>TCP 9094</td><td>Live CDC only; source-restricted. Baseline is unauthenticated/plaintext; security approval required.</td></tr><tr><td>BDC/Admin → CoreDaemon</td><td>TCP 8090, 12345</td><td>HTTP / WebSocket where this remote control/status topology is selected.</td></tr><tr><td>BDC → reporting DB</td><td>Actual fixed DB port; SQL Server often 1433, PostgreSQL often 5432</td><td>Vendor/instance dependent; encryption and certificate validation agreed. Not all SQL Server instances use 1433.</td></tr><tr><td>Operator browser → Admin UI</td><td>TCP 8096</td><td>Plant-internal authenticated UI; TLS/reverse-proxy policy must be agreed.</td></tr><tr><td>Approved operator/ops clients → Admin API</td><td>TCP 8095</td><td>Only needed exposure for selected client/proxy design; not public.</td></tr><tr><td>Engineer/triage → BDC API</td><td>TCP 8091 (other release bindings must be verified)</td><td>Sensitive operational surface; older docs say unauthenticated. Restrict tightly; do not expose to ordinary BI consumers.</td></tr><tr><td>User Manager UI/API</td><td>TCP 8097 / 9443</td><td>Only if included; verify API clients, bindings and security.</td></tr><tr><td>Host → approved time service</td><td>UDP 123 or managed equivalent</td><td>Time synchronisation.</td></tr><tr><td>Host → registry / cloud target</td><td>Conditional</td><td>Offline package removes registry pull need; a remote Azure SQL target still needs network access.</td></tr></tbody></table>",
+      "id": "block-035"
+    },
+    {
+      "kind": "paragraph",
+      "text": "BI consumers connect to the reporting DB, not to BDC. Internal metadata DB, Docker socket and development sample services must not become general LAN surfaces.",
+      "html": "<p>BI consumers connect to the reporting DB, not to BDC. Internal metadata DB, Docker socket and development sample services must not become general LAN surfaces.</p>",
+      "id": "block-036"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "7. Security, privacy and nonfunctional requirements",
+      "html": "<h2>7. Security, privacy and nonfunctional requirements</h2>",
+      "id": "block-037"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Proposals, subject to customer policy and release proof:**",
+      "html": "<p><strong>Proposals, subject to customer policy and release proof:</strong></p>",
+      "id": "block-038"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>ID</th><th>Requirement / decision</th><th>Evidence and acceptance direction</th></tr></thead>",
+      "rows": [
+        "<tr><td>N01</td><td>Define an allow-list of data fields. Identify personal/operator data, retention, authorised consumers, backup retention and deletion responsibilities. Assess applicable privacy obligations with the customer&#x27;s responsible owner.</td><td>Time/operator data exists in prior scopes. No Pesch privacy assessment or retention decision is available.</td></tr>",
+        "<tr><td>N02</td><td>Exclude credentials and sensitive properties from both offline and live output, logs and exported evidence. Use a secure, separate channel for secrets and production entitlement material.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a> reports filter asymmetry; <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a> specifies secret handling. A redaction/parity gate is mandatory before approved customer-data transfer.</td></tr>",
+        "<tr><td>N03</td><td>Agree TLS/certificate validation and any Kafka SASL/TLS or network isolation requirements. Plain HTTP, unauthenticated BDC API and plaintext Kafka are historical defaults, not security recommendations.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>. Verify actual client/server settings, not just an “SSL mode” label.</td></tr>",
+        "<tr><td>N04</td><td>Assess Admin&#x27;s read-write Docker socket as <strong>root-equivalent host privilege</strong>. Restrict operators, host access, exposed APIs and logs; document compensating controls or an approved alternative.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>. Customer security owner + engineering.</td></tr>",
+        "<tr><td>N05</td><td>Set target capacity from a measured representative Pesch import, agreed retention and growth headroom; monitor DB limits and free disk. No 24× multiplier, throughput or installation-duration guarantee.</td><td><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html\">[D-GEWO-RPT]</a>. Capacity worksheet approved by DBA/engineering.</td></tr>",
+        "<tr><td>N06</td><td>Agree freshness/lag, import window, recovery-time and recovery-point objectives; define thresholds and load profile before testing.</td><td>Conflicting <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4653875223/60.42+BDC+CDC+Lag+Threshold+and+Response+Runbook\">[C60.42]</a>/<a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4702176203/HBDEV-1340+Ops+runbook+BigDataConnector+CDC+lag+threshold+and+response\">[C-HBDEV1340]</a> prevent copying an SLA.</td></tr>",
+        "<tr><td>N07</td><td>Prove recoverable checkpoints, restart/reboot recovery, update correctness, schema compatibility and source preservation. Explain any writes to the staged working copy.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2811\">[HBDEV-2811]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree\">[C60.56]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a>.</td></tr>",
+        "<tr><td>N08</td><td>Confirm licensed products/features, customer entity, validity, issuance and enforcement with OPEN MIND. A demo entitlement or another customer&#x27;s expiry is not Pesch licensing.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680122370/60.52+Customer+Delivery+Readiness+Admin+Console+User+Manager+BigDataConnector\">[C60.52]</a>/<a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a> describe a framework, not Pesch commercial terms.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>ID</th><th>Requirement / decision</th><th>Evidence and acceptance direction</th></tr></thead><tbody><tr><td>N01</td><td>Define an allow-list of data fields. Identify personal/operator data, retention, authorised consumers, backup retention and deletion responsibilities. Assess applicable privacy obligations with the customer&#x27;s responsible owner.</td><td>Time/operator data exists in prior scopes. No Pesch privacy assessment or retention decision is available.</td></tr><tr><td>N02</td><td>Exclude credentials and sensitive properties from both offline and live output, logs and exported evidence. Use a secure, separate channel for secrets and production entitlement material.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a> reports filter asymmetry; <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a> specifies secret handling. A redaction/parity gate is mandatory before approved customer-data transfer.</td></tr><tr><td>N03</td><td>Agree TLS/certificate validation and any Kafka SASL/TLS or network isolation requirements. Plain HTTP, unauthenticated BDC API and plaintext Kafka are historical defaults, not security recommendations.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a>. Verify actual client/server settings, not just an “SSL mode” label.</td></tr><tr><td>N04</td><td>Assess Admin&#x27;s read-write Docker socket as <strong>root-equivalent host privilege</strong>. Restrict operators, host access, exposed APIs and logs; document compensating controls or an approved alternative.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a>. Customer security owner + engineering.</td></tr><tr><td>N05</td><td>Set target capacity from a measured representative Pesch import, agreed retention and growth headroom; monitor DB limits and free disk. No 24× multiplier, throughput or installation-duration guarantee.</td><td><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a>, <a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html\">[D-GEWO-RPT]</a>. Capacity worksheet approved by DBA/engineering.</td></tr><tr><td>N06</td><td>Agree freshness/lag, import window, recovery-time and recovery-point objectives; define thresholds and load profile before testing.</td><td>Conflicting <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4653875223/60.42+BDC+CDC+Lag+Threshold+and+Response+Runbook\">[C60.42]</a>/<a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4702176203/HBDEV-1340+Ops+runbook+BigDataConnector+CDC+lag+threshold+and+response\">[C-HBDEV1340]</a> prevent copying an SLA.</td></tr><tr><td>N07</td><td>Prove recoverable checkpoints, restart/reboot recovery, update correctness, schema compatibility and source preservation. Explain any writes to the staged working copy.</td><td><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2811\">[HBDEV-2811]</a>, <a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree\">[C60.56]</a>, <a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a>.</td></tr><tr><td>N08</td><td>Confirm licensed products/features, customer entity, validity, issuance and enforcement with OPEN MIND. A demo entitlement or another customer&#x27;s expiry is not Pesch licensing.</td><td><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680122370/60.52+Customer+Delivery+Readiness+Admin+Console+User+Manager+BigDataConnector\">[C60.52]</a>/<a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a> describe a framework, not Pesch commercial terms.</td></tr></tbody></table>",
+      "id": "block-039"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "8. Proposed acceptance plan — no tests executed at Pesch",
+      "html": "<h2>8. Proposed acceptance plan — no tests executed at Pesch</h2>",
+      "id": "block-040"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Every check requires a named owner, approved test data/target, release identity, timestamp and retained evidence. Pass/fail criteria below are proposals; operational thresholds remain to be agreed.",
+      "html": "<p>Every check requires a named owner, approved test data/target, release identity, timestamp and retained evidence. Pass/fail criteria below are proposals; operational thresholds remain to be agreed.</p>",
+      "id": "block-041"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Check</th><th>Pass condition / measurement</th><th>Evidence to retain</th></tr></thead>",
+      "rows": [
+        "<tr><td>A01 — Scope and identity</td><td>Customer/site, modes, fields, legal/contract reference, owners and exclusions approved; no placeholder decision remains in the installation baseline.</td><td>Signed-off scope/change record and versioned mapping dictionary.</td></tr>",
+        "<tr><td>A02 — Release and schema</td><td>Exact images/importer build identities and supported schema/migration set agree; no unintended demo source/service selected.</td><td>Digests/manifest, source configuration, schema-history/readback and bounded compatibility result.</td></tr>",
+        "<tr><td>A03 — Infrastructure and network</td><td>Actual engine/container DNS, DB listener, authenticated connection and approved permissions pass from the execution host. Boot persistence is demonstrated.</td><td>Host/version inventory, redacted connection results and firewall approval; TCP success alone does not prove DB login.</td></tr>",
+        "<tr><td>A04 — Snapshot safety</td><td>Verified consistent source snapshot, size/hash/date and backup preserved. Working copy isolated; source-acquisition maintenance approved if needed.</td><td>Backup provenance, original/working-copy identities and documented writes to working copy.</td></tr>",
+        "<tr><td>A05 — Bounded historical slice</td><td>Target action count and distinct source-ID count equal the agreed source slice; <strong>zero unexplained missing/duplicate records</strong>, zero untriaged failures. Approved filters/exclusions reconcile explicitly.</td><td>Independent source/target counts, period, checkpoint, failure table and child-table duplicate queries after settled commit.</td></tr>",
+        "<tr><td>A06 — Business semantics</td><td>For an agreed sample of orders/operations/time/DDC events, source and reporting fields agree; NULLs are explained, UTC conversion and units verified, joins do not double-count.</td><td>Sample trace from source → operands/structure → view; measured fill rates and exceptions.</td></tr>",
+        "<tr><td>A07 — Live/update parity, if selected</td><td>Create/start/finish/interrupt/update and relevant structure changes give equivalent approved values through offline and live paths; end state/end time update; no duplicates or secrets leak.</td><td>Same-event comparison and sensitive-field tests against the selected release; disposition of HBDEV-3102.</td></tr>",
+        "<tr><td>A08 — Interruption/recovery</td><td>Approved interruption/restart/reboot and resume recover without unexplained data loss or duplication; checkpoint agrees with committed rows.</td><td>Before/after checkpoints, settled counts, job logs and target identity. No production kill/reset is authorised by this plan.</td></tr>",
+        "<tr><td>A09 — Capacity and freshness</td><td>Measured slice size/growth supports agreed headroom; agreed load/freshness/recovery thresholds pass over agreed duration.</td><td>DBA sizing worksheet and timed metrics. Numeric SLA/window remains <strong>TBD by both parties</strong>.</td></tr>",
+        "<tr><td>A10 — Security and BI</td><td>Approved identities can perform only allowed actions; unauthorised identities rejected on protected surfaces. BI account reads intended views only. Approved TLS/cert settings and data minimisation verified.</td><td>Redacted permission matrix, certificate/settings evidence, BI view-read results and security approval.</td></tr>",
+        "<tr><td>A11 — Production handover</td><td>Only after bounded readiness acceptance: approved full history/cutover runs reconcile to the defined snapshot/gap policy; operations receive runbook, alerts, backups, rollback and licence record.</td><td>Separate production-run approval, final reconciliation and customer acceptance receipt.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Check</th><th>Pass condition / measurement</th><th>Evidence to retain</th></tr></thead><tbody><tr><td>A01 — Scope and identity</td><td>Customer/site, modes, fields, legal/contract reference, owners and exclusions approved; no placeholder decision remains in the installation baseline.</td><td>Signed-off scope/change record and versioned mapping dictionary.</td></tr><tr><td>A02 — Release and schema</td><td>Exact images/importer build identities and supported schema/migration set agree; no unintended demo source/service selected.</td><td>Digests/manifest, source configuration, schema-history/readback and bounded compatibility result.</td></tr><tr><td>A03 — Infrastructure and network</td><td>Actual engine/container DNS, DB listener, authenticated connection and approved permissions pass from the execution host. Boot persistence is demonstrated.</td><td>Host/version inventory, redacted connection results and firewall approval; TCP success alone does not prove DB login.</td></tr><tr><td>A04 — Snapshot safety</td><td>Verified consistent source snapshot, size/hash/date and backup preserved. Working copy isolated; source-acquisition maintenance approved if needed.</td><td>Backup provenance, original/working-copy identities and documented writes to working copy.</td></tr><tr><td>A05 — Bounded historical slice</td><td>Target action count and distinct source-ID count equal the agreed source slice; <strong>zero unexplained missing/duplicate records</strong>, zero untriaged failures. Approved filters/exclusions reconcile explicitly.</td><td>Independent source/target counts, period, checkpoint, failure table and child-table duplicate queries after settled commit.</td></tr><tr><td>A06 — Business semantics</td><td>For an agreed sample of orders/operations/time/DDC events, source and reporting fields agree; NULLs are explained, UTC conversion and units verified, joins do not double-count.</td><td>Sample trace from source → operands/structure → view; measured fill rates and exceptions.</td></tr><tr><td>A07 — Live/update parity, if selected</td><td>Create/start/finish/interrupt/update and relevant structure changes give equivalent approved values through offline and live paths; end state/end time update; no duplicates or secrets leak.</td><td>Same-event comparison and sensitive-field tests against the selected release; disposition of HBDEV-3102.</td></tr><tr><td>A08 — Interruption/recovery</td><td>Approved interruption/restart/reboot and resume recover without unexplained data loss or duplication; checkpoint agrees with committed rows.</td><td>Before/after checkpoints, settled counts, job logs and target identity. No production kill/reset is authorised by this plan.</td></tr><tr><td>A09 — Capacity and freshness</td><td>Measured slice size/growth supports agreed headroom; agreed load/freshness/recovery thresholds pass over agreed duration.</td><td>DBA sizing worksheet and timed metrics. Numeric SLA/window remains <strong>TBD by both parties</strong>.</td></tr><tr><td>A10 — Security and BI</td><td>Approved identities can perform only allowed actions; unauthorised identities rejected on protected surfaces. BI account reads intended views only. Approved TLS/cert settings and data minimisation verified.</td><td>Redacted permission matrix, certificate/settings evidence, BI view-read results and security approval.</td></tr><tr><td>A11 — Production handover</td><td>Only after bounded readiness acceptance: approved full history/cutover runs reconcile to the defined snapshot/gap policy; operations receive runbook, alerts, backups, rollback and licence record.</td><td>Separate production-run approval, final reconciliation and customer acceptance receipt.</td></tr></tbody></table>",
+      "id": "block-042"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Caution:** `NOLOCK` readings in old SQL Server monitoring guidance can observe uncommitted/inconsistent rows. Use DBA-approved isolation and settled-run counts for final acceptance; a liveness/health check or source counter of zero is not completeness evidence. This caution is an engineering proposal beyond the historical procedure.",
+      "html": "<p><strong>Caution:</strong> <code>NOLOCK</code> readings in old SQL Server monitoring guidance can observe uncommitted/inconsistent rows. Use DBA-approved isolation and settled-run counts for final acceptance; a liveness/health check or source counter of zero is not completeness evidence. This caution is an engineering proposal beyond the historical procedure.</p>",
+      "id": "block-043"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "9. Dependencies and proposed ownership",
+      "html": "<h2>9. Dependencies and proposed ownership</h2>",
+      "id": "block-044"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Stage</th><th>Required input</th><th>Proposed owner / dependency</th></tr></thead>",
+      "rows": [
+        "<tr><td>Discover</td><td>Site/system identity, language, business reports, modes, data/privacy scope.</td><td>Pesch IT and business/reporting owner; HG coordinates OPEN MIND.</td></tr>",
+        "<tr><td>Select</td><td>Supported customer release/topology, current readiness/security/CDC-parity evidence; licence scope.</td><td>OPEN MIND engineering/delivery/licensing owners.</td></tr>",
+        "<tr><td>Prepare</td><td>Hosts/container runtime, DNS/firewall, target DB/rights, backup/staging and support access.</td><td>Pesch IT/network/DBA, with engineering confirmation.</td></tr>",
+        "<tr><td>Pilot</td><td>Approved bounded slice and target, mappings, reconciliation/security/performance criteria.</td><td>Joint engineering + customer reporting/security owners.</td></tr>",
+        "<tr><td>Deliver</td><td>Separate approval for full backfill/live cutover, maintenance window, no-gap policy and rollback.</td><td>Customer operations + OPEN MIND delivery.</td></tr>",
+        "<tr><td>Operate</td><td>Named monitoring, patching, incident, capacity, backup/restore and retention owners.</td><td>Customer operations/IT, support escalation agreed with OPEN MIND.</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Stage</th><th>Required input</th><th>Proposed owner / dependency</th></tr></thead><tbody><tr><td>Discover</td><td>Site/system identity, language, business reports, modes, data/privacy scope.</td><td>Pesch IT and business/reporting owner; HG coordinates OPEN MIND.</td></tr><tr><td>Select</td><td>Supported customer release/topology, current readiness/security/CDC-parity evidence; licence scope.</td><td>OPEN MIND engineering/delivery/licensing owners.</td></tr><tr><td>Prepare</td><td>Hosts/container runtime, DNS/firewall, target DB/rights, backup/staging and support access.</td><td>Pesch IT/network/DBA, with engineering confirmation.</td></tr><tr><td>Pilot</td><td>Approved bounded slice and target, mappings, reconciliation/security/performance criteria.</td><td>Joint engineering + customer reporting/security owners.</td></tr><tr><td>Deliver</td><td>Separate approval for full backfill/live cutover, maintenance window, no-gap policy and rollback.</td><td>Customer operations + OPEN MIND delivery.</td></tr><tr><td>Operate</td><td>Named monitoring, patching, incident, capacity, backup/restore and retention owners.</td><td>Customer operations/IT, support escalation agreed with OPEN MIND.</td></tr></tbody></table>",
+      "id": "block-045"
+    },
+    {
+      "kind": "paragraph",
+      "text": "No dates, costs, commercial entitlements, named customer DBA or implementation effort are established by the available evidence. The contact introduction does not prove that every recipient owns these responsibilities.",
+      "html": "<p>No dates, costs, commercial entitlements, named customer DBA or implementation effort are established by the available evidence. The contact introduction does not prove that every recipient owns these responsibilities.</p>",
+      "id": "block-046"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "10. Open questions for the IT contact",
+      "html": "<h2>10. Open questions for the IT contact</h2>",
+      "id": "block-047"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Please provide nonsecret answers; use **unknown**, **not applicable**, or **to be decided**, rather than treating a blank as “no”.",
+      "html": "<p>Please provide nonsecret answers; use <strong>unknown</strong>, <strong>not applicable</strong>, or <strong>to be decided</strong>, rather than treating a blank as “no”.</p>",
+      "id": "block-048"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Customer/site:** exact legal entity, plant(s), system owner and contract/project reference? Is the introduced contact responsible for IT provisioning and DB/network approvals?",
+      "number": 1,
+      "html": "<ol start=\"1\"><li><strong>Customer/site:</strong> exact legal entity, plant(s), system owner and contract/project reference? Is the introduced contact responsible for IT provisioning and DB/network approvals?</li></ol>",
+      "id": "block-049"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Working language:** English, French, Dutch, German or another language for the specification, UI and handover?",
+      "number": 2,
+      "html": "<ol start=\"2\"><li><strong>Working language:</strong> English, French, Dutch, German or another language for the specification, UI and handover?</li></ol>",
+      "id": "block-050"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Business outcome:** which reports/questions and BI tools? Is Power BI/Fabric used? Which people will consume the data?",
+      "number": 3,
+      "html": "<ol start=\"3\"><li><strong>Business outcome:</strong> which reports/questions and BI tools? Is Power BI/Fabric used? Which people will consume the data?</li></ol>",
+      "id": "block-051"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Existing MES:** CoreDaemon/ObjectDB versions, host OS, installation topology, database size, history period and backup cadence?",
+      "number": 4,
+      "html": "<ol start=\"4\"><li><strong>Existing MES:</strong> CoreDaemon/ObjectDB versions, host OS, installation topology, database size, history period and backup cadence?</li></ol>",
+      "id": "block-052"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Scope:** time bookings, DDC, other action types, object structure/classes/properties? Historical-only, continuous updates, or both? Required freshness?",
+      "number": 5,
+      "html": "<ol start=\"5\"><li><strong>Scope:</strong> time bookings, DDC, other action types, object structure/classes/properties? Historical-only, continuous updates, or both? Required freshness?</li></ol>",
+      "id": "block-053"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Target DB:** SQL Server/PostgreSQL/other vendor, edition/version, on-prem/cloud, hostname, port, database/schema and DBA owner? These are candidate families, not a support promise for an unverified platform.",
+      "number": 6,
+      "html": "<ol start=\"6\"><li><strong>Target DB:</strong> SQL Server/PostgreSQL/other vendor, edition/version, on-prem/cloud, hostname, port, database/schema and DBA owner? These are candidate families, not a support promise for an unverified platform.</li></ol>",
+      "id": "block-054"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Host/runtime:** dedicated VM/container host, available resources, allowed container runtime, reboot/autostart policy and approved installation/support access?",
+      "number": 7,
+      "html": "<ol start=\"7\"><li><strong>Host/runtime:</strong> dedicated VM/container host, available resources, allowed container runtime, reboot/autostart policy and approved installation/support access?</li></ol>",
+      "id": "block-055"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Network/security:** approved subnets, DNS, proxy/egress, TLS/certificate trust, Kafka authentication/encryption requirements and API exposure policy?",
+      "number": 8,
+      "html": "<ol start=\"8\"><li><strong>Network/security:</strong> approved subnets, DNS, proxy/egress, TLS/certificate trust, Kafka authentication/encryption requirements and API exposure policy?</li></ol>",
+      "id": "block-056"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Data safety:** method for a consistent backup/staged working copy, permitted maintenance window and secure data-transfer channel? Any confidentiality/privacy constraints on operator data?",
+      "number": 9,
+      "html": "<ol start=\"9\"><li><strong>Data safety:</strong> method for a consistent backup/staged working copy, permitted maintenance window and secure data-transfer channel? Any confidentiality/privacy constraints on operator data?</li></ol>",
+      "id": "block-057"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Capacity/retention:** historical retention, daily growth, target quota/free storage, backup/restore objectives and deletion requirements?",
+      "number": 10,
+      "html": "<ol start=\"10\"><li><strong>Capacity/retention:</strong> historical retention, daily growth, target quota/free storage, backup/restore objectives and deletion requirements?</li></ol>",
+      "id": "block-058"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Accounts:** dedicated BDC migration/write account, read-only BI account(s), approved secret channel, Admin/User Manager scope and operational owners?",
+      "number": 11,
+      "html": "<ol start=\"11\"><li><strong>Accounts:</strong> dedicated BDC migration/write account, read-only BI account(s), approved secret channel, Admin/User Manager scope and operational owners?</li></ol>",
+      "id": "block-059"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Acceptance/cutover:** representative sample data, reconciliation/field-quality criteria, freshness/recovery/load targets, who signs off, and whether a full history run/live-feed activation is permitted after the pilot?",
+      "number": 12,
+      "html": "<ol start=\"12\"><li><strong>Acceptance/cutover:</strong> representative sample data, reconciliation/field-quality criteria, freshness/recovery/load targets, who signs off, and whether a full history run/live-feed activation is permitted after the pilot?</li></ol>",
+      "id": "block-060"
+    },
+    {
+      "kind": "numbered",
+      "text": "**Commercial/operations:** approved product/feature licence scope, entitlement issuance, support arrangements and release/change window?",
+      "number": 13,
+      "html": "<ol start=\"13\"><li><strong>Commercial/operations:</strong> approved product/feature licence scope, entitlement issuance, support arrangements and release/change window?</li></ol>",
+      "id": "block-061"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Nonsecret information hand-back",
+      "html": "<h3>Nonsecret information hand-back</h3>",
+      "id": "block-062"
+    },
+    {
+      "kind": "table",
+      "header": "<thead><tr><th>Field</th><th>Customer answer</th></tr></thead>",
+      "rows": [
+        "<tr><td>Legal entity / plant / system and IT owners</td><td>To be supplied</td></tr>",
+        "<tr><td>Working language and reporting owner/tools</td><td>To be supplied</td></tr>",
+        "<tr><td>Source host / version / path / size / snapshot date</td><td>To be supplied</td></tr>",
+        "<tr><td>BDC host / OS / runtime / resources / stable DNS</td><td>To be supplied</td></tr>",
+        "<tr><td>Target DB vendor/version/location / host / fixed port / database</td><td>To be supplied</td></tr>",
+        "<tr><td>TLS/certificate policy and permitted subnets</td><td>To be supplied</td></tr>",
+        "<tr><td>Modes / data classes / properties / retention / freshness</td><td>To be supplied</td></tr>",
+        "<tr><td>DBA / network / security / operations contacts</td><td>To be supplied</td></tr>",
+        "<tr><td>Pilot slice / capacity headroom / maintenance / acceptance owner</td><td>To be agreed</td></tr>"
+      ],
+      "html": "<table class=\"om\"><thead><tr><th>Field</th><th>Customer answer</th></tr></thead><tbody><tr><td>Legal entity / plant / system and IT owners</td><td>To be supplied</td></tr><tr><td>Working language and reporting owner/tools</td><td>To be supplied</td></tr><tr><td>Source host / version / path / size / snapshot date</td><td>To be supplied</td></tr><tr><td>BDC host / OS / runtime / resources / stable DNS</td><td>To be supplied</td></tr><tr><td>Target DB vendor/version/location / host / fixed port / database</td><td>To be supplied</td></tr><tr><td>TLS/certificate policy and permitted subnets</td><td>To be supplied</td></tr><tr><td>Modes / data classes / properties / retention / freshness</td><td>To be supplied</td></tr><tr><td>DBA / network / security / operations contacts</td><td>To be supplied</td></tr><tr><td>Pilot slice / capacity headroom / maintenance / acceptance owner</td><td>To be agreed</td></tr></tbody></table>",
+      "id": "block-063"
+    },
+    {
+      "kind": "paragraph",
+      "text": "**Do not include passwords, tokens, signed licence files or customer production data in the reply.**",
+      "html": "<p><strong>Do not include passwords, tokens, signed licence files or customer production data in the reply.</strong></p>",
+      "id": "block-064"
+    },
+    {
+      "kind": "heading",
+      "level": 2,
+      "text": "11. Source register and provenance",
+      "html": "<h2>11. Source register and provenance</h2>",
+      "id": "block-065"
+    },
+    {
+      "kind": "paragraph",
+      "text": "All source retrievals were made on **2026-10-08**. Citations refer to the accompanying **source-register.json** and **source-register.md**, which retain exact URLs, numeric issue/page IDs, status, revision/last-modified information, retrieval timestamps, snapshot paths and limitations. Native Confluence reads do not expose a numeric page-version value; it is explicitly **not exposed**, not invented.",
+      "html": "<p>All source retrievals were made on <strong>2026-10-08</strong>. Citations refer to the accompanying <strong>source-register.json</strong> and <strong>source-register.md</strong>, which retain exact URLs, numeric issue/page IDs, status, revision/last-modified information, retrieval timestamps, snapshot paths and limitations. Native Confluence reads do not expose a numeric page-version value; it is explicitly <strong>not exposed</strong>, not invented.</p>",
+      "id": "block-066"
+    },
+    {
+      "kind": "list",
+      "text": "[HG-01] Supplied HG screenshot, date shown 9/28 3:51 PM, year not visible.",
+      "html": "<ul><li><a href=\"sources/HG-introduction.png\">[HG-01]</a> Supplied HG screenshot, date shown 9/28 3:51 PM, year not visible.</li></ul>",
+      "id": "block-067"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-2642] GEWO BDC epic · 114379 · In Progress · updated 2026-09-30.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2642\">[HBDEV-2642]</a> GEWO BDC epic · 114379 · In Progress · updated 2026-09-30.</li></ul>",
+      "id": "block-068"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-2643] GEWO introduction/requirements preparation · 114380 · Done · updated 2026-08-25; body retains unchecked filing/sending items.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2643\">[HBDEV-2643]</a> GEWO introduction/requirements preparation · 114380 · Done · updated 2026-08-25; body retains unchecked filing/sending items.</li></ul>",
+      "id": "block-069"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-2692] AWM BDC epic · 116512 · In Progress · updated 2026-08-25.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2692\">[HBDEV-2692]</a> AWM BDC epic · 116512 · In Progress · updated 2026-08-25.</li></ul>",
+      "id": "block-070"
+    },
+    {
+      "kind": "list",
+      "text": "[ISSUE-11030] AWM legal-name signature · 115826 · Backlog · updated 2026-07-21; unrelated scheduler request used for identity only.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/ISSUE-11030\">[ISSUE-11030]</a> AWM legal-name signature · 115826 · Backlog · updated 2026-07-21; unrelated scheduler request used for identity only.</li></ul>",
+      "id": "block-071"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-2810] AWM re-mirroring/readiness · 120881 · Backlog · updated 2026-09-29.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2810\">[HBDEV-2810]</a> AWM re-mirroring/readiness · 120881 · Backlog · updated 2026-09-29.</li></ul>",
+      "id": "block-072"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-2811] AWM stale offline importer/schema · 121056 · Backlog · updated 2026-08-26.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-2811\">[HBDEV-2811]</a> AWM stale offline importer/schema · 121056 · Backlog · updated 2026-08-26.</li></ul>",
+      "id": "block-073"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-3102] Live/offline data/security parity · 125293 · Needs Review · updated 2026-09-30.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3102\">[HBDEV-3102]</a> Live/offline data/security parity · 125293 · Needs Review · updated 2026-09-30.</li></ul>",
+      "id": "block-074"
+    },
+    {
+      "kind": "list",
+      "text": "[HBDEV-3132] Customer-specific report-role mapping · 125397 · Backlog · updated 2026-09-30; completed evidence reported inside body.",
+      "html": "<ul><li><a href=\"https://openmindtech.atlassian.net/browse/HBDEV-3132\">[HBDEV-3132]</a> Customer-specific report-role mapping · 125397 · Backlog · updated 2026-09-30; completed evidence reported inside body.</li></ul>",
+      "id": "block-075"
+    },
+    {
+      "kind": "list",
+      "text": "[C60.31] Install prerequisites · Confluence 4660396047 · current · lastModified 2026-06-08.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4660396047/60.31+BigDataConnector+OPEN+MIND+Admin+Console+Customer+Install+Prerequisites+Separate+VM\">[C60.31]</a> Install prerequisites · Confluence 4660396047 · current · lastModified 2026-06-08.</li></ul>",
+      "id": "block-076"
+    },
+    {
+      "kind": "list",
+      "text": "[C60.52] Delivery readiness index · 4680122370 · current · lastModified 2026-06-01; historical state assessment.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680122370/60.52+Customer+Delivery+Readiness+Admin+Console+User+Manager+BigDataConnector\">[C60.52]</a> Delivery readiness index · 4680122370 · current · lastModified 2026-06-01; historical state assessment.</li></ul>",
+      "id": "block-077"
+    },
+    {
+      "kind": "list",
+      "text": "[C60.54] Offline customer install manual · 4680482819 · current · lastModified 2026-08-11; body Last reviewed 2026-06-16.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4680482819/60.54+Customer+offline+install+manual+Admin+Console+User+Manager+BigDataConnector\">[C60.54]</a> Offline customer install manual · 4680482819 · current · lastModified 2026-08-11; body Last reviewed 2026-06-16.</li></ul>",
+      "id": "block-078"
+    },
+    {
+      "kind": "list",
+      "text": "[C60.56] ObjectDB working-copy/staging procedure · 4685201410 · current · lastModified 2026-06-16.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4685201410/60.56+Offline+mirroring+an+ObjectDB+file+including+files+outside+the+Hummingbird+tree\">[C60.56]</a> ObjectDB working-copy/staging procedure · 4685201410 · current · lastModified 2026-06-16.</li></ul>",
+      "id": "block-079"
+    },
+    {
+      "kind": "list",
+      "text": "[C20.1] BDC pipeline/topology overview · 4618420227 · current / body Accepted · lastModified 2026-06-13.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4618420227/20.1+BigDataConnector+CDC+pipeline\">[C20.1]</a> BDC pipeline/topology overview · 4618420227 · current / body Accepted · lastModified 2026-06-13.</li></ul>",
+      "id": "block-080"
+    },
+    {
+      "kind": "list",
+      "text": "[C60.42] Lag runbook · 4653875223 · current / body Accepted · lastModified 2026-06-13.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4653875223/60.42+BDC+CDC+Lag+Threshold+and+Response+Runbook\">[C60.42]</a> Lag runbook · 4653875223 · current / body Accepted · lastModified 2026-06-13.</li></ul>",
+      "id": "block-081"
+    },
+    {
+      "kind": "list",
+      "text": "[C-HBDEV1340] Parallel pilot lag runbook · 4702176203 · current / body Accepted · lastModified 2026-06-13.",
+      "html": "<ul><li><a href=\"https://agileprocesssolutions.atlassian.net/wiki/spaces/HUM/pages/4702176203/HBDEV-1340+Ops+runbook+BigDataConnector+CDC+lag+threshold+and+response\">[C-HBDEV1340]</a> Parallel pilot lag runbook · 4702176203 · current / body Accepted · lastModified 2026-06-13.</li></ul>",
+      "id": "block-082"
+    },
+    {
+      "kind": "list",
+      "text": "[D-GEWO-REQ] BDC-GEWO-REQ-01, English draft · gewo-requirements.dc.html · etag 1784032360183890.",
+      "html": "<ul><li><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-requirements.dc.html\">[D-GEWO-REQ]</a> BDC-GEWO-REQ-01, English draft · gewo-requirements.dc.html · etag 1784032360183890.</li></ul>",
+      "id": "block-083"
+    },
+    {
+      "kind": "list",
+      "text": "[D-GEWO-RPT] BDC-GEWO-RPT-03, Rev. 3 · gewo-offline-mirror-report.dc.html · etag 1789455638992292; measured period 2026-09-12–15.",
+      "html": "<ul><li><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-offline-mirror-report.dc.html\">[D-GEWO-RPT]</a> BDC-GEWO-RPT-03, Rev. 3 · gewo-offline-mirror-report.dc.html · etag 1789455638992292; measured period 2026-09-12–15.</li></ul>",
+      "id": "block-084"
+    },
+    {
+      "kind": "list",
+      "text": "[D-GEWO-GUIDE] BDC-GEWO-DOC-01, German Rev. 1 / V17 · gewo-datenmodell-leitfaden.dc.html · etag 1790688095888918; figures dated 2026-09-29; mapping section superseded in part by HBDEV-3132 body.",
+      "html": "<ul><li><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=gewo-datenmodell-leitfaden.dc.html\">[D-GEWO-GUIDE]</a> BDC-GEWO-DOC-01, German Rev. 1 / V17 · gewo-datenmodell-leitfaden.dc.html · etag 1790688095888918; figures dated 2026-09-29; mapping section superseded in part by HBDEV-3132 body.</li></ul>",
+      "id": "block-085"
+    },
+    {
+      "kind": "list",
+      "text": "[D-AWM-RPT] BDC-AWM-RPT-01, historical final completion report · awm-mirror-report.dc.html · etag 1784102764502811; completion dated 2026-07-08.",
+      "html": "<ul><li><a href=\"https://claude.ai/design/p/e7be3652-1e11-4cf4-9fbf-6c7aec98b259?file=awm-mirror-report.dc.html\">[D-AWM-RPT]</a> BDC-AWM-RPT-01, historical final completion report · awm-mirror-report.dc.html · etag 1784102764502811; completion dated 2026-07-08.</li></ul>",
+      "id": "block-086"
+    },
+    {
+      "kind": "heading",
+      "level": 3,
+      "text": "Research coverage and limitations",
+      "html": "<h3>Research coverage and limitations</h3>",
+      "id": "block-087"
+    },
+    {
+      "kind": "paragraph",
+      "text": "Fresh issue bodies/statuses, relevant Confluence bodies and existing preparation text were read. The broad initial Jira first page was read in full; it was not paginated into unrelated projects. Dedicated Pesch searches were exhausted. Targeted Confluence searches returned generic BDC pages and one unrelated GEWO milling module, but no customer-specific BDC/Pesch or AWM page in that query scope. Existing customer preparations were therefore also sourced from the verified design system customer project.",
+      "html": "<p>Fresh issue bodies/statuses, relevant Confluence bodies and existing preparation text were read. The broad initial Jira first page was read in full; it was not paginated into unrelated projects. Dedicated Pesch searches were exhausted. Targeted Confluence searches returned generic BDC pages and one unrelated GEWO milling module, but no customer-specific BDC/Pesch or AWM page in that query scope. Existing customer preparations were therefore also sourced from the verified design system customer project.</p>",
+      "id": "block-088"
+    },
+    {
+      "kind": "paragraph",
+      "text": "The Jira plugin server's Confluence route failed with 404 “Site temporarily unavailable”; its alternative-site call refused “isn't explicitly granted”. Native `atlassian-confluence` reads on the linked **agileprocesssolutions.atlassian.net** site succeeded. Failed searches are retained, not represented as empty successful searches. Comments/attachments, restricted customer Jira sites, Salesforce links and runtime deployments were not independently reviewed. No licensing, deployment or performance claim is inferred from those missing reads.",
+      "html": "<p>The Jira plugin server&#x27;s Confluence route failed with 404 “Site temporarily unavailable”; its alternative-site call refused “isn&#x27;t explicitly granted”. Native <code>atlassian-confluence</code> reads on the linked <strong>agileprocesssolutions.atlassian.net</strong> site succeeded. Failed searches are retained, not represented as empty successful searches. Comments/attachments, restricted customer Jira sites, Salesforce links and runtime deployments were not independently reviewed. No licensing, deployment or performance claim is inferred from those missing reads.</p>",
+      "id": "block-089"
+    }
+  ]
+}

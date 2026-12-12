@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "gewo-bdc-incident-report-20261109.dc.html",
+  "entry": "gewo-bdc-incident-report-20261109.dc.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-09T11:22:58.842Z",
+  "updatedAt": "2026-11-09T11:22:58.843Z",
+  "metadata": {
+    "inferred": true
+  }
+}

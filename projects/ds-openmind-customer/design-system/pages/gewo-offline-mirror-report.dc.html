@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="../assets/support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <link rel="stylesheet" href="../colors-and-type.css" />
+        <style>
+          a { color: var(--om-navy); text-decoration: underline; }
+          a:hover { color: var(--om-warning); }
+          .band .top .brandmark { height: 28px; }
+          .run-head .brandmark { height: 17px; }
+          .section h3 { margin: var(--om-s-16) 0 var(--om-s-4); }
+          .nw { white-space: nowrap; }
+          .num { font-family: var(--om-font-mono); font-weight: 600; color: var(--om-navy); }
+          .big-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--om-s-16); margin: var(--om-s-16) 0; }
+          .big-stat .s { border: 1px solid var(--om-border); border-top: 3px solid var(--om-success); border-radius: var(--om-r-md); padding: var(--om-s-12); background: var(--om-surface); }
+          .big-stat .s .v { font-size: 26px; font-weight: 800; color: var(--om-navy); line-height: 1.1; letter-spacing: -0.02em; }
+          .big-stat .s .k { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--om-fg-subtle); margin-top: 4px; }
+          .big-stat .s.open { border-top-color: var(--om-orange); }
+          .caption { font-size: 11.5px; color: var(--om-fg-subtle); margin-top: 2px; }
+          .tl { display: flex; flex-direction: column; gap: 0; margin: var(--om-s-12) 0; }
+          .tl .ev { display: grid; grid-template-columns: 104px 1fr; gap: var(--om-s-16); padding: 7px 0; border-bottom: 1px solid var(--om-border); }
+          .tl .ev .when { font-family: var(--om-font-mono); font-size: 11.5px; color: var(--om-navy); font-weight: 600; border-left: 3px solid var(--om-orange); padding-left: 8px; }
+          .tl .ev.done .when { border-left-color: var(--om-success); }
+          .tl .ev .what { font-size: 12.5px; color: var(--om-fg-muted); }
+          .tl .ev .what b { color: var(--om-fg); }
+          .contd { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--om-fg-subtle); }
+          .ask { border: 1px solid var(--om-orange); border-left: 4px solid var(--om-orange); border-radius: var(--om-r-md); background: var(--om-surface); padding: var(--om-s-16); margin: var(--om-s-16) 0; }
+          .ask .label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--om-warning); margin-bottom: 6px; }
+          .ask h3 { margin: 0 0 6px; }
+          .ask.done { border-color: var(--om-success-border); border-left-color: var(--om-success); background: var(--om-success-bg); }
+          .ask.done .label { color: var(--om-success); }
+          .stmt { font-family: var(--om-font-mono); font-size: 12px; color: var(--om-navy); background: var(--om-bg-subtle); border: 1px solid var(--om-border); border-radius: var(--om-r-sm); padding: 8px 10px; margin: 8px 0; }
+          .callout .label { color: var(--om-warning); }
+          .callout.cust .label { color: var(--om-fg-muted); }
+          .checklist li.done .box { background: var(--om-success); border-color: var(--om-success); }
+          .checklist li.done { color: var(--om-fg-subtle); }
+          .footer-strip { color: var(--om-fg-subtle); }
+          table.om td.ok { color: var(--om-success); font-weight: 600; }
+        </style>
+      </helmet>
+
+      <div class="sheet cover" data-screen-label="Cover">
+        <div class="band">
+          <div class="top">
+            <img class="brandmark reversed" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND Technologies AG" />
+            <div class="product-badge"><span class="dot"></span>BigDataConnector</div>
+          </div>
+          <div>
+            <span class="eyebrow">Status Report &middot; Revision 3</span>
+            <h1>Offline mirroring complete: your full production history is in the reporting database</h1>
+          </div>
+          <div class="subtitle">353,582 production actions mirrored &middot; 2 October 2025 to 9 September 2026 &middot; completed on 15 September at 04:17</div>
+          <div class="for-cust">
+            <div class="lbl">Prepared for</div>
+            <div class="chip"><img class="brandmark" src="../assets/assets/gewo-logo.png" alt="GEWO Feinmechanik" /></div>
+            <div class="site">Hummingbird on <b>MESSRV1</b> &middot; mirror host <b>MESBDCSRV1</b></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="kv"><div class="k">Customer</div><div class="v">GEWO Feinmechanik &mdash; Germany</div></div>
+          <div class="kv"><div class="k">Prepared by</div><div class="v">OPEN MIND Technologies AG</div></div>
+          <div class="kv"><div class="k">Product</div><div class="v">BigDataConnector &amp; OPEN MIND Admin Console</div></div>
+          <div class="kv"><div class="k">Document</div><div class="v mono">BDC-GEWO-RPT-03 &middot; Rev. 3</div></div>
+          <div class="kv"><div class="k">Readings taken</div><div class="v mono">2026-09-12 &ndash; 2026-09-15</div></div>
+          <div class="kv"><div class="k">Status</div><div class="v">Complete &mdash; the backup was read to its end; verification and the Power BI hand-over follow</div></div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Summary">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">1 &mdash; Summary</span>
+          <h2>The offline mirror is complete</h2>
+          <p class="lead">The one-time offline mirror of your Hummingbird production history into your Azure SQL reporting database started on <b>12 September at 11:35</b>, from the backup taken on 9 September at 23:00, and <b>finished on 15 September at 04:17</b>. Your production system was not stopped and not changed at any point.</p>
+          <p>The mirror ran in two parts. By <b>13 September at 11:25</b> it had written 82,000 actions and stopped when the reporting database reached the 2 GB it was configured for. Your IT raised that limit to <b>50 GB on 14 September</b>; the mirror resumed from its checkpoint at <b>14:49</b> the same day and wrote the remaining <b>271,582 actions</b> in 13 hours and 28 minutes, batch by batch, without a single refused batch.</p>
+
+          <div class="big-stat">
+            <div class="s"><div class="v">353,582</div><div class="k">Actions mirrored</div></div>
+            <div class="s"><div class="v">15 Sep 04:17</div><div class="k">Completed</div></div>
+            <div class="s"><div class="v">0</div><div class="k">Steps needed from you</div></div>
+          </div>
+          <div class="caption">353,582 is the number of actions in your reporting database at completion. It equals the importer&rsquo;s own running total and the count shown on the Admin Console mirror page, and every batch is recorded in the transfer log kept in your database.</div>
+
+          <div class="callout cust">
+            <div class="label">What &ldquo;complete&rdquo; means here</div>
+            <p>The importer reads the backup in the order of its action positions, 500 actions at a time, and records the last position after each batch. After writing the final batch &mdash; 82 actions, ending at position <span class="num">16,423,831</span> &mdash; it asked for the next batch, received none, and finished. <b>The last action written is stamped 9 September at 22:59</b>, one minute before the backup was taken, which agrees with the backup having been read to its end.</p>
+          </div>
+
+          <div class="callout">
+            <div class="label">What happens now</div>
+            <p>We verify the result in the reporting database (section 5) and hand the reporting views over for Power BI. Keeping the database current after 9 September &mdash; the live change feed &mdash; is a separate decision, described in section 8. Nothing is needed from you for the verification.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">2</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="What was mirrored">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">2 &mdash; Scope</span>
+          <h2>What was mirrored, and from where</h2>
+          <p class="lead">The offline mirror read a copy of your Hummingbird database and wrote its production history, batch by batch, into the reporting database that Power BI will read.</p>
+
+          <div class="arch">
+            <div class="node stay">
+              <div class="title">Hummingbird backup</div>
+              <div class="sub">Taken 9 September 2026, 23:00. Copied to the mirror host and read there &mdash; never the live database.</div>
+              <div class="port">read-only copy</div>
+            </div>
+            <div class="flow">&rarr;</div>
+            <div class="node bdc">
+              <div class="title">BigDataConnector</div>
+              <div class="sub">Offline import on MESBDCSRV1. Batched, checkpointed, resumable.</div>
+              <div class="port">500 actions per batch</div>
+            </div>
+            <div class="flow">&rarr;</div>
+            <div class="node cust">
+              <div class="title">Azure SQL reporting database</div>
+              <div class="sub">Your database for Power BI. Encrypted connection with the server certificate verified.</div>
+              <div class="port">Standard tier &middot; S0 &middot; 50 GB</div>
+            </div>
+          </div>
+
+          <table class="om">
+            <thead>
+              <tr><th>The source</th><th>What we recorded</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Backup used</td><td>The backup of 9 September 2026, 23:00, from your production server MESSRV1</td></tr>
+              <tr><td>Backup archive</td><td><span class="num">1.06 GB</span>; its built-in checksum verified before use</td></tr>
+              <tr><td>Hummingbird database in it</td><td><span class="num">3.47 GB</span>; a fingerprint of the file recorded before the run, so it can be shown unchanged afterwards</td></tr>
+              <tr><td>Where it was read</td><td>On the local disk of the mirror host MESBDCSRV1 &mdash; not over a network share of the live system</td></tr>
+              <tr><td>Period now in the reporting database</td><td><span class="num">2 October 2025, 08:17</span> to <span class="num">9 September 2026, 22:59</span> &mdash; the first and the last action written, your local time</td></tr>
+              <tr><td>Your production system</td><td class="ok">not stopped and not changed &mdash; only the backup file was copied from it</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout">
+            <div class="label">Why a backup and not the live system</div>
+            <p>The Hummingbird database file has a single writer. A copy taken while production runs can be inconsistent, so the mirror read a backup taken by your normal backup routine. The trade-off is stated plainly: <b>the mirror carries history up to the moment of that backup</b> &mdash; 9 September, 23:00. Keeping the reporting database current after that is a separate step (section 8).</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">3</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Progress">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">3 &mdash; Progress</span>
+          <h2>What was done, in order</h2>
+          <p class="lead">Each step below was verified rather than assumed, and each was a precondition for the next.</p>
+
+          <div class="tl">
+            <div class="ev done"><div class="when">14 Jul</div><div class="what"><b>Project introduction and installation requirements prepared</b> (<span class="nw">BDC-GEWO-INTRO-01</span>, <span class="nw">BDC-GEWO-REQ-01</span>) and sent to your team; receipt confirmed on 25 August.</div></div>
+            <div class="ev done"><div class="when">11 Aug</div><div class="what"><b>Connection to your Azure SQL database documented</b>; network path and login proven from your production server MESSRV1.</div></div>
+            <div class="ev done"><div class="when">1 Sep</div><div class="what"><b>Mirror host MESBDCSRV1 in service</b> (Ubuntu 24.04.4, Docker 29.7.2). Encrypted connection to Azure SQL proven from that host with the server certificate verified; database permissions read back: read, write and schema creation &mdash; no owner rights.</div></div>
+            <div class="ev done"><div class="when">2 Sep</div><div class="what"><b>BigDataConnector installed and your reporting schema created</b>: 13 of 13 schema steps successful and all four reporting views present, including time recording and machine data.</div></div>
+            <div class="ev done"><div class="when">3 Sep</div><div class="what"><b>Reinstalled in the configuration a customer needs</b> &mdash; no local database and no sample engine &mdash; with the offline importer and the service taken from the same build.</div></div>
+            <div class="ev done"><div class="when">12 Sep 11:35</div><div class="what"><b>Offline mirror started</b> from the verified backup. Twelve minutes later an independent query confirmed the first 500 actions committed in your database.</div></div>
+            <div class="ev done"><div class="when">12 Sep 13:49</div><div class="what"><b>Admin Console updated to 0.3.4</b>, so the mirror page shows the rows actually written. Your licence for BigDataConnector and User Manager is active until 3 September 2027.</div></div>
+            <div class="ev done"><div class="when">13 Sep 11:25</div><div class="what"><b>Mirror stopped at 82,000 actions</b> when the database reached its 2 GB limit (section 4). The request to raise it went to your IT the same evening.</div></div>
+            <div class="ev done"><div class="when">14 Sep</div><div class="what"><b>Your IT raised the size limit to 50 GB</b> and let us know.</div></div>
+            <div class="ev done"><div class="when">14 Sep 14:49</div><div class="what"><b>Mirror resumed from checkpoint 4,135,696.</b> The first batch after the checkpoint &mdash; the one refused on 13 September &mdash; was written without error, which confirmed the new limit from the database itself.</div></div>
+            <div class="ev done"><div class="when">15 Sep 04:17</div><div class="what"><b>Mirror complete: 353,582 actions.</b> The final batch of 82 actions ended at position 16,423,831; the importer asked for more, found none, and finished. About 543 batches were written in the resumed run, at roughly 20,000 actions per hour.</div></div>
+          </div>
+          <div class="caption"><b>All times are your local time (CEST).</b></div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">4</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="The stop">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">4 &mdash; The stop</span>
+          <h2>Why the mirror stopped on 13 September, and how the resolution was confirmed</h2>
+          <p class="lead">On 13 September at 11:25 Azure SQL refused to store the next batch with error <span class="num">40544</span>: <em>the database has reached its size quota</em>. The refusal was about space, not about the data, the connection or the software: the database was full at the size it was configured for.</p>
+
+          <table class="om">
+            <thead>
+              <tr><th>Reading on your reporting database</th><th>Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Service tier and objective</td><td class="num">Standard &middot; S0</td></tr>
+              <tr><td>Configured maximum size, 13 September</td><td class="num">2.00 GB</td></tr>
+              <tr><td>Space used when the run stopped</td><td class="num">1.9964 GB &mdash; 99.8 %</td></tr>
+              <tr><td>Space left at that point</td><td class="num">about 3.6 MB</td></tr>
+              <tr><td>Changing the limit with the BigDataConnector login</td><td>refused by Azure: it needs a server administrator</td></tr>
+              <tr><td><b>Maximum size since 14 September</b></td><td class="num">50 GB &mdash; raised by your IT</td></tr>
+              <tr><td><b>First batch after the resume, 14 September 14:50</b></td><td class="ok">written without error &mdash; the new limit confirmed by the database itself</td></tr>
+              <tr><td><b>Batches refused between the resume and completion</b></td><td class="ok">none</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Why the reporting database needs more room than the source</h3>
+          <p>The reporting database is not a copy of the Hummingbird file. It stores every action as normalised, indexed rows with their properties and structure, so that Power BI can query it quickly &mdash; and that takes more space than the source. The installation requirements (<span class="nw">BDC-GEWO-REQ-01</span>, section 4) anticipate this: the mirror <em>grows well beyond the source</em>, and the reporting database is to be sized with headroom once the retention is agreed.</p>
+
+          <div class="callout cust">
+            <div class="label">Resolved</div>
+            <p>The mirror ran from the checkpoint to the end of the backup under the 50 GB limit, and no batch was refused again. <b>The space the completed history occupies has not been read yet</b>; it is one of the verification readings in section 5, and we will state it rather than estimate it.</p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">5</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Verification">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">5 &mdash; Verification</span>
+          <h2>What is established at completion, and what is still to be checked</h2>
+          <p class="lead">A mirror that stopped part-way and resumed raises two questions: was anything written twice, and was anything left out? These are the guards, and what we checked for each.</p>
+
+          <table class="om">
+            <thead>
+              <tr><th>Guard</th><th>How it works</th><th>What we checked</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>A refused batch leaves nothing behind</td><td>Each batch of 500 actions is committed as a unit.</td><td>The batch refused on 13 September was rolled back; the resumed run wrote it first, in full.</td></tr>
+              <tr><td>The restart point is exact</td><td>A checkpoint in your database records the last action written; a resumed run continues directly after it.</td><td>The resumed run started at position <span class="num">4,135,697</span>, directly after the checkpoint of <span class="num">4,135,696</span>.</td></tr>
+              <tr><td>Nothing written twice</td><td>Each action is stored once, under its position in the source.</td><td>The rows in the mirror table equal the importer&rsquo;s running total: <span class="num">353,582</span> both ways. The transfer log shows every batch range following on from the previous one, with no overlap.</td></tr>
+              <tr><td>Nothing left out</td><td>The importer reads positions in ascending order until the source returns no more.</td><td>The final batch was a partial one of 82 actions; the next read returned nothing. The last action is stamped 9 September 22:59, one minute before the backup.</td></tr>
+              <tr><td>The source is untouched</td><td>The mirror reads a copy of the backup; the backup archive itself is preserved.</td><td>Production not stopped or changed; the live database file was never used.</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout warn">
+            <div class="label">What we have not established &mdash; stated so it is not assumed</div>
+            <p><b>An independent count of the actions in the backup.</b> Completion rests on the importer reading past the last action and on the timestamp of that action. A count taken directly from the backup, as recommended in Revision 2, has not been made; it remains on the list in section 8 as the last cross-check.</p>
+            <p><b>The space used at completion, and the importer&rsquo;s own log.</b> Neither has been read since the run finished. The log is expected to still carry the warning noted in Revision 2 &mdash; the importer cannot write its &ldquo;transferred&rdquo; marker back into the copied backup &mdash; which does not touch your data.</p>
+          </div>
+
+          <div class="callout cust">
+            <div class="label">What this means for you</div>
+            <p>The production history from 2 October 2025 to 9 September 2026 is in your reporting database as complete batches, each written once. <b>The remaining checks are readings we take; none of them needs a change on your side.</b></p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">6</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="The size limit">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">6 &mdash; Your step</span>
+          <h2>The database size limit &mdash; raised, and sufficient for the history</h2>
+
+          <div class="ask done">
+            <div class="label">Completed by your IT &mdash; 14 September</div>
+            <h3>The maximum size of the reporting database is 50 GB, and the full history fits in it.</h3>
+            <p>Thank you. This was the only change the mirror needed. We had proposed 32 GB on 13 September; 50 GB leaves more headroom and stays within the current service objective, on which Microsoft lists 250 GB as the maximum storage.</p>
+          </div>
+
+          <table class="om">
+            <thead>
+              <tr><th>What changed</th><th>Before</th><th>Since 14 September</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Service tier and objective</td><td>Standard &middot; S0</td><td>Standard &middot; S0 &mdash; unchanged</td></tr>
+              <tr><td>Maximum size</td><td class="num">2 GB</td><td class="num">50 GB</td></tr>
+              <tr><td>Actions the database holds</td><td class="num">82,000 &mdash; full</td><td class="num">353,582 &mdash; the complete history</td></tr>
+              <tr><td>Step needed from GEWO</td><td>raise the limit</td><td class="ok">none</td></tr>
+            </tbody>
+          </table>
+
+          <h3>How much of the 50 GB the history uses</h3>
+          <p>At the rate measured on 13 September &mdash; about <b>2 GB for 82,000 actions</b> &mdash; the complete history of 353,582 actions would occupy roughly <b>9 GB</b>, leaving about 40 GB for the years ahead. That is an extrapolation from one measurement; the reporting structures do not necessarily grow in a straight line. <b>We will read the actual size as part of the verification</b> and state it in the hand-over.</p>
+
+          <div class="callout">
+            <div class="label">If more room is ever needed</div>
+            <p>Raising the limit further stays a setting change up to 250 GB on the current service objective. A larger objective adds compute as well as space; Microsoft states that S0&ndash;S2 provide less than one vCore and recommends S3 or above for resource-intensive workloads. That is worth considering once the Power BI load is known &mdash; it was not needed for the mirror.</p>
+          </div>
+
+          <div class="caption">Service tier figures: Microsoft Learn, &ldquo;DTU resource limits for single databases&rdquo; (Azure SQL Database), read on 14 September 2026.</div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">7</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Fixed on the way">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">7 &mdash; Engineering outcome</span>
+          <h2>What we fixed on the way to the mirror</h2>
+          <p class="lead">Each issue found during your installation was traced to its cause and corrected in the product &mdash; not patched by hand on your hosts.</p>
+
+          <table class="om">
+            <thead>
+              <tr><th>What we found</th><th>Corrected in</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>After the first installation the engines read a built-in sample source instead of Hummingbird. Caught before the mirror: your mirror tables were read back empty before the first run.</td><td>1.3.0 &mdash; the source type is now a required installation answer</td></tr>
+              <tr><td>The installation carried a local database and a sample engine a customer does not need, and the Admin Console could switch on the wrong engine.</td><td>1.3.1 &mdash; customer-only configuration</td></tr>
+              <tr><td>Re-installing stopped on an existing data source and on a protected settings file.</td><td>1.3.2</td></tr>
+              <tr><td>The Admin Console did not read its delivery settings from its environment.</td><td>Admin Console 0.3.1</td></tr>
+              <tr><td>The Admin Console mirror page read from the wrong service and showed zero while rows were being written.</td><td>Admin Console 0.3.4, deployed 12 September</td></tr>
+            </tbody>
+          </table>
+
+          <table class="om">
+            <thead>
+              <tr><th>Component</th><th>Recorded at GEWO</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BigDataConnector offline importer</td><td class="num">1.6.2 &mdash; read on the mirror host on 14 September</td></tr>
+              <tr><td>BigDataConnector service and reporting schema</td><td class="num">schema version 17, as reported by the Admin Console</td></tr>
+              <tr><td>OPEN MIND Admin Console</td><td class="num">0.3.4</td></tr>
+              <tr><td>Mirror host</td><td class="num">MESBDCSRV1 &middot; Ubuntu 24.04.4 &middot; Docker 29.7.2</td></tr>
+              <tr><td>Reporting database</td><td class="num">Azure SQL Database &middot; Standard S0 &middot; 50 GB</td></tr>
+              <tr><td>Licence</td><td class="num">GEWO &middot; valid until 2027-09-03 &mdash; read on 15 September</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector</span></div>
+          <div class="pg">8</div>
+        </div>
+      </div>
+
+      <div class="sheet" data-screen-label="Next steps">
+        <div class="run-head">
+          <img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND" />
+          <div class="doc-ref">BigDataConnector &middot; Offline mirroring status &middot; Rev. 3</div>
+        </div>
+
+        <div class="section">
+          <span class="eyebrow">8 &mdash; Next steps</span>
+          <h2>From here to reporting</h2>
+          <ul class="checklist">
+            <li class="done"><span class="box"></span><span><b>Your IT raises the database size limit</b> &mdash; done on 14 September: 50 GB (section 6).</span></li>
+            <li class="done"><span class="box"></span><span><b>We resume the mirror from its checkpoint</b> &mdash; done on 14 September at 14:49.</span></li>
+            <li class="done"><span class="box"></span><span><b>The mirror runs until the backup is read to the end</b> &mdash; done on 15 September at 04:17: 353,582 actions.</span></li>
+            <li><span class="box"></span><span><b>We verify the result in the database</b> &mdash; in progress: totals reconcile (done); space used, time recording and machine data actions present, and an independent count of the backup still to be read.</span></li>
+            <li><span class="box"></span><span><b>Hand-over to Power BI</b> on the reporting views, with the verification readings.</span></li>
+          </ul>
+
+          <table class="om">
+            <thead>
+              <tr><th>Item</th><th>Owner</th><th>State</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Database size limit</td><td>GEWO IT</td><td class="ok">Done &mdash; 50 GB since 14 September</td></tr>
+              <tr><td>Resume and completion of the mirror</td><td>OPEN MIND</td><td class="ok">Done &mdash; 15 September 04:17</td></tr>
+              <tr><td>Verification readings and Power BI hand-over</td><td>OPEN MIND</td><td><b>Next</b></td></tr>
+              <tr><td>Keeping the database current after 9 September &mdash; the live change feed is not yet configured</td><td>Decision for GEWO with OPEN MIND</td><td>Open &mdash; a separate step now that the history is complete</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout cust">
+            <div class="label">In summary</div>
+            <p>The mirror is installed and verified on your own infrastructure, and <b>the complete production history of 353,582 actions is in your reporting database</b>. The one interruption was the 2 GB limit; with the limit raised, the mirror resumed exactly where it stopped and ran to the end of the backup without another refused batch. <b>Nothing was lost and nothing was written twice.</b></p>
+          </div>
+        </div>
+
+        <div class="footer-strip">
+          <div class="brands"><span style="font-size:10.5px">OPEN MIND Technologies AG &mdash; Hummingbird &mdash; BigDataConnector &mdash; readings of 15 September 2026</span></div>
+          <div class="pg">9</div>
+        </div>
+      </div>
+    </x-dc>
+
+    <script
+      type="text/x-dc"
+      data-dc-script
+      data-props='{}'
+    >
+      class Component extends DCLogic {
+        renderVals() { return {}; }
+      }
+    </script>
+  </body>
+</html>

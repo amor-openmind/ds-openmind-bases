@@ -1,0 +1,1871 @@
+{
+ "version": 1,
+ "product": "Openmind Architecture Project Files",
+ "odProjectId": "b3698d73-059c-4463-b633-3484d36bef5c",
+ "odDesignSystemId": "c8d49031-0cc3-4872-9649-7823d074c9fd",
+ "sourcePath": "/Users/a.mor/Library/Application Support/design system/namespaces/release-stable/data/projects/b3698d73-059c-4463-b633-3484d36bef5c",
+ "migratedAt": "2026-12-12T20:53:25.464Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/architecture-diagram-design-system.dc.html",
+   "sha256": "50eade68340fefe5f03066be203f31ffe32aa6d74003b13ecdc6c734ec0b6414",
+   "bytes": 16023,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/architecture.css",
+   "sha256": "f730dc642601771f14427daf9c1a1015f4a25894d2e627ca0dd26935f3e90c32",
+   "bytes": 8944,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
+   "bytes": 61621,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/connectors-uml-v2.js",
+   "sha256": "8220e48fdb14a8f2e4515fa4aaf1b345f2c76387d3acadf48c42f6f12bfe73a8",
+   "bytes": 14677,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/connectors-uml-v3.js",
+   "sha256": "1ca743b0fa1a8f90d02f589c448901d4da13eeb2af7db0e13149935b63b3ca0a",
+   "bytes": 18201,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/connectors-uml-v4.js",
+   "sha256": "18e7489bf3a26f7ec3dc6d68b7affdd6aede67b6d8eb47c90c845b8b82c7aeb1",
+   "bytes": 18453,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/connectors.js",
+   "sha256": "e8811ef14d91ea5f51946c85cd5fb227da6d0a40b37bfb9df2123d0a8c8098ea",
+   "bytes": 8397,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/pages/00-canonical-glossary---connector-and-tool-logistics-terms.dc.html",
+   "sha256": "40a9084b891057d25718a5952b1b64d499137ac6db8af7404af3d525585a5e20",
+   "bytes": 4163,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-canonical-glossary---e-learning-workflow-terms.dc.html",
+   "sha256": "2463b8987f84dacdd5d9851e43a3c543497f9974ed06150b25433edfb689a333",
+   "bytes": 5065,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-canonical-glossary---hummingbird-product-terms.dc.html",
+   "sha256": "2038ab69df5fa59208b555896889fbe979e9ded4a33004bdbc2556173375be03",
+   "bytes": 6159,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-canonical-glossary---published-material-governance-terms.dc.html",
+   "sha256": "8a10e31bf8af29f2e5b6d102224721b8e92af3c499d96ed7277915dbd0f78360",
+   "bytes": 4775,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-e-learning-uml-coverage-catalogue---28-named-pages.dc.html",
+   "sha256": "071eea23bc3dd9448817e76ac6de2e4a4a1055bf837b17e22ef7871d636a6792",
+   "bytes": 4895,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-hbsys-275-publication-uml-coverage-catalogue---8-named-pages.dc.html",
+   "sha256": "6e80f6a363c025eefdf32ffdc4fee565008e6b792b16de5c0711e977b88e6154",
+   "bytes": 3503,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-hbsys-275-publication-uml-coverage-catalogue---9-named-pages.dc.html",
+   "sha256": "af28e1a928e7c5f62352643cbf7ce936b78594e8d557f216785c1b1236452ee8",
+   "bytes": 3541,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-portfolio-and-deployment.dc.html",
+   "sha256": "e640ac3ed2b5f0392ecb598346c9d6df1fb6e37f7ff0340a7fa6937b39e2b938",
+   "bytes": 7534,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-uml-diagram-catalogue---187-named-pages.dc.html",
+   "sha256": "16d40e6355c82dd4c6ad8184cf1dc777980b60c68a399171ef1c019af7391ed3",
+   "bytes": 39019,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/00-uml-diagram-catalogue---241-named-pages.dc.html",
+   "sha256": "6e1fba3df2ee16048e6cfccdcfc0bc313ad8ddfb3a5333188b3f61e309568c7c",
+   "bytes": 56985,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/01-legacy-coredaemon-and-hummingbird.dc.html",
+   "sha256": "6f384c5565b8fd42521f3df5d0aefed0a2006fd539335701c120a8aad920fe20",
+   "bytes": 8524,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/02-bigdataconnector.dc.html",
+   "sha256": "097e8fc63c8299d1901edadf234912d280af5ac89e7c28896e9ad3b587c56ab4",
+   "bytes": 7775,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/03-user-manager.dc.html",
+   "sha256": "8a01b352bb61f490b552f29a969a3ac3fd6c6e4886bd189e1728519bcac3c0a3",
+   "bytes": 7524,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/04-hivemill-platform.dc.html",
+   "sha256": "a9540075a5a05b20391b604174cc897003e52bb745efbdf902706864ef428c1a",
+   "bytes": 7788,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/05-migration-and-cutover.dc.html",
+   "sha256": "52e602794d42edac8881cdc3e0d33e3e6c4569d61acddc2026222537e1778f11",
+   "bytes": 8021,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/arch-cmp-01-component-diagram---portfolio-system-context-and-trust-boundaries.dc.html",
+   "sha256": "22500c8c5823dcb3eab74e2550017a05ab142a82b3a405730282e4e35c45f6d4",
+   "bytes": 2107,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/arch-dep-01-deployment-diagram---plant-edge-site-cloud-and-legacy-coexistence.dc.html",
+   "sha256": "b80e312e0418a12cc818cefbc6355d626183e93bbaae2c86ce01bfeaadf46448",
+   "bytes": 2096,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/arch-pkg-01-package-diagram---bounded-context-ownership-and-allowed-dependencies.dc.html",
+   "sha256": "300ff925e6230a892910a6afc6e86ccbc3b6426775cd97d482247da9ebc63eb5",
+   "bytes": 2057,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/arch-seq-01-sequence-diagram---end-to-end-identity-and-tenant-propagation.dc.html",
+   "sha256": "28debb82fd172d4f9a9d0a95ce0ecf4053cf175525da35f82ba93148fa398e88",
+   "bytes": 2271,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/arch-uc-01-use-case-diagram---portfolio-stakeholders-and-cross-system-capabilities.dc.html",
+   "sha256": "b9edf0d80c2e0123834b753fbb25727965e8922599f91c1ec876c79020639537",
+   "bytes": 2130,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-01-activity-diagram---dry-run-inventory-jsonl-extraction-import-and-parity.dc.html",
+   "sha256": "2b95e94e674d595bbb780c92aac7ef765971728e747daaf6ac774ac5e3b6c585",
+   "bytes": 2090,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-02-activity-diagram---transfer-runner-and-recovery-loop.dc.html",
+   "sha256": "daa72da28e7a7f96f7dd5dd75b48e87b9166e292d476435f5cee04733da43ad0",
+   "bytes": 2404,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-03-activity-diagram---reconciliation-and-gap/duplicate-analysis.dc.html",
+   "sha256": "3a3e5fef76704477f26f1e90284b55b294e1179546a76af5027173e6a292cdfd",
+   "bytes": 2226,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-04-activity-diagram---kafka-cdc-consume-dedupe-shadow-validate-and-handoff.dc.html",
+   "sha256": "7d87638b16ac0eee38e9d42024563e423aae01ae264c336f7f33b3fb1c782db1",
+   "bytes": 2801,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-05-activity-diagram---migration-extract-import-parity-cutover-and-rollback.dc.html",
+   "sha256": "d8c9ff3666ea5adcc1f41ebfe8b9a1614c3fd2582372d117ba87f61510efbe5e",
+   "bytes": 3122,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-06-activity-diagram---configuration-profile-and-licence-gate-evaluation.dc.html",
+   "sha256": "f5d51773cd5346a9ed946511d362627f7db159120a516989476b2658033418f5",
+   "bytes": 3140,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-07-activity-diagram---error-retry-checkpoint-compensation-and-evidence-policy.dc.html",
+   "sha256": "40295d8103cdef246768502e116f4d4b3f0030847ce00c563d0b50ffe6cee2c0",
+   "bytes": 3297,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-act-db-01-activity-diagram---flyway-v1-v7-schema-evolution-and-operand-snapshot-retirement.dc.html",
+   "sha256": "7d51ae6e31069f92c8d12f255b16c50044ee33c4ef0d5f1a8e97c193635d5d47",
+   "bytes": 2798,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-cls-01-class-diagram---checkpoints-transfer-logs-action-mirror-mapping-and-replay-evidence.dc.html",
+   "sha256": "0650a57f0a41579588472fab487ce05d9740ba0d3b58e10e6e0a3a1bf1b3931d",
+   "bytes": 2560,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-cls-db-01-class-diagram---bigdataconnector-relational-schema-repositories-and-evidence-model.dc.html",
+   "sha256": "776a89bb76e45e8a31a69270aa3e49f5d14845efc6245fbe05409962f38f0419",
+   "bytes": 2742,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-cmp-01-component-diagram---source-readers-batch-transfer-recovery-and-reconciliation.dc.html",
+   "sha256": "ead1da3f2e62467e042d3be5b0b96a14d4c151c089d8a1d32a5c8ca0ad34ffa1",
+   "bytes": 2137,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-cmp-02-component-diagram---kafka-cdc-deduplication-shadow-validation-and-hivemill-handoff.dc.html",
+   "sha256": "662caee33058ba1e01ebb34bce22042e94dc58647470459d9796904d537636e8",
+   "bytes": 2152,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-dep-01-deployment-diagram---objectdb-coredaemon-kafka-databases-and-hivemill.dc.html",
+   "sha256": "7601b6033639a763c109a9d16cedf449d2b899ab87dfcfc5abd270bbfe2ed574",
+   "bytes": 2230,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-dep-02-deployment-diagram---conditional-profiles-broker-source-target-and-handoff-topology.dc.html",
+   "sha256": "b940122cf3b644ae5db6592519a0e1a803419d2693067c995bfc45ac20249900",
+   "bytes": 2933,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-pkg-01-package-diagram---bigdataconnector-modules-source-packages-and-allowed-dependencies.dc.html",
+   "sha256": "b7a50ba7d03c5256d0ff36f3b2afe2454a67b8564f452babea73c0bfa50bd799",
+   "bytes": 2710,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-pkg-cfg-01-package-diagram---bigdataconnector-runtime-database-and-operations-artifacts-part-1/3.dc.html",
+   "sha256": "8378b2c9dfbcb428eb65d7a8f27391fddfaadf79d0232d156db8c1b91fba3929",
+   "bytes": 5746,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-pkg-cfg-02-package-diagram---bigdataconnector-runtime-database-and-operations-artifacts-part-2/3.dc.html",
+   "sha256": "8c283a085a1d5f8956ee4530fd8db1bbebc900e8fe771b6ea77e14c07c83a74b",
+   "bytes": 5707,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-pkg-cfg-03-package-diagram---bigdataconnector-runtime-database-and-operations-artifacts-part-3/3.dc.html",
+   "sha256": "5bf385e4d68452b61c13193f1135235c3c9cca606891f16a7c4f228afbd48644",
+   "bytes": 6082,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-seq-01-sequence-diagram---transactional-batch-transfer-and-downtime-recovery.dc.html",
+   "sha256": "f8ebe2a4f18359ce0a9140c9fef4c87d35590e5ae0da66208cb92a66725e0692",
+   "bytes": 2307,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-seq-02-sequence-diagram---reconciliation-and-gap-duplicate-reporting.dc.html",
+   "sha256": "16bb886c1a957326b3087822e00efb313e11a5a250da33352333792c5a555a1e",
+   "bytes": 2082,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-seq-03-sequence-diagram---cdc-consume-deduplicate-shadow-validate-and-handoff.dc.html",
+   "sha256": "58a002ade13ce334b999e03c987a301aecab6c19060dfdd90771c11e38fa4897",
+   "bytes": 2284,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-seq-04-sequence-diagram---transfer-control-checkpoint-recovery-and-reconciliation.dc.html",
+   "sha256": "170fef027a28f959f222b78a74d1983680b8fc87c8773fa5e779e9105bc351d7",
+   "bytes": 2896,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-seq-05-sequence-diagram---health-licence-configuration-and-operational-evidence.dc.html",
+   "sha256": "67bb12cabd06bc20443cd77de100e001efcd6dd9eee82e46a0cb0ce12dce0151",
+   "bytes": 2896,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-stm-01-state-machine-diagram---transfer-checkpoint-recovery-and-failure-lifecycle.dc.html",
+   "sha256": "1420c5a4d766457ffa4d32934e78ccc00c4b8ee4573f91af883513bd1e65fc1f",
+   "bytes": 2093,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-stm-02-state-machine-diagram---action-mirror-and-transfer-lifecycle.dc.html",
+   "sha256": "e28af0fbdb6f29ec0ec00127f2eb4854e28b2074aff2fb27fb0bf413024af03f",
+   "bytes": 3153,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-stm-03-state-machine-diagram---cdc-record-replay-and-handoff-lifecycle.dc.html",
+   "sha256": "f63fac58c5011d6124f877dde6a8ff2181ceabaa36895e255094ffd101ac8323",
+   "bytes": 2602,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-uc-01-use-case-diagram---transfer-recovery-reconciliation-cdc-and-administration.dc.html",
+   "sha256": "42df11f62a58caf9578d4eaa648bdf143ce5f07e67c677ac8ea654808ec1b560",
+   "bytes": 2269,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-uc-02-use-case-diagram---trigger-stop-reset-recover-and-inspect-transfers.dc.html",
+   "sha256": "d0eb41bbeb6852bc319566cc8cd37eae3285a8a294865780b352cda231471219",
+   "bytes": 3087,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/bdc-uc-03-use-case-diagram---administer-migration-cdc-and-handoff-operations.dc.html",
+   "sha256": "ca93e74ddb41361091a74f7ea5959d72fc2d9784f9cc186767b61bdb9c462e6a",
+   "bytes": 3093,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cad-act-01-activity-diagram---select-cad-part-start-cam-create-or-reuse-project-and-persist-link.dc.html",
+   "sha256": "34b4a06d4ea5bcee4903892ca45424b5065eb00a2ced94719700a7342233a441",
+   "bytes": 2826,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cad-seq-01-sequence-diagram---hummingbird-cad-part-to-cam-startup-and-project-context.dc.html",
+   "sha256": "4c39eca6c7949ef1b03dc2bf58923db430bec38873b6f5dee363dc1707985393",
+   "bytes": 3165,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-act-01-activity-diagram---basic-extended-and-hypermill-cam-import-paths.dc.html",
+   "sha256": "b1b65e88591d1496e09a4d8a183e68f703445ee6666689a8e18acdfdf4bf965d",
+   "bytes": 2745,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-act-02-activity-diagram---nc-version-approve-deliver-modify-and-store-back-lifecycle.dc.html",
+   "sha256": "dfbac5a3ce6d25ea910e748c736ebb3b267e1c737bae210c0a3fe1ca4ef235ed",
+   "bytes": 2748,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-cls-01-class-diagram---cam-project-nc-program-revision-document-tool-list-routing-slip-and-transfer-record.dc.html",
+   "sha256": "53e6a39ffa653c1b9092c9dd57eb338b06ec376fc4a83a0f4ba024665e16856e",
+   "bytes": 3156,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-cmp-01-component-diagram---cam-add-in-importers-nc-management-cnc-connector-and-machine-control.dc.html",
+   "sha256": "9048c7a459785e2875a4becae58ccdddaf7a3402151727fa4fbb4a6407ee1249",
+   "bytes": 2764,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-dep-01-deployment-diagram---cam-workstation-hummingbird-server-transfer-directories-and-cnc-control.dc.html",
+   "sha256": "7785e40f4579ecee56e063b5b08f3257af7ffca9fabe9542bd606f2b4bef180a",
+   "bytes": 2813,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-seq-01-sequence-diagram---hypermill-export-structure-creation-routing-slip-and-nc-registration.dc.html",
+   "sha256": "4a726b4b1709b7926a396c3ada3784246c6c9ad1e0ba9ea76a8454b24c4f0abd",
+   "bytes": 3228,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-seq-02-sequence-diagram---nc-program-delivery-to-machine-and-version-safe-store-back.dc.html",
+   "sha256": "a5542b4b7cba3db4c98732344e27cbe492d78b5e85147cdbcb02f69b13210772",
+   "bytes": 3195,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-stm-01-state-machine-diagram---nc-program-approval-delivery-machine-modification-and-store-back-lifecycle.dc.html",
+   "sha256": "61ddad01f507b4ba26277073b416c7ed94fc10e81d673dbdac119fe1e9a3601c",
+   "bytes": 2808,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cc-uc-01-use-case-diagram---cam-cnc-integration-actors-and-nc-data-capabilities.dc.html",
+   "sha256": "26cd02294c049fee4a04686cbc2ab20c8ad627fae6474c518568fb5ad0919ff2",
+   "bytes": 2890,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cfg-act-01-activity-diagram---validate-customer-server-client-network-database-backup-and-device-readiness.dc.html",
+   "sha256": "a06db43981aada945fce241a7f512a96df8ed1f8542252941f23b80920de75a1",
+   "bytes": 2874,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cfg-cls-01-class-diagram---system-machine-controller-module-licence-endpoint-port-storage-and-responsibility-configuration.dc.html",
+   "sha256": "8c67aa03b6e6c0960cb6fdcb2770618805837760f1be3b92ad3d6239d897c3cb",
+   "bytes": 3153,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/cfg-dep-01-deployment-diagram---production-server-operation-terminals-database-storage-backup-devices-and-ports.dc.html",
+   "sha256": "7a4308a8cd336599d9d81c8edb07ed09d7db3a5cb56c9815c56231f38d6a3d57",
+   "bytes": 2888,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/con-cmp-01-component-diagram---connector-adapter-contracts-protocols-capabilities-and-availability-status.dc.html",
+   "sha256": "613240a32185f16814d6696ebbe116bd89e63bf429be5b123a586bf83dd24d06",
+   "bytes": 3422,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/con-dep-01-deployment-diagram---heidenhain-mitsubishi-haimer-zoller-cmm-cabinet-and-simulation-endpoints.dc.html",
+   "sha256": "9981b1ec4ad5b2197fc96bf01fda1caaf18119bcb35336dc06a61beb4bcd3df0",
+   "bytes": 2887,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/con-pkg-01-package-diagram---cnc-presetter-cabinet-cmm-simulation-erp-cam-and-automation-connector-catalogue.dc.html",
+   "sha256": "f414faa636afbfd39486f41f20cb338258a07e443797904149ab6e36b6e23b53",
+   "bytes": 3048,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/con-stm-01-state-machine-diagram---connector-availability-configuration-connection-degradation-and-recovery-lifecycle.dc.html",
+   "sha256": "af15f182be8f5b99f9e36eefa84a192c26ce6eba3818d69b2a51517f849f7b0f",
+   "bytes": 3029,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/edm-act-01-activity-diagram---import-identify-measure-assign-and-output-electrode-position-and-preset-data.dc.html",
+   "sha256": "8516fc7111e3e5f604e79d76e33b39312f145cd8af8d612ad2e725ed18c6f010",
+   "bytes": 2776,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/edm-seq-01-sequence-diagram---edm-positioning-and-preset-data-transformation-and-machine-delivery.dc.html",
+   "sha256": "384f5a5f4bba6df12af1f1f0cd367e03f308720685be59624411742a6e8c4afc",
+   "bytes": 3306,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/erp-cmp-01-component-diagram---erp-structure-intake-planning-integration-production-feedback-and-ownership-boundaries.dc.html",
+   "sha256": "70a0672ec0ff7a49fa83eedccf3ed9270580c3e2fce94c8184372d96279bf120",
+   "bytes": 2801,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/erp-seq-01-sequence-diagram---erp-order-and-structure-import-through-production-feedback-and-retry.dc.html",
+   "sha256": "188feb4fbf79b0dd45adb96183e36252384f1b44cf32cc5f75685b99a3e90685",
+   "bytes": 3204,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hb-cls-01-class-diagram---product-module-licence-system-machine-and-connector-configuration-model.dc.html",
+   "sha256": "193e17f9f4de27a9e6005229144890d54f5a088ba064d308b1344e2fc8817205",
+   "bytes": 3134,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hb-cmp-01-component-diagram---four-mes-modules-core-workplace-connectors-and-shared-services.dc.html",
+   "sha256": "b00d130b917ffea791a30b0eada919a6764066bc0b6cd29c6b90ce7c7c47c4c6",
+   "bytes": 2774,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hb-dep-01-deployment-diagram---server-operation-terminals-cam-workstations-devices-and-network-zones.dc.html",
+   "sha256": "875937b19fc1062418aff378c0d4c345696b501bc664f5decf8f58aacb408d7d",
+   "bytes": 2824,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hb-pkg-01-package-diagram---licensed-product-elements-and-required-module-dependencies.dc.html",
+   "sha256": "2e12ad2e4187e184c02abcab5b6221b04bd1be16b30006807f00c0d17c46d57c",
+   "bytes": 2804,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hb-uc-01-use-case-diagram---hummingbird-mes-portfolio-actors-and-cross-module-capabilities.dc.html",
+   "sha256": "299047f6c52caabd308c2a3d2b8b04cde4336fa5e80d9a81686fda49ca94ef20",
+   "bytes": 2886,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-act-01-activity-diagram---scheduled-jobs-retention-reconciliation-and-compliance.dc.html",
+   "sha256": "a626e9dc2d590cfa37721f80523389e10dfaccdd7a2c8e68c35c4e29d060a8cb",
+   "bytes": 2088,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-act-02-activity-diagram---error-retry-dlq-audit-and-compensation-policy.dc.html",
+   "sha256": "c3d809b366ef6faf09fd9c8f2fb35afe672f384745eef3abae52813b84828f2f",
+   "bytes": 2864,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-act-03-activity-diagram---admin-module-installation-and-tenant-provisioning-compensation.dc.html",
+   "sha256": "5e593a5c673ef8e96352a4dc647020b4b7c509fa95fab9ff592f1d19578bb962",
+   "bytes": 2900,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-01-class-diagram---action-workflow-planning-task-and-workplace-domain-model.dc.html",
+   "sha256": "b85d01a45a4573afc1694781aee9961c32b312047b6dc90bf6268e111be8741d",
+   "bytes": 2519,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-02-class-diagram---machine-tooling-nc-program-document-and-supporting-mes-domains.dc.html",
+   "sha256": "ada82bcbba8f86ac4588395140857b397f94da8e0b26ef4c144c2c5e1780443e",
+   "bytes": 2537,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-03-class-diagram---tenant-security-events-outbox-jobs-audit-and-telemetry.dc.html",
+   "sha256": "77ca9f2bfd5dcff2ae9a93ee2a53afef058783b2ffe0b0106cd940b283e4e1af",
+   "bytes": 2691,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-04-class-diagram---platform-tenant-event-audit-and-configuration-tables.dc.html",
+   "sha256": "ae6c05afdeef24b7a2b11c64ac2cfc972662aed829bb29ca0706050d2494de18",
+   "bytes": 3684,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-05-class-diagram---planning-execution-workflow-task-and-workplace-tables.dc.html",
+   "sha256": "10512820330ac6251bb2dfc84f48eb82c67024a292ca2906ec74cdbfc93cd55f",
+   "bytes": 3933,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-06-class-diagram---machine-tooling-document-quality-and-supporting-mes-tables.dc.html",
+   "sha256": "bcf45064946279abdf1dea4b1f881787901e2f38e3769bc84ed5752125da8219",
+   "bytes": 3684,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-07-class-diagram---openmind-admin-and-plant-control-plane-tables.dc.html",
+   "sha256": "9a48b83a45d974ec07bef28942741da98f75768a62e8888623cd8a1ce1056903",
+   "bytes": 3372,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-08-class-diagram---production-planning-workflow-task-and-workplace-api-operations.dc.html",
+   "sha256": "a4ae23e5c0caae9a0bf4a36e5aabd10be868bac7d60e1f2116fdf155a34fe7f2",
+   "bytes": 3681,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-09-class-diagram---machine-tool-document-master-data-and-material-api-operations.dc.html",
+   "sha256": "cec6657d67f76269845300f297efceb1a13ef7ef45cd46dd2f4cb0945b5cc726",
+   "bytes": 3645,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-10-class-diagram---quality-maintenance-labour-shift-scrap-energy-and-reporting-api-operations.dc.html",
+   "sha256": "2c93e53474292cfda3e80ec5af75d11b569d75b8d79a63caf8b727c53c966b82",
+   "bytes": 3831,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-11-class-diagram---platform-configuration-streaming-audit-and-integration-api-operations.dc.html",
+   "sha256": "69ff69c2515aa8590b4736ba864d864e8c47a419b275e9496aef375b0e88158d",
+   "bytes": 3626,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cls-12-class-diagram---openmind-admin-plant-console-module-tenant-and-proxy-api-operations.dc.html",
+   "sha256": "f5276fe85b2448a4de37382716d9d504f008d2177de0da4bf1d06bf88fa87729",
+   "bytes": 3641,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-01-component-diagram---platform-kernel-data-rls-iam-configuration-licensing-and-audit.dc.html",
+   "sha256": "bd986283f4ce3de3196104501297c509daf175b14adf32eb370b80f56be3e5a9",
+   "bytes": 2502,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-02-component-diagram---production-execution-actions-workflow-planning-tasks-and-workplaces.dc.html",
+   "sha256": "6698328fd9a7a15f6df68282f51330786b14ebe6504e32de75b969d0a209bb33",
+   "bytes": 2398,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-03-component-diagram---machines-tools-nc-programs-electrodes-documents-and-master-data.dc.html",
+   "sha256": "0c38bb5bc7b87f6b3477457bcc188bbcdcaec84538e97fe143b6f2c56204fed0",
+   "bytes": 2386,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-04-component-diagram---quality-maintenance-labour-shifts-scrap-energy-and-reporting.dc.html",
+   "sha256": "77bae3fab15dbcf0d60895160123028b4bd16db683a95633f7a4077a6359e1be",
+   "bytes": 2498,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-05-component-diagram---events-outbox-live-streams-extensions-admin-and-external-contracts.dc.html",
+   "sha256": "42f80876c6160681a4ac4730695cd34e7c71bd514390b38a3fac481c7a961ea6",
+   "bytes": 2395,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-06-component-diagram---openmind-admin-control-plane-proxies-and-module-lifecycle.dc.html",
+   "sha256": "c2a64c0b6bdcf8eafb92cfdbd00d1bea679f7d0d356c971c1251dc4771e38300",
+   "bytes": 2651,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-cmp-07-component-diagram---external-iam-bdc-legacy-hypermill-erp-and-contract-status.dc.html",
+   "sha256": "ad34dd08f410f833c74e3618a4391d5b843c8e744683934dd9e9c9e9039c40b3",
+   "bytes": 3328,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-dep-01-deployment-diagram---edge-modular-monolith-runtime.dc.html",
+   "sha256": "df7cef2182f5d91f4a70ef132727f8253bf9b3b86afea9e6933caf96cf6a40df",
+   "bytes": 2068,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-dep-02-deployment-diagram---distributed-plant-kafka-postgresql-valkey-minio-observability-and-sidecars.dc.html",
+   "sha256": "ed38c892a83a7b2def798ff3d4443ad049b6f1928ec8a290f893e1a278d06faf",
+   "bytes": 2542,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-pkg-01-package-diagram---hivemill-bounded-contexts-and-module-dependencies.dc.html",
+   "sha256": "d17d010ec519a0beba5ae82b7e0f9564c0b27335d70fb53e67385a41fc20b235",
+   "bytes": 2050,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-pkg-02-package-diagram---platform-application-and-control-plane-module-dependencies.dc.html",
+   "sha256": "61e914d89bd0e2f441ed4f6806d442138328854102e6e73fe4111577d168fb11",
+   "bytes": 3603,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-pkg-03-package-diagram---mes-domain-module-dependencies.dc.html",
+   "sha256": "ccb5288c39b35dc5e11162a51f46f654141b0417f9d88dd47864a020ad4fa09c",
+   "bytes": 3709,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-01-sequence-diagram---jwt-validation-tenant-extraction-authorization-and-postgresql-rls.dc.html",
+   "sha256": "512dd4d39a03a7bffd0f00b37cd10b5ca829fee0500cf391e05b767f30bfb741",
+   "bytes": 2329,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-02-sequence-diagram---domain-command-transactional-outbox-kafka-and-consumers.dc.html",
+   "sha256": "93253d8645fd216d9705c315e6fded922a1c36b880feb578f48af519ef0be321",
+   "bytes": 2289,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-03-sequence-diagram---sse-stomp-grpc-extensions-api-keys-and-failure-handling.dc.html",
+   "sha256": "6d01712b8f0bacc416d521bf15fbecedafb1ac51e71ce6d93e8b92a17741aa70",
+   "bytes": 2459,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-04-sequence-diagram---hypermill-nc-intake-and-external-contract-status.dc.html",
+   "sha256": "174ad8de6c13c7cb1d81d8c6aacbb0bff1ae58a87f023dedf71ea9203ad9e93f",
+   "bytes": 3218,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-05-sequence-diagram---tenant-provisioning-stubbed-steps-and-compensation.dc.html",
+   "sha256": "0cfb215f8514360379cb9beeae9ae9934ed5766b401115708501179ea8b54171",
+   "bytes": 2797,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-seq-06-sequence-diagram---plant-module-upload-verification-promotion-and-runtime-gate.dc.html",
+   "sha256": "c80e047de3c999d9a19a8691b047008ada15c951333271d5fb567851b05ed1d2",
+   "bytes": 3114,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-stm-01-state-machine-diagram---manufacturing-action-and-workflow-lifecycle.dc.html",
+   "sha256": "b0474d9f5d79115efbf934b74549a86413012b78ee82c2788e0729c8a508ff2f",
+   "bytes": 2074,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-stm-02-state-machine-diagram---production-order-operation-task-action-and-workflow-lifecycle.dc.html",
+   "sha256": "f5a59939ccaf53665c129d838abba5660566efa4ecf58f373ca198cdcb63d11a",
+   "bytes": 2850,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-stm-03-state-machine-diagram---machine-document-inspection-measurement-and-shift-lifecycle.dc.html",
+   "sha256": "a3b0de56ee3bce43c1520cd24e3b02f7fc386c3e1989b9ae0ef2e63daa6fd60d",
+   "bytes": 3105,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-stm-04-state-machine-diagram---tenant-provisioning-module-upload-deployment-rollout-and-license-lifecycle.dc.html",
+   "sha256": "2bfbb5765c7964cd43f796338ab3ab11e54ec8494f9d1218cc40e73e8281f4b2",
+   "bytes": 3148,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/hvm-uc-01-use-case-diagram---hivemill-mes-actors-and-operational-capabilities.dc.html",
+   "sha256": "990b990b7b9fd57151637eaec61522588eaf27ccb9cd38bc445e7ac47b09ef0b",
+   "bytes": 2135,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-act-01-activity-diagram---create-structure-validate-save-clone-template-assign-and-execute-instruction-list.dc.html",
+   "sha256": "9ce459389c85c94afb9d0e761b003102f955615af4786e5b75fb45cdf83bb266",
+   "bytes": 2911,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-act-02-activity-diagram---execute-media-assembly-and-measurement-tasks.dc.html",
+   "sha256": "42eff596529a00c9cca312c2e1b1b88299b07bad581a2194ea28dfa3e907098a",
+   "bytes": 2927,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-act-03-activity-diagram---parallel-workpiece-execution-pause-reselection-and-finalization.dc.html",
+   "sha256": "286d94d7a69be3e0c4e99e6ac695fd684de5a60190fea136d34a4b8cd9de96e5",
+   "bytes": 3001,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-cls-01-class-diagram---instruction-list-group-task-media-device-component-measurement-template-and-operation.dc.html",
+   "sha256": "df29957d809234fc7622554766f7d3d21997339a71efdb416bc84a0b4c35feeb",
+   "bytes": 4037,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-seq-01-sequence-diagram---operation-detail-to-editor-shared-list-change-clone-template-and-workplace-completion.dc.html",
+   "sha256": "ccac626495d102eb74a3bbe2430aec5d86631b517d5c4f0e4621cf3c711d1fa2",
+   "bytes": 3486,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-seq-02-sequence-diagram---batch-media-completion-and-per-workpiece-assembly-execution.dc.html",
+   "sha256": "d3adc48dc8826057b1de9d46c5606ed229e814ddd172aa6f95e4eb760a4412d5",
+   "bytes": 3528,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-stm-01-state-machine-diagram---instruction-list-draft-assigned-active-cloned-templated-revised-and-retired-lifecycle.dc.html",
+   "sha256": "608b7a585e0f28aedf65955df85755dea2296bddfc9e0dc7218ba1333c8f0cab",
+   "bytes": 2995,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-stm-02-state-machine-diagram---task-group-completion-reopen-and-data-loss-cascade.dc.html",
+   "sha256": "e43000ddbf25cfbef9895ece4a95c72cfadeae1867c8505148424fe1f03980c0",
+   "bytes": 2992,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-stm-03-state-machine-diagram---workpiece-task-and-operation-execution-lifecycle.dc.html",
+   "sha256": "3a48782c28ff7ce4e38e6c81c2cb7010f0c1a860090901f4977816c9419d3e4e",
+   "bytes": 2969,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-uc-01-use-case-diagram---instruction-list-authoring-reuse-and-workplace-execution.dc.html",
+   "sha256": "b59065bc576add44efc4ff965b8681a55add9fd23197b745ad86f435f73865ea",
+   "bytes": 3200,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-uc-02-use-case-diagram---workplace-task-execution-scanning-measurement-and-completion.dc.html",
+   "sha256": "a384bdf1c03fee5e3002db6ba995f6f4dd514caedbde41d3acd9cf3eeea1184a",
+   "bytes": 3037,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/il-uc-03-use-case-diagram---parallel-workpiece-selection-pause-resume-and-completion.dc.html",
+   "sha256": "968d0f01208898aedc0a8bd6a1246919e6a029799a065ca9f75872fac67a967f",
+   "bytes": 3141,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-act-01-activity-diagram---event-cyclic-and-logging-worker-loops.dc.html",
+   "sha256": "fc91e8a6fa228f989d4013e7a79ca9bae6bfebddab224da725b65adfc0514b53",
+   "bytes": 2409,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-act-02-activity-diagram---software-module-launch-and-process-supervision.dc.html",
+   "sha256": "e32aa8be8d5ea40b70ce5a5b938fccc492667488302ea8b591ae75b2cc6a087c",
+   "bytes": 2033,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-act-03-activity-diagram---mutation-file-object-graph-and-watch-processing.dc.html",
+   "sha256": "6f5a66f2da04ff0bccf5f7ca51e9a9574ac8f133bdc0d08136f2008bdabc2c01",
+   "bytes": 2015,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-act-04-activity-diagram---error-retry-rollback-cleanup-and-evidence-policy.dc.html",
+   "sha256": "43c5ed0d0afcd9cc11ac66df914760ff08d9038714f8b41048b616662f6435fa",
+   "bytes": 3261,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cls-01-class-diagram---persistent-entities-and-object-graph.dc.html",
+   "sha256": "1e1f5960ebf481adf300d070d9a049ab164a6b7295d7428a503898c48c89751c",
+   "bytes": 2317,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cls-02-class-diagram---workflow-scheduling-manufacturing-cam-and-access-model.dc.html",
+   "sha256": "a89833331ec042004905c1cb7db73a54abf001b8f737c0bf293327073d3e0b87",
+   "bytes": 2536,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cmp-01-component-diagram---coredaemon-runtime-kernel-boot-and-licensing.dc.html",
+   "sha256": "36340c545c4bfe512efce5d292da9efe28922b2a6347ac6778d633ee537c9898",
+   "bytes": 2118,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cmp-02-component-diagram---http-websocket-tcp-udp-webrtc-sessions-and-locks.dc.html",
+   "sha256": "813230d3a528511fbda9753b908f751582cf66fa017dd82585ce37883710a3f9",
+   "bytes": 2485,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cmp-03-component-diagram---objectdb-sql-object-tree-and-hummingbird-filesystem.dc.html",
+   "sha256": "498f032a6d5a940b79d190b8d36da229ee265d199fb1e53e45522e6f17c7c415",
+   "bytes": 2134,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-cmp-04-component-diagram---workers-events-softwaremodules-configuration-and-optional-cdc.dc.html",
+   "sha256": "f4b917eee63a8a454a8a668fbff5ba38ca2ceed077d212195a52e4074896e8c0",
+   "bytes": 2282,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-dep-01-deployment-diagram---legacy-processes-ports-stores-and-deployed-filesystem.dc.html",
+   "sha256": "df7a2cde5bddb574ea275801d5dcdcdf7e9c92d254edc51c1fb709916a0eabfd",
+   "bytes": 2142,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-obj-01-object-diagram---active-historical-fixture-backup-and-lock-objectdb-artifacts.dc.html",
+   "sha256": "08887afbbf24bb488b313c2895235ec5fe1e70d3f107e8ad83415610bbfcf175",
+   "bytes": 3275,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-02-package-diagram---deployed-software-module-inventory.dc.html",
+   "sha256": "726b5190aca1e9218ae44ad89daf2949b83bbaa67d030e480c5000ad49573c5b",
+   "bytes": 2621,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-03-package-diagram---web-application-inventory.dc.html",
+   "sha256": "f6b95a6d9bb3f79825f46446609c2ea0d083d65b5145268ea4f1f83f03292174",
+   "bytes": 2633,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-04-package-diagram---web-application-plugin-inventory.dc.html",
+   "sha256": "1c7bdd6a677629b0fc8321690262ebfcf5edb10969fd3bb803610b1b40626a34",
+   "bytes": 2631,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-05-package-diagram---filesystem-collections-and-type-configuration-inventory.dc.html",
+   "sha256": "ce8eaeeb66e6aa622350b0774122616d28822e3168faed1ad9b3d18ae6a76002",
+   "bytes": 2718,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-06-package-diagram---coredaemon-source-runtime-and-deployed-artifact-ownership.dc.html",
+   "sha256": "dfa42542904a6d4b64e33e10e38592f64e9012734431c7101eb4ca750f7f1510",
+   "bytes": 2754,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-cfg-01-package-diagram---coredaemon-runtime-configuration-artifacts.dc.html",
+   "sha256": "64baa994ee498a580a0ba9ae2c298468c08782d291de4eafd026bb3606472bcd",
+   "bytes": 1990,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-fsr-01-package-diagram---filesystem-collection-root-inventory-part-1-of-4.dc.html",
+   "sha256": "8ce3c3647e025bd237f53586a96e107d2073fe6cd6cc7839f4b1e9ede55a2d09",
+   "bytes": 6821,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-fsr-02-package-diagram---filesystem-collection-root-inventory-part-2-of-4.dc.html",
+   "sha256": "96d38b44d2863b20d309e1cc4dc2c6f614856a34d3f4bd9986d918e9ec89794a",
+   "bytes": 6876,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-fsr-03-package-diagram---filesystem-collection-root-inventory-part-3-of-4.dc.html",
+   "sha256": "a32983c816e53dbf1b9fc9f175c01b24e85def4173e320b488a0db1837baf042",
+   "bytes": 6907,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-fsr-04-package-diagram---filesystem-collection-root-inventory-part-4-of-4.dc.html",
+   "sha256": "5f1f5358c8017772b0264e120726600a81942584b3e18c5ebe8c91ac14b278fe",
+   "bytes": 6415,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-mod-01-package-diagram---deployed-softwaremodule-inventory-part-1-of-3.dc.html",
+   "sha256": "d9944c3794e9e818c1957e62671cfc4642a0481c25a0b77aeb6af77878f1726b",
+   "bytes": 6503,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-mod-02-package-diagram---deployed-softwaremodule-inventory-part-2-of-3.dc.html",
+   "sha256": "c905f69c9372db26bed1f3164cc40507a9e5a9b0263fac97bf86166c007baec6",
+   "bytes": 6267,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-mod-03-package-diagram---deployed-softwaremodule-inventory-part-3-of-3.dc.html",
+   "sha256": "61866a84e528003c87d31e9c0493ad7813c716b50e475b02b7d42f494ad4e824",
+   "bytes": 6388,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-01-package-diagram---deployed-web-application-plugin-inventory-part-1-of-11.dc.html",
+   "sha256": "97990123828a8f49f2a2ecbbf1569e0c3f8b080d178d9109b8eb643e1244b011",
+   "bytes": 7281,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-02-package-diagram---deployed-web-application-plugin-inventory-part-2-of-11.dc.html",
+   "sha256": "92090ebd5dc1a7cb282eb6a6af99a7e8d7e2c194456932045e8f325d6ef0699e",
+   "bytes": 7227,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-03-package-diagram---deployed-web-application-plugin-inventory-part-3-of-11.dc.html",
+   "sha256": "9b992d5665a66829b0e65413244d3fc6dc0a5910c4a91f848791c6cee79c485b",
+   "bytes": 7420,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-04-package-diagram---deployed-web-application-plugin-inventory-part-4-of-11.dc.html",
+   "sha256": "583b389b244daf4a6263d58de16b6db5ae6d953ecb559749ca3ef888fa77f689",
+   "bytes": 7284,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-05-package-diagram---deployed-web-application-plugin-inventory-part-5-of-11.dc.html",
+   "sha256": "bc304ade59fef6bbf93f1f7d89d16fae5e8a6be3c7c777fd3fe95d10f7a0ee29",
+   "bytes": 7300,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-06-package-diagram---deployed-web-application-plugin-inventory-part-6-of-11.dc.html",
+   "sha256": "a5b95505b7efb7cd2af5de125060024901e39550572c16af8461ed9c48b299b2",
+   "bytes": 7287,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-07-package-diagram---deployed-web-application-plugin-inventory-part-7-of-11.dc.html",
+   "sha256": "c0eafa24fba41d2491b05e07d7c0bb0bd8275612dbe8d8f857a44a0519bd9a72",
+   "bytes": 7341,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-08-package-diagram---deployed-web-application-plugin-inventory-part-8-of-11.dc.html",
+   "sha256": "3d87fdf82f1db07b136eca4bd7335f9254a01d59e11c5db2d59efef359732a49",
+   "bytes": 7300,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-09-package-diagram---deployed-web-application-plugin-inventory-part-9-of-11.dc.html",
+   "sha256": "1020afd113410aecf5cec6b5cd7b2bf1fbe81d25c9fca059b524eb3bbfc7c829",
+   "bytes": 7354,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-10-package-diagram---deployed-web-application-plugin-inventory-part-10-of-11.dc.html",
+   "sha256": "87e3af6c79ffe4848e6a2f4e4fc1af6822b509ca393db3f43f42b043ae9289ff",
+   "bytes": 7346,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-plg-11-package-diagram---deployed-web-application-plugin-inventory-part-11-of-11.dc.html",
+   "sha256": "bfbe95523ed11171ba88577d6d0ee8d51e111b1b844586c5c0f112914b237aa5",
+   "bytes": 6901,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-typ-01-package-diagram---deployed-json-type-configuration-inventory-part-1-of-5.dc.html",
+   "sha256": "99bd6a35b8590f684051431e6229a498ac5eafeea097de64d6d414059c0220e7",
+   "bytes": 6658,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-typ-02-package-diagram---deployed-json-type-configuration-inventory-part-2-of-5.dc.html",
+   "sha256": "948da8825b946aa1db2f55a81d3c0b50c253b031b195bc445892ef96af93b309",
+   "bytes": 6860,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-typ-03-package-diagram---deployed-json-type-configuration-inventory-part-3-of-5.dc.html",
+   "sha256": "07a72af09b9026899cfa0519dbadc3eb2b4fc99122efb1fe3efbc603897b3263",
+   "bytes": 6758,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-typ-04-package-diagram---deployed-json-type-configuration-inventory-part-4-of-5.dc.html",
+   "sha256": "0f766761ab3e11727dfa6774b139c463a65838f47e36e8f1b1a569d5e6b2334a",
+   "bytes": 6727,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-typ-05-package-diagram---deployed-json-type-configuration-inventory-part-5-of-5.dc.html",
+   "sha256": "b593898bd501aa10b5cd15d7431599a600e226989d127779ead67a7660ec8629",
+   "bytes": 6870,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-01-package-diagram---deployed-web-application-inventory-part-1-of-6.dc.html",
+   "sha256": "c28ceb528109598755e7bc1089c7b180f5c9e577f5f8db043e02531013d62bbf",
+   "bytes": 7350,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-02-package-diagram---deployed-web-application-inventory-part-2-of-6.dc.html",
+   "sha256": "fcb7f8536f6bc3878b90ee3f4fe20b96c6605fb5dfc39314f0d98ffa9205dbfe",
+   "bytes": 7488,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-03-package-diagram---deployed-web-application-inventory-part-3-of-6.dc.html",
+   "sha256": "8b4f2138e276c5bd898b6e729800a2cc6f5cba46ecb68ef7d53bef4b11282e9c",
+   "bytes": 7378,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-04-package-diagram---deployed-web-application-inventory-part-4-of-6.dc.html",
+   "sha256": "dd465f01706d9da1fcc7104b8fe25ffadb372e0d1d18e29d62974f18d83e18e2",
+   "bytes": 7483,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-05-package-diagram---deployed-web-application-inventory-part-5-of-6.dc.html",
+   "sha256": "ab58bf86e78daf6e2381c777d533f3f51ffccf58dc8a51efd24464214ea45c6f",
+   "bytes": 7347,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-pkg-web-06-package-diagram---deployed-web-application-inventory-part-6-of-6.dc.html",
+   "sha256": "0247a932dcf5f3d10ede0aea42e929477461c605fc1e43678d82a74bf594ab24",
+   "bytes": 6862,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-seq-01-sequence-diagram---startup-configuration-load-and-worker-initialization.dc.html",
+   "sha256": "3554d809389e893015d2c36f03374812b58cbb507b5561d448d4f1667550e142",
+   "bytes": 2148,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-seq-02-sequence-diagram---authenticated-api-mutation-locking-persistence-and-events.dc.html",
+   "sha256": "854790efd267d94d79ca19a9f181f1ce0d8e6eac8c3a288134d3858f6bd99e1f",
+   "bytes": 2308,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-seq-03-sequence-diagram---filesystem-scan-and-object-tree-reconciliation.dc.html",
+   "sha256": "7f9fb156ce085a3d019bc0edfc6613cf074413782ce9bf91be04a16b7cc9dbff",
+   "bytes": 2306,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-seq-04-sequence-diagram---softwaremodule-launch-types-0-6.dc.html",
+   "sha256": "d6e20f6b3139c600cd28e9d8895e3ca47e77457cba2e8e04690ac791d448d649",
+   "bytes": 2105,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-seq-05-sequence-diagram---changeeventpublisher-kafka-and-bigdataconnector-cdc.dc.html",
+   "sha256": "8588e8f950e289db1ce2bc03624f6f0b3c5b0f247f0a3c413f843a609b5dcbc4",
+   "bytes": 2131,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-stm-01-state-machine-diagram---action-workflow-operation-and-schedule-lifecycle.dc.html",
+   "sha256": "8ac858a401bd1c1f18ffacbaf728949c142ff5c3eda471b1e20da73873c6e2c8",
+   "bytes": 2102,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-stm-02-state-machine-diagram---objectnode-lifecycle.dc.html",
+   "sha256": "ba6dcbb96b23123cbf02828bc3d4f528b520038544efbef6df3b96827013ac49",
+   "bytes": 3486,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-stm-03-state-machine-diagram---software-module-launch-type-lifecycle.dc.html",
+   "sha256": "bf9e43c130fd28f010de99f8246abfb6767ccfd42d99690217b2ecf3d7fec5e5",
+   "bytes": 2595,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-01-use-case-diagram---legacy-operators-administrators-and-integrations.dc.html",
+   "sha256": "2bc71463af287fd108b80497adae773d73acf2c0da198d5b7f4ea17252e0e762",
+   "bytes": 2191,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-02-use-case-diagram---query-object-graph-and-containers.dc.html",
+   "sha256": "c08c20f2bf13e1ec7c890c764b342b1fd643fd9af4fbced92c6428215d5b508f",
+   "bytes": 2959,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-03-use-case-diagram---query-runtime-connections-watches-and-files.dc.html",
+   "sha256": "7e9b81e0fac648ec93bb065b4a41c44a82da4f779ebac0517e71f210e84de950",
+   "bytes": 3161,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-04-use-case-diagram---create-move-and-delete-object-graph-data.dc.html",
+   "sha256": "d83ed1086445ba69bb5cf72ad08687586d3e4762ae027f7d338e7780362116d6",
+   "bytes": 2966,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-05-use-case-diagram---set-properties-attributes-access-and-influence.dc.html",
+   "sha256": "8920540daa2454392dc20c7e35157355a928905cbea406a7615dec4d2b07866e",
+   "bytes": 2059,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-06-use-case-diagram---invoke-actions-execute-commands-and-manage-files.dc.html",
+   "sha256": "193beb920d2edb6d2078a569f2aa29d1ecc572905386e26d0eda96ccd964cd5b",
+   "bytes": 2516,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/leg-uc-07-use-case-diagram---administer-configuration-licences-and-runtime.dc.html",
+   "sha256": "5f41e9edb98b6b0f8040751b8511a296a009976973532bd4a6164192d3be43e5",
+   "bytes": 3096,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-act-01-activity-diagram---acquire-normalize-aggregate-calculate-kpi-visualize-and-alarm.dc.html",
+   "sha256": "37af168fcb1803932cd0d20084483442e43f94708a55cf5aecc92d3875e53e73",
+   "bytes": 2726,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-cls-01-class-diagram---machine-signal-state-interval-kpi-definition-kpi-value-threshold-alarm-and-recipient.dc.html",
+   "sha256": "3beafae3374561558a28866b8cce1c5ab940d42cf0f46b059c4274932567941a",
+   "bytes": 3154,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-cmp-01-component-diagram---mdc-core-iot-hardware-protocol-adapters-kpi-generator-dashboard-and-alarming.dc.html",
+   "sha256": "7dfdfb3424e896983f9f5bce7ee67a6455daf954aa2fe63e160a97601a7fb6c5",
+   "bytes": 2747,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-dep-01-deployment-diagram---machine-controls-iot-gateway-mdc-server-dashboard-clients-and-smtp.dc.html",
+   "sha256": "5714ae6ecf14886ffb58c213b582a9e78afdfadf5260d425e4d017f176da49d3",
+   "bytes": 2759,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-seq-01-sequence-diagram---machine-signal-to-state-interval-kpi-dashboard-and-alarm-email.dc.html",
+   "sha256": "07a771f3ddfc7a8acc247e938ff88fc8181b7866416c9aeca132ce8aec06d007",
+   "bytes": 3160,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-stm-01-state-machine-diagram---machine-state-data-quality-kpi-evaluation-and-alarm-lifecycle.dc.html",
+   "sha256": "375dfd84d5d490289fc82073f2fa77c7ff76088e2ad51945e99dac4e8d0a0428",
+   "bytes": 2738,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mdc-uc-01-use-case-diagram---machine-data-collection-kpi-visualization-and-alarming.dc.html",
+   "sha256": "62100a001c819e0c28247d3839fecbf579f09cb231c28f81e6a6b4e315b80542",
+   "bytes": 2880,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-act-01-activity-diagram---inventory-capability-selection-readiness-and-seven-cutover-gates.dc.html",
+   "sha256": "ccbfc4923ed61ee346cb97ae145e3e3c17014939b06fe253b47e26ec2bd90c86",
+   "bytes": 2129,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-act-02-activity-diagram---migration-failure-checkpoint-resume-dlq-rollback-and-reverse-replay.dc.html",
+   "sha256": "3a51141fff1bf502e37ac702720181e70f422e98647e7e495a9fe81ffe3f7b9a",
+   "bytes": 3079,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-cls-01-class-diagram---migration-run-manifest-checkpoint-source-id-map-failure-and-dlq.dc.html",
+   "sha256": "52a85b83aaa1cac1c9f2fcbbc3c48451c65b2df4f6ce0946ddb15905371b0dc3",
+   "bytes": 2729,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-cls-02-class-diagram---migration-bridge-source-id-checkpoint-dlq-and-evidence-tables.dc.html",
+   "sha256": "e2e987b6eb1a59a53fb5659e135424388f6afac82381473ad44fc12ea330ba0a",
+   "bytes": 3818,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-cls-03-class-diagram---migration-validation-cutover-rollback-and-evidence-api-operations.dc.html",
+   "sha256": "3f3b687e2ab929dd843795845f486d267a267d817f98aeedf2fd9bd9fd62dfc9",
+   "bytes": 3669,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-cmp-01-component-diagram---assessment-extractors-importers-reconciliation-and-cutover.dc.html",
+   "sha256": "339638195487631c1d96759fe5d79f3c655629cb1fe35a76635ca15be030afcb",
+   "bytes": 2261,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-cmp-02-component-diagram---runtime-evidence-objectdb-fixtures-jsonl-and-golden-snapshot-boundaries.dc.html",
+   "sha256": "d4ae6cdb5e8b64a369e62591002c9e25bb864a639cfb16970c0c9e98c1bdab83",
+   "bytes": 2182,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-dep-01-deployment-diagram---legacy-source-staging-target-brokers-and-validation-stores.dc.html",
+   "sha256": "f2b55c16664af2a02db86c6bd9e0d79be732fddd921515a0060f43071ea6e076",
+   "bytes": 2263,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-pkg-01-package-diagram---migration-module-and-capability-importer-dependencies.dc.html",
+   "sha256": "cf56d344c16fbbcab6e0c3eadc39c03a356d3e390e36b2e5b9c2a55a5fd71391",
+   "bytes": 3485,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-seq-01-sequence-diagram---fingerprinted-extraction-and-resumable-checkpointing.dc.html",
+   "sha256": "471b63dff6178a4e80e9533ff4187d65d7447788c936226b681818bb2e5d0cf8",
+   "bytes": 2318,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-seq-02-sequence-diagram---tenant-fenced-import-source-id-resolution-and-failure-capture.dc.html",
+   "sha256": "ac32019bbb1c9c8d9d84193129255ea7937f98872a60d81b65ca37c7ae5bd4a5",
+   "bytes": 2159,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-seq-03-sequence-diagram---reconciliation-parity-validation-and-readiness-decision.dc.html",
+   "sha256": "a4c4f44179cc6a5f2499826428c4bebd74ea3bbea243953a44c5021bdc1fd0c8",
+   "bytes": 2141,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-seq-04-sequence-diagram---system-of-record-switch-rollback-and-reverse-replay.dc.html",
+   "sha256": "fe1f013874d43a7f66c0b71c42b20ba80671c5d95fec1c32ccd7f6c3c189c2d7",
+   "bytes": 2116,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-stm-01-state-machine-diagram---migration-and-cutover-lifecycle.dc.html",
+   "sha256": "39736acadc50dfaa2ca34cd7fa324a73964e3847f6e39e491ead371ea4afaeed",
+   "bytes": 2049,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mig-uc-01-use-case-diagram---migration-validation-cutover-rollback-and-evidence-actors.dc.html",
+   "sha256": "4bb529dc191f1297459488f93fb034ccae3d9b28454aedc01675a441356725aa",
+   "bytes": 2323,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-act-01-activity-diagram---plan-schedule-dispatch-execute-report-and-replan-production.dc.html",
+   "sha256": "d069c1425737a83b8c1dc28f6cc796dbce8aad75f4815aa3eaa72a40a47a67c0",
+   "bytes": 2762,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-cls-01-class-diagram---production-order-process-step-operation-resource-assignment-and-evidence.dc.html",
+   "sha256": "cc511273dd15604003b66184abe57257f476713d4c1243ae28e76312f14d8d0c",
+   "bytes": 3145,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-cmp-01-component-diagram---capacity-planning-team-board-workplace-documents-problems-and-erp.dc.html",
+   "sha256": "b59023cadb13ea131cd39bf34aaeb68f5e301b008a302ad8c724c19b978e1439",
+   "bytes": 2756,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-seq-01-sequence-diagram---erp-order-intake-capacity-scheduling-workplace-execution-and-feedback.dc.html",
+   "sha256": "9cadf922b26132f1e866593e3d24797c207ce6ef5e44364d25a2521d01f4e993",
+   "bytes": 3249,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-stm-01-state-machine-diagram---production-order-operation-task-and-problem-lifecycle.dc.html",
+   "sha256": "3a2d06ded746834b66d916fadce68a783e87ab2e4b439ae1f977d0c301b9f5a1",
+   "bytes": 2755,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pc-uc-01-use-case-diagram---planning-and-control-roles-and-operational-capabilities.dc.html",
+   "sha256": "dd92c9db9f6ff1f93f3bb837e06c2cd9ad1b2192008735cb28489ec713d5f3ab",
+   "bytes": 2874,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-act-01-activity-diagram---author-validate-approve-attach-publish-and-supersede-material.dc.html",
+   "sha256": "f34d80a542b32ab6abf8a2e614887e5619b6614573d7f795b7b6ddf83d8d879e",
+   "bytes": 3182,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-cls-01-class-diagram---published-material-family-variant-version-trace-link-channel-status-and-approval.dc.html",
+   "sha256": "a5acf2a52d8047ecfbeab3f6999094f7f25c1ca811948da7578ffca5ef095e92",
+   "bytes": 3026,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-cmp-01-component-diagram---publication-coordination-jira-confluence-sharepoint-dam-installer-library-and-glossary.dc.html",
+   "sha256": "31c3a9b834deaabc865c41299c78d9d491a8cf0405cbf86d45ea6fa9e9ef9a6e",
+   "bytes": 2952,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-obj-01-object-diagram---hbsys-275-epic-nine-child-issues-and-fourteen-current-attachments.dc.html",
+   "sha256": "5615bf53bb36efe6080d7b9bccf35df92bd8a10243399f9c5c4311fed5e1cb22",
+   "bytes": 3589,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-obj-01-object-diagram---product-connector-process-installation-and-e-learning-issue-instances.dc.html",
+   "sha256": "85c350563589e1d5c959b49127b0c14bd8ecaa9a0c6198a5ea6682f2a7147dfd",
+   "bytes": 2740,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-obj-02-object-diagram---configuration-specification-one-pager-and-screenshot-issue-instances.dc.html",
+   "sha256": "9f8b3919ea1f133fb6d78ab436111702dcf073415ea13259af19fe93fe2e32c1",
+   "bytes": 2547,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-pkg-01-package-diagram---jira-leading-structure-material-families-knowledge-dam-sharepoint-and-installer.dc.html",
+   "sha256": "414f0352076dc2ffa359f424112a35dd46c0585864980a6bc704f80a24b606d2",
+   "bytes": 3058,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-seq-01-sequence-diagram---authoring-review-jira-attachment-channel-publication-and-installation-inclusion.dc.html",
+   "sha256": "2356292dc4f7cbf6d9545802d2f600c650fc7da7ee7fe4cc204ad3efdf623539",
+   "bytes": 3255,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-stm-01-state-machine-diagram---published-material-draft-review-approval-publication-and-supersession-lifecycle.dc.html",
+   "sha256": "fcade45ba6315b8deb544b89517d728a44b0babdc92bf92628ff82f9e8612dd4",
+   "bytes": 2827,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/pub-uc-01-use-case-diagram---maintain-and-publish-product-connector-process-learning-and-customer-materials.dc.html",
+   "sha256": "67c6f4a53162d45ec04282a78587c375e4a644493a2783906a6bc10b962d28a8",
+   "bytes": 3619,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/qlt-act-01-activity-diagram---provide-cmm-project-or-program-execute-measurement-and-store-report.dc.html",
+   "sha256": "9b7d3e9de43296576deda4ffca35d32bbd6b10c69e91c1fbd04b80c245bf1ed4",
+   "bytes": 2788,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/qlt-seq-01-sequence-diagram---cmm-program-transfer-optional-execution-result-and-report-feedback.dc.html",
+   "sha256": "358067ca116d9083510cc0c9502048a3b2750cd88f3e2e3a4a9b29b2e445aa96",
+   "bytes": 3226,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/qlt-uc-01-use-case-diagram---cmm-preset-measurement-and-report-operations.dc.html",
+   "sha256": "37b48cea65bce0b5e22ddf57b8056b01c8b5e1b750fd1940fd12b2be53e42bbc",
+   "bytes": 2843,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/sim-act-01-activity-diagram---submit-queue-execute-monitor-record-and-return-simulation.dc.html",
+   "sha256": "571057fe06c34bcb8792b60d68170ec7d507b15c0e40a416b876a3e39232100e",
+   "bytes": 2775,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/sim-seq-01-sequence-diagram---cam-simulation-request-server-execution-monitoring-and-result-return.dc.html",
+   "sha256": "4ef11170bf9c6abca19fe75ad5567cfac9ba93bce396f430221f3afec28875cb",
+   "bytes": 3255,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-01-activity-diagram---configure-measure-validate-persist-and-publish-tool-data.dc.html",
+   "sha256": "8bcecf264f225d3d17269837d693b73955cb4b23565414f16a787e231c3dd88f",
+   "bytes": 2959,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-01-activity-diagram---export-and-link-tools-from-hypermill.dc.html",
+   "sha256": "3450261a0a6859fc9f6808c63119cb76b09372049df593623c5dac6c5e90dc34",
+   "bytes": 2299,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-02-activity-diagram---create-execute-and-identify-a-setup-order.dc.html",
+   "sha256": "ee15e4888c55ecece26d3a9e2d4559ca8e27542c8984fd165e21836328216049",
+   "bytes": 2401,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-02-activity-diagram---identify-holder-assemble-tool-preset-locate-and-disassemble.dc.html",
+   "sha256": "eaf859d50d6b74622ba287a77900213fb803f5517a8127a70be1bd0b38c887ba",
+   "bytes": 3009,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-03-activity-diagram---cross-operation-selection-tool-grouping-nc-transfer-and-tool-provisioning.dc.html",
+   "sha256": "466d0632ef2c818dedd00de1984fa8378538f894cd95c2252d485bd61fe3091e",
+   "bytes": 3091,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-03-activity-diagram---unload-evaluate-tool-life-store-or-disassemble.dc.html",
+   "sha256": "0b53f41fb85f52ec2fe736da6ecce9ad896b9fba8039d48637d36b5f8ff8c88b",
+   "bytes": 2388,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-04-activity-diagram---configure-connection-link-tools-transfer-project-and-synchronize.dc.html",
+   "sha256": "e1524bce1cc2cb2e5f4cfa796cfc44d4e75246051bd11c4f8d955842a6c4b051",
+   "bytes": 3091,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-act-04-activity-diagram---validate-cam-tool-list-against-machine-magazine-and-resolve-gaps.dc.html",
+   "sha256": "f087265f8afac7c2fe7c81ac7acedf3136342c999e99092d1eda99aaf1c57128",
+   "bytes": 2856,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cls-01-class-diagram---tool-assembly-nominal-data-actual-measurement-contour-device-and-connector-profile.dc.html",
+   "sha256": "bfeb8314a850eb4e8e2d303fb2bc90cf7e3afb417f50ed4a2fc95cc0d556659a",
+   "bytes": 3418,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cls-01-class-diagram---tool-assembly-preset-location-and-life-model.dc.html",
+   "sha256": "0aba403c38f695b4881d112e471309ecd4e5dc56de4e78226bb8488f61912f1f",
+   "bytes": 3236,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cls-01-class-diagram---tool-holder-assembly-preset-measurement-and-location-model.dc.html",
+   "sha256": "34b664d18540a4a17d7231ffaa8a8eba68913210629916e8067dca8c74364521",
+   "bytes": 3133,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cls-02-class-diagram---instruction-list-cam-job-tool-requirement-setup-order-magazine-and-synchronization-model.dc.html",
+   "sha256": "0ab27535f25d83dcac36e1d6e29f9b2f8554247c16f06ff1c6e82953eb4042fe",
+   "bytes": 4233,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cmp-01-component-diagram---hypermill-to-hummingbird-tool-logistics.dc.html",
+   "sha256": "65c987b394e2dbbd7bc69c7cbd814f124bbcf981f38a256ccf654ec844249e0c",
+   "bytes": 3156,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cmp-01-component-diagram---tool-business-logic-presetter-adapters-repository-simulation-and-cnc-consumers.dc.html",
+   "sha256": "7ca75da9a687c1bd8f68ed7eef794e7dea8de28b7a5e6bca785d5901fc58e9a9",
+   "bytes": 3240,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cmp-01-component-diagram---tool-logistics-components-and-interfaces.dc.html",
+   "sha256": "eb845b40013972e4e2168ecbd138162fda41cd5de2495b44e3eaa32d02604cf1",
+   "bytes": 3501,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-cmp-02-component-diagram---tool-check-presetter-cabinet-tool-data-write-and-cnc-connector.dc.html",
+   "sha256": "813bb7243771599e4657579409dc20e6c506a84e57e7f935ab6b899bf0f3aa06",
+   "bytes": 2804,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-dep-01-deployment-diagram---hummingbird-data-cloud-haimer-zoller-simulation-and-machining-centres.dc.html",
+   "sha256": "7eb4ca4f39e65a4218276267f3fcbbf653f76c2301187def10a68bafd6b61338",
+   "bytes": 2957,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-dep-01-deployment-diagram---shop-floor-tool-logistics-topology.dc.html",
+   "sha256": "b9ba4a88eafa2dc1c256b53424526436f9ff6965d6485bb05b462118bc69ee42",
+   "bytes": 2800,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-dep-01-deployment-diagram---tool-logistics-runtime-and-machine-connectivity.dc.html",
+   "sha256": "3e6d03ac96ac94b744f0dee9c5c3fa30b1533a23202d92b3e35a9ac0ba54e932",
+   "bytes": 3011,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-obj-01-object-diagram---mt007033-demonstration-snapshot.dc.html",
+   "sha256": "04714e1386f8b75f3347c452aaeb0a2e463bc779a43d2078ea09fffc723dc4db",
+   "bytes": 3147,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-01-sequence-diagram---preset-measurement-acquisition-and-tolerance-validation.dc.html",
+   "sha256": "ba2885dd1f1fc08fd841bf09c988049821cc1ef282fa1b577f629ad84e4cac07",
+   "bytes": 3062,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-02-sequence-diagram---scan-based-location-transfer.dc.html",
+   "sha256": "27b4e7a1f8f3604a71b2d2973a87ec36f80362eac6aaf637c48c48ddce5fc809",
+   "bytes": 3009,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-03-sequence-diagram---machine-loading-and-preset-data-delivery.dc.html",
+   "sha256": "8414c40fa27d1880091f349c1306fc4f772167cb8312d7670c3bceb5c621ef75",
+   "bytes": 2881,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-04-sequence-diagram---tool-cabinet-issue-return-and-inventory-reconciliation.dc.html",
+   "sha256": "e22a2fd3eda5c50a6f3d98dfccd4705592218b9716a036a1ab0f9570f8d6ffa3",
+   "bytes": 3217,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-05-sequence-diagram---nominal-tool-data-presetting-measurement-actual-data-and-3d-contour-feedback.dc.html",
+   "sha256": "1efa048d42b10fb237215fb79a418e548d9741ac37eab39034c1374340113524",
+   "bytes": 3153,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-05-sequence-diagram---preset-measurement-and-3d-scan-consumption.dc.html",
+   "sha256": "81e6f7a952f8b56e0c998f666915b25da9a1fcaef5c21b2f300b59a3e5457201",
+   "bytes": 3298,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-05-sequence-diagram---tool-preset-data-and-tool-table-write-to-machine-control.dc.html",
+   "sha256": "07a4954f0d55a94eee332cb33d3dce9eed3844d7401628d09dac666d9e8ba57d",
+   "bytes": 3204,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-06-sequence-diagram---basic-and-advanced-nc-program-and-tool-data-transfer.dc.html",
+   "sha256": "ed2dffcde3c5261ebc35f9563756cf9e494b48f7c4977a178292ac3543d8d8f7",
+   "bytes": 3459,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-seq-07-sequence-diagram---hypermill-configuration-coredaemon-connection-and-tool-synchronization.dc.html",
+   "sha256": "bcd4a9e0a8f0e16d61fba4564715022308fb8c04d8a82cbc9eb9651add7eef73",
+   "bytes": 3532,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-stm-01-state-machine-diagram---physical-tool-assembly-location-and-life-lifecycle.dc.html",
+   "sha256": "835adf9525b4ea4ef9bf8b3c262ec50d27e09b5d6a5e8e1131e9bea50203253f",
+   "bytes": 3320,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-stm-02-state-machine-diagram---physical-holder-assembled-tool-measurement-and-location-lifecycle.dc.html",
+   "sha256": "50a5f541414029fd1aec7679179b3970998356ad08a828bb9021d47dbfb4bb74",
+   "bytes": 3081,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-stm-03-state-machine-diagram---hypermill-tool-link-lock-partial-unlink-and-update-lifecycle.dc.html",
+   "sha256": "8681420a5a59361822883ac2ff366740a3a45a5e8e21e8725cca21c31fdaec76",
+   "bytes": 3101,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-uc-01-use-case-diagram---tool-logistics-shop-floor-operations.dc.html",
+   "sha256": "4a61bc8de76138e3313ba47484437ada17bb9272a5b4e052525545112e45cbba",
+   "bytes": 2987,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-uc-01-use-case-diagram---tool-presetting-measurement-3d-scan-and-downstream-consumption.dc.html",
+   "sha256": "5373d7c044e3ed6674af5c2dbce961e06b144d8b4150d46bffcfbc100a84d961",
+   "bytes": 3194,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-uc-02-use-case-diagram---tool-catalogue-holder-identification-setup-scan-and-disassembly.dc.html",
+   "sha256": "db381568368af4ed6a14069c348bd591cbf7a083f6b4c56076f31f8b03aad9c9",
+   "bytes": 3192,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-uc-03-use-case-diagram---operation-list-tool-logistics-view-nc-transfer-and-setup-orders.dc.html",
+   "sha256": "64031b947adaeb0b7785490e4f4f6e8a2a88692e86cc93bf40d9245657ab674a",
+   "bytes": 3232,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/tl-uc-04-use-case-diagram---hypermill-tool-database-connection-linking-and-synchronization.dc.html",
+   "sha256": "5572bb16697d3e45d930aea9215763130be298dd8adb259f7a0ef7df4736c227",
+   "bytes": 3276,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-act-01-activity-diagram---tenant-resolution-scope-evaluation-and-authorization-decision.dc.html",
+   "sha256": "1dfe2b8a75d3a419c7c6193af7d6f0af8e92f5fc1468e582945fc673ec5f3bc8",
+   "bytes": 2115,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-act-02-activity-diagram---coredaemon-user-import.dc.html",
+   "sha256": "a575091b235bd9728e46c473f5398ab03e287a2b0813b8bf9416359de65b3019",
+   "bytes": 2569,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-act-03-activity-diagram---transaction-boundaries-exception-translation-audit-preservation-and-rollback.dc.html",
+   "sha256": "c0d450a6f0728e6e91db8c0c848be7e02d57959d217040aaf64bdcb4b4845d64",
+   "bytes": 3007,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-01-class-diagram---users-roles-permissions-services-scopes-and-tenant-ownership.dc.html",
+   "sha256": "aba435852da7607b778c080123a7b205037121d54473435b49c40564dbc32ee8",
+   "bytes": 2717,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-02-class-diagram---sessions-tokens-federation-application-sync-scim-tokens-and-audit.dc.html",
+   "sha256": "6feb363733e1e27362bda73764f3742540586979ff1b5f51ccec23a8a62d8870",
+   "bytes": 2732,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-03-class-diagram---oauth-applications-services-and-scopes.dc.html",
+   "sha256": "2079fbb983e282e250b6ebbca4e6db72f4d1ab0f9bf5f4c8d88acfdc6512f405",
+   "bytes": 2938,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-04-class-diagram---federation-provisioning-mfa-and-self-service.dc.html",
+   "sha256": "f021e1df0502a027b4fc2734716f03b9d2be4bf26ef9a59034e7b51efb8e1c86",
+   "bytes": 3101,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-05-class-diagram---controllers-request-response-dtos-and-api-contracts.dc.html",
+   "sha256": "cedb8d1cadd85f7b209d348e23aea8793686e33398ad23d77591deab800e9ea3",
+   "bytes": 2996,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-06-class-diagram---persistence-entities-jpa-repositories-join-tables-and-migration-schema.dc.html",
+   "sha256": "c38e456459fc7ece9ae960c1899c0b23b2d23d322b980c7faa6e49b8b7dc7fbd",
+   "bytes": 2990,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cls-07-class-diagram---identity-security-self-service-licensing-qualifications-webhooks-and-remaining-domain-types.dc.html",
+   "sha256": "6512660f8df8757acd8af96e72b1a8cfb35b8aaf00e4aaa28a2a074dc104ce7f",
+   "bytes": 2938,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-01-component-diagram---hexagonal-core-ports-adapters-api-cli-and-persistence.dc.html",
+   "sha256": "10f1fed79c0ae242318e394df149999149a757a9eb436cff6061f67c2ae4ce5a",
+   "bytes": 2357,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-02-component-diagram---token-issuer-security-chains-ldap-federation-and-trust-boundaries.dc.html",
+   "sha256": "1d3d2112b50eb561d33b86e99313cf0b25804d1d8cfc15bea38e9e2b6f43407c",
+   "bytes": 2272,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-03-component-diagram---audit-metrics-rate-limiting-and-webhook-boundary.dc.html",
+   "sha256": "b48dc6b596f1176314f30713b70960a72e246e2bdf05611d651116d22b48f261",
+   "bytes": 2612,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-04-component-diagram---controllers-135-routes-inbound-ports-and-use-case-implementations.dc.html",
+   "sha256": "26458df4ef9a804f789e8181126b271873a5b904ab950f7693fce26c684818aa",
+   "bytes": 2909,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-05-component-diagram---outbound-ports-adapters-repositories-entities-and-flyway-schema.dc.html",
+   "sha256": "575fd957e5b8d3c6a18a5d6b26222792ff4b2b073ac40172f33e4bf66ef6be57",
+   "bytes": 2809,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-cmp-06-component-diagram---historical-admin-ui-api-client-react-routes-and-nginx-boundary.dc.html",
+   "sha256": "43743d4f73f989b2cbf69429a2a50a6260c8aca67dcabd1724f4a623f1195894",
+   "bytes": 2848,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-dep-01-deployment-diagram---user-manager-postgresql-ldap-external-idps-legacy-and-hivemill.dc.html",
+   "sha256": "c31f2797be18eab8a55fa028c220dca689003aca6782094864379a8671a06d9e",
+   "bytes": 2386,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-dep-02-deployment-diagram---browser-nginx-user-manager-api-postgresql-ldap-idps-legacy-and-hivemill.dc.html",
+   "sha256": "5a02f294ffc7892a2464ce5e4e7d2f534135637f28ddf2593af8d1f32986c02a",
+   "bytes": 2712,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-pkg-01-package-diagram---java-modules-package-ownership-ports-and-allowed-dependencies.dc.html",
+   "sha256": "d4fd9bec8e345795ecb980a0cd98f071cf64e3b6766496e72ca2ec1798c56189",
+   "bytes": 2834,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-01-sequence-diagram---local-ldap-authentication-and-legacy-md5-migration.dc.html",
+   "sha256": "95fa8c021dea8f42fbe46276dfb786d876584e69ec9b755c9ec783c58991f8d8",
+   "bytes": 3562,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-02-sequence-diagram---access-token-refresh-rotation-logout-and-revocation.dc.html",
+   "sha256": "a22b14204b8de3884c03c56dd9b6e0277a480822ddc626f0f1c327215cb3a7cf",
+   "bytes": 3218,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-03-sequence-diagram---coredaemon-bridge-legacy-import-and-application-reconciliation.dc.html",
+   "sha256": "ed5f808888f48da9e233832eff26873b4543323b75b3f3f66f2d6ceec50538d7",
+   "bytes": 2156,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-04-sequence-diagram---authentication-provider-chain.dc.html",
+   "sha256": "c9ee79458239cabd7f8b2776572f71f5298426df37ea48a512f948760fdb2236",
+   "bytes": 3172,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-05-sequence-diagram---authorization-enforcement-and-wiring-gaps.dc.html",
+   "sha256": "5c428bbc589324b223bea86b9ef0224b132362139d25d4574c05b2fc533a6882",
+   "bytes": 2769,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-seq-06-sequence-diagram---five-security-filter-chains-filters-provider-selection-and-authorization.dc.html",
+   "sha256": "622126be8d009b22d983a7540592b2209c992183bc2990552279541fc4d502d7",
+   "bytes": 3181,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-stm-01-state-machine-diagram---user-credential-session-and-token-lifecycle.dc.html",
+   "sha256": "4d4cf93e4d8f8b7dd3e78a5f778ce09d899c2ea1ff08ad805077d8096ab5bc15",
+   "bytes": 2065,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-stm-02-state-machine-diagram---scim-bearer-token-lifecycle.dc.html",
+   "sha256": "0b8f779ee1670398cbfa990c453ce815bf053d9f5594e4af508a5774880a59ca",
+   "bytes": 2273,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-stm-03-state-machine-diagram---user-account-lifecycle.dc.html",
+   "sha256": "fb8c0a4c7bb96dc3eeac49648a77e0e8b916d6ec9911a8d10652fb35b53fbd0d",
+   "bytes": 2368,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-stm-04-state-machine-diagram---provider-and-feature-configuration-gates.dc.html",
+   "sha256": "0c9a704aa94a395318aa24d8cac8be01f8829a0285f9a47233e27c1f6439f0af",
+   "bytes": 2854,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-uc-01-use-case-diagram---operational-identity-and-access-capabilities.dc.html",
+   "sha256": "485475c04f6da61b64837d6a6f04987d213c84f6201f9aafb97010b750dde872",
+   "bytes": 2393,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-uc-02-use-case-diagram---declared-prototype-stubbed-and-unsupported-capabilities.dc.html",
+   "sha256": "2126cf31548bbc3b24f09c82715b5745265b70a0a74543c4b5eeed4c1a7c18ee",
+   "bytes": 2762,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-uc-03-use-case-diagram---authentication-sessions-tokens-tenants-and-administration.dc.html",
+   "sha256": "e3fe74b412b21546e89b5ce6ba800022d5405ddb5112512cb2010036b5f16cf4",
+   "bytes": 2915,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/um-uc-04-use-case-diagram---federation-provisioning-scim-mfa-self-service-bridge-sync-and-migration.dc.html",
+   "sha256": "488c2bed13b9b1e002d458a256a025c0f56c0d0b1326be93bf5ec6254add8f67",
+   "bytes": 3105,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/support.js",
+   "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
+   "bytes": 61621,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/uml-diagram-type-and-relationship-system.dc.html",
+   "sha256": "e990de6e3ae07d170d2f07e0ef089c55a6dec1d4ec2ee5d951a043e5a858fa26",
+   "bytes": 4921,
+   "kind": "design-system"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pesch BDC Ideas</title><script src="../assets/support.js"></script></head><body><x-dc><helmet data-dc-atomics><link rel="stylesheet" href="../colors-and-type.css"><script src="../ds-bundle.js"></script><style>
+.pesch { color:var(--om-fg); font-family:var(--om-font-sans); font-size:16px; line-height:1.45; }
+.pesch a { color:var(--om-navy); text-decoration:underline; overflow-wrap:anywhere; }
+.pesch a:hover { color:var(--om-warning); }
+.pesch .sheet { height:297mm; min-height:297mm; padding:16mm 17mm; overflow:hidden; }
+.pesch .sheet.cover { padding:0; }
+.pesch .section { flex:1; min-height:0; margin:0; font-size:16px; }
+.pesch .section p,.pesch .section li,.pesch .section code { font-size:16px; line-height:1.45; }
+.pesch .section p { margin:0 0 var(--om-s-12); }
+.pesch .section ul,.pesch .section ol { margin:0 0 var(--om-s-12); padding-left:24px; color:var(--om-fg-muted); }
+.pesch h2 { font-size:25px; margin:0 0 var(--om-s-16); }
+.pesch h3 { font-size:19px; margin:var(--om-s-16) 0 var(--om-s-12); }
+.pesch .section table { table-layout:fixed; font-size:16px; margin:var(--om-s-12) 0; }
+.pesch .section table th,.pesch .section table td { font-size:16px; line-height:1.4; padding:8px 9px; overflow-wrap:anywhere; }
+.pesch .section table th { text-transform:none; letter-spacing:0; }
+.pesch .run-head { font-size:16px; margin-bottom:var(--om-s-24); color:var(--om-fg-muted); }
+.pesch .run-head .doc-ref { font-family:var(--om-font-sans); font-size:16px; color:var(--om-fg-muted); }
+.pesch .footer-strip { flex:0 0 auto; margin-top:var(--om-s-24); font-size:16px; color:var(--om-fg-muted); }
+.pesch .eyebrow { color:var(--om-navy); font-size:16px; }
+.pesch .cover .eyebrow { color:var(--om-fg-on-dark); }
+.pesch .cover .band { background-image:none; gap:var(--om-s-24); padding-bottom:18mm; }
+.pesch .cover .band::after { background:var(--om-orange); }
+.pesch .cover .subtitle { font-size:20px; }
+.pesch .cover .meta { gap:var(--om-s-24); padding:var(--doc-margin); }
+.pesch .cover .meta .k,.pesch .cover .meta .v,.pesch .cover .product-badge { font-size:16px; }
+.pesch .cover .meta .v.mono { font-family:var(--om-font-sans); }
+.pesch .cover .for-cust .lbl,.pesch .cover .for-cust .site { font-size:16px; }
+.pesch .toc .row { font-size:16px; margin-bottom:8px; color:var(--om-fg); }
+.pesch .toc .row .n { color:var(--om-navy); }
+.pesch .callout .label { font-size:16px; color:var(--om-warning); }
+.pesch .callout p { font-size:16px; }
+@media print {
+ html,body { background:var(--om-bg); }
+ .pesch .sheet { margin:0; padding:16mm 17mm; height:297mm; min-height:297mm; overflow:hidden; box-shadow:none; break-after:page; }
+ .pesch .sheet:last-child { break-after:auto; }
+ .pesch .sheet.cover { padding:0; }
+ .pesch .section p,.pesch .section li,.pesch .section code,.pesch table.om,.pesch table.om th,.pesch table.om td,.pesch .toc .row,.pesch .run-head,.pesch .footer-strip { font-size:16px; }
+ .pesch h2 { font-size:25px; }
+ .pesch h3 { font-size:19px; }
+ .pesch .run-head { margin-bottom:24px; }
+ .pesch .footer-strip { margin-top:24px; }
+}
+</style></helmet><div class="pesch"><div class="sheet" data-screen-label="1a — Reference-led requirements"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"></img><div class="doc-ref">BDC-PESCH-REQ-01 · Rev. 0.1</div></div><div class="section"><span class="eyebrow">Native Design idea 1a</span><h2>Reference-led requirements</h2><p>Begin with the verified GEWO/AWM preparations, then separate reusable baseline from customer-specific decisions. Best for traceable engineering review.</p><h3>Reading route</h3><p>Verified identities → comparison → readiness gates → requirements → IT questions</p><h3>Same evidence boundary</h3><p>Ateliers Pesch, Belgium, is identified by HG’s IT introduction. No customer database, implementation status, licence or service level is established. This remains a scoping draft.</p><table class="om"><thead><tr><th>Reference-backed</th><th>Pesch-specific</th></tr></thead><tbody><tr><td>GEWO/AWM demonstrate historical reporting patterns and deployment lessons.</td><td>Vendor, topology, field scope, security and acceptance targets require confirmation.</td></tr></tbody></table><h3>Production document contract</h3><p>A4, full native customer-material typography and document components, 12pt minimum body text, source-linked requirements, row-boundary table continuation and real page numbering. No new customer brand or unsupported promises.</p><p>All options reuse the genuine OPEN MIND Customer Materials design system. Orange carries structure; decision-critical text uses navy/muted ink. Long tables gain pages, never smaller type.</p></div><div class="footer-strip"><div>Scoping draft · 8 October 2026</div><div class="pg">1</div></div></div><div class="sheet" data-screen-label="1b — Decision-led briefing"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"></img><div class="doc-ref">BDC-PESCH-REQ-01 · Rev. 0.1</div></div><div class="section"><span class="eyebrow">Native Design idea 1b</span><h2>Decision-led briefing</h2><p>Lead the reader to the unresolved topology, security and data-parity gates before selecting infrastructure. Best for preventing a draft being mistaken for installation readiness.</p><h3>Reading route</h3><p>Readiness gates → proposed requirements → reference evidence → acceptance</p><h3>Same evidence boundary</h3><p>Ateliers Pesch, Belgium, is identified by HG’s IT introduction. No customer database, implementation status, licence or service level is established. This remains a scoping draft.</p><table class="om"><thead><tr><th>Reference-backed</th><th>Pesch-specific</th></tr></thead><tbody><tr><td>GEWO/AWM demonstrate historical reporting patterns and deployment lessons.</td><td>Vendor, topology, field scope, security and acceptance targets require confirmation.</td></tr></tbody></table><h3>Production document contract</h3><p>A4, full native customer-material typography and document components, 12pt minimum body text, source-linked requirements, row-boundary table continuation and real page numbering. No new customer brand or unsupported promises.</p><p>All options reuse the genuine OPEN MIND Customer Materials design system. Orange carries structure; decision-critical text uses navy/muted ink. Long tables gain pages, never smaller type.</p></div><div class="footer-strip"><div>Scoping draft · 8 October 2026</div><div class="pg">2</div></div></div><div class="sheet" data-screen-label="1c — IT questionnaire-led handover"><div class="run-head"><img class="brandmark" src="../assets/assets/openmind-logo.svg" alt="OPEN MIND"></img><div class="doc-ref">BDC-PESCH-REQ-01 · Rev. 0.1</div></div><div class="section"><span class="eyebrow">Native Design idea 1c</span><h2>IT questionnaire-led handover</h2><p>Put the nonsecret return checklist first; retain the complete engineering specification and source register as the supporting document. Best for collecting missing customer evidence.</p><h3>Reading route</h3><p>IT hand-back → system/security questions → complete technical appendix</p><h3>Same evidence boundary</h3><p>Ateliers Pesch, Belgium, is identified by HG’s IT introduction. No customer database, implementation status, licence or service level is established. This remains a scoping draft.</p><table class="om"><thead><tr><th>Reference-backed</th><th>Pesch-specific</th></tr></thead><tbody><tr><td>GEWO/AWM demonstrate historical reporting patterns and deployment lessons.</td><td>Vendor, topology, field scope, security and acceptance targets require confirmation.</td></tr></tbody></table><h3>Production document contract</h3><p>A4, full native customer-material typography and document components, 12pt minimum body text, source-linked requirements, row-boundary table continuation and real page numbering. No new customer brand or unsupported promises.</p><p>All options reuse the genuine OPEN MIND Customer Materials design system. Orange carries structure; decision-critical text uses navy/muted ink. Long tables gain pages, never smaller type.</p></div><div class="footer-strip"><div>Scoping draft · 8 October 2026</div><div class="pg">3</div></div></div></div></x-dc><script type="text/x-dc" data-dc-script data-props="{}">class Component extends DCLogic { renderVals() { return {}; } }</script></body></html>

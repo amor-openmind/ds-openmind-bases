@@ -1,0 +1,195 @@
+<!-- @dsCard title="Openmind Architecture Diagram System" -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="./support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <meta name="design_doc_mode" content="canvas" />
+        <style>
+          :root{--vp-blue:#7ACFF5;--vp-white:#FFFFFF;--vp-ink:#000000;--vp-gray:#C0C0C0;--vp-paper:#F2F3F5;--vp-muted:#4D5663}
+          *{box-sizing:border-box}
+          body{margin:0;background:var(--vp-paper);font-family:Dialog,"Segoe UI",sans-serif;color:var(--vp-ink)}
+          .board{position:absolute;left:32px;top:32px;width:1400px;min-height:1010px;background:var(--vp-white);border:1px solid #D6D9DE;padding:44px 48px}
+          .kicker{font:600 12px/1.2 SansSerif,"Segoe UI",sans-serif;letter-spacing:.11em;text-transform:uppercase;color:var(--vp-muted)}
+          .title{font:700 34px/1.08 SansSerif,"Segoe UI",sans-serif;letter-spacing:-.02em;margin:10px 0 10px}
+          .lede{font:400 15px/1.55 Dialog,"Segoe UI",sans-serif;color:#303641;max-width:870px;margin:0}
+          .rule{height:1px;background:#D8DBE0;margin:28px 0}
+          .section-title{font:700 18px/1.25 SansSerif,"Segoe UI",sans-serif;margin:0 0 14px}
+          .caption{font:400 12px/1.45 Dialog,"Segoe UI",sans-serif;color:var(--vp-muted);margin:0}
+          .grid2{display:grid;grid-template-columns:1.12fr .88fr;gap:28px}
+          .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+          .panel{border:1px solid #D5D8DD;background:#FFF;padding:20px}
+          .specimen{height:300px;position:relative;border:1px solid #BFC4CA;background:#FFF;overflow:hidden}
+          .column-label{position:absolute;top:14px;font:600 10px/1 SansSerif,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#626A75}
+          .cl-actor{left:30px}.cl-action{left:252px}.cl-data{right:43px}
+          .actor{position:absolute;width:74px;text-align:center;font:400 11px/1.2 Dialog,"Segoe UI",sans-serif}
+          .actor-a{left:38px;top:76px}.actor-b{left:38px;top:198px}
+          .actor-head{width:18px;height:18px;border:1.5px solid #000;border-radius:50%;margin:0 auto 3px}
+          .actor-body{position:relative;width:38px;height:45px;margin:0 auto 3px}
+          .actor-body:before{content:"";position:absolute;left:18px;top:0;width:1.5px;height:27px;background:#000}
+          .actor-body:after{content:"";position:absolute;left:6px;top:9px;width:26px;height:1.5px;background:#000;box-shadow:-1px 22px 0 -0.1px #000;transform:rotate(0deg)}
+          .actor-legs{position:absolute;left:9px;top:23px;width:21px;height:17px;border-left:1.5px solid #000;border-right:1.5px solid #000;transform:perspective(12px) rotateX(-20deg)}
+          .uc{position:absolute;left:215px;width:215px;height:72px;border:1.5px solid #000;border-radius:50%;background:var(--vp-blue);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:400 12px/1.25 Dialog,"Segoe UI",sans-serif}
+          .uc-a{top:61px}.uc-b{top:187px}
+          .obj{position:absolute;right:26px;width:205px;min-height:55px;border:1.5px solid #000;background:#FFF;display:flex;align-items:center;justify-content:center;text-align:center;padding:11px;font:400 11px/1.25 Dialog,"Segoe UI",sans-serif}
+          .obj-a{top:70px}.obj-b{top:196px}
+          .line{position:absolute;height:1.5px;background:#000;transform-origin:left center}
+          .assoc-a{left:110px;top:98px;width:106px}.assoc-b{left:110px;top:224px;width:106px}
+          .dep-a{left:430px;top:98px;width:107px;background:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 12px)}
+          .dep-b{left:430px;top:224px;width:107px;background:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 12px)}
+          .arrow-right:after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #000;border-top:4px solid transparent;border-bottom:4px solid transparent}
+          .arrow-left:before{content:"";position:absolute;left:-1px;top:-4px;border-right:8px solid #000;border-top:4px solid transparent;border-bottom:4px solid transparent}
+          .token-row{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #E2E4E8}
+          .token-row:last-child{border-bottom:0}
+          .swatch{height:42px;border:1px solid #000}
+          .token-name{font:600 12px/1.2 SansSerif,"Segoe UI",sans-serif}
+          .token-value{font:400 11px/1.35 Dialog,"Segoe UI",sans-serif;color:#4E5661;margin-top:3px}
+          .relation{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #E2E4E8}
+          .relation:last-child{border-bottom:0}
+          .relation-line{position:relative;height:1.5px;background:#000}
+          .relation-line.dashed{background:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 13px)}
+          .relation-line.arrow:after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid #000;border-top:4px solid transparent;border-bottom:4px solid transparent}
+          .relation-label{font:600 11px/1.3 SansSerif,"Segoe UI",sans-serif}
+          .relation-note{font:400 11px/1.35 Dialog,"Segoe UI",sans-serif;color:#4E5661;margin-top:2px}
+          .mini-shape{height:112px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+          .mini-uc{width:190px;height:72px;border:1.5px solid #000;border-radius:50%;background:var(--vp-blue);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font:400 12px/1.2 Dialog,"Segoe UI",sans-serif}
+          .mini-object{width:190px;min-height:64px;border:1.5px solid #000;background:#FFF;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font:400 11px/1.2 Dialog,"Segoe UI",sans-serif}
+          .mini-class{width:205px;border:1.5px solid #000;background:#FFF;font:400 11px/1.2 Dialog,"Segoe UI",sans-serif}
+          .mini-class div{padding:8px 10px;border-bottom:1px solid #000}.mini-class div:last-child{border-bottom:0}.mini-class .name{font-weight:700;text-align:center}
+          .shape-name{font:700 12px/1.2 SansSerif,"Segoe UI",sans-serif;margin-bottom:5px}
+          .shape-rule{font:400 11px/1.45 Dialog,"Segoe UI",sans-serif;color:#4E5661}
+          .matrix{display:grid;grid-template-columns:175px 1fr 1fr;border-top:1px solid #000;border-left:1px solid #000}
+          .cell{padding:10px 12px;border-right:1px solid #000;border-bottom:1px solid #000;font:400 11px/1.35 Dialog,"Segoe UI",sans-serif}
+          .cell.head{font-weight:700;background:#F2F3F5}
+          .cell.view{font-weight:700}
+          .foot{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-top:22px}
+          .source{font:400 10px/1.45 Dialog,"Segoe UI",sans-serif;color:#626A75;max-width:880px}
+          .status{font:700 10px/1 SansSerif,"Segoe UI",sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid #000;padding:8px 10px;white-space:nowrap}
+        </style>
+      </helmet>
+      <main class="board" data-screen-label="Architecture diagram design system">
+        <div class="kicker">Openmind architecture · Visual Paradigm XMI language</div>
+        <h1 class="title">Software Architecture Diagram System</h1>
+        <p class="lede">A restrained UML language derived from the supplied Visual Paradigm 7.0.2 XMI. It preserves the source artifact’s shapes, connectors, colors, and compact technical typography while making new diagrams semantically consistent and auditable.</p>
+        <div class="rule"></div>
+
+        <div class="grid2">
+          <section>
+            <h2 class="section-title">Canonical use-case composition</h2>
+            <div class="specimen">
+              <div class="column-label cl-actor">Actors</div>
+              <div class="column-label cl-action">Actions</div>
+              <div class="column-label cl-data">Objects</div>
+              <div class="actor actor-a"><div class="actor-head"></div><div class="actor-body"><div class="actor-legs"></div></div>Operator</div>
+              <div class="actor actor-b"><div class="actor-head"></div><div class="actor-body"><div class="actor-legs"></div></div>External System</div>
+              <div class="uc uc-a">Execute a verb-led capability</div>
+              <div class="uc uc-b">Integrate an external workflow</div>
+              <div class="obj obj-a">[IN] Required domain object</div>
+              <div class="obj obj-b">[OUT] Produced domain object</div>
+              <div class="line assoc-a"></div>
+              <div class="line assoc-b"></div>
+              <div class="line dep-a arrow-left"></div>
+              <div class="line dep-b arrow-right"></div>
+            </div>
+            <p class="caption" style="margin-top:10px">Three columns are mandatory: actor left, behavior center, data object right. Every action has a direct actor association.</p>
+          </section>
+
+          <section>
+            <h2 class="section-title">Core tokens</h2>
+            <div class="panel">
+              <div class="token-row">
+                <div class="swatch" style="background:#7ACFF5"></div>
+                <div><div class="token-name">Action blue</div><div class="token-value">#7ACFF5 · Cr:122,207,245,255</div></div>
+              </div>
+              <div class="token-row">
+                <div class="swatch" style="background:#FFFFFF"></div>
+                <div><div class="token-name">Object white</div><div class="token-value">#FFFFFF · Cr:255,255,255,255</div></div>
+              </div>
+              <div class="token-row">
+                <div class="swatch" style="background:#000000"></div>
+                <div><div class="token-name">Model ink</div><div class="token-value">#000000 · Cr:0,0,0,255</div></div>
+              </div>
+              <div class="token-row">
+                <div class="swatch" style="background:#C0C0C0"></div>
+                <div><div class="token-name">Secondary gray</div><div class="token-value">#C0C0C0 · annotations only</div></div>
+              </div>
+              <div class="token-row">
+                <div style="font:400 17px Dialog,sans-serif">Aa</div>
+                <div><div class="token-name">Technical type</div><div class="token-value">Dialog / SansSerif · source defaults 11–14 px</div></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="rule"></div>
+        <h2 class="section-title">Shape primitives</h2>
+        <div class="grid3">
+          <section class="panel">
+            <div class="mini-shape"><div class="mini-uc">Manage machine connectivity</div></div>
+            <div class="shape-name">Use case / behavior</div>
+            <div class="shape-rule">Blue oval. Label begins with a verb. One implemented responsibility per oval.</div>
+          </section>
+          <section class="panel">
+            <div class="mini-shape"><div class="mini-object">[OUT] Verified NC program</div></div>
+            <div class="shape-name">Input / output object</div>
+            <div class="shape-rule">White rectangle. Prefix exactly once with [IN] or [OUT]. Reuse the glossary term.</div>
+          </section>
+          <section class="panel">
+            <div class="mini-shape"><div class="mini-class"><div class="name">MachineConnection</div><div>protocol: Protocol</div><div>connect()<br />collectData()</div></div></div>
+            <div class="shape-name">Class / component body</div>
+            <div class="shape-rule">White rectangular compartments, black dividers, compact source-faithful labels.</div>
+          </section>
+        </div>
+
+        <div class="rule"></div>
+        <div class="grid2">
+          <section>
+            <h2 class="section-title">Relationship grammar</h2>
+            <div class="panel">
+              <div class="relation"><div class="relation-line arrow"></div><div><div class="relation-label">Actor association</div><div class="relation-note">Solid, actor → use case.</div></div></div>
+              <div class="relation"><div class="relation-line dashed arrow"></div><div><div class="relation-label">Input dependency</div><div class="relation-note">Dashed, [IN] object → use case.</div></div></div>
+              <div class="relation"><div class="relation-line dashed arrow"></div><div><div class="relation-label">Output dependency</div><div class="relation-note">Dashed, use case → [OUT] object.</div></div></div>
+              <div class="relation"><div class="relation-line arrow"></div><div><div class="relation-label">Structural dependency</div><div class="relation-note">Solid or UML-specific head; label only when ambiguity remains.</div></div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="section-title">Naming and layout gates</h2>
+            <div class="panel">
+              <div class="shape-name">Action</div><div class="shape-rule">Verb + domain outcome: “Persist object graph,” “Authorize tenant access.”</div>
+              <div class="shape-name" style="margin-top:13px">Actor</div><div class="shape-rule">Stable role or external system noun; never a person’s name.</div>
+              <div class="shape-name" style="margin-top:13px">Term</div><div class="shape-rule">Use one canonical glossary name and definition everywhere.</div>
+              <div class="shape-name" style="margin-top:13px">Geometry</div><div class="shape-rule">Orthogonal reading flow, consistent spacing, minimal crossings, no orphan shapes.</div>
+              <div class="shape-name" style="margin-top:13px">Coverage</div><div class="shape-rule">Every source-model item maps to at least one named diagram before XMI generation.</div>
+            </div>
+          </section>
+        </div>
+
+        <div class="rule"></div>
+        <h2 class="section-title">Software architecture view family</h2>
+        <div class="matrix">
+          <div class="cell head">View</div><div class="cell head">Primary question</div><div class="cell head">Visual extension</div>
+          <div class="cell view">Context & use case</div><div class="cell">Who invokes which implemented capability, with what inputs and outputs?</div><div class="cell">Canonical three-column actor / blue oval / white object composition.</div>
+          <div class="cell view">Container & component</div><div class="cell">Which runtime or deployable owns the responsibility?</div><div class="cell">White compartment boxes; solid boundaries; directional black dependencies.</div>
+          <div class="cell view">Class & data</div><div class="cell">Which domain structures, schemas, and relationships persist the behavior?</div><div class="cell">White class tables; black compartment rules; UML cardinality where evidenced.</div>
+          <div class="cell view">Deployment</div><div class="cell">Where do edge, plant, cloud, filesystem, and database nodes execute?</div><div class="cell">White node containers; nested artifacts; black protocol-labeled links.</div>
+          <div class="cell view">Sequence & integration</div><div class="cell">How do APIs, messages, jobs, and migration steps interact over time?</div><div class="cell">Black lifelines and arrows; blue reserved for behavior emphasis only.</div>
+        </div>
+
+        <div class="foot">
+          <div class="source">Source oracle: example.xmi · Visual Paradigm 7.0.2 · 12 diagrams · 267 diagram elements · structurally import-ready. New artifacts preserve visual fidelity but apply current Turret naming, direction, and coverage gates.</div>
+          <div class="status">Design system v1 · XMI-gated</div>
+        </div>
+      </main>
+      <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1464,"height":1074}}'>
+        class Component extends DCLogic {
+          renderVals() { return {}; }
+        }
+      </script>
+    </x-dc>
+  </body>
+</html>
