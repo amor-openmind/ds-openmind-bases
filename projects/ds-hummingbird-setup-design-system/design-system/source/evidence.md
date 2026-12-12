@@ -1,6 +1,6 @@
 # Import Evidence
 
-- Source root: `/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system`
+- Source root: `[local path removed]`
 - Package: not declared
 - Description: not declared
 - CSS variables: 80

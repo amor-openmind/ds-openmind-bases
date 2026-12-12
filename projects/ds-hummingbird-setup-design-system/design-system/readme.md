@@ -4,7 +4,7 @@ A reusable design system package for Hummingbird Setup Design System.
 
 ## Product Overview
 
-Imported design system extracted from `/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system`. This design-system package is designed for product, app, workspace, and platform surfaces that need a reusable visual direction rather than a one-off mockup. It provides a concrete token layer, focused preview cards, and an applied UI kit so future agents can build interfaces with the same hierarchy, density, component roles, and interaction rules captured in DESIGN.md.
+Imported design system extracted from `[local path removed]`. This design-system package is designed for product, app, workspace, and platform surfaces that need a reusable visual direction rather than a one-off mockup. It provides a concrete token layer, focused preview cards, and an applied UI kit so future agents can build interfaces with the same hierarchy, density, component roles, and interaction rules captured in DESIGN.md.
 
 ## Package Overview
 

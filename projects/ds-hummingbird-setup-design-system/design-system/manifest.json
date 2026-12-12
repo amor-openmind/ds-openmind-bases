@@ -3,7 +3,7 @@
  "product": "ds-hummingbird-setup-design-system",
  "odProjectId": "ds-hummingbird-setup-design-system",
  "odDesignSystemId": null,
- "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/ds-hummingbird-setup-design-system",
+ "sourcePath": "[local path removed]",
  "migratedAt": "2026-12-12T21:20:29.709Z",
  "basedOn": "design-system",
  "files": [
@@ -57,14 +57,14 @@
   },
   {
    "path": "design-system/design.md",
-   "sha256": "e81c06696d80b3763041d5cd9ee9b27b3f8257a2b2cef68f4606f384ceec891b",
-   "bytes": 2013,
+   "sha256": "05e26118f195c5751c2a94019c2aed3a749369b840f3da6022b6d5ade0edf17c",
+   "bytes": 1879,
    "kind": "design-system"
   },
   {
    "path": "design-system/index.html",
-   "sha256": "cb940f04d8964bb2bed1bed2bb58cda931b7c1c62b0cc131ebbb6d0745b8c67f",
-   "bytes": 5986,
+   "sha256": "d67ce78b6160758ea4ac32d7d8e08911cc541eb094c8e254c08a5ebd4e7c17ff",
+   "bytes": 5852,
    "kind": "design-system"
   },
   {
@@ -111,14 +111,14 @@
   },
   {
    "path": "design-system/preview/components-buttons.html",
-   "sha256": "77a4d18380845cfb656a97bf48e0c8cc67cc056c15900a4b2a2624478cef1a12",
-   "bytes": 4599,
+   "sha256": "85c391fbf3318878f40f45e75b896929a1ddf753299628575053313ebd8f8c10",
+   "bytes": 4532,
    "kind": "design-system"
   },
   {
    "path": "design-system/preview/components-inputs.html",
-   "sha256": "6a4ce1783068e0fc2d26b30ac55511e901001e9bd432a515f9d9391293991bf1",
-   "bytes": 4667,
+   "sha256": "238d40f17880d9456774b2b6cfcf92ec6eda4c37d06c4eb6f7831ee129885496",
+   "bytes": 4600,
    "kind": "design-system"
   },
   {
@@ -159,26 +159,26 @@
   },
   {
    "path": "design-system/readme.md",
-   "sha256": "bc6638ec0feb74c00ba6f9153d98d479bf14ec3f65071742cfa06d59561cd319",
-   "bytes": 1320,
+   "sha256": "fc3bce1138e752dbd5d1699bf4ba7dc680a5a42d9b34bf1ee421bd86798b46fd",
+   "bytes": 1253,
    "kind": "design-system"
   },
   {
    "path": "design-system/skill.md",
-   "sha256": "1175c741ee1b77dc5271ec64a3070035b8db490d9d3da21d7347984517e3614b",
-   "bytes": 1756,
+   "sha256": "238fe3d9bfb1fffd37c3de103084dc1255313895bdf1505e5c90ee0fa1e3984d",
+   "bytes": 1689,
    "kind": "design-system"
   },
   {
    "path": "design-system/source/evidence.md",
-   "sha256": "ce71f11d91f14983d41be5237d7944d45089b2ff77db88872b5131bdf307b8e0",
-   "bytes": 2401,
+   "sha256": "dfd7cca8f86e48da0a4a5ca7154291039412afc6b411c725031bea880e5bfd29",
+   "bytes": 2334,
    "kind": "design-system"
   },
   {
    "path": "design-system/source/scanned-files.json",
-   "sha256": "1bc1fcdd6c14158c5ce0190b4009b545c00b37eb8a38c76595b7992ec0d6ea18",
-   "bytes": 570,
+   "sha256": "4b4659e7ce4dd34acc8e150473a151cc140ed388fac19a5ec3a7406c82fa69cc",
+   "bytes": 503,
    "kind": "design-system"
   },
   {
@@ -261,8 +261,8 @@
   },
   {
    "path": "design-system/ui-kits/app/index.html",
-   "sha256": "65818c422c5384e6e76a535c6f4e8ffc2843f3a567f736c1307c765842e87d9e",
-   "bytes": 2163,
+   "sha256": "54238725c7b1077d947563b78d5a150afd40b97118ca5ff8d87962cdf54a2e56",
+   "bytes": 2096,
    "kind": "design-system"
   },
   {

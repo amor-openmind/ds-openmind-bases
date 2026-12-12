@@ -3,11 +3,11 @@
 > Category: Imported
 > Surface: web
 
-Imported design system extracted from `/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system`.
+Imported design system extracted from `[local path removed]`.
 
 ## Source
 
-- Project path: `/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system`
+- Project path: `[local path removed]`
 - Design system id: `hummingbird-setup-design-system`
 - Detected stack: not declared
 - Tailwind signals: none detected

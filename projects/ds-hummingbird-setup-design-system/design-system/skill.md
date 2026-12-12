@@ -14,7 +14,7 @@ Read README.md, DESIGN.md, colors_and_type.css, preview/, preserved assets, cont
 - context/ provenance and evidence notes for future refreshes.
 
 **Source context:**
-Imported design system extracted from `/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system`.
+Imported design system extracted from `[local path removed]`.
 
 **When to use this skill:**
 - Creating product-like prototypes that should follow Hummingbird Setup Design System.
