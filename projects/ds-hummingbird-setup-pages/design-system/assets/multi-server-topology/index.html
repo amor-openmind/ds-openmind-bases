@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hummingbird Setup — Server Role &amp; Multi-Server Topology</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../setup.css">
+  <style>
+    /* Page CSS: only what the Hummingbird Setup system lacks. Every value is a token from
+       tokens.css, a system layout token from setup.css (--hs-col-trail, --hs-header-h,
+       --hs-control) or one of the two page layout constants below; each page rule is listed
+       in index.states.md ("Page constants", "Page classes"). */
+    :root {
+      --mt-page-max: calc(var(--hs-col-trail) * 5);  /* 1200 px: same width as .hs-layout and .hs-footer__inner */
+      --mt-aside-w: calc(var(--hs-col-trail) + var(--hs-12) * 2); /* 336 px: the Topology summary column */
+    }
+    /* Grid areas: head and banner across both columns; sections 1 to 4 in column 1;
+       Topology summary sticky in column 2; Save card full-width in row 4 after section 4.
+       Below 960 px every block stacks in exact DOM/reading order (sections 1 to 4, then
+       Topology summary, then Save card last). */
+    .mt-layout {
+      flex: 1;
+      width: 100%;
+      max-width: var(--mt-page-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--mt-aside-w);
+      gap: var(--hs-6);
+      padding: var(--hs-8) var(--hs-6) var(--hs-10);
+      align-items: start;
+    }
+    .mt-panel-head {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-2);
+    }
+    .mt-status-slot {
+      grid-column: 1 / -1;
+    }
+    /* System banner in the grid: the grid gap spaces it, and its inline padding equals the
+       card padding, so its icon stands in the same column as the status lines in the cards. */
+    .mt-status-slot .hs-banner {
+      margin-bottom: 0;
+      padding-inline: var(--hs-6);
+    }
+    .mt-status-slot .hs-banner[data-tone="passed"] {
+      color: var(--hs-fg);
+      background: var(--st-passed-bg);
+      border-color: var(--st-passed-border);
+    }
+    .mt-status-slot .hs-banner[data-tone="passed"] svg {
+      color: var(--st-passed-fg);
+    }
+    /* Consistent card-head layout for sections 1–4: heading above subtitle on every card. */
+    .mt-card-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--hs-1);
+    }
+    /* A message: one .hs-stack cell with a hidden copy of every variant (title and text
+       together), and its action beside it. The group keeps one size and its visible lines stay
+       one evenly spaced group; the reserved space falls after the text, never between lines. */
+    .mt-msg {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--hs-3) var(--hs-4);
+    }
+    .mt-msg__body {
+      flex: 1 1 var(--hs-col-trail);
+    }
+    .mt-msg__act {
+      flex: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--hs-2);
+    }
+    /* Banner body and actions: text on the left (bounded width at desktop so toggling the
+       optional offline action never rewraps the text or changes banner height), actions flush
+       right in DOM/tab order with no CSS order swap at any width. */
+    .mt-banner-msg {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--hs-3) var(--hs-4);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .mt-banner-msg > .hs-banner__body {
+      max-inline-size: calc(var(--hs-col-trail) * 2 + var(--hs-12));
+    }
+    .mt-banner-msg > .mt-msg__act {
+      justify-content: flex-end;
+    }
+    #mt-banner-offline[data-on="false"] {
+      display: none;
+    }
+    @media (max-width: 959px) {
+      .mt-banner-msg {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mt-banner-msg > .hs-banner__body {
+        max-inline-size: none;
+      }
+      .mt-banner-msg > .mt-msg__act {
+        justify-content: flex-start;
+      }
+      #mt-banner-offline[data-on="false"] {
+        display: inline-flex;
+        visibility: hidden;
+        pointer-events: none;
+      }
+    }
+    .mt-msg__act > [data-on="false"] {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mt-col-main {
+      grid-column: 1;
+      grid-row: 3;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-6);
+    }
+    /* The column gap spaces the cards; the system sibling margin would add to it. */
+    .mt-col-main > .hs-card + .hs-card,
+    .mt-closing > .hs-card + .hs-card {
+      margin-top: 0;
+    }
+    .mt-footer-end {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: var(--hs-4);
+      padding-bottom: var(--hs-4);
+    }
+    /* Save card: sits in grid row 4 in the main column (directly under section 4 inside .mt-closing),
+       composed on the system .hs-card surface so Save is always the final step after section 4 at every width. */
+    .mt-closing {
+      grid-column: 1;
+      grid-row: 4;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-6);
+    }
+    .mt-save-card {
+      min-width: 0;
+    }
+    .mt-save-bar {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-3) var(--hs-4);
+    }
+    .mt-save-bar__body {
+      flex: 1 1 var(--hs-col-trail);
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--hs-3);
+      font-size: var(--hs-text-sm);
+      color: var(--hs-muted);
+    }
+    .mt-save-bar__body > .hs-icon {
+      margin-top: calc(var(--hs-1) / 2);
+      flex: none;
+    }
+    .mt-save-bar__text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .mt-save-bar__note {
+      margin: 0;
+      color: var(--hs-fg);
+    }
+    .mt-save-bar__slot {
+      margin-top: 0;
+    }
+    .mt-save-bar__act {
+      display: flex;
+      flex: none;
+    }
+    .mt-col-aside {
+      grid-column: 2;
+      grid-row: 3 / span 2;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-4);
+      position: sticky;
+      top: calc(var(--hs-header-h) + var(--hs-4));
+    }
+    /* A badge slot reserves the widest badge's box via an invisible [data-sizer] copy while the
+       visible .hs-badge sits inside it at its natural compact pill width (never stretched). */
+    .mt-badge-slot {
+      position: relative;
+      display: inline-grid;
+      justify-items: start;
+      align-items: center;
+      min-width: 0;
+    }
+    .mt-badge-slot > [data-sizer] {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mt-badge-slot > .hs-badge:not([data-sizer]) {
+      position: absolute;
+      inset-inline-start: 0;
+    }
+    .mt-badge-slot--end {
+      justify-items: end;
+      justify-self: end;
+    }
+    .mt-badge-slot--end > .hs-badge:not([data-sizer]) {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
+    /* Header: brand left, role badge right on one row; the badge stays within the system
+       trailing column width and wraps inside the badge, so the brand reads as on the sibling pages. */
+    .mt-header-meta {
+      flex: 0 1 auto;
+      max-inline-size: var(--hs-col-trail);
+    }
+    .mt-header-meta .hs-badge {
+      white-space: normal;
+      max-inline-size: 100%;
+    }
+    .mt-header-meta .hs-badge svg {
+      flex: none;
+    }
+    /* Section 1 role choices: built from the system .hs-scope / .hs-scope__list / .hs-scope__item
+       radio-row pattern with a trailing tag column so both rows align identically at every width. */
+    .mt-role-list {
+      border-top: 1px solid var(--hs-border);
+      border-bottom: 1px solid var(--hs-border);
+    }
+    .mt-role-item {
+      padding: var(--hs-3) var(--hs-2);
+      border-radius: var(--hs-r-sm);
+      transition: background-color var(--hs-fast) var(--hs-ease);
+    }
+    .mt-role-item[data-selected="true"] {
+      background: var(--hs-accent-soft);
+    }
+    .mt-role-item__tags {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--hs-1);
+      min-width: 0;
+    }
+    .mt-role-item[data-selected="true"] .hs-scope__needs {
+      color: var(--hs-fg);
+    }
+    /* Role note, co-location line, and warning status lines: body text colour with warning icon token. */
+    .mt-role-note,
+    .mt-lock-line,
+    .hs-statusline[data-tone="unknown"] {
+      color: var(--hs-fg);
+    }
+    .mt-role-note {
+      margin-top: var(--hs-4);
+    }
+    .mt-lock-line {
+      margin-top: 0;
+      margin-bottom: var(--hs-4);
+    }
+    .hs-statusline[data-tone="unknown"] .hs-icon {
+      color: var(--st-unknown-fg);
+    }
+    .mt-mod-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--hs-border);
+      border-bottom: 1px solid var(--hs-border);
+    }
+    .mt-mod-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) var(--hs-col-trail);
+      align-items: center;
+      gap: var(--hs-3);
+      padding: var(--hs-4) var(--hs-3);
+    }
+    .mt-mod-row > .mt-badge-slot {
+      justify-self: start;
+    }
+    .mt-mod-row + .mt-mod-row {
+      border-top: 1px solid var(--hs-border);
+    }
+    /* A locked module keeps readable text; the Locked badge and the disabled checkbox carry
+       the state, the name takes the muted text colour. */
+    .mt-mod-row[data-locked="true"] .mt-mod-row__name {
+      color: var(--hs-muted);
+    }
+    /* A row outside the filter keeps its place and full contrast: it is marked by the tinted
+       band and counted out in the "Showing N of M" line, never faded. */
+    .mt-mod-row[data-match="false"],
+    .mt-table tr[data-match="false"] {
+      background: var(--hs-surface-2);
+    }
+    /* The system segmented control may wrap onto two rows on narrow cards. */
+    .mt-seg {
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    /* Counts change with the selection; same-width digits keep each segment one width. */
+    .mt-seg .hs-seg__opt span {
+      font-variant-numeric: tabular-nums;
+    }
+    .mt-mod-row__body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-1);
+      min-width: 0;
+    }
+    .mt-mod-row__name {
+      font-weight: var(--hs-weight-semibold);
+      font-size: var(--hs-text-sm);
+    }
+    .mt-mod-row__desc {
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+    }
+    .mt-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--hs-3);
+    }
+    /* A field whose value or example is long (path, endpoint, URL) takes the full row, so its
+       text always sits inside the field padding. */
+    .mt-form-grid > .mt-field--wide {
+      grid-column: 1 / -1;
+    }
+    /* Host list region: the empty state and the host table share one grid cell with a fixed
+       scrollable height so populated and ?scene=empty match at every width without injecting
+       fake rows into #mt-leg-tbody. */
+    .mt-leg-view {
+      margin-top: var(--hs-3);
+      padding-top: var(--hs-3);
+      border-top: 1px solid var(--hs-border);
+      border-bottom: 1px solid var(--hs-border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      height: calc(var(--hs-12) * 3 + var(--hs-8));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .mt-leg-view > * {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    .mt-leg-view > [data-on="false"] {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mt-leg-view > .hs-empty {
+      align-self: center;
+      padding: var(--hs-4) var(--hs-6);
+    }
+    .mt-handoff-panel .hs-textarea {
+      margin: 0;
+    }
+    .mt-handoff-sub-stack {
+      max-width: 100%;
+    }
+    /* Only the active role body renders in section 4; the inactive role is removed from layout
+       so neither Control Plane nor Standalone Module Node reserves empty height. */
+    .mt-handoff-body-stack {
+      min-width: 0;
+    }
+    .mt-handoff-body-stack > [data-on="false"] {
+      display: none;
+    }
+    .mt-cp-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-4);
+    }
+    .mt-cp-note {
+      margin-top: 0;
+    }
+    .mt-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .mt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--hs-text-sm);
+    }
+    .mt-table th {
+      text-align: left;
+      padding: var(--hs-2) var(--hs-3) var(--hs-2) 0;
+      font-size: var(--hs-text-xs);
+      font-weight: var(--hs-weight-semibold);
+      color: var(--hs-muted);
+      border-bottom: 1px solid var(--hs-border-strong);
+      white-space: nowrap;
+    }
+    .mt-table td {
+      padding: var(--hs-3) var(--hs-3) var(--hs-3) 0;
+      border-bottom: 1px solid var(--hs-border);
+      vertical-align: middle;
+    }
+    .mt-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .mt-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-3);
+      flex-wrap: wrap;
+      margin-top: var(--hs-4);
+    }
+    .mt-filter-bar--top {
+      margin-top: 0;
+      margin-bottom: var(--hs-3);
+    }
+    .mt-filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--hs-2) var(--hs-3);
+    }
+    .mt-filter-count {
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .mt-handoff-panel {
+      padding: var(--hs-4);
+      border-radius: var(--hs-r-md);
+      background: var(--hs-surface-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-3);
+    }
+    /* Both registration panels share one grid cell; only the chosen method is visible, so
+       switching methods shows the choice once (segmented control) with zero layout shift. */
+    .mt-handoff-stack {
+      margin-top: var(--hs-4);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+    .mt-handoff-stack > * {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    .mt-handoff-stack > [data-on="false"] {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    /* The panel's own gap spaces its foot; the system foot margin would add to it. */
+    .mt-handoff-panel > .hs-card__foot {
+      margin-top: 0;
+    }
+    /* A status slot in a card foot takes the free width beside the action and sits on its line. */
+    .hs-card__foot > .hs-slot {
+      flex: 1 1 var(--hs-col-trail);
+      margin-top: 0;
+    }
+    /* Button group in a card foot: the foot gap spaces it, so the system row margin is dropped. */
+    .hs-card__foot > .hs-row-actions {
+      margin-top: 0;
+    }
+    /* Section index directly under the lead: the head gap and a small top margin space it;
+       the system bottom margin is dropped because the grid gap follows. */
+    .mt-panel-head .hs-sections {
+      margin: var(--hs-2) 0 0;
+    }
+    /* Topology summary key/value list: built on system .hs-kv.hs-kv--rows with compact
+       aside column proportions and hairlines between rows. */
+    .mt-summary-kv {
+      margin-top: 0;
+      gap: 0;
+    }
+    .mt-summary-kv > div {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--hs-3);
+      padding: var(--hs-3) 0;
+      border-bottom: 1px solid var(--hs-border);
+    }
+    .mt-summary-kv > div:last-child {
+      border-bottom: 0;
+    }
+    .mt-summary-kv dt {
+      font-size: var(--hs-text-xs);
+    }
+    .mt-summary-kv dd {
+      font-weight: var(--hs-weight-semibold);
+      overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    .mt-subhead {
+      font-size: var(--hs-text-sm);
+      font-weight: var(--hs-weight-strong);
+      margin-top: var(--hs-5);
+      margin-bottom: var(--hs-2);
+    }
+    .mt-check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-2);
+      font-size: var(--hs-text-xs);
+    }
+    .mt-check-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-2);
+      padding: var(--hs-2) 0;
+      border-bottom: 1px solid var(--hs-border);
+    }
+    .mt-check-list li:last-child {
+      border-bottom: 0;
+    }
+    .mt-mono-cell {
+      font-family: var(--hs-mono);
+      font-size: var(--hs-text-xs);
+      overflow-wrap: break-word;
+    }
+    @media (max-width: 959px) {
+      .mt-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--hs-5) var(--hs-4) var(--hs-8);
+      }
+      .mt-col-main,
+      .mt-col-aside,
+      .mt-closing {
+        grid-column: 1;
+        grid-row: auto;
+      }
+      .mt-col-aside {
+        position: static;
+      }
+    }
+    @media (max-width: 699px) {
+      .mt-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .mt-role-item {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .mt-role-item__tags {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .mt-mod-row {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .mt-mod-row > .mt-badge-slot {
+        grid-column: 2;
+      }
+      /* Below 700 px the host table stacks into two-column cards; give .mt-leg-view room for
+         both default rows so the populated and empty heights match with no scrollbar clipping. */
+      .mt-leg-view {
+        height: calc(var(--hs-12) * 7 + var(--hs-4));
+      }
+      /* The host table stacks into compact two-column labelled rows so nothing runs past the card edge. */
+      .mt-table thead,
+      .mt-table thead th {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+      .mt-table,
+      .mt-table tbody,
+      .mt-table td {
+        display: block;
+      }
+      .mt-table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--hs-2) var(--hs-3);
+        padding: var(--hs-3) 0;
+        border-bottom: 1px solid var(--hs-border);
+      }
+      .mt-table tr:last-child {
+        border-bottom: 0;
+      }
+      .mt-table td,
+      .mt-table tr:last-child td {
+        padding: 0;
+        border-bottom: 0;
+        min-width: 0;
+      }
+      .mt-table td:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+      .mt-table td:nth-child(2),
+      .mt-table td:nth-child(5) {
+        justify-self: end;
+        text-align: end;
+      }
+      .mt-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--hs-font);
+        font-size: var(--hs-text-xs);
+        font-weight: var(--hs-weight-semibold);
+        color: var(--hs-muted);
+      }
+    }
+    /* Below 600 px the system card padding is --hs-4; the banner follows it. */
+    @media (max-width: 599px) {
+      .mt-status-slot .hs-banner {
+        padding-inline: var(--hs-4);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="hs-skip" href="#mt-main" data-od-id="skip-link" data-i18n="skipLink">Skip to server role and topology</a>
+
+  <header class="hs-header" data-od-id="header">
+    <div class="hs-brand">
+      <img class="hs-brand__mark hs-brand__mark--light" src="../logo-mark.svg" width="32" height="32" alt="">
+      <img class="hs-brand__mark hs-brand__mark--dark" src="../logo-mark-dark.svg" width="32" height="32" alt="">
+      <div class="hs-brand__text">
+        <span class="hs-brand__name" data-od-id="product-name" data-i18n="brandName">Hummingbird Setup</span>
+        <span class="hs-brand__by" data-i18n="brandBy">powered by OPEN MIND</span>
+      </div>
+    </div>
+    <div class="mt-header-meta mt-badge-slot mt-badge-slot--end">
+      <span class="hs-badge" data-sizer aria-hidden="true">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="roleNodeTitle">Standalone Module Node</span>
+      </span>
+      <span class="hs-badge" id="mt-header-badge" data-state="passed" data-od-id="header-status-badge">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="mt-header-badge-text">Control Plane</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="mt-layout" id="mt-main" tabindex="-1" data-od-id="main">
+    <div class="mt-panel-head" id="mt-top" data-od-id="page-head">
+      <h1 class="hs-h1" data-od-id="page-title" data-i18n="pageTitle">Server role and multi-server topology</h1>
+      <p class="hs-lead" data-i18n="pageLead">
+        Choose whether this host runs the Hummingbird Control Plane or operates as a Standalone Module Node without Admin Dashboard, enforce BigDataConnector isolation, onboard existing Legacy CoreDaemon instances, and configure remote or offline registration.
+      </p>
+      <nav class="hs-sections" id="mt-sections" aria-label="Sections on this page" data-od-id="section-index">
+        <span class="hs-sections__label" data-i18n="onPage">On this page:</span>
+        <a href="#mt-role-section" data-od-id="section-link-role" data-i18n="navRole">Server role</a>
+        <a href="#mt-modules-section" data-od-id="section-link-modules" data-i18n="navModules">Local modules</a>
+        <a href="#mt-legacy-section" data-od-id="section-link-legacy" data-i18n="navLegacy">Legacy CoreDaemon onboarding</a>
+        <a href="#mt-summary-section" data-od-id="section-link-summary" data-i18n="summaryHeading">Topology summary</a>
+        <a href="#mt-handoff-section" data-od-id="section-link-handoff" data-i18n="navHandoff">Registration</a>
+        <a href="#mt-save-section" data-od-id="section-link-save" data-i18n="saveSectionAria">Save topology</a>
+        <a href="#mt-end" data-od-id="section-link-end" data-i18n="endLink">End of page</a>
+      </nav>
+    </div>
+
+    <div class="mt-status-slot" data-od-id="status-banner-slot">
+      <div class="hs-banner" id="mt-banner" tabindex="-1" data-tone="info" role="status" aria-live="polite" data-od-id="status-banner">
+        <svg id="mt-banner-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM8 7v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="mt-banner-msg">
+          <div class="hs-banner__body" id="mt-banner-live">
+            <span class="hs-stack" id="mt-banner-title-stack"><strong id="mt-banner-title">Control Plane topology selected</strong></span>
+            <span class="hs-stack" id="mt-banner-text-stack"><span id="mt-banner-text">Admin Dashboard and User Management run on this server. Select local modules and register Legacy CoreDaemon hosts below.</span></span>
+          </div>
+          <div class="mt-msg__act" id="mt-banner-actions">
+            <button type="button" class="hs-btn" id="mt-banner-offline" data-od-id="banner-offline-btn" data-on="false"><span data-i18n="switchOffline">Switch to Offline registration bundle</span></button>
+            <button type="button" class="hs-btn" id="mt-banner-retry" data-od-id="banner-retry-btn" data-on="true"><span class="hs-stack" id="mt-banner-action-stack"><span id="mt-banner-action" data-i18n="actChecks">Review placement checks</span></span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-col-main">
+      <!-- Section 1: Server Role -->
+      <section class="hs-card" id="mt-role-section" aria-labelledby="mt-role-heading" data-od-id="server-role-section">
+        <div class="hs-card__head mt-card-head">
+          <h2 class="hs-h2" id="mt-role-heading" data-od-id="role-heading" data-i18n="roleHeading">1. Server role</h2>
+          <span class="hs-card__sub" data-i18n="roleSub">Determines whether Admin Dashboard runs on this host</span>
+        </div>
+
+        <fieldset class="hs-scope" data-od-id="role-selector">
+          <legend class="hs-sr" data-i18n="roleLegend">Select server role</legend>
+          <ul class="hs-scope__list mt-role-list">
+            <li class="hs-scope__row">
+              <label class="hs-scope__item mt-role-item" id="mt-role-cp-card" data-selected="true" data-od-id="role-control-plane">
+                <input type="radio" name="serverRole" value="control-plane" checked data-od-id="role-radio-control-plane">
+                <span class="hs-scope__id">
+                  <span class="hs-scope__name" data-i18n="roleCpTitle">Control Plane</span>
+                  <span class="hs-scope__needs" data-i18n="roleCpDesc">Hosts Admin Dashboard, User Management, and canonical inventory for this site and any connected module nodes.</span>
+                </span>
+                <span class="mt-role-item__tags">
+                  <span class="hs-stack" id="mt-role-cp-state-stack"><span class="hs-tag hs-tag--plan" id="mt-role-cp-state" data-i18n="selected">Selected</span></span>
+                  <span class="hs-tag" data-i18n="roleCpTag">Includes Admin Dashboard</span>
+                </span>
+              </label>
+            </li>
+            <li class="hs-scope__row">
+              <label class="hs-scope__item mt-role-item" id="mt-role-node-card" data-selected="false" data-od-id="role-standalone-node">
+                <input type="radio" name="serverRole" value="standalone-node" data-od-id="role-radio-standalone-node">
+                <span class="hs-scope__id">
+                  <span class="hs-scope__name" data-i18n="roleNodeTitle">Standalone Module Node</span>
+                  <span class="hs-scope__needs" data-i18n="roleNodeDesc">Runs only selected workload modules (such as BigDataConnector or CoreDaemon) and registers with a remote Control Plane.</span>
+                </span>
+                <span class="mt-role-item__tags">
+                  <span class="hs-stack" id="mt-role-node-state-stack"><span class="hs-tag" id="mt-role-node-state" data-i18n="notSelected">Not selected</span></span>
+                  <span class="hs-tag" data-i18n="roleNodeTag">Without Admin Dashboard</span>
+                </span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <div class="hs-statusline mt-role-note" id="mt-role-note" role="status" aria-live="polite" data-od-id="role-summary-note">
+          <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM8 7v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="hs-stack mt-msg__body" id="mt-role-note-text-stack"><span id="mt-role-note-text">Admin Dashboard and User Management are enabled on this Control Plane host.</span></span>
+        </div>
+      </section>
+
+      <!-- Section 2: Module Placement & BDC Anti-Co-Location Lock -->
+      <section class="hs-card" id="mt-modules-section" aria-labelledby="mt-modules-heading" data-od-id="module-placement-section">
+        <div class="hs-card__head mt-card-head">
+          <h2 class="hs-h2" id="mt-modules-heading" data-od-id="modules-heading" data-i18n="modulesHeading">2. Local modules and co-location rules</h2>
+          <span class="hs-card__sub" data-i18n="modulesSub">BigDataConnector cannot share a server with Legacy CoreDaemon or CoreDaemon v2</span>
+        </div>
+
+        <div class="hs-statusline mt-lock-line" id="mt-lock-banner" role="status" aria-live="polite" data-od-id="colocation-lock-line">
+          <svg class="hs-icon" id="mt-lock-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM8 7v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="mt-msg">
+            <div class="hs-banner__body" id="mt-lock-live">
+              <span class="hs-stack" id="mt-lock-title-stack"><strong id="mt-lock-title">No co-location conflict on this host</strong></span>
+              <span class="hs-stack" id="mt-lock-text-stack"><span id="mt-lock-text">BigDataConnector (BDC) and CoreDaemon services must be placed on separate servers. Selecting one locks the incompatible option automatically.</span></span>
+            </div>
+            <button type="button" class="hs-btn mt-msg__act" id="mt-lock-clear" aria-controls="mt-mod-list" data-od-id="clear-lock-btn"><span class="hs-stack" id="mt-lock-action-stack"><span id="mt-lock-action">Deselect conflicting module</span></span></button>
+          </div>
+        </div>
+
+        <div class="mt-filter-bar mt-filter-bar--top">
+          <div class="mt-filter-group">
+            <span class="hs-label" id="mt-mod-filter-label" data-i18n="modFilterLabel">Module filter</span>
+            <fieldset class="hs-seg mt-seg" id="mt-mod-filter" aria-labelledby="mt-mod-filter-label" data-od-id="module-filter-group">
+              <label class="hs-seg__opt"><input type="radio" name="modFilter" value="ALL" data-mod-filter="ALL" checked aria-controls="mt-mod-list" data-od-id="mod-filter-all"><span data-mod-label="ALL">All (3)</span></label>
+              <label class="hs-seg__opt"><input type="radio" name="modFilter" value="OPEN" data-mod-filter="OPEN" aria-controls="mt-mod-list" data-od-id="mod-filter-open"><span data-mod-label="OPEN">Can select (2)</span></label>
+              <label class="hs-seg__opt"><input type="radio" name="modFilter" value="LOCKED" data-mod-filter="LOCKED" aria-controls="mt-mod-list" data-od-id="mod-filter-locked"><span data-mod-label="LOCKED">Locked (1)</span></label>
+            </fieldset>
+          </div>
+          <span class="mt-filter-count" id="mt-mod-count" role="status" aria-live="polite">Showing 3 of 3 modules</span>
+        </div>
+
+        <ul class="mt-mod-list" id="mt-mod-list" data-od-id="module-selection-list">
+          <li class="mt-mod-row" id="mt-row-bdc" data-locked="false" data-od-id="mod-row-bdc">
+            <input type="checkbox" class="hs-check" id="mt-chk-bdc" data-od-id="chk-bdc">
+            <div class="mt-mod-row__body">
+              <label class="mt-mod-row__name" for="mt-chk-bdc">BigDataConnector (BDC)</label>
+              <span class="mt-mod-row__desc" id="mt-desc-bdc" data-i18n="descBdc">Dedicated analytics and data ingestion service. Cannot run on the same server as Legacy CoreDaemon or CoreDaemon v2.</span>
+            </div>
+            <span class="mt-badge-slot">
+              <span class="hs-badge" data-sizer aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="lockedOut">Locked (anti-co-location)</span></span>
+              <span class="hs-badge" id="mt-badge-bdc" data-state="notrun"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.2"/></svg><span>Not selected</span></span>
+            </span>
+          </li>
+
+          <li class="mt-mod-row" id="mt-row-cdv2" data-locked="false" data-od-id="mod-row-cdv2">
+            <input type="checkbox" class="hs-check" id="mt-chk-cdv2" checked data-od-id="chk-cdv2">
+            <div class="mt-mod-row__body">
+              <label class="mt-mod-row__name" for="mt-chk-cdv2">CoreDaemon v2</label>
+              <span class="mt-mod-row__desc" id="mt-desc-cdv2" data-i18n="descCdv2">Primary manufacturing service bundle. Incompatible with BigDataConnector on the same host.</span>
+            </div>
+            <span class="mt-badge-slot">
+              <span class="hs-badge" data-sizer aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="lockedOut">Locked (anti-co-location)</span></span>
+              <span class="hs-badge" id="mt-badge-cdv2" data-state="passed"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Selected</span></span>
+            </span>
+          </li>
+
+          <li class="mt-mod-row" id="mt-row-cdlegacy" data-locked="false" data-od-id="mod-row-cdlegacy">
+            <input type="checkbox" class="hs-check" id="mt-chk-cdlegacy" data-od-id="chk-cdlegacy">
+            <div class="mt-mod-row__body">
+              <label class="mt-mod-row__name" for="mt-chk-cdlegacy" data-i18n="nameCdLegacy">Legacy CoreDaemon (local host)</label>
+              <span class="mt-mod-row__desc" id="mt-desc-cdlegacy" data-i18n="descCdLegacy">Native Legacy CoreDaemon installed directly on this machine. Locks BigDataConnector when enabled.</span>
+            </div>
+            <span class="mt-badge-slot">
+              <span class="hs-badge" data-sizer aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span data-i18n="lockedOut">Locked (anti-co-location)</span></span>
+              <span class="hs-badge" id="mt-badge-cdlegacy" data-state="notrun"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.2"/></svg><span>Not selected</span></span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 3: Existing Legacy CoreDaemon EVAL/PROD Onboarding -->
+      <section class="hs-card" id="mt-legacy-section" aria-labelledby="mt-legacy-heading" aria-busy="false" data-od-id="legacy-onboarding-section">
+        <div class="hs-card__head mt-card-head">
+          <h2 class="hs-h2" id="mt-legacy-heading" data-od-id="legacy-heading" data-i18n="legacyHeading">3. Existing Legacy CoreDaemon onboarding</h2>
+          <span class="hs-card__sub" data-i18n="legacySub">Register existing EVAL and PROD Legacy CoreDaemon servers into canonical inventory</span>
+        </div>
+
+        <div class="mt-form-grid">
+          <div class="hs-field">
+            <label class="hs-label" for="mt-leg-host" data-i18n="legHostLabel">Host or server name</label>
+            <input id="mt-leg-host" class="hs-input hs-input--mono" type="text" placeholder="e.g. legacy-prod-02.plant.local" data-i18n-ph="phHost" data-od-id="legacy-host-input">
+          </div>
+          <div class="hs-field">
+            <span class="hs-label" id="mt-leg-env-label" data-i18n="legEnvLabel">Environment</span>
+            <fieldset class="hs-seg" role="radiogroup" aria-labelledby="mt-leg-env-label" data-od-id="legacy-env-select">
+              <label class="hs-seg__opt"><input type="radio" name="legEnv" value="EVAL" checked data-od-id="leg-env-eval"><span>EVAL</span></label>
+              <label class="hs-seg__opt"><input type="radio" name="legEnv" value="PROD" data-od-id="leg-env-prod"><span>PROD</span></label>
+            </fieldset>
+          </div>
+          <div class="hs-field mt-field--wide">
+            <label class="hs-label" for="mt-leg-path" data-i18n="legPathLabel">Installation path or endpoint</label>
+            <input id="mt-leg-path" class="hs-input hs-input--mono" type="text" placeholder="e.g. D:\Hummingbird\CoreDaemon" data-i18n-ph="phPath" data-od-id="legacy-path-input">
+          </div>
+        </div>
+
+        <div class="hs-card__foot">
+          <div class="hs-slot" data-od-id="legacy-form-msg">
+            <p class="hs-statusline" id="mt-leg-note" data-on="true"><span data-i18n="legFootNote">Added hosts appear in Admin Dashboard and System Sync without modifying their running binaries.</span></p>
+            <p class="hs-statusline" id="mt-leg-msg" data-tone="refused" data-on="false" role="status" aria-live="polite">
+              <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M5.2 1.5H10.8L14.5 5.2V10.8L10.8 14.5H5.2L1.5 10.8V5.2ZM5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="mt-leg-msg-text" data-i18n="legMissing">Enter both a server name and an installation path or endpoint.</span>
+            </p>
+          </div>
+          <button type="button" class="hs-btn" id="mt-leg-add" aria-describedby="mt-leg-msg" data-od-id="legacy-add-btn" data-i18n="legAddBtn">Add Legacy CoreDaemon</button>
+        </div>
+
+        <div class="mt-filter-bar">
+          <div class="mt-filter-group">
+            <span class="hs-label" id="mt-leg-filter-label" data-i18n="legFilterLabel">Legacy CoreDaemon environment filter</span>
+            <fieldset class="hs-seg mt-seg" id="mt-leg-filter" aria-labelledby="mt-leg-filter-label" data-od-id="legacy-filter-group">
+              <label class="hs-seg__opt"><input type="radio" name="legFilter" value="ALL" data-leg-filter="ALL" checked aria-controls="mt-leg-table-wrap" data-od-id="leg-filter-all"><span data-leg-label="ALL">All (2)</span></label>
+              <label class="hs-seg__opt"><input type="radio" name="legFilter" value="EVAL" data-leg-filter="EVAL" aria-controls="mt-leg-table-wrap" data-od-id="leg-filter-eval"><span data-leg-label="EVAL">EVAL (1)</span></label>
+              <label class="hs-seg__opt"><input type="radio" name="legFilter" value="PROD" data-leg-filter="PROD" aria-controls="mt-leg-table-wrap" data-od-id="leg-filter-prod"><span data-leg-label="PROD">PROD (1)</span></label>
+            </fieldset>
+          </div>
+          <span class="mt-filter-count" id="mt-leg-count" role="status" aria-live="polite">Showing 2 of 2 Legacy CoreDaemon hosts</span>
+        </div>
+
+        <div class="mt-leg-view" id="mt-leg-view">
+          <div id="mt-leg-empty" class="hs-empty" data-on="false" aria-hidden="true" inert data-od-id="legacy-empty-state">
+            <div class="hs-empty__glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+            </div>
+            <strong data-i18n="legEmptyTitle">No Legacy CoreDaemon hosts onboarded</strong>
+            <p data-i18n="legEmptyText">Enter an existing EVAL or PROD Legacy CoreDaemon server above to include it in the Hummingbird site topology.</p>
+          </div>
+
+          <div class="mt-table-wrap" id="mt-leg-table-wrap" data-on="true">
+            <table class="mt-table" data-od-id="legacy-hosts-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="colHost">Server</th>
+                  <th scope="col" data-i18n="colEnv">Environment</th>
+                  <th scope="col" data-i18n="colPath">Path / Endpoint</th>
+                  <th scope="col" data-i18n="colStatus">Status</th>
+                  <th scope="col" data-i18n="colAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="mt-leg-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- Section 4: Remote Admin Dashboard / Offline Registration Handoff -->
+    </div>
+
+    <div class="mt-col-aside" role="complementary" aria-labelledby="mt-summary-heading" data-od-id="topology-summary-aside">
+      <section class="hs-card" id="mt-summary-section" data-od-id="topology-summary-section">
+        <div class="hs-card__head">
+          <h2 class="hs-h2" id="mt-summary-heading" tabindex="-1" data-od-id="summary-heading" data-i18n="summaryHeading">Topology summary</h2>
+          <span class="mt-badge-slot mt-badge-slot--end">
+            <span class="hs-badge" data-sizer aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-i18n="unverifiedBadge">Verification needed</span></span>
+            <span class="hs-badge" id="mt-sum-badge" data-state="passed" data-od-id="summary-status-badge">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="mt-sum-badge-text">Valid</span>
+            </span>
+          </span>
+        </div>
+
+        <dl class="hs-kv hs-kv--rows mt-summary-kv">
+          <div data-od-id="sum-role">
+            <dt data-i18n="sumRole">Server role</dt>
+            <dd><span class="hs-stack" id="mt-sum-role-stack"><span id="mt-sum-role">Control Plane</span></span></dd>
+          </div>
+          <div data-od-id="sum-admin">
+            <dt data-i18n="sumAdmin">Admin Dashboard</dt>
+            <dd><span class="hs-stack" id="mt-sum-admin-stack"><span id="mt-sum-admin">Installed locally</span></span></dd>
+          </div>
+          <div data-od-id="sum-modules">
+            <dt data-i18n="sumModules">Local modules</dt>
+            <dd><span class="hs-stack" id="mt-sum-modules-stack"><span id="mt-sum-modules">CoreDaemon v2</span></span></dd>
+          </div>
+          <div data-od-id="sum-coloc">
+            <dt data-i18n="sumColoc">BDC isolation</dt>
+            <dd><span class="hs-stack" id="mt-sum-coloc-stack"><span id="mt-sum-coloc">Enforced (anti-co-location lock)</span></span></dd>
+          </div>
+          <div data-od-id="sum-legacy">
+            <dt data-i18n="sumLegacy">Legacy hosts</dt>
+            <dd><span class="hs-stack" id="mt-sum-legacy-stack"><span id="mt-sum-legacy">2 onboarded (1 EVAL, 1 PROD)</span></span></dd>
+          </div>
+          <div data-od-id="sum-handoff">
+            <dt data-i18n="sumHandoff">Registration</dt>
+            <dd><span class="hs-stack" id="mt-sum-handoff-stack"><span id="mt-sum-handoff">Local Control Plane</span></span></dd>
+          </div>
+        </dl>
+
+        <h3 class="mt-subhead" data-i18n="rulesHeading">Placement checks</h3>
+        <ul class="mt-check-list" id="mt-checks" tabindex="-1" data-od-id="placement-checks-list">
+          <li>
+            <span data-i18n="ruleAdmin">Single Admin Dashboard per site</span>
+            <span class="hs-badge" id="mt-chk-rule-admin" data-state="passed"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passed</span></span>
+          </li>
+          <li>
+            <span data-i18n="ruleBdc">BDC separated from CoreDaemon</span>
+            <span class="hs-badge" id="mt-chk-rule-bdc" data-state="passed"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passed</span></span>
+          </li>
+          <li>
+            <span data-i18n="ruleHandoff">Control Plane handoff ready</span>
+            <span class="mt-badge-slot mt-badge-slot--end">
+              <span class="hs-badge" data-sizer aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span data-i18n="handoffNotVerified">Not verified</span></span>
+              <span class="hs-badge" id="mt-chk-rule-handoff" data-state="passed"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Passed</span></span>
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Closing section: Section 4 (Registration) + Save bar in reading order at every width -->
+    <div class="mt-closing" id="mt-closing">
+      <section class="hs-card" id="mt-handoff-section" aria-labelledby="mt-handoff-heading" aria-busy="false" data-od-id="registration-handoff-section">
+        <div class="hs-card__head mt-card-head">
+          <h2 class="hs-h2" id="mt-handoff-heading" data-od-id="handoff-heading" data-i18n="handoffHeading">4. Remote Admin Dashboard and offline registration</h2>
+          <span class="hs-stack mt-handoff-sub-stack" id="mt-handoff-sub-stack"><span class="hs-card__sub" id="mt-handoff-sub" data-i18n="handoffSub">Connect a Standalone Module Node to the Control Plane or export an offline registration bundle</span></span>
+        </div>
+
+        <div class="mt-handoff-body-stack" id="mt-handoff-body-stack">
+          <div class="mt-cp-body" id="mt-handoff-cp-note" data-on="false" aria-hidden="true" inert data-od-id="handoff-cp-note">
+            <p class="hs-statusline mt-cp-note" role="status" aria-live="polite">
+              <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="handoffCpNote">Switch to Standalone Module Node in section 1 to connect to a remote Control Plane or export an offline registration bundle.</span>
+            </p>
+            <div class="mt-handoff-panel" data-od-id="cp-local-summary">
+              <dl class="hs-kv hs-kv--rows mt-summary-kv">
+                <div>
+                  <dt data-i18n="sumAdmin">Admin Dashboard</dt>
+                  <dd data-i18n="cpAdminVal">Installed locally on this Control Plane host</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cpEnrollLabel">Remote node enrollment</dt>
+                  <dd data-i18n="cpEnrollVal">Issue one-time node codes in Admin Dashboard &gt; Nodes</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cpOfflineLabel">Air-gapped node import</dt>
+                  <dd data-i18n="cpOfflineVal">Import signed bundles in Admin Dashboard &gt; Nodes &gt; Offline Import</dd>
+                </div>
+                <div>
+                  <dt data-i18n="cpAuditLabel">Local inventory scope</dt>
+                  <dd data-i18n="cpAuditVal">Stores site topology, local modules, and onboarded Legacy CoreDaemon hosts</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div id="mt-handoff-node-body" data-on="true">
+            <fieldset class="hs-seg mt-seg" role="radiogroup" data-od-id="handoff-mode-seg">
+              <legend class="hs-sr" data-i18n="handoffModeLegend">Registration method</legend>
+              <label class="hs-seg__opt">
+                <input type="radio" name="handoffMode" value="remote" checked>
+                <span id="mt-mode-remote-label" data-i18n="modeRemote">Remote Admin Dashboard</span>
+              </label>
+              <label class="hs-seg__opt">
+                <input type="radio" name="handoffMode" value="offline">
+                <span id="mt-mode-offline-label" data-i18n="modeOffline">Offline registration bundle</span>
+              </label>
+            </fieldset>
+
+            <div class="mt-handoff-stack" data-od-id="handoff-panels">
+              <!-- Remote registration panel -->
+              <div class="mt-handoff-panel" id="mt-remote-panel" data-on="true" aria-labelledby="mt-mode-remote-label" role="group" data-od-id="remote-handoff-panel">
+                <div class="mt-form-grid">
+                  <div class="hs-field mt-field--wide">
+                    <label class="hs-label" for="mt-admin-url" data-i18n="adminUrlLabel">Control Plane HTTPS URL</label>
+                    <input id="mt-admin-url" class="hs-input hs-input--mono" type="url" value="https://cp.plant.local:8443" data-od-id="remote-admin-url-input">
+                    <span class="hs-hint" data-i18n="adminUrlHint">HTTPS endpoint of the Control Plane running Admin Dashboard.</span>
+                  </div>
+                  <div class="hs-field mt-field--wide">
+                    <label class="hs-label" for="mt-join-token" data-i18n="joinTokenLabel">One-time node registration code</label>
+                    <input id="mt-join-token" class="hs-input hs-input--mono" type="text" value="HB-NODE-7K4M-9P2Q" placeholder="Issued in Admin Dashboard &gt; Nodes" data-i18n-ph="phToken" data-od-id="remote-join-token-input">
+                    <span class="hs-hint" data-i18n="joinTokenHint">Short-lived enrollment code generated on the Control Plane.</span>
+                  </div>
+                </div>
+
+                <div class="hs-card__foot">
+                  <div class="hs-slot" id="mt-remote-slot" data-od-id="remote-status-slot">
+                    <p class="hs-statusline" id="mt-remote-status" data-on="true" role="status" aria-live="polite">
+                      <svg class="hs-icon" id="mt-remote-status-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.2"/></svg>
+                      <span class="hs-stack" id="mt-remote-status-text-stack"><span id="mt-remote-status-text" data-i18n="remoteIdleStatus">Not verified yet.</span></span>
+                    </p>
+                    <div id="mt-remote-progress" data-on="false">
+                      <div class="hs-meter__track" role="progressbar" aria-label="Verifying remote Admin Dashboard registration" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %">
+                        <div class="hs-meter__fill"></div>
+                      </div>
+                      <div class="hs-meter__row">
+                        <span class="hs-meter__phase" data-i18n="remoteProgressText">Verifying Control Plane reachability and node registration…</span>
+                        <span class="hs-meter__pct" aria-hidden="true">0 %</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="hs-btn" id="mt-remote-verify" data-od-id="remote-verify-btn" data-i18n="remoteVerifyBtn">Verify and register node</button>
+                </div>
+              </div>
+
+              <!-- Offline registration panel -->
+              <div class="mt-handoff-panel" id="mt-offline-panel" data-on="false" aria-hidden="true" inert aria-labelledby="mt-mode-offline-label" role="group" data-od-id="offline-handoff-panel">
+                <div class="hs-field">
+                  <label class="hs-label" for="mt-offline-payload" data-i18n="offlinePayloadLabel">Signed node registration bundle</label>
+                  <textarea id="mt-offline-payload" class="hs-textarea" readonly data-od-id="offline-payload-output">{"nodeId":"node-bdc-01","role":"standalone-node","modules":["BigDataConnector"],"hardwareFingerprint":"7f8c2a1b9e4d036f5a2c8d1e4b7a90f3c6e2d4a8b1f093c5e7a1b3d5f7092468","createdAt":"2026-11-20T09:50:00Z"}</textarea>
+                  <span class="hs-hint" data-i18n="offlineHint">Transfer this JSON file to the air-gapped Control Plane and import it under Admin Dashboard &gt; Nodes &gt; Offline Import.</span>
+                </div>
+
+                <div class="hs-card__foot">
+                  <div class="hs-slot" id="mt-offline-slot" data-od-id="offline-status-slot">
+                    <p class="hs-statusline" id="mt-offline-status" data-on="true" role="status" aria-live="polite">
+                      <svg class="hs-icon" id="mt-offline-status-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13zM8 7v4M8 4.6v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span class="hs-stack" id="mt-offline-status-text-stack"><span id="mt-offline-status-text" data-i18n="offlineIdleStatus">Ready to copy or export for offline Admin Dashboard import.</span></span>
+                    </p>
+                    <div id="mt-offline-progress" data-on="false">
+                      <div class="hs-meter__track" role="progressbar" aria-label="Preparing offline registration bundle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %">
+                        <div class="hs-meter__fill"></div>
+                      </div>
+                      <div class="hs-meter__row">
+                        <span class="hs-meter__phase" data-i18n="offlineProgressText">Preparing signed offline registration bundle…</span>
+                        <span class="hs-meter__pct" aria-hidden="true">0 %</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hs-row-actions">
+                    <button type="button" class="hs-btn" id="mt-offline-copy" aria-describedby="mt-offline-status" data-od-id="offline-copy-btn" data-i18n="copyBundle" disabled>Copy bundle</button>
+                    <button type="button" class="hs-btn" id="mt-offline-export" aria-describedby="mt-offline-status" data-od-id="offline-export-btn" data-i18n="exportBundle" disabled>Export registration file</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save card: last item in the reading flow at every width, right after section 4 -->
+      <section class="hs-card mt-save-card" id="mt-save-section" aria-label="Save topology" data-od-id="topology-save-section">
+        <div class="mt-save-bar">
+          <div class="mt-save-bar__body">
+            <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div class="mt-save-bar__text">
+              <div class="hs-slot mt-save-bar__slot">
+                <p class="mt-save-bar__note" id="mt-footer-note" data-on="true" role="status" aria-live="polite"><span class="hs-stack" id="mt-footer-note-text-stack"><span id="mt-footer-note-text" data-i18n="footerNote">Topology settings are validated before any service starts. Changing server role never modifies existing Legacy CoreDaemon servers.</span></span></p>
+                <div id="mt-save-progress" data-on="false" data-od-id="save-progress-meter">
+                  <div class="hs-meter__track" role="progressbar" aria-label="Saving topology settings" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 %">
+                    <div class="hs-meter__fill"></div>
+                  </div>
+                  <div class="hs-meter__row">
+                    <span class="hs-meter__phase" data-i18n="saveProgressText">Saving topology settings…</span>
+                    <span class="hs-meter__pct" aria-hidden="true">0 %</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-save-bar__act">
+            <button type="button" class="hs-btn hs-btn--primary" id="mt-continue" aria-describedby="mt-footer-note" data-od-id="continue-setup-btn" data-action="topology-save" data-i18n="continueSetup">Save topology and continue</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="hs-footer" data-od-id="footer">
+    <nav class="hs-pageend hs-footer__inner mt-footer-end" id="mt-end" aria-labelledby="mt-end-h" data-od-id="page-end">
+      <h2 class="hs-pageend__h" id="mt-end-h" data-i18n="endH">End of the server role and topology page</h2>
+      <a class="hs-totop" href="#mt-top" data-od-id="back-to-top" data-i18n="toTop">Back to top</a>
+    </nav>
+  </footer>
+
+  <script src="topology-app.js" defer></script>
+</body>
+</html>

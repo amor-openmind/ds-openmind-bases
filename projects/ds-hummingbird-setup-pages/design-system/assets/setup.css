@@ -1,0 +1,582 @@
+/* Hummingbird Setup — page styles. Uses tokens.css only. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+
+/* Header height. The header is sticky, so every offset that must clear it reads
+   --hs-header-h. A page publishes the measured height of .hs-header on <html>
+   (see device-activation/index.html); the value below is the height of a
+   one-row header (mark + padding + border) and applies until a page publishes one. */
+:root {
+  --hs-header-h: calc(var(--hs-8) + var(--hs-3) * 2 + var(--hs-stroke));
+  /* Derived layout tokens. The base sizes (--hs-col-trail, --hs-dialog-w, --hs-page-max, the
+     weights and the stroke, icon and stepper sizes) live in tokens.css; these combine them. */
+  /* Size of a check box, radio or the empty cell that stands in for one. */
+  --hs-control: var(--hs-5);
+  /* Minimum interactive target height (40px = --hs-10), touch target (44px) and scope row height (56px). */
+  --hs-hit: var(--hs-10);
+  --hs-hit-touch: calc(var(--hs-10) + var(--hs-1));
+  --hs-row-h: calc(var(--hs-12) + var(--hs-2));
+  /* Scrollable repository list height inside the component dialog. */
+  --hs-dialog-list-h: calc(var(--hs-12) * 6 + var(--hs-8));
+  /* Dimmed page behind a modal dialog. */
+  --hs-scrim: color-mix(in srgb, var(--hs-fg) 30%, transparent);
+  /* Width of the vertical stage rail (trailing column + one gap). */
+  --hs-rail-w: calc(var(--hs-col-trail) + var(--hs-6));
+  /* Current-stage halo tint (35% accent). */
+  --hs-stage-halo: color-mix(in srgb, var(--hs-accent) 35%, transparent);
+}
+html { scroll-padding-top: calc(var(--hs-header-h) + var(--hs-4)); }
+
+/* Reduced motion: the motion tokens become zero, so every transition and animation built on them
+   stops, also on pages that load only this file. A progress fill and its percentage stay visible. */
+@media (prefers-reduced-motion: reduce) { :root { --hs-fast: 0ms; --hs-base: 0ms; } }
+:root.hs-reduce-motion { --hs-fast: 0ms; --hs-base: 0ms; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hs-bg);
+  color: var(--hs-fg);
+  font: var(--hs-weight-body) var(--hs-text-md)/var(--hs-leading) var(--hs-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, p { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+a { color: var(--hs-fg); text-decoration-color: var(--hs-accent); text-decoration-thickness: var(--hs-stroke); text-underline-offset: var(--hs-stroke-bold); }
+a:hover { text-decoration-color: var(--hs-accent-hover); }
+:focus-visible { outline: none; box-shadow: var(--hs-focus-ring); border-radius: var(--hs-r-sm); }
+/* The hidden attribute wins over component display rules (.hs-empty, .hs-btn, page message
+   classes) by specificity: ":root [hidden]" outranks any single-class rule. */
+:root [hidden] { display: none; }
+
+.hs-icon { width: var(--hs-4); height: var(--hs-4); flex: none; }
+.hs-sr { position: absolute; width: var(--hs-hairline); height: var(--hs-hairline); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; font-size: var(--hs-text-md); }
+
+.hs-skip { position: absolute; left: var(--hs-4); top: calc(var(--hs-skip-park) * -1); z-index: 10; padding: var(--hs-2) var(--hs-3); background: var(--hs-surface); border: var(--hs-hairline) solid var(--hs-border); border-radius: var(--hs-r-sm); }
+.hs-skip:focus { top: var(--hs-3); }
+
+/* Header */
+.hs-header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--hs-4);
+  padding: var(--hs-3) var(--hs-6);
+  background: var(--hs-surface);
+  border-bottom: var(--hs-hairline) solid var(--hs-border);
+}
+.hs-brand { display: flex; align-items: center; gap: var(--hs-3); min-width: 0; }
+.hs-brand img { display: block; flex: none; border-radius: var(--hs-r-sm); }
+/* Light and dark square marks: one shows per colour scheme (same pattern as the sibling pages). */
+.hs-brand .hs-brand__mark--dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .hs-brand .hs-brand__mark--light { display: none; }
+  .hs-brand .hs-brand__mark--dark { display: block; }
+}
+.hs-brand__text { display: flex; flex-direction: column; line-height: var(--hs-leading-tight); min-width: 0; }
+.hs-brand__name { font-weight: var(--hs-weight-strong); letter-spacing: var(--hs-tracking-tight); }
+.hs-brand__by { font-size: var(--hs-text-xs); color: var(--hs-muted); }
+
+.hs-conn { display: inline-flex; align-items: center; gap: var(--hs-2); font-size: var(--hs-text-sm); color: var(--hs-muted); white-space: nowrap; }
+.hs-conn__dot { width: var(--hs-2); height: var(--hs-2); border-radius: var(--hs-r-pill); background: var(--st-notrun-fg); }
+.hs-conn[data-state="live"] .hs-conn__dot { background: var(--st-passed-fg); }
+.hs-conn[data-state="preview"] .hs-conn__dot { background: var(--hs-accent); border-radius: var(--hs-half); }
+.hs-conn[data-state="lost"] .hs-conn__dot { background: transparent; border: var(--hs-stroke) solid var(--st-refused-fg); }
+
+.hs-sample {
+  display: flex; align-items: flex-start; gap: var(--hs-2);
+  padding: var(--hs-3) var(--hs-6);
+  background: var(--hs-accent-soft); color: var(--hs-accent-ink);
+  border-bottom: var(--hs-hairline) solid var(--hs-border);
+  font-size: var(--hs-text-sm);
+}
+.hs-sample .hs-icon { margin-top: calc(var(--hs-1) / 2); }
+
+/* Layout */
+.hs-layout {
+  flex: 1;
+  width: 100%; max-width: var(--hs-page-max); margin: 0 auto;
+  display: grid; grid-template-columns: var(--hs-rail-w) minmax(0, 1fr); align-content: start; gap: var(--hs-8);
+  padding: var(--hs-8) var(--hs-6) var(--hs-10);
+}
+.hs-main { min-width: 0; outline: none; }
+.hs-layout--single { grid-template-columns: minmax(0, 1fr); }
+.hs-main:focus-visible { box-shadow: none; }
+
+/* Stepper — vertical rail */
+.hs-rail { position: sticky; top: calc(var(--hs-header-h) + var(--hs-8)); align-self: start; }
+.hs-stepper { list-style: none; margin: 0; padding: 0; position: relative; }
+.hs-stepper::before {
+  content: ""; position: absolute; left: var(--hs-stepper-x); top: var(--hs-stepper-y); bottom: var(--hs-stepper-y); width: var(--hs-stroke);
+  background: var(--hs-border);
+}
+.hs-stage { position: relative; }
+.hs-stage__btn {
+  width: 100%; display: flex; align-items: center; gap: var(--hs-3);
+  padding: var(--hs-2) var(--hs-2) var(--hs-2) 0;
+  background: none; border: 0; border-radius: var(--hs-r-sm);
+  text-align: left; cursor: pointer;
+  transition: background-color var(--hs-fast) var(--hs-ease);
+}
+.hs-stage__btn:hover .hs-stage__name { color: var(--hs-fg); }
+.hs-stage__mark {
+  position: relative; z-index: 1;
+  width: var(--hs-8); height: var(--hs-8); flex: none;
+  display: grid; place-items: center;
+  border-radius: var(--hs-r-pill);
+  background: var(--hs-surface); border: var(--hs-stroke) solid var(--hs-border-strong);
+  font: var(--hs-weight-semibold) var(--hs-text-sm)/var(--hs-leading-none) var(--hs-font); color: var(--hs-muted);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--hs-base) var(--hs-ease), background-color var(--hs-base) var(--hs-ease);
+}
+.hs-stage__mark svg { width: var(--hs-icon-sm); height: var(--hs-icon-sm); }
+.hs-stage__text { display: flex; flex-direction: column; min-width: 0; line-height: var(--hs-leading-snug); }
+.hs-stage__name { font-weight: var(--hs-weight-medium); color: var(--hs-muted); transition: color var(--hs-fast) var(--hs-ease); }
+.hs-stage__sum { font-size: var(--hs-text-xs); color: var(--hs-muted); }
+
+.hs-stage[data-tone="passed"] .hs-stage__mark { border-color: var(--st-passed-fg); color: var(--st-passed-fg); background: var(--st-passed-bg); }
+.hs-stage[data-tone="refused"] .hs-stage__mark { border-color: var(--st-refused-fg); color: var(--st-refused-fg); background: var(--st-refused-bg); border-radius: var(--hs-r-sm); }
+.hs-stage[data-tone="unknown"] .hs-stage__mark { border-color: var(--st-unknown-fg); color: var(--st-unknown-fg); background: var(--st-unknown-bg); }
+.hs-stage[data-tone="skipped"] .hs-stage__mark { border-style: dashed; }
+.hs-stage__btn[aria-current="step"] .hs-stage__name { color: var(--hs-fg); font-weight: var(--hs-weight-strong); }
+.hs-stage__btn[aria-current="step"] .hs-stage__mark { box-shadow: 0 0 0 var(--hs-1) var(--hs-stage-halo); border-color: var(--hs-accent); }
+.hs-stage__btn[aria-current="step"]::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: var(--hs-stroke-bold); height: var(--hs-5); margin-top: calc(var(--hs-5) / -2);
+  background: var(--hs-accent); border-radius: var(--hs-half);
+}
+/* The vertical rail shows every stage name, so the current-stage line is only used below 900 px. */
+.hs-rail__current { display: none; }
+
+/* Cards and panel heads */
+.hs-panel-head { display: flex; flex-direction: column; gap: var(--hs-2); margin-bottom: var(--hs-6); }
+.hs-h1 { font-size: var(--hs-text-2xl); line-height: var(--hs-leading-tight); font-weight: var(--hs-weight-strong); letter-spacing: var(--hs-tracking-tighter); text-wrap: balance; }
+.hs-lead { color: var(--hs-muted); max-width: var(--hs-measure-lead); text-wrap: pretty; }
+.hs-h2 { font-size: var(--hs-text-lg); font-weight: var(--hs-weight-strong); letter-spacing: var(--hs-tracking-tight); }
+
+.hs-card {
+  background: var(--hs-surface);
+  border: var(--hs-hairline) solid var(--hs-border);
+  border-radius: var(--hs-r-lg);
+  box-shadow: var(--hs-shadow-1);
+  padding: var(--hs-6);
+}
+.hs-card + .hs-card { margin-top: var(--hs-4); }
+.hs-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hs-3); flex-wrap: wrap; margin-bottom: var(--hs-4); }
+.hs-card__sub { color: var(--hs-muted); font-size: var(--hs-text-sm); }
+
+/* Buttons */
+.hs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--hs-2);
+  min-height: var(--hs-hit); padding: 0 var(--hs-4);
+  border-radius: var(--hs-r-sm); border: var(--hs-hairline) solid var(--hs-border-strong);
+  background: var(--hs-surface); color: var(--hs-fg);
+  font-weight: var(--hs-weight-semibold); font-size: var(--hs-text-sm); text-decoration: none;
+  cursor: pointer; white-space: nowrap;
+  transition: background-color var(--hs-fast) var(--hs-ease), border-color var(--hs-fast) var(--hs-ease);
+}
+.hs-btn:hover:not(:disabled) { background: var(--hs-surface-2); }
+.hs-btn--primary { background: var(--hs-accent); border-color: var(--hs-accent); color: var(--hs-on-accent); }
+.hs-btn--primary:hover:not(:disabled) { background: var(--hs-accent-hover); border-color: var(--hs-accent-hover); }
+.hs-btn:disabled { cursor: not-allowed; background: var(--hs-surface-2); border-color: var(--hs-border); color: var(--hs-muted); }
+
+/* Fields */
+.hs-field { display: flex; flex-direction: column; gap: var(--hs-1); min-width: 0; }
+.hs-label { font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); }
+.hs-hint { font-size: var(--hs-text-xs); color: var(--hs-muted); }
+.hs-input, .hs-textarea {
+  width: 100%; min-height: var(--hs-hit); padding: var(--hs-2) var(--hs-3);
+  background: var(--hs-surface); border: var(--hs-hairline) solid var(--hs-border-strong); border-radius: var(--hs-r-sm);
+  transition: border-color var(--hs-fast) var(--hs-ease);
+}
+.hs-input:hover, .hs-textarea:hover { border-color: var(--hs-muted); }
+.hs-input:focus-visible, .hs-textarea:focus-visible { border-color: var(--hs-focus); }
+/* A disabled field still shows a submitted answer, so its text keeps the body colour. */
+.hs-input:disabled, .hs-textarea:disabled { background: var(--hs-surface-2); color: var(--hs-fg); cursor: not-allowed; }
+.hs-textarea { min-height: calc(var(--hs-12) * 2 + var(--hs-6)); resize: vertical; font: var(--hs-text-sm)/var(--hs-leading) var(--hs-mono); }
+.hs-input--mono { font-family: var(--hs-mono); font-size: var(--hs-text-sm); }
+.hs-row-actions { display: flex; align-items: center; gap: var(--hs-3); flex-wrap: wrap; margin-top: var(--hs-3); }
+
+/* Segmented control */
+.hs-seg { display: inline-flex; padding: var(--hs-1); gap: calc(var(--hs-1) / 2); background: var(--hs-surface-2); border: var(--hs-hairline) solid var(--hs-border); border-radius: var(--hs-r-sm); margin: 0; min-inline-size: 0; }
+.hs-seg legend { padding: 0; }
+.hs-seg__opt { position: relative; }
+.hs-seg__opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.hs-seg__opt span {
+  display: block; min-width: calc(var(--hs-8) * 2); padding: calc(var(--hs-3) / 2) var(--hs-3);
+  text-align: center; font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); color: var(--hs-muted);
+  border-radius: var(--hs-r-sm); transition: background-color var(--hs-fast) var(--hs-ease), color var(--hs-fast) var(--hs-ease);
+}
+.hs-seg__opt input:checked + span { background: var(--hs-surface); color: var(--hs-fg); box-shadow: var(--hs-shadow-1); }
+.hs-seg__opt input:focus-visible + span { box-shadow: var(--hs-focus-ring); }
+.hs-seg__opt input:disabled { cursor: not-allowed; }
+/* A labelled segmented group in a card (Deployment mode, Package source): the fieldset carries no
+   frame of its own, its legend is the visible label, and the control keeps its inner padding so no
+   option touches the track edge. Options wrap onto a second row on narrow screens. */
+.hs-seg-field { margin: var(--hs-4) 0 0; padding: 0; border: 0; min-inline-size: 0; }
+.hs-seg-field > legend { padding: 0; margin-bottom: var(--hs-2); }
+.hs-seg--wrap { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; padding: var(--hs-1); gap: var(--hs-1); }
+.hs-seg--wrap .hs-seg__opt { flex: 1 1 auto; min-width: 0; }
+.hs-seg--wrap .hs-seg__opt span { padding: var(--hs-2) var(--hs-3); text-wrap: balance; }
+
+/* Code chip */
+.hs-code {
+  display: inline-block; max-width: 100%; min-width: 0;
+  padding: calc(var(--hs-1) / 4) var(--hs-2);
+  font: var(--hs-weight-regular) var(--hs-text-xs)/var(--hs-leading-code) var(--hs-mono);
+  background: var(--hs-surface-2); color: var(--hs-fg);
+  border: var(--hs-hairline) solid var(--hs-border); border-radius: var(--hs-r-xs);
+  white-space: nowrap; overflow-x: auto; vertical-align: bottom;
+}
+/* Long values (file paths, hardware hash, server addresses) wrap inside the chip and show in full
+   at every width; an address or hash has no word breaks, so it may break anywhere. */
+.hs-code--wrap { display: inline; white-space: normal; overflow: visible; overflow-wrap: anywhere; word-break: break-all; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Status badge */
+.hs-badge {
+  display: inline-flex; align-items: center; gap: var(--hs-1h);
+  padding: var(--hs-half) var(--hs-2) var(--hs-half) var(--hs-1h);
+  font-size: var(--hs-text-xs); font-weight: var(--hs-weight-strong); line-height: var(--hs-leading);
+  border-radius: var(--hs-r-pill); border: var(--hs-hairline) solid;
+  white-space: nowrap;
+}
+.hs-badge svg { width: var(--hs-icon-sm); height: var(--hs-icon-sm); }
+.hs-badge[data-state="passed"]  { color: var(--st-passed-fg);  background: var(--st-passed-bg);  border-color: var(--st-passed-border); }
+.hs-badge[data-state="refused"] { color: var(--st-refused-fg); background: var(--st-refused-bg); border-color: var(--st-refused-border); }
+.hs-badge[data-state="unknown"] { color: var(--st-unknown-fg); background: var(--st-unknown-bg); border-color: var(--st-unknown-border); }
+.hs-badge[data-state="notrun"]  { color: var(--st-notrun-fg);  background: var(--st-notrun-bg);  border-color: var(--st-notrun-border); }
+.hs-badge[data-state="skipped"] { color: var(--st-skipped-fg); background: var(--st-skipped-bg); border-color: var(--st-skipped-border); border-style: dashed; }
+
+/* Step rows */
+.hs-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--hs-2); }
+.hs-step {
+  display: grid; grid-template-columns: var(--hs-step-col) minmax(0, 1fr) auto; align-items: center; gap: var(--hs-3);
+  padding: var(--hs-3) var(--hs-4);
+  border: var(--hs-hairline) solid var(--hs-border); border-radius: var(--hs-r-md);
+  background: var(--hs-surface);
+}
+.hs-step__n { font: var(--hs-weight-semibold) var(--hs-text-xs)/var(--hs-leading-none) var(--hs-mono); color: var(--hs-muted); font-variant-numeric: tabular-nums; }
+.hs-step__body { display: flex; flex-direction: column; gap: var(--hs-1); min-width: 0; }
+.hs-step__name { font-weight: var(--hs-weight-semibold); overflow-wrap: anywhere; }
+.hs-step__flag { font-size: var(--hs-text-xs); font-weight: var(--hs-weight-strong); color: var(--st-refused-fg); display: inline-flex; align-items: center; gap: var(--hs-1); }
+.hs-step[data-state="unknown"] .hs-step__flag { color: var(--st-unknown-fg); }
+.hs-step[data-first="true"] { border-color: var(--st-refused-border); background: var(--st-refused-bg); box-shadow: inset var(--hs-stroke-bold) 0 0 var(--st-refused-fg); }
+.hs-step[data-first="true"][data-state="unknown"] { border-color: var(--st-unknown-border); background: var(--st-unknown-bg); box-shadow: inset var(--hs-stroke-bold) 0 0 var(--st-unknown-fg); }
+
+
+/* Empty state */
+.hs-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--hs-2); padding: var(--hs-10) var(--hs-6); }
+.hs-empty__glyph { width: var(--hs-12); height: var(--hs-12); display: grid; place-items: center; border-radius: 50%; border: var(--hs-stroke) dashed var(--hs-border-strong); color: var(--hs-muted); margin-bottom: var(--hs-2); }
+.hs-empty__glyph svg { width: var(--hs-icon-lg); height: var(--hs-icon-lg); }
+.hs-empty p { color: var(--hs-muted); max-width: var(--hs-measure-short); font-size: var(--hs-text-sm); }
+.hs-empty--fill { flex: 1; justify-content: center; margin-top: var(--hs-4); padding: var(--hs-6); background: var(--hs-surface-2); border-radius: var(--hs-r-md); }
+
+/* Banner */
+.hs-banner-slot:empty { display: none; }
+.hs-banner {
+  display: flex; align-items: flex-start; gap: var(--hs-3);
+  padding: var(--hs-3) var(--hs-4); margin-bottom: var(--hs-4);
+  border-radius: var(--hs-r-md); border: var(--hs-hairline) solid;
+  font-size: var(--hs-text-sm);
+}
+.hs-banner svg { width: var(--hs-icon-md); height: var(--hs-icon-md); flex: none; margin-top: calc(var(--hs-1) / 4); }
+.hs-banner__body { display: flex; flex-direction: column; gap: var(--hs-1); min-width: 0; }
+.hs-banner[data-tone="refused"] { color: var(--hs-fg); background: var(--st-refused-bg); border-color: var(--st-refused-border); }
+.hs-banner[data-tone="refused"] svg { color: var(--st-refused-fg); }
+.hs-banner[data-tone="unknown"] { color: var(--hs-fg); background: var(--st-unknown-bg); border-color: var(--st-unknown-border); }
+.hs-banner[data-tone="unknown"] svg { color: var(--st-unknown-fg); }
+.hs-banner[data-tone="info"] { color: var(--hs-fg); background: var(--hs-surface-2); border-color: var(--hs-border); }
+.hs-banner[data-tone="info"] svg { color: var(--hs-muted); }
+.hs-banner__close { margin-left: auto; min-height: var(--hs-8); padding: 0 var(--hs-2); background: none; border: 0; color: var(--hs-muted); cursor: pointer; font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); border-radius: var(--hs-r-sm); }
+
+/* Fatal screen */
+.hs-fatal { max-width: calc(var(--hs-col-trail) * 2 + var(--hs-10)); margin: var(--hs-10) auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--hs-3); }
+.hs-fatal .hs-empty__glyph { border-style: solid; border-color: var(--st-refused-border); color: var(--st-refused-fg); background: var(--st-refused-bg); border-radius: var(--hs-r-md); }
+
+/* Interview module rows */
+.hs-mods { display: flex; flex-direction: column; gap: 0; margin-top: var(--hs-4); }
+.hs-mod {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto var(--hs-col-trail); gap: var(--hs-4); align-items: start;
+  padding: var(--hs-4) 0;
+}
+.hs-mod + .hs-mod { border-top: var(--hs-hairline) solid var(--hs-border); }
+.hs-mod__id { display: flex; flex-direction: column; gap: var(--hs-1); align-self: center; min-width: 0; }
+.hs-mod__name { font-weight: var(--hs-weight-strong); overflow-wrap: anywhere; }
+.hs-mod__kind { align-self: flex-start; }
+
+.hs-statusline { display: flex; align-items: flex-start; gap: var(--hs-2); font-size: var(--hs-text-sm); color: var(--hs-muted); margin-top: var(--hs-3); }
+.hs-statusline .hs-icon { margin-top: calc(var(--hs-1) * 0.75); }
+.hs-kv { display: flex; flex-wrap: wrap; gap: var(--hs-2) var(--hs-4); margin-top: var(--hs-2); font-size: var(--hs-text-sm); }
+.hs-kv > div { display: flex; align-items: center; gap: var(--hs-2); min-width: 0; }
+.hs-kv dt { color: var(--hs-muted); }
+.hs-kv dd { margin: 0; min-width: 0; }
+
+.hs-confirm { display: flex; align-items: flex-start; gap: var(--hs-3); margin-top: var(--hs-5); padding: var(--hs-4); border-radius: var(--hs-r-md); background: var(--hs-surface-2); cursor: pointer; }
+.hs-confirm input { width: var(--hs-control); height: var(--hs-control); margin: calc(var(--hs-1) / 2) 0 0; accent-color: var(--hs-accent); flex: none; cursor: pointer; }
+.hs-confirm input:disabled { cursor: not-allowed; }
+.hs-confirm span { font-weight: var(--hs-weight-semibold); }
+
+.hs-submit-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--hs-4); flex-wrap: wrap; margin-top: var(--hs-5); padding-top: var(--hs-5); border-top: var(--hs-hairline) solid var(--hs-border); }
+.hs-submit-bar__slot { flex: 1 1 var(--hs-col-trail); min-width: 0; margin-top: 0; }
+.hs-submit-bar__why { font-size: var(--hs-text-sm); color: var(--hs-muted); max-width: var(--hs-measure-note); align-self: start; }
+
+/* Legacy Coredaemon selection */
+.hs-check { width: var(--hs-control); height: var(--hs-control); margin: 0; flex: none; accent-color: var(--hs-accent); cursor: pointer; }
+/* Bundle row: the label on the left, the count and Configure components stacked in the shared
+   trailing column, so the label keeps one width whatever the count is. */
+.hs-lc__bundle {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--hs-col-trail); align-items: center; gap: var(--hs-2) var(--hs-4);
+  padding: var(--hs-4) 0;
+  border-top: var(--hs-hairline) solid var(--hs-border); border-bottom: var(--hs-hairline) solid var(--hs-border);
+}
+.hs-lc__pick { grid-row: 1 / span 2; display: flex; align-items: center; gap: var(--hs-3); min-width: 0; cursor: pointer; }
+.hs-lc__id { display: flex; flex-direction: column; align-items: flex-start; gap: var(--hs-1); min-width: 0; }
+.hs-lc__title { font-weight: var(--hs-weight-strong); overflow-wrap: anywhere; }
+.hs-lc__sum { font-size: var(--hs-text-sm); color: var(--hs-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hs-lc__drill { width: 100%; }
+
+.hs-lc__panel { display: flex; flex-direction: column; gap: var(--hs-3); }
+
+/* Legacy Coredaemon components: a modal dialog in the top layer, so opening it moves nothing on the page. */
+.hs-dialog {
+  inline-size: min(var(--hs-dialog-w), calc(100vw - var(--hs-8)));
+  max-block-size: calc(100vh - var(--hs-8));
+  padding: var(--hs-6);
+  border: var(--hs-hairline) solid var(--hs-border); border-radius: var(--hs-r-lg);
+  background: var(--hs-surface); color: var(--hs-fg);
+  box-shadow: var(--hs-shadow-2);
+}
+.hs-dialog::backdrop { background: var(--hs-scrim); }
+.hs-dialog__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hs-3); margin-bottom: var(--hs-4); }
+.hs-dialog__foot { display: flex; justify-content: flex-end; margin-top: var(--hs-4); }
+
+/* Last section of a page, with the way back to the section index. On the Setup page it lists
+   the next stages, each a button that opens its stage. */
+.hs-pageend { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hs-2) var(--hs-4); margin-top: var(--hs-6); padding-top: var(--hs-4); border-top: var(--hs-hairline) solid var(--hs-border); }
+/* Last section of the Access & context screen: the live cards (Device activation, First tenant &
+   customer, Deployment) first when they are reported, then the one end block Next stages / Back to top. */
+.hs-pagefinal { display: flex; flex-direction: column; min-width: 0; }
+.hs-pagefinal__live { display: flex; flex-direction: column; gap: var(--hs-4); margin-top: var(--hs-6); }
+.hs-pagefinal__live > .hs-card + .hs-card { margin-top: 0; }
+/* Fix round 13: live cards come before the one end block; the closing second Back to top (.hs-pagefinal__foot) is removed. */
+.hs-pageend__h { font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); color: var(--hs-muted); }
+.hs-pageend__head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--hs-2) var(--hs-4); flex: 1 1 100%; }
+.hs-pageend > .hs-card__sub { flex: 1 1 100%; }
+.hs-pageend__list { flex: 1 1 100%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hs-col-trail), 1fr)); gap: var(--hs-2) var(--hs-3); }
+.hs-pageend__stage { width: 100%; justify-content: flex-start; }
+.hs-pageend__n { color: var(--hs-muted); font-variant-numeric: tabular-nums; }
+.hs-lc__pills { display: flex; flex-wrap: wrap; gap: var(--hs-2); }
+.hs-pill {
+  min-height: var(--hs-hit); padding: 0 var(--hs-3);
+  border: var(--hs-hairline) solid var(--hs-border-strong); border-radius: var(--hs-r-pill);
+  background: var(--hs-surface); color: var(--hs-muted);
+  font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); white-space: nowrap; cursor: pointer;
+  transition: background-color var(--hs-fast) var(--hs-ease), color var(--hs-fast) var(--hs-ease), border-color var(--hs-fast) var(--hs-ease);
+}
+.hs-pill:hover { color: var(--hs-fg); }
+.hs-pill[aria-pressed="true"] { background: var(--hs-accent-soft); border-color: var(--hs-accent); color: var(--hs-accent-ink); }
+.hs-lc__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--hs-2) var(--hs-3); }
+.hs-lc__count { font-size: var(--hs-text-xs); color: var(--hs-muted); font-variant-numeric: tabular-nums; }
+
+.hs-lc__view {
+  height: var(--hs-dialog-list-h); overflow-y: auto; overscroll-behavior: contain;
+  border-top: var(--hs-hairline) solid var(--hs-border); border-bottom: var(--hs-hairline) solid var(--hs-border);
+}
+.hs-lc__list { list-style: none; margin: 0; padding: 0; }
+.hs-lc__row + .hs-lc__row { border-top: var(--hs-hairline) solid var(--hs-border); }
+.hs-lc__item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--hs-3);
+  min-height: var(--hs-12); padding: var(--hs-2) 0;
+  cursor: pointer;
+}
+.hs-lc__repo { min-width: 0; display: flex; }
+.hs-lc__meta { display: flex; align-items: center; gap: var(--hs-2); }
+.hs-tag { display: inline-block; padding: 0 var(--hs-2); font-size: var(--hs-text-xs); font-weight: var(--hs-weight-semibold); line-height: var(--hs-5); color: var(--hs-muted); background: var(--hs-surface-2); border-radius: var(--hs-r-pill); white-space: nowrap; }
+.hs-tag--mono { font-family: var(--hs-mono); font-weight: var(--hs-weight-regular); font-variant-numeric: tabular-nums; min-inline-size: var(--hs-measure-tag); text-align: center; }
+.hs-lc__empty { padding: var(--hs-6) var(--hs-1); font-size: var(--hs-text-sm); color: var(--hs-muted); }
+
+/* Admin setup card: a plain .hs-card; only the setup address needs its own rule (mono, wraps
+   anywhere because an address has no word breaks). It stays at body size so the card heading,
+   not the address, leads under the page title. */
+.hs-ready__url { display: block; margin-top: var(--hs-3); font: var(--hs-weight-regular) var(--hs-text-md)/var(--hs-leading) var(--hs-mono); overflow-wrap: anywhere; }
+/* A section of a card (not a card inside a card): a hairline divider and the card block spacing
+   (--hs-4 above and below the divider), as in .hs-card__foot. Holds the Admin credentials. */
+.hs-card__section { margin-top: var(--hs-4); padding-top: var(--hs-4); border-top: var(--hs-hairline) solid var(--hs-border); min-width: 0; }
+/* A stack of field rows in a card: --hs-4 below the lead or hint, --hs-3 between fields
+   (the same field gap as the Legacy Coredaemon component panel, .hs-lc__panel). */
+.hs-fields { display: flex; flex-direction: column; gap: var(--hs-3); margin-top: var(--hs-4); min-width: 0; }
+/* A text link that opens another product (Device activation > Secret maker). Body font, the
+   system link underline from the base a rule; monospace stays reserved for addresses. */
+.hs-link { display: inline-flex; align-items: center; gap: var(--hs-1); min-height: var(--hs-8); font-weight: var(--hs-weight-semibold); }
+/* Value + Reveal + Copy stay on one line in the credentials rows (Username and Password alike). */
+.hs-cred-val { display: flex; align-items: center; flex-wrap: nowrap; gap: var(--hs-2); min-width: 0; }
+.hs-cred-val > .hs-code { flex: 0 1 auto; min-width: 0; }
+.hs-cred-val > .hs-btn { flex: none; }
+/* The credentials rows give the value cell the room its value and two buttons need. */
+.hs-kv--rows.hs-kv--cred > div { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+
+/* Footer */
+.hs-footer { border-top: var(--hs-hairline) solid var(--hs-border); background: var(--hs-surface); }
+.hs-footer .hs-banner-slot { max-width: var(--hs-page-max); margin: 0 auto; padding: var(--hs-3) var(--hs-6) 0; }
+.hs-footer .hs-banner-slot .hs-banner { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .hs-footer--sticky { position: sticky; bottom: 0; z-index: 4; }
+  /* An in-page target never lands under the sticky footer (its one-row height plus breathing room). */
+  html:has(.hs-footer--sticky) { scroll-padding-bottom: calc(var(--hs-hit) + var(--hs-4) * 2 + var(--hs-4)); }
+  /* While the Admin setup stage shows the credentials card, every gate has passed and Install has
+     nothing left to do, so the footer returns to the page flow: it can never cover a credentials
+     row such as "Saved locally". */
+  body:has([data-od-id="admin-credentials-card"]) .hs-footer--sticky { position: static; }
+}
+/* The footer and its banner share the page width of .hs-layout, so their edges line up. */
+.hs-footer__inner { max-width: var(--hs-page-max); margin: 0 auto; padding: var(--hs-4) var(--hs-6); display: flex; align-items: center; gap: var(--hs-3); font-size: var(--hs-text-sm); color: var(--hs-muted); }
+.hs-footer__inner p { flex: 1; min-width: 0; }
+.hs-install { display: flex; align-items: center; gap: var(--hs-3); }
+/* Setup page footer: the reason names the blocking gate, then a link to it, then Install. */
+.hs-install--gate { justify-content: flex-end; flex-wrap: wrap; gap: var(--hs-2) var(--hs-3); flex: 1 1 var(--hs-col-trail); min-width: 0; }
+.hs-install--gate .hs-install__why { flex: 1 1 var(--hs-col-trail); min-width: 0; font-size: var(--hs-text-sm); color: var(--hs-fg); text-align: end; text-wrap: pretty; }
+.hs-install__go { font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); white-space: nowrap; display: inline-flex; align-items: center; min-height: var(--hs-hit); }
+.hs-btn--install:disabled { border-style: dashed; }
+
+/* Transitions on screen swap */
+.hs-screen-in { animation: hs-in var(--hs-base) var(--hs-ease); }
+@keyframes hs-in { from { opacity: 0; transform: translateY(var(--hs-1)); } to { opacity: 1; transform: none; } }
+
+/* ---------- Setup page: section index, install scope, release security ----------
+   Additive only: device-activation and multi-server-topology load this file too. */
+.hs-sections { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hs-2) var(--hs-4); margin-bottom: var(--hs-4); font-size: var(--hs-text-sm); }
+.hs-sections__label { color: var(--hs-muted); }
+.hs-sections > .hs-stack { flex: 1 1 100%; min-width: 0; }
+.hs-sections__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hs-2) var(--hs-4); align-self: start; }
+.hs-sections a, .hs-totop { display: inline-flex; align-items: center; min-height: var(--hs-8); font-weight: var(--hs-weight-semibold); }
+.hs-totop { font-size: var(--hs-text-sm); }
+.hs-card__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hs-3) var(--hs-4); margin-top: var(--hs-4); padding-top: var(--hs-4); border-top: var(--hs-hairline) solid var(--hs-border); }
+.hs-card__foot .hs-statusline { margin-top: 0; flex: 1 1 var(--hs-col-trail); }
+
+.hs-scope { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.hs-scope__list { list-style: none; margin: 0; padding: 0; }
+.hs-scope__row + .hs-scope__row { border-top: var(--hs-hairline) solid var(--hs-border); }
+.hs-scope__item { display: grid; grid-template-columns: auto minmax(0, 1fr) var(--hs-col-trail); align-items: center; gap: var(--hs-3) var(--hs-4); min-height: var(--hs-row-h); padding: var(--hs-2) 0; cursor: pointer; }
+.hs-scope__item[data-disabled="true"] { cursor: default; }
+.hs-scope__item input { width: var(--hs-control); height: var(--hs-control); margin: 0; accent-color: var(--hs-accent); }
+.hs-scope__none { width: var(--hs-control); height: var(--hs-control); }
+.hs-scope__id { display: flex; flex-direction: column; gap: var(--hs-1); min-width: 0; }
+.hs-scope__name { font-weight: var(--hs-weight-strong); overflow-wrap: break-word; }
+.hs-scope__needs { font-size: var(--hs-text-xs); color: var(--hs-muted); }
+/* The tag sits at the start of the shared trailing column, so a new choice changes only the tag
+   text and the name column keeps its width. */
+.hs-scope__plan { min-width: 0; }
+.hs-tag--plan { color: var(--hs-accent-ink); background: var(--hs-accent-soft); }
+.hs-tag--passed { color: var(--st-passed-fg); background: var(--st-passed-bg); }
+.hs-tag--refused { color: var(--st-refused-fg); background: var(--st-refused-bg); }
+
+/* Card head that carries a status badge: title and badge share one row at every width. */
+.hs-card__head--badge { flex-wrap: nowrap; align-items: center; }
+.hs-card__head--badge > .hs-h2 { min-width: 0; }
+.hs-card__head--badge > .hs-badge { flex: none; }
+
+/* One grid cell holds the summary line, the progress meter and the refusal row. Only one is
+   visible; the cell keeps the size of the largest, so starting or ending work moves nothing. */
+.hs-slot { display: grid; margin-top: var(--hs-4); }
+.hs-slot > * { grid-area: 1 / 1; min-width: 0; margin: 0; }
+.hs-slot > [data-on="false"] { visibility: hidden; }
+.hs-slot .hs-statusline { margin-top: 0; align-self: center; }
+.hs-slot__row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hs-2) var(--hs-4); }
+.hs-slot__row .hs-statusline { flex: 1 1 var(--hs-col-trail); }
+.hs-unsigned { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--hs-2) var(--hs-4); }
+.hs-unsigned .hs-statusline { flex: 1 1 var(--hs-col-trail); }
+.hs-unsigned__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--hs-2) var(--hs-3); }
+.hs-unsigned__confirm { display: inline-flex; align-items: center; gap: var(--hs-2); min-height: var(--hs-hit); font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); color: var(--hs-fg); cursor: pointer; }
+.hs-unsigned__confirm input { width: var(--hs-control); height: var(--hs-control); margin: 0; accent-color: var(--hs-accent); flex: none; cursor: pointer; }
+.hs-unsigned__confirm input:disabled { cursor: not-allowed; }
+.hs-statusline[data-tone="refused"] { color: var(--hs-fg); }
+.hs-statusline[data-tone="refused"] .hs-icon { color: var(--st-refused-fg); }
+
+/* Hidden copies of every text variant in one grid cell keep a line one size; only the
+   variant marked data-on="true" is visible. */
+.hs-stack { display: grid; }
+.hs-stack > * { grid-area: 1 / 1; min-width: 0; }
+.hs-stack > [data-on="false"] { visibility: hidden; pointer-events: none; }
+.hs-stack > .hs-banner { margin-bottom: 0; align-self: start; }
+.hs-stack > .hs-statusline { align-self: start; }
+.hs-stack > .hs-placeholder-wrap { display: flex; flex-direction: column; align-self: stretch; }
+.hs-placeholder-wrap > .hs-statusline:first-child { margin-top: 0; }
+
+.hs-sec__text { color: var(--hs-fg); max-width: var(--hs-measure); text-wrap: pretty; }
+/* Label/value rows: values start on the same edge as the trailing column of the other cards. */
+.hs-kv--rows { flex-direction: column; flex-wrap: nowrap; margin-top: var(--hs-4); }
+.hs-kv--rows > div { display: grid; grid-template-columns: minmax(0, 1fr) var(--hs-col-trail); gap: var(--hs-4); align-items: baseline; }
+
+.hs-meter__track { height: var(--hs-2); border-radius: var(--hs-r-pill); background: var(--hs-surface-2); border: var(--hs-hairline) solid var(--hs-border); overflow: hidden; }
+.hs-meter__fill { position: relative; height: 100%; width: calc(var(--hs-pct, 0) * 1%); border-radius: inherit; background: var(--hs-accent); overflow: hidden; transition: width var(--hs-fast) var(--hs-ease); }
+.hs-meter__fill::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--hs-10) * -1); width: var(--hs-10); background: var(--hs-accent-soft); animation: hs-meter-run calc(var(--hs-base) * 6) var(--hs-ease) infinite; }
+/* Setup page meter fill: a native <progress> inside the track, bound by its value (no inline style). */
+.hs-meter__bar { display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: var(--hs-accent); -webkit-appearance: none; appearance: none; }
+.hs-meter__bar::-webkit-progress-bar { background: transparent; border-radius: inherit; }
+.hs-meter__bar::-webkit-progress-value { border-radius: inherit; background: var(--hs-accent); transition: width var(--hs-fast) var(--hs-ease); }
+.hs-meter__bar::-moz-progress-bar { border-radius: inherit; background: var(--hs-accent); }
+/* The moving band runs only when motion is allowed; under reduced motion the fill and percentage stay. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.hs-reduce-motion) .hs-meter__bar::-webkit-progress-value { background: linear-gradient(90deg, var(--hs-accent) 0%, var(--hs-accent-soft) 50%, var(--hs-accent) 100%) 0 0 / 200% 100% var(--hs-accent); animation: hs-meter-band calc(var(--hs-base) * 6) linear infinite; }
+  /* The fill also breathes (opacity), so the meter reads as working in every browser. */
+  :root:not(.hs-reduce-motion) .hs-meter__bar { animation: hs-meter-pulse calc(var(--hs-base) * 6) var(--hs-ease) infinite alternate; }
+  :root:not(.hs-reduce-motion) .hs-meter__bar::-moz-progress-bar { background: linear-gradient(90deg, var(--hs-accent) 0%, var(--hs-accent-soft) 50%, var(--hs-accent) 100%) 0 0 / 200% 100% var(--hs-accent); animation: hs-meter-band calc(var(--hs-base) * 6) linear infinite; }
+}
+@keyframes hs-meter-pulse { from { opacity: 1; } to { opacity: var(--hs-dim); } }
+@keyframes hs-meter-band { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes hs-meter-run { from { left: calc(var(--hs-10) * -1); } to { left: 100%; } }
+.hs-meter__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--hs-3); margin-top: var(--hs-2); font-size: var(--hs-text-sm); }
+.hs-meter__phase { min-width: 0; font-weight: var(--hs-weight-semibold); }
+.hs-meter__pct { flex: none; min-inline-size: var(--hs-10); text-align: right; font-weight: var(--hs-weight-semibold); font-variant-numeric: tabular-nums; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .hs-mod { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hs-mod__id { grid-column: 1 / -1; }
+}
+
+@media (max-width: 899px) {
+  .hs-layout { grid-template-columns: minmax(0, 1fr); gap: var(--hs-5); padding: var(--hs-5) var(--hs-4) var(--hs-8); }
+  .hs-rail { position: static; }
+  .hs-stepper { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+  .hs-stepper::before { left: var(--hs-stepper-inset-sm); right: var(--hs-stepper-inset-sm); top: var(--hs-stepper-y-sm); bottom: auto; width: auto; height: var(--hs-stroke); }
+  .hs-stage__btn { flex-direction: column; justify-content: flex-start; gap: var(--hs-1); padding: var(--hs-1) 0; min-height: var(--hs-hit-touch); }
+  .hs-stage__text { align-items: center; text-align: center; }
+  .hs-stage__name { position: absolute; width: var(--hs-hairline); height: var(--hs-hairline); overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hs-stage__sum { display: none; }
+  .hs-stage__btn[aria-current="step"]::after { right: auto; left: 50%; top: auto; bottom: calc(var(--hs-3) / -2); width: var(--hs-5); height: var(--hs-stroke-bold); margin: 0 0 0 calc(var(--hs-5) / -2); }
+  /* The current stage name under the row (Stepper rule, below 900 px). */
+  /* Reserves two lines, so a longer stage name ("Stage 4 of 7: Singleton ownership") never moves the screen below. */
+  .hs-rail__current { display: block; margin-top: var(--hs-3); min-height: calc(var(--hs-text-sm) * 3); text-align: center; font-size: var(--hs-text-sm); font-weight: var(--hs-weight-semibold); }
+  .hs-header { padding: var(--hs-3) var(--hs-4); }
+  .hs-sample { padding: var(--hs-3) var(--hs-4); }
+  .hs-footer__inner { flex-wrap: wrap; padding: var(--hs-4); }
+  .hs-install { width: 100%; }
+  /* Below 900 px the note keeps the first row; the reason gets the next full row, and the link
+     and Install share the row after it, so no part is squeezed into a narrow column. */
+  .hs-install--gate { justify-content: flex-start; flex-basis: 100%; }
+  .hs-install--gate .hs-install__why { flex-basis: 100%; text-align: start; }
+}
+
+@media (max-width: 599px) {
+  .hs-h1 { font-size: var(--hs-text-xl); }
+  .hs-card { padding: var(--hs-4); }
+  .hs-mod { grid-template-columns: minmax(0, 1fr); }
+  .hs-step { grid-template-columns: var(--hs-step-col-sm) minmax(0, 1fr); }
+  .hs-step > .hs-badge { grid-column: 2; justify-self: start; }
+  .hs-stage__mark { width: var(--hs-mark-sm); height: var(--hs-mark-sm); }
+  /* The connection word stays visible on one line. It sits on its own row under the brand at
+     phone width, so the header keeps one height whichever status shows (Preview, Connecting… 40%,
+     Setup program not answering) and nothing below moves when the status changes. */
+  .hs-header { flex-wrap: wrap; row-gap: var(--hs-1); }
+  .hs-header__meta { flex: 1 1 100%; }
+  .hs-submit-bar .hs-btn { width: 100%; }
+  .hs-lc__bundle { grid-template-columns: minmax(0, 1fr); }
+  .hs-lc__pick { grid-row: auto; }
+  .hs-lc__item { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--hs-1); }
+  .hs-lc__meta { grid-column: 2; }
+  .hs-footer .hs-banner-slot { padding: var(--hs-3) var(--hs-4) 0; }
+  .hs-scope__item { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--hs-1); }
+  .hs-scope__plan { grid-column: 2; }
+  .hs-kv--rows > div, .hs-kv--rows.hs-kv--cred > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}

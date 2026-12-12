@@ -1,0 +1,157 @@
+/* Hummingbird Setup Design System — tokens
+   Derived from the OPEN MIND brand. Light is the default; dark follows
+   prefers-color-scheme. Every status has a text label, an icon shape and a tone. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Brand primitives (do not use directly in components) */
+  --om-ink: #0F1418;
+  --om-white: #FFFFFF;
+  --om-warm: #F7F8F9;
+  --om-line: #E4E7EA;
+  --om-amber: #F59E0B;
+  --om-amber-hover: #D97706;
+  --om-success: #15803D;
+  --om-warn: #B45309;
+  --om-danger: #B91C1C;
+  --om-slate: #5B6F7C;
+
+  /* Semantic surface + text */
+  --hs-bg: var(--om-warm);
+  --hs-surface: var(--om-white);
+  --hs-surface-2: #F1F3F5;
+  --hs-fg: var(--om-ink);
+  --hs-muted: var(--om-slate);
+  --hs-border: var(--om-line);
+  --hs-border-strong: #CBD2D8;
+
+  /* Accent (fill only; never amber text on white) */
+  --hs-accent: var(--om-amber);
+  --hs-accent-hover: var(--om-amber-hover);
+  --hs-on-accent: var(--om-ink);
+  --hs-accent-soft: #FEF3C7;
+  --hs-accent-ink: #92400E;
+
+  /* Focus ring: 2px, AA against both surfaces */
+  --hs-focus: #B45309;
+  --hs-focus-ring: 0 0 0 2px var(--hs-surface), 0 0 0 4px var(--hs-focus);
+
+  /* Status palette: fg (text + icon), bg (fill), border */
+  --st-passed-fg: var(--om-success);   --st-passed-bg: #ECF8F0;  --st-passed-border: #BBE5C8;
+  --st-refused-fg: var(--om-danger);   --st-refused-bg: #FDF0F0; --st-refused-border: #F5C6C6;
+  --st-unknown-fg: var(--om-warn);     --st-unknown-bg: #FEF6E7; --st-unknown-border: #F3D29C;
+  --st-notrun-fg: var(--om-slate);     --st-notrun-bg: #F1F3F5;  --st-notrun-border: #CBD2D8;
+  --st-skipped-fg: var(--om-slate);    --st-skipped-bg: transparent; --st-skipped-border: #CBD2D8;
+
+  /* Type */
+  --hs-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hs-mono: ui-monospace, "SF Mono", SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --hs-text-xs: 12px;
+  --hs-text-sm: 13px;
+  --hs-text-md: 15px;
+  --hs-text-lg: 17px;
+  --hs-text-xl: 22px;
+  --hs-text-2xl: 28px;
+
+  /* Radii */
+  --hs-r-sm: 8px;
+  --hs-r-md: 12px;
+  --hs-r-lg: 16px;
+  --hs-r-pill: 999px;
+
+  /* Spacing (4px grid) */
+  --hs-1: 4px;  --hs-2: 8px;  --hs-3: 12px; --hs-4: 16px;
+  --hs-5: 20px; --hs-6: 24px; --hs-8: 32px; --hs-10: 40px; --hs-12: 48px;
+
+  /* Sub-grid spacing for optical balance inside small parts (badge, code chip, bars). */
+  --hs-half: 2px;   /* half of --hs-1 */
+  --hs-1h: 6px;     /* --hs-1 + --hs-half */
+
+  /* Strokes */
+  --hs-hairline: 1px;  /* borders and dividers */
+  --hs-stroke: 2px;    /* emphasis borders, underline, stepper line */
+  --hs-stroke-bold: 3px; /* current-stage bar, first-refused inset, underline offset */
+
+  /* Small radius (code chip, preview dot) */
+  --hs-r-xs: 6px;
+
+  /* Icon sizes */
+  --hs-icon-sm: 14px;  /* badge and stage-mark icons */
+  --hs-icon-md: 18px;  /* banner icon */
+  --hs-icon-lg: 20px;  /* empty-state glyph */
+
+  /* Font weights and line metrics */
+  --hs-weight-body: 400;
+  --hs-weight-regular: 500;
+  --hs-weight-medium: 550;
+  --hs-weight-semibold: 600;
+  --hs-weight-strong: 650;
+  --hs-leading-none: 1;
+  --hs-leading-tight: 1.2;
+  --hs-leading-snug: 1.25;
+  --hs-leading: 1.5;
+  --hs-leading-code: 1.6;
+  --hs-tracking-tight: -0.01em;
+  --hs-tracking-tighter: -0.02em;
+
+  /* Layout */
+  --hs-col-trail: 240px;   /* trailing column of a card row; shortest status-line width */
+  --hs-dialog-w: 720px;    /* widest dialog */
+  --hs-page-max: 1200px;   /* widest page content; layout and sticky footer share it */
+  --hs-step-col: 28px;     /* step-number column */
+  --hs-step-col-sm: 24px;  /* step-number column below 600 px */
+  --hs-mark-sm: 30px;      /* stage mark below 600 px */
+  /* Stepper line: centred on the 32 px stage mark (16 px minus half the 2 px line) and starting
+     at the middle of the first mark row (20 px = --hs-5). */
+  --hs-stepper-x: calc(var(--hs-4) - var(--hs-stroke) / 2);
+  --hs-stepper-y: var(--hs-5);
+  --hs-stepper-y-sm: calc(var(--hs-5) + var(--hs-hairline)); /* horizontal line below 900 px */
+  --hs-stepper-inset-sm: 7%;  /* horizontal line ends at the first and last mark centres */
+  --hs-skip-park: calc(var(--hs-12) + var(--hs-3)); /* skip link parked above the page */
+  /* Reading measures */
+  --hs-measure: 68ch;
+  --hs-measure-lead: 62ch;
+  --hs-measure-note: 52ch;
+  --hs-measure-short: 44ch;
+  --hs-measure-tag: 11ch;
+
+  /* Elevation */
+  --hs-shadow-1: 0 1px 2px rgba(15, 20, 24, 0.06);
+  --hs-shadow-2: 0 1px 2px rgba(15, 20, 24, 0.06), 0 4px 16px rgba(15, 20, 24, 0.06);
+
+  /* Motion */
+  --hs-ease: cubic-bezier(0.2, 0, 0, 1);
+  --hs-fast: 150ms;
+  --hs-base: 200ms;
+  --hs-dim: 0.7; /* lowest opacity of a working meter's pulse */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hs-bg: #0B0F12;
+    --hs-surface: #12181D;
+    --hs-surface-2: #182027;
+    --hs-fg: #E8ECEF;
+    --hs-muted: #9AABB6;
+    --hs-border: #25303A;
+    --hs-border-strong: #34424E;
+
+    --hs-accent: #F59E0B;
+    --hs-accent-hover: #FBBF24;
+    --hs-on-accent: #0F1418;
+    --hs-accent-soft: #2A1F0A;
+    --hs-accent-ink: #FCD34D;
+
+    --hs-focus: #FBBF24;
+
+    --st-passed-fg: #4ADE80;  --st-passed-bg: #0F2A1B;  --st-passed-border: #1E4D30;
+    --st-refused-fg: #F87171; --st-refused-bg: #2C1416; --st-refused-border: #5A2326;
+    --st-unknown-fg: #FBBF24; --st-unknown-bg: #2A2010; --st-unknown-border: #5A4416;
+    --st-notrun-fg: #A3B1BB;  --st-notrun-bg: #1A2228;  --st-notrun-border: #34424E;
+    --st-skipped-fg: #A3B1BB; --st-skipped-bg: transparent; --st-skipped-border: #34424E;
+
+    --hs-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --hs-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+}

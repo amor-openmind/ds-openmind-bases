@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "device-activation/redesign.dc.html",
+  "entry": "device-activation/redesign.dc.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-06T12:18:37.306Z",
+  "updatedAt": "2026-12-06T12:18:37.306Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

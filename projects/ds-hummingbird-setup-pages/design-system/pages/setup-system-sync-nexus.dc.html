@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deployment mode &amp; release source - Hummingbird Setup</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/setup.css">
+  <style data-nexus-setup>
+    .nx-layout, .nx-fixture-foot { max-width: calc(var(--hs-page-max) - var(--hs-rail-w) - var(--hs-8)); }
+    .nx-option { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--hs-4) var(--hs-6); }
+    .nx-choice { min-width: 0; }
+    .nx-touch { min-height: var(--hs-hit-touch); }
+    .nx-note { color: var(--hs-muted); font-size: var(--hs-text-sm); text-wrap: balance; }
+    .nx-heading { hyphens: auto; overflow-wrap: break-word; }
+    .nx-root-input { border-color: var(--hs-muted); }
+    .nx-root-input:hover:not(:focus-visible) { border-color: var(--hs-fg); }
+    .nx-root-input[aria-invalid="true"]:not(:focus-visible) { border-color: var(--st-refused-fg); }
+    .nx-status > .hs-statusline { margin-top: 0; text-wrap: pretty; }
+    .nx-slot-off { align-self: stretch; justify-content: center; }
+    .nx-slot-off > .hs-statusline { margin-top: 0; text-wrap: pretty; }
+    .nx-fixture-foot { justify-content: flex-end; }
+    .nx-fixture-foot .hs-install { width: auto; }
+    @media (max-width: 899px) {
+      .nx-option { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="hs-skip" href="#hs-main" data-copy="skip" data-od-id="skip-link">Skip to setup step</a>
+  <header class="hs-header" data-od-id="header">
+    <div class="hs-brand">
+      <img class="hs-brand__mark hs-brand__mark--light" src="../assets/logo-mark.svg" width="32" height="32" alt="">
+      <img class="hs-brand__mark hs-brand__mark--dark" src="../assets/logo-mark-dark.svg" width="32" height="32" alt="">
+      <div class="hs-brand__text">
+        <span class="hs-brand__name" data-od-id="product-name">Hummingbird Setup</span>
+        <span class="hs-brand__by" data-copy="poweredBy">powered by OPEN MIND</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hs-layout hs-layout--single nx-layout">
+    <main class="hs-main" id="hs-main" tabindex="-1" data-od-id="main">
+      <div class="hs-panel-head">
+        <h1 class="hs-h1" data-copy="access" data-od-id="stage-title">Access &amp; context</h1>
+      </div>
+      <section class="hs-card" id="hs-sec-deployment" aria-labelledby="hs-dep-h" data-od-id="deployment-mode">
+        <div class="hs-card__head hs-card__head--badge">
+          <h2 class="hs-h2 nx-heading" id="hs-dep-h" data-copy="depH" data-od-id="deployment-heading">Deployment mode &amp; release source</h2>
+          <span class="hs-badge" data-state="notrun" data-od-id="deployment-source-badge">
+            <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.5v1"/></svg>
+            <span data-copy="depSourceOnline">Online DMZ SVN</span>
+          </span>
+        </div>
+        <dl class="hs-kv">
+          <div><dt data-copy="depDmzLabel">DMZ SVN server</dt><dd><code class="hs-code hs-code--wrap" data-od-id="deployment-dmz-url">https://svn.example.invalid/hb-delivery</code></dd></div>
+          <div><dt>Legacy Coredaemon</dt><dd><span class="hs-tag" data-copy="depLegacyOnly">Native only (locked)</span></dd></div>
+        </dl>
+        <fieldset class="hs-field hs-seg-field" data-od-id="hs-suite-mode-group" disabled>
+          <legend class="hs-label" data-copy="depModeLabel">Hummingbird suite installation mode (Admin Dashboard, User Management, BDC, CoreDaemon v2)</legend>
+          <div class="hs-seg hs-seg--wrap">
+            <label class="hs-seg__opt" data-od-id="suite-mode-docker"><input type="radio" name="hs-suite-mode" value="docker" checked><span data-copy="depModeDocker">Docker (recommended)</span></label>
+            <label class="hs-seg__opt" data-od-id="suite-mode-native"><input type="radio" name="hs-suite-mode" value="native"><span data-copy="depModeNative">Native (Windows service / host)</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="hs-field hs-seg-field" data-od-id="hs-release-source-group" disabled>
+          <legend class="hs-label" data-copy="depSourceLabel">Package source (online DMZ SVN or local offline folder)</legend>
+          <div class="hs-seg hs-seg--wrap">
+            <label class="hs-seg__opt" data-od-id="package-source-online"><input type="radio" name="hs-release-source" value="dmz-svn" checked><span data-copy="depSourceOnline">Online DMZ SVN</span></label>
+            <label class="hs-seg__opt" data-od-id="package-source-offline"><input type="radio" name="hs-release-source" value="offline"><span data-copy="depSourceOffline">Offline folder (no internet)</span></label>
+          </div>
+        </fieldset>
+
+        <div class="hs-card__section nx-option" data-od-id="system-sync-nexus-option">
+          <div class="nx-choice">
+            <label class="hs-unsigned__confirm nx-touch" for="hs-nexus-opt-in" data-od-id="nexus-opt-in-label">
+              <input type="checkbox" id="hs-nexus-opt-in" aria-describedby="hs-nexus-note" data-od-id="nexus-opt-in">
+              <span data-copy="nxOptIn">Set up OM Nexus for System Sync</span>
+            </label>
+            <p class="nx-note" id="hs-nexus-note" data-copy="nxNote" data-od-id="nexus-note">If selected, Setup configures the native OM Nexus registry on this host. This does not verify that System Sync can safeguard its data.</p>
+          </div>
+          <div class="hs-stack">
+            <div class="hs-field nx-slot-off" data-nx-view="off" data-on="true" data-od-id="nexus-off" aria-hidden="false">
+              <p class="hs-statusline">
+                <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.5" stroke-dasharray="2 2"/></svg>
+                <span data-copy="nxOff">Registry setup is off. No Hummingbird root folder is needed.</span>
+              </p>
+            </div>
+            <div class="hs-field" data-nx-view="on" data-on="false" data-od-id="nexus-root-field" aria-hidden="true" inert>
+              <label class="hs-label" for="hs-nexus-root" data-copy="nxRoot" data-od-id="nexus-root-label">Existing Hummingbird root folder</label>
+              <input class="hs-input hs-input--mono nx-root-input nx-touch" id="hs-nexus-root" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" dir="ltr" aria-describedby="hs-nexus-required" data-od-id="nexus-root" disabled>
+              <div class="hs-stack nx-status" data-od-id="nexus-root-status">
+                <p class="hs-statusline" id="hs-nexus-required" data-nx-message="required" data-on="true" aria-hidden="false">
+                  <span data-copy="nxRequired">Enter the absolute path to the folder on this host.</span>
+                </p>
+                <p class="hs-statusline" id="hs-nexus-unverified" data-nx-message="unverified" data-on="false" aria-hidden="true">
+                  <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 4.5v1"/></svg>
+                  <span data-copy="nxUnverified">Folder not verified. Setup checks whether it exists on this host.</span>
+                </p>
+                <p class="hs-statusline" id="hs-nexus-invalid" data-tone="refused" data-nx-message="invalid" data-on="false" aria-hidden="true" data-od-id="nexus-root-error">
+                  <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M5 1.5h6l3.5 3.5v6L11 14.5H5L1.5 11V5zM5.5 5.5l5 5m0-5-5 5"/></svg>
+                  <span data-copy="nxInvalid">This path is not absolute. Enter the full path to the existing folder on this host.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+          <span class="hs-sr" id="hs-nexus-announcement" role="status" aria-atomic="true" data-od-id="nexus-announcement"></span>
+        </div>
+
+        <div class="hs-row-actions">
+          <button type="button" class="hs-btn" data-copy="depRunChecks" data-od-id="deployment-run-checks" aria-describedby="hs-install-why" disabled>Run host checks</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="hs-footer" data-od-id="footer">
+    <div class="hs-footer__inner nx-fixture-foot">
+      <p class="hs-install__why" id="hs-install-why" data-copy="whyConn" data-od-id="install-reason">Install disabled: not connected to the setup program.</p>
+      <div class="hs-install">
+        <button type="button" class="hs-btn hs-btn--primary hs-btn--install nx-touch" id="hs-install" aria-describedby="hs-install-why" data-copy="install" data-od-id="install-button" disabled>Install</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      const STR = {
+        en: {
+          skip: 'Skip to setup step', poweredBy: 'powered by OPEN MIND', access: 'Access & context',
+          depH: 'Deployment mode & release source', depDmzLabel: 'DMZ SVN server', depLegacyOnly: 'Native only (locked)',
+          depModeLabel: 'Hummingbird suite installation mode (Admin Dashboard, User Management, BDC, CoreDaemon v2)',
+          depModeDocker: 'Docker (recommended)', depModeNative: 'Native (Windows service / host)',
+          depSourceLabel: 'Package source (online DMZ SVN or local offline folder)',
+          depSourceOnline: 'Online DMZ SVN', depSourceOffline: 'Offline folder (no internet)', depRunChecks: 'Run host checks',
+          whyConn: 'Install disabled: not connected to the setup program.', install: 'Install',
+          nxOptIn: 'Set up OM Nexus for System Sync',
+          nxNote: 'If selected, Setup configures the native OM Nexus registry on this host. This does not verify that System Sync can safeguard its data.',
+          nxOff: 'Registry setup is off. No Hummingbird root folder is needed.',
+          nxRoot: 'Existing Hummingbird root folder', nxRequired: 'Enter the absolute path to the folder on this host.',
+          nxUnverified: 'Folder not verified. Setup checks whether it exists on this host.',
+          nxInvalid: 'This path is not absolute. Enter the full path to the existing folder on this host.'
+        },
+        de: {
+          skip: 'Zum Einrichtungsschritt springen', poweredBy: 'von OPEN MIND', access: 'Zugang & Kontext',
+          depH: 'Bereitstellungsmodus & Release-Quelle', depDmzLabel: 'DMZ-SVN-Server', depLegacyOnly: 'Nur nativ (gesperrt)',
+          depModeLabel: 'Installationsmodus der Hummingbird-Suite (Admin Dashboard, User Management, BDC, CoreDaemon v2)',
+          depModeDocker: 'Docker (empfohlen)', depModeNative: 'Nativ (Windows-Dienst / Host)',
+          depSourceLabel: 'Paketquelle (Online-DMZ-SVN oder lokaler Offline-Ordner)',
+          depSourceOnline: 'Online-DMZ-SVN', depSourceOffline: 'Offline-Ordner (ohne Internet)', depRunChecks: 'Host-Prüfungen ausführen',
+          whyConn: 'Installieren gesperrt: Nicht mit dem Setup-Programm verbunden.', install: 'Installieren',
+          nxOptIn: 'OM Nexus für System Sync einrichten',
+          nxNote: 'Wenn Sie diese Option wählen, richtet Setup die native OM Nexus-Registry auf diesem Host ein. Dabei wird nicht geprüft, ob System Sync seine Daten sicher verwahren kann.',
+          nxOff: 'Die Registry wird nicht eingerichtet. Ein Hummingbird-Stammordner ist nicht erforderlich.',
+          nxRoot: 'Vorhandener Hummingbird-Stammordner', nxRequired: 'Geben Sie den absoluten Pfad zum Ordner auf diesem Host ein.',
+          nxUnverified: 'Ordner nicht geprüft. Setup prüft, ob er auf diesem Host vorhanden ist.',
+          nxInvalid: 'Dieser Pfad ist nicht absolut. Geben Sie den vollständigen Pfad zum vorhandenen Ordner auf diesem Host ein.'
+        }
+      };
+      const SCENES = ['off', 'enabled-windows', 'enabled-macos', 'invalid'];
+      const fixtures = {
+        off: { enabled: false, value: '' },
+        'enabled-windows': { enabled: true, value: 'C:\\Hummingbird' },
+        'enabled-macos': { enabled: true, value: '/opt/hummingbird' },
+        invalid: { enabled: true, value: 'hummingbird' }
+      };
+      const qs = new URLSearchParams(location.search);
+      const lang = qs.get('lang') === 'de' ? 'de' : 'en';
+      const scene = SCENES.includes(qs.get('scene')) ? qs.get('scene') : 'off';
+      const words = STR[lang];
+      document.documentElement.lang = lang;
+      document.title = `${words.depH} - Hummingbird Setup`;
+      document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = words[node.dataset.copy]; });
+
+      const opt = document.getElementById('hs-nexus-opt-in');
+      const root = document.getElementById('hs-nexus-root');
+      const announcement = document.getElementById('hs-nexus-announcement');
+      const off = document.querySelector('[data-nx-view="off"]');
+      const on = document.querySelector('[data-nx-view="on"]');
+      const messages = [...document.querySelectorAll('[data-nx-message]')];
+      let previous = '';
+
+      const setVisible = (node, visible) => {
+        node.dataset.on = String(visible);
+        node.setAttribute('aria-hidden', String(!visible));
+      };
+      const isAbsoluteShape = value => /^[A-Za-z]:[\\/]/.test(value) || /^\/(?!\/)/.test(value);
+      function render(announce = false) {
+        const enabled = opt.checked;
+        const value = root.value;
+        const status = !enabled ? 'off' : !value.trim() ? 'required' : isAbsoluteShape(value) ? 'unverified' : 'invalid';
+
+        setVisible(off, !enabled);
+        setVisible(on, enabled);
+        on.inert = !enabled;
+        root.disabled = !enabled;
+        root.required = enabled;
+        if (status === 'invalid') root.setAttribute('aria-invalid', 'true');
+        else root.removeAttribute('aria-invalid');
+        root.setAttribute('aria-describedby', `hs-nexus-${enabled ? status : 'required'}`);
+        messages.forEach(node => setVisible(node, node.dataset.nxMessage === (enabled ? status : 'required')));
+        if (announce && previous !== status) {
+          announcement.textContent = (status === 'off' ? off : messages.find(node => node.dataset.nxMessage === status)).querySelector('[data-copy]').textContent;
+        }
+        previous = status;
+      }
+
+      opt.checked = fixtures[scene].enabled;
+      root.value = fixtures[scene].value;
+      opt.addEventListener('change', () => {
+        if (!opt.checked) root.value = '';
+        render(true);
+      });
+      root.addEventListener('input', () => render(true));
+      render();
+    })();
+  </script>
+</body>
+</html>

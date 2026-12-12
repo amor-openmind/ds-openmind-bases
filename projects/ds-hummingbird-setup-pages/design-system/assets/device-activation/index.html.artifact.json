@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "device-activation/index.html",
+  "entry": "device-activation/index.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-20T21:45:19.756Z",
+  "updatedAt": "2026-11-20T21:45:19.756Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

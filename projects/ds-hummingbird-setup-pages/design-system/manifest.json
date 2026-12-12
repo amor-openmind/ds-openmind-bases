@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "product": "hummingbird-setup-pages-e806",
+ "odProjectId": "hummingbird-setup-pages-e806",
+ "odDesignSystemId": null,
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/hummingbird-setup-pages-e806",
+ "migratedAt": "2026-12-12T21:16:48.674Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/assets/brand.md",
+   "sha256": "e82004af93bc42109aaeed356907744b6b0a0044c48fe02a0915e22158062cde",
+   "bytes": 4461,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/index.html",
+   "sha256": "d3e7d8b14fe0f60f71187d3375c0a8af78acec930fd19b04a0fb5a5ccf574580",
+   "bytes": 141749,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/index.html.artifact.json",
+   "sha256": "4a82c448ca4e9cc1dcacf374671c35c228086862fef567c51a2b01db55b0f0c8",
+   "bytes": 373,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/index.states.md",
+   "sha256": "4b54685d1e8152df09cca734318255ee59f60b249a0c7308c1fae1dcfd17c230",
+   "bytes": 114287,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/readme.md",
+   "sha256": "c8a25647f5087cc0e2bf27a478b69d4775cc2e59e58e5ecca6c2f8fd688b5d8d",
+   "bytes": 2372,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/redesign.dc.html.artifact.json",
+   "sha256": "5da5a2de3bdbe901c242319da750b4ee79556898c95d5e0c0a846f34e3536d6c",
+   "bytes": 385,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/device-activation/redesign.states.md",
+   "sha256": "9454ad975387915329cb41edc4fd139305e6c36b4abd9cd5d7c2c52adfe6b5ef",
+   "bytes": 7443,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/document.md",
+   "sha256": "2b7fc54b6e2be6f2fd6bbf768904ce750c4e4e33028d588bf12f7b45a98a505c",
+   "bytes": 723,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/favicon.svg",
+   "sha256": "0a776029bc45140ec238aec014b5112464b84b3433f11b2eb60860761d00546a",
+   "bytes": 2081,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/index.html",
+   "sha256": "9439e9091ff7ca621a95dcd58c33753f055b7694e5c08b4571535df960aa39b8",
+   "bytes": 4344,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/index.html.artifact.json",
+   "sha256": "8c2932907b8678cbad6bc2b0df079eb5a797b8df79914788caefb9af3e8a7591",
+   "bytes": 337,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/index.states.md",
+   "sha256": "016778da6451f38140b2a3f878548b883a66d39e2f48ba5fe6cb7b1df7646d31",
+   "bytes": 155440,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/logo-dark.svg",
+   "sha256": "bb50d6744dbd936a38a2ba5870aa5997b2d24e56170918e800500f35f2b6097a",
+   "bytes": 34899,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/logo-mark-dark.svg",
+   "sha256": "9da9371528c135674936365d599f24cead4e5b59139d77b4ca7dd0e64cd7c2c0",
+   "bytes": 1910,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/logo-mark.svg",
+   "sha256": "6d5ca6b39f2d58126d2e21d0744b1d42f1bd3a61031cffa7ba6584ccea43e54d",
+   "bytes": 1824,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/logo.svg",
+   "sha256": "1f9df8a887d2fc0344dc9b31cd3b5e8b172844821684715a8cf59ee8ad940b5a",
+   "bytes": 35513,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/multi-server-topology/index.html",
+   "sha256": "277477729a9de221152d33a7b747c89bcb0e33a83d30e44d5b07408ac164b6ad",
+   "bytes": 56473,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/multi-server-topology/index.html.artifact.json",
+   "sha256": "626d4102631f2a22054517a0b75a53c076723226ea113791a3150e14168abf9d",
+   "bytes": 381,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/multi-server-topology/index.states.md",
+   "sha256": "27cb0a57f893b02ab07d8013cd67e5480badde95338c29331923979fe872586b",
+   "bytes": 75012,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/multi-server-topology/topology-app.js",
+   "sha256": "3fb0c853f388e03f4a8c96f007ab496c77dda1e26a202b96775c70519fdc130b",
+   "bytes": 67907,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/setup-design-system.md",
+   "sha256": "b2e525b3e7cba103d65974f25d5021e4bc91304a53fe51afd06136599b31f052",
+   "bytes": 9445,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/setup-system-sync-nexus.dc.html.artifact.json",
+   "sha256": "ac7b1a7c2648d0db9cc9acd1de3fd705d61e539a479b1b701a3be9e227500054",
+   "bytes": 379,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/setup-system-sync-nexus.states.md",
+   "sha256": "71e99d31522c5538a8c7d8ed8253e965d252d4af88256ed1892c0829348c2ab2",
+   "bytes": 15184,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/setup.css",
+   "sha256": "a39e699fc22ac2cb270a2c7352e91b90ac6e01ba5ad58b7fc65612e4da1c6ece",
+   "bytes": 42686,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/setup.js",
+   "sha256": "45d7fc7446cb0851fe38f8871c375bfb3e1498c12f408c545d57dea041052668",
+   "bytes": 181223,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
+   "bytes": 61621,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/tokens.css",
+   "sha256": "3d3ff4698788b4d9c19d56a79846a09cf5c85177069231e037405a0f6e1cdc4f",
+   "bytes": 5665,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/device-activation/redesign.dc.html",
+   "sha256": "bb971dba4eb84c3b2b64eafabd52ed6813fce6c80018a983a8d654f04653db1c",
+   "bytes": 46183,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/setup-system-sync-nexus.dc.html",
+   "sha256": "be10058c857ca0d8982c414268cc4640ef07e1e064b25fc3c6c06e76559385a0",
+   "bytes": 14814,
+   "kind": "page"
+  }
+ ]
+}

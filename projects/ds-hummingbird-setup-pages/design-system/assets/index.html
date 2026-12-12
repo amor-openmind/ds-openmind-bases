@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hummingbird Setup — install and configure Hummingbird services and solo components.">
+  <title>Hummingbird Setup</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="setup.css">
+  <script src="setup.js" defer></script>
+  <!-- Scenes (read by setup.js): new URLSearchParams(location.search).get('scene'); language: get('lang') = en | de.
+       SCENES = ['full', 'solo-select', 'solo-deps', 'solo-installing', 'solo-refused', 'solo-unsigned', 'security-refused', 'not-evaluated', 'legacy-components', 'services-pending', 'admin-open', 'request-refused',
+                 'program-lost', 'solo-installed', 'security-on', 'security-off', 'connecting', 'request-unknown', 'no-key', 'program-down', 'not-reported', 'legacy-no-package-name',
+                 'stage-refused', 'step-unknown', 'gates-unreported', 'interview-submitting', 'submit-unconfigured', 'interview-refused', 'host-checking', 'admin-wait', 'legacy-filter-empty', 'copy-blocked',
+                 'live-expired', 'live-hardware-changed', 'live-activation-error', 'admin-credentials']
+       36 scenes. Earlier single-card names (activation-*, tenant-*, deployment-modes, offline-folder-*) open the combined scene; see index.states.md "State to scene map". -->
+</head>
+<body>
+  <a class="hs-skip" href="#hs-main" data-od-id="skip-link">Skip to setup step</a>
+
+  <header class="hs-header" data-od-id="header">
+    <div class="hs-brand">
+      <img class="hs-brand__mark hs-brand__mark--light" src="logo-mark.svg" width="32" height="32" alt="">
+      <img class="hs-brand__mark hs-brand__mark--dark" src="logo-mark-dark.svg" width="32" height="32" alt="">
+      <div class="hs-brand__text">
+        <span class="hs-brand__name" data-od-id="product-name">Hummingbird Setup</span>
+        <span class="hs-brand__by">powered by OPEN MIND</span>
+      </div>
+    </div>
+    <div class="hs-header__meta">
+      <span class="hs-conn" id="hs-conn" data-state="loading" role="status" aria-live="polite" data-od-id="connection-status">
+        <span class="hs-conn__dot" aria-hidden="true"></span><span class="hs-conn__text">Connecting… 0%</span>
+      </span>
+    </div>
+  </header>
+
+  <div class="hs-sample" id="hs-sample" hidden data-od-id="preview-sample-banner">
+    <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span id="hs-sample-text"><strong>Preview sample data.</strong> No setup program answered, so this page shows built-in example data. Nothing you do here is sent anywhere.</span>
+  </div>
+
+  <div class="hs-layout">
+    <nav class="hs-rail" aria-label="Setup stages" data-od-id="stepper">
+      <ol class="hs-stepper" id="hs-stepper"></ol>
+    </nav>
+
+    <main class="hs-main" id="hs-main" tabindex="-1" data-od-id="main">
+      <div id="hs-fatal" hidden></div>
+      <div id="hs-screen"></div>
+    </main>
+  </div>
+
+  <footer class="hs-footer hs-footer--sticky" data-od-id="footer">
+    <div id="hs-banner" class="hs-banner-slot" role="alert"></div>
+    <div class="hs-footer__inner">
+      <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <p id="hs-foot-note">This page never installs on its own. Install stays disabled until every gate passes.</p>
+      <div class="hs-install hs-install--gate">
+        <p class="hs-install__why" id="hs-install-why" role="status" aria-live="polite">Install disabled: waiting for the setup program to answer.</p>
+        <a class="hs-install__go" id="hs-install-go" href="#hs-main" hidden data-od-id="install-blocking-stage-link"></a>
+        <button type="button" class="hs-btn hs-btn--install" id="hs-install" disabled aria-describedby="hs-install-why" data-od-id="install-button">Install</button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

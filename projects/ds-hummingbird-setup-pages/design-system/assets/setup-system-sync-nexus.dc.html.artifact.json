@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "setup-system-sync-nexus.dc.html",
+  "entry": "setup-system-sync-nexus.dc.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-03T11:23:46.711Z",
+  "updatedAt": "2026-12-03T11:23:46.711Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

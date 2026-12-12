@@ -1,0 +1,2750 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hummingbird Device Seal — Activation Console</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../setup.css">
+  <style>
+    /* Page constants derived from the design system tokens in tokens.css and
+       setup.css. No raw px width literals; every constant is listed in
+       index.states.md. */
+    :root {
+      --ds-hairline: calc(var(--hs-1) / 4);                       /* 1px hairline border width */
+      --ds-line: var(--ds-hairline) solid var(--hs-border);
+      --ds-line-strong: var(--ds-hairline) solid var(--hs-border-strong);
+      --ds-dl-release-w: calc(var(--hs-col-trail) + var(--hs-12) * 2 + var(--hs-2)); /* release facts block: one width whatever it shows */
+    }
+    .ds-layout {
+      flex: 1;
+      width: 100%;
+      max-width: var(--hs-page-max);
+      margin: 0 auto;
+      padding: var(--hs-8) var(--hs-6) var(--hs-10);
+    }
+    .ds-work {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(var(--hs-rail-w), 0.95fr);
+      gap: var(--hs-6);
+      align-items: start;
+    }
+    .ds-col-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-4);
+    }
+    .ds-col-context {
+      min-width: 0;
+    }
+    .ds-panel-head {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-2);
+    }
+    /* In-page section index under the lead; the back-to-top link sits in the
+       footer row. Plain text links in the system link style; present in every
+       scene, so nothing moves between states. The sticky header is cleared by
+       the scroll-padding-top that setup.css reads from --hs-header-h. */
+    .ds-jump__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--hs-2) var(--hs-4);
+      font-size: var(--hs-text-sm);
+    }
+    /* The banner reserves the height of its tallest message at the current
+       width: --ds-banner-lines is the line count (title plus text) of that
+       message, measured per width band and language. Every problem message is
+       kept short enough to need no more lines than the resting message, and Try
+       again sits on the message row at every width, so the resting banner has
+       no empty band and a new message moves nothing below. */
+    .ds-status-slot {
+      grid-column: 1 / -1;
+      display: grid;
+      --ds-banner-lines: 3;
+    }
+    /* Banner grid: icon, then title over text, then Try again beside both.
+       Rows pack to the top (align-content: start), so the reserved height never
+       pushes the text down. Below 520 px the title spans the full row (over the
+       Try again column), so it keeps one width and one line count in every
+       scene and the text starts at the same top whether Try again shows or
+       not; Try again then sits beside the text only. */
+    .ds-status-slot .hs-banner {
+      margin-bottom: 0;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      column-gap: 0;
+      row-gap: var(--hs-1);
+      align-items: start;
+      align-content: start;
+      font-size: var(--hs-text-sm);
+      min-block-size: calc(var(--ds-banner-lines) * 1lh + var(--hs-1) + var(--hs-3) * 2 + var(--ds-hairline) * 2);
+    }
+    .ds-status-slot .hs-banner__body {
+      display: contents;
+    }
+    #ds-banner-icon {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin-inline-end: var(--hs-3);
+    }
+    #ds-banner-title,
+    .ds-banner-title-sizer {
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+    /* Invisible copies of every banner title in one cell: the title row has
+       the height of the longest title at every width, so the text below it
+       starts at one top whatever title shows. */
+    .ds-banner-title-sizer {
+      display: grid;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ds-banner-title-sizer > * {
+      grid-area: 1 / 1;
+    }
+    #ds-banner-text {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+    }
+    /* Try again has its own column in every scene: an invisible copy of the
+       button holds the column width while the button is hidden, so the title
+       and text columns keep one width (and one line count) in every scene. */
+    #ds-banner-retry,
+    .ds-banner-retry-sizer {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      align-self: center;
+      margin-inline-start: var(--hs-3);
+    }
+    .ds-banner-retry-sizer {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    /* Below 520 px title and text take the full width beside the icon and Try
+       again sits under the text; the reserved banner height (see
+       --ds-banner-lines) already holds it, so showing it moves nothing. */
+    @media (max-width: 519px) {
+      #ds-banner-title,
+      .ds-banner-title-sizer,
+      #ds-banner-text {
+        grid-column: 2 / -1;
+      }
+      #ds-banner-retry {
+        grid-column: 2 / -1;
+        grid-row: 3;
+        justify-self: start;
+        align-self: start;
+        margin-inline-start: 0;
+        margin-top: var(--hs-2);
+      }
+      .ds-banner-retry-sizer {
+        display: none;
+      }
+    }
+    /* Line count of the resting message (the tallest one) per width band;
+       measured values are in index.states.md. */
+    @media (min-width: 1050px) { :root[lang="en"] .ds-status-slot { --ds-banner-lines: 2; } }
+    @media (max-width: 619px) { :root[lang="en"] .ds-status-slot { --ds-banner-lines: 4; } }
+    @media (max-width: 519px) { :root[lang="en"] .ds-status-slot { --ds-banner-lines: 5; } }
+    @media (max-width: 459px) { :root[lang="en"] .ds-status-slot { --ds-banner-lines: 6; } }
+    @media (max-width: 399px) { :root[lang="en"] .ds-status-slot { --ds-banner-lines: 7; } }
+    @media (max-width: 819px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 4; } }
+    @media (max-width: 629px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 5; } }
+    @media (max-width: 619px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 6; } }
+    @media (max-width: 569px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 7; } }
+    @media (max-width: 519px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 5; } }
+    @media (max-width: 489px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 6; } }
+    @media (max-width: 468px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 7; } }
+    @media (max-width: 339px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 8; } }
+    @media (max-width: 328px) { :root[lang="de"] .ds-status-slot { --ds-banner-lines: 9; } }
+    /* Card 2 holds the parts that differ between signed out and signed in in
+       two stacks (inputs, then card feet); the permanent result between them is
+       shared. Both views of a stack sit in one grid cell and are about the same
+       height, so signing in or out moves nothing and leaves no empty band. */
+    .ds-admin-views {
+      display: grid;
+    }
+    .ds-admin-views > .ds-admin-view {
+      grid-area: 1 / 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .ds-admin-views > [data-on="false"],
+    .ds-ctx-views > [data-on="false"] {
+      visibility: hidden;
+    }
+    .ds-ctx-views {
+      display: grid;
+    }
+    .ds-ctx-views > .ds-ctx-view {
+      grid-area: 1 / 1;
+      min-width: 0;
+    }
+    /* Each input view ends at the bottom of the shared cell, so the gap above
+       the permanent result is always --hs-4. Below 340 px the sign-in fields
+       are the shorter view; their difference sits under the card head. */
+    .ds-admin-inputs > .ds-admin-view {
+      justify-content: flex-end;
+    }
+    /* The feet stack keeps the normal foot gap above its hairline in both
+       views; a shorter foot leaves its difference below, not above the line. */
+    .ds-admin-feet {
+      margin-top: var(--hs-4);
+    }
+    .ds-admin-feet > .ds-admin-view > .hs-card__foot {
+      margin-top: 0;
+    }
+    .ds-admin-lead {
+      margin-top: var(--hs-3);
+    }
+    /* Two rows always hold the 64 characters (32 per row at the narrowest width),
+       so the field keeps one height whatever it holds. */
+    .ds-hash-value {
+      resize: none;
+      overflow-y: auto;
+      word-break: break-all;
+    }
+    /* A status badge stays on the row of its title, right aligned, at every
+       width (as on the topology page). Its slot holds invisible copies of every
+       text the badge can show in one grid cell, so the slot has the size of the
+       longest one: a new status never changes the row height. Long text wraps
+       inside its own side; the badge never drops onto its own row. */
+    .ds-badge-slot {
+      display: grid;
+      justify-items: end;
+      align-items: center;
+      min-width: 0;
+    }
+    .ds-badge-slot > * {
+      grid-area: 1 / 1;
+    }
+    .ds-badge-slot > [data-sizer] {
+      visibility: hidden;
+    }
+    .ds-badge-slot .hs-badge {
+      white-space: normal;
+      max-inline-size: 100%;
+    }
+    .ds-badge-slot .hs-badge svg {
+      flex: none;
+    }
+    /* Header: brand left, status right, one row where space allows; below 600 px
+       the header wraps cleanly so the brand name and brand line stay intact.
+       Light/dark logo swap is handled by setup.css (.hs-brand__mark--light/dark). */
+    .ds-header-meta {
+      flex: 0 1 auto;
+    }
+    .hs-input::placeholder,
+    .hs-textarea::placeholder {
+      font-family: var(--hs-font);
+      color: var(--hs-muted);
+    }
+    .ds-hash-value[aria-invalid="true"] {
+      border-color: var(--st-refused-fg);
+      background: var(--st-refused-bg);
+    }
+    .ds-hash-hint [data-v="invalid"] {
+      color: var(--st-refused-fg);
+      font-weight: 600;
+    }
+    .ds-hash-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--hs-3);
+      align-items: center;
+    }
+    .ds-form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--hs-3);
+    }
+    /* The issued secret is one field of the card, like the fingerprint: a label
+       row with its status badge, the value, then the copy action. */
+    .ds-secret-field {
+      margin-top: var(--hs-4);
+    }
+    /* Label left, badge right on one row at every width (see .ds-badge-slot).
+       The Tenant & Customer Context head follows the same rule. */
+    .ds-secret-head,
+    #ds-ctx-section .hs-card__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--hs-3);
+    }
+    /* The value shows the whole secret and wraps between any characters. Each
+       field holds two variants in one place (the placeholder and its secret:
+       30-day in card 1, permanent in card 2); the field always has the height
+       of the longer one, so issuing moves nothing below. */
+    .ds-secret-value {
+      display: grid;
+      padding: var(--hs-3);
+      border-radius: var(--hs-r-sm);
+      border: var(--ds-line-strong);
+      background: var(--hs-surface);
+      font-family: var(--hs-mono);
+      font-size: var(--hs-text-xs);
+      color: var(--hs-fg);
+      word-break: break-all;
+    }
+    .ds-secret-value [data-v="none"],
+    .ds-secret-value [data-v="none-issue"],
+    .ds-secret-value [data-v="none-recreate"] {
+      font-family: var(--hs-font);
+      font-size: var(--hs-text-sm);
+      color: var(--hs-muted);
+      word-break: normal;
+    }
+    .ds-secret-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-3);
+      flex-wrap: wrap;
+    }
+    .ds-copy-note {
+      min-width: 0;
+      flex: 1 1 var(--hs-col-trail);
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+    }
+    /* Progress, notes and messages use the system parts from setup.css:
+       .hs-card__foot (card foot), .hs-slot (one grid cell, one visible
+       variant), .hs-statusline (status line) and .hs-meter__track/__fill/
+       __row/__phase/__pct (meter). The page adds only what they lack:
+       a slot beside an action in a card foot takes the free width; a slot
+       placed by its own container's gap has no top margin of its own; a
+       meter row keeps the height of a phase line, so the first phase moves
+       nothing; status-line icon tones for passed and unknown. */
+    .hs-card__foot > .hs-slot {
+      flex: 1 1 var(--hs-col-trail);
+    }
+    .hs-card__foot > .hs-slot,
+    .ds-dl .hs-slot {
+      margin-top: 0;
+    }
+    .hs-meter__row {
+      min-height: 1lh;
+    }
+    .hs-statusline[data-tone="passed"] .hs-icon {
+      color: var(--st-passed-fg);
+    }
+    .hs-statusline[data-tone="unknown"] .hs-icon {
+      color: var(--st-unknown-fg);
+    }
+    /* A date stays whole on its line at every width. */
+    .ds-nowrap {
+      white-space: nowrap;
+    }
+    /* Activation facts: plain label/value rows inside the card, with a hairline
+       between rows (same pattern as the context rows). Each value keeps one
+       line beside its label; a long value wraps inside its own column. */
+    .ds-meta-list {
+      margin: var(--hs-4) 0 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ds-meta-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: var(--hs-3);
+      align-items: baseline;
+      padding: var(--hs-2) 0;
+      border-bottom: var(--ds-line);
+      font-size: var(--hs-text-sm);
+    }
+    .ds-meta-row:last-child {
+      border-bottom: 0;
+    }
+    .ds-meta-row dt {
+      color: var(--hs-muted);
+    }
+    .ds-meta-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+    }
+    /* Who is signed in: name and Sign out on one row, the role note under them
+       across the full width. It never wraps into three rows on a phone, so the
+       signed-in inputs are as tall as the sign-in fields. */
+    .ds-admin-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: var(--hs-3);
+      padding: var(--hs-2) var(--hs-3);
+      border-radius: var(--hs-r-md);
+      background: var(--hs-surface-2);
+      border: var(--ds-line);
+      margin-bottom: var(--hs-2);
+      /* Where the signed-in view is shorter than the sign-in fields, the bar
+         takes the difference inside its own tinted box (content centred), so
+         the reason field always ends at the bottom of the shared cell and the
+         gap above the permanent result stays --hs-4. */
+      flex: 1 0 auto;
+      align-content: center;
+    }
+    .ds-admin-bar__who {
+      display: contents;
+    }
+    .ds-admin-bar__name {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      font-weight: 600;
+      font-size: var(--hs-text-sm);
+    }
+    .ds-admin-bar .hs-btn {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .ds-admin-bar__role {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+    }
+    .ds-context-dl {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--hs-2);
+      margin: 0;
+    }
+    .ds-context-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--hs-3);
+      padding: var(--hs-2) 0;
+      border-bottom: var(--ds-line);
+      font-size: var(--hs-text-sm);
+    }
+    .ds-context-row:last-child {
+      border-bottom: 0;
+    }
+    .ds-context-row dt {
+      color: var(--hs-muted);
+      flex: none;
+    }
+    .ds-context-row dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      min-width: 0;
+      overflow-wrap: break-word;
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-subhead {
+      font-size: var(--hs-text-sm);
+      font-weight: 600; /* the system label weight (.hs-label) */
+      margin-top: var(--hs-5);
+      margin-bottom: var(--hs-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-2);
+    }
+    .ds-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--hs-2);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ds-inv-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .ds-inv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--hs-text-xs);
+    }
+    .ds-inv-table th {
+      text-align: left;
+      padding: var(--hs-2) var(--hs-2) var(--hs-2) 0;
+      color: var(--hs-muted);
+      font-weight: 600;
+      border-bottom: var(--ds-line-strong);
+      white-space: nowrap;
+    }
+    .ds-inv-table td {
+      padding: var(--hs-2) var(--hs-2) var(--hs-2) 0;
+      border-bottom: var(--ds-line);
+      vertical-align: middle;
+    }
+    .ds-inv-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .ds-mono-cell {
+      font-family: var(--hs-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ds-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--hs-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--hs-2);
+    }
+    .ds-filter-count {
+      min-height: 1lh;
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    /* A row outside the filter stays in place, dimmed, so nothing moves. */
+    .ds-inv-table tr[data-match="false"] td {
+      color: var(--hs-muted);
+    }
+    .ds-inv-table tr[data-match="false"] .hs-badge {
+      color: var(--st-notrun-fg);
+      background: var(--st-notrun-bg);
+      border-color: var(--st-notrun-border);
+    }
+    .ds-dl {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-4);
+      margin-top: var(--hs-8);
+      padding-top: var(--hs-8);
+      border-top: var(--ds-line);
+    }
+    .ds-dl__head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--hs-3);
+      flex-wrap: wrap;
+    }
+    .ds-dl__title {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-2);
+      min-width: 0;
+    }
+    /* The release facts keep one width and one place in every release state:
+       "—" placeholders and real values share the same box. */
+    .ds-dl__release-meta {
+      flex: none;
+      inline-size: min(100%, var(--ds-dl-release-w));
+    }
+    .ds-dl .hs-banner {
+      margin-bottom: 0;
+    }
+    /* Every variant of a text or label lies in the same grid cell (system
+       .hs-stack). A button that holds its labels this way stays inline and
+       centres the visible label. */
+    .hs-btn.hs-stack {
+      display: inline-grid;
+      justify-items: center;
+    }
+    /* The downloads body holds its release states (packages, reading, not
+       available, no release) in one .hs-stack cell, so a state change never
+       changes the height of the band or moves the footer. A screen that opens
+       in a short state leaves the package content out of the cell (script),
+       so the cell is as tall as the tallest short panel; each short panel
+       fills the cell as one framed panel with its message in the middle. */
+    .ds-dl-body > .ds-dl-panel {
+      align-self: stretch;
+      justify-content: center;
+      border: var(--ds-line);
+      border-radius: var(--hs-r-md);
+      background: var(--hs-surface-2);
+    }
+    .ds-dl-release .hs-kv {
+      margin-top: 0;
+    }
+    .ds-dl-release .hs-kv dd {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .ds-dl-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--hs-4);
+      min-width: 0;
+    }
+    .ds-dl-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ds-dl-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "id act"
+        "sum act"
+        "status status";
+      gap: var(--hs-2) var(--hs-4);
+      padding: var(--hs-4) 0;
+      align-items: start;
+    }
+    .ds-dl-row + .ds-dl-row {
+      border-top: var(--ds-line);
+    }
+    /* A checksum is shown whole. It has no words, so it breaks between any two
+       characters instead of scrolling inside the code chip. */
+    .ds-dl-row__sum .hs-code {
+      white-space: normal;
+      word-break: break-all;
+      overflow-x: visible;
+      flex: 1 1 100%;
+    }
+    .ds-dl-row__id {
+      grid-area: id;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: var(--hs-1) var(--hs-3);
+      min-width: 0;
+    }
+    .ds-dl-row__title {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--hs-1) var(--hs-2);
+      min-width: 0;
+    }
+    .ds-dl-row__name {
+      font-weight: 600; /* the system label weight (.hs-label) */
+    }
+    .ds-dl-row__file {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      font-family: var(--hs-mono);
+      font-size: var(--hs-text-xs);
+      overflow-wrap: break-word;
+    }
+    .ds-dl-row__size {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      font-size: var(--hs-text-sm);
+      color: var(--hs-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ds-dl-row__act {
+      grid-area: act;
+      align-self: start;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .ds-dl-row__sum {
+      grid-area: sum;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--hs-2) var(--hs-3);
+      min-width: 0;
+    }
+    .ds-dl-row__sumlabel {
+      font-size: var(--hs-text-xs);
+      color: var(--hs-muted);
+    }
+    .ds-dl-row__status {
+      grid-area: status;
+    }
+    /* The System Sync warning under the inventory, beside the row it
+       explains: the system card foot (.hs-card__foot) with its line and the
+       check meter in one .hs-slot, so checking moves nothing. */
+    .ds-inv-issue {
+      margin-top: var(--hs-3);
+    }
+    /* The reading panel fills the cell like the other state panels; its
+       meter keeps a readable width in the middle and reads left to right
+       like every other meter. */
+    .ds-dl-panel--wide > .hs-slot {
+      inline-size: 100%;
+      max-inline-size: calc(var(--hs-col-trail) * 2);
+      text-align: left;
+    }
+    /* First-start steps inside the one unsigned-release notice. */
+    .ds-dl-steps {
+      margin: 0;
+      padding-left: var(--hs-5);
+    }
+    @media (max-width: 959px) {
+      .ds-layout {
+        padding: var(--hs-5) var(--hs-4) var(--hs-8);
+      }
+      .ds-work {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 699px) {
+      .ds-hash-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ds-context-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--hs-1);
+      }
+      .ds-context-row dd {
+        text-align: left;
+      }
+      /* A phase name may take two lines here; the row keeps that height so
+         the first phase moves nothing. */
+      .hs-meter__row {
+        min-height: 2lh;
+      }
+      .ds-dl-row {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "id"
+          "sum"
+          "act"
+          "status";
+      }
+      /* One button rule on narrow screens: every action button that ends a
+         package row, a secret field or a card foot takes the full width, on
+         its own row, with the same left and right edges as the content above. */
+      .ds-dl-row__act .hs-btn,
+      .ds-dl-row__sum .hs-btn,
+      .ds-secret-actions .hs-btn,
+      .hs-card__foot > .hs-btn {
+        inline-size: 100%;
+        flex: 1 1 100%;
+      }
+      .ds-secret-actions {
+        row-gap: var(--hs-2);
+      }
+      .ds-secret-actions .hs-btn {
+        order: -1;
+      }
+      .ds-copy-note {
+        flex-basis: auto;
+      }
+    }
+    @media (max-width: 599px) {
+      .hs-header {
+        flex-wrap: wrap;
+        gap: var(--hs-2);
+      }
+      .hs-brand {
+        min-width: 0;
+        flex: 1 1 100%;
+        gap: var(--hs-2);
+      }
+      .ds-header-meta {
+        flex: 1 1 100%;
+        justify-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="hs-skip" href="#ds-main" data-od-id="skip-link" data-i18n="skipLink">Skip to activation console</a>
+
+  <header class="hs-header" data-od-id="header">
+    <div class="hs-brand">
+      <img class="hs-brand__mark hs-brand__mark--light" src="../logo-mark.svg" width="32" height="32" alt="">
+      <img class="hs-brand__mark hs-brand__mark--dark" src="../logo-mark-dark.svg" width="32" height="32" alt="">
+      <div class="hs-brand__text">
+        <span class="hs-brand__name" data-od-id="product-name" data-i18n="brandName">Hummingbird Device Seal</span>
+        <span class="hs-brand__by" data-i18n="brandBy">powered by OPEN MIND</span>
+      </div>
+    </div>
+    <div class="ds-header-meta ds-badge-slot">
+      <span class="hs-badge" id="ds-header-badge" data-state="notrun" data-od-id="header-status-badge">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+        <span id="ds-header-badge-text">Ready to issue</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="ds-layout" id="ds-main" tabindex="-1" data-od-id="main">
+    <div class="ds-work" id="ds-work" data-od-id="activation-workbench">
+    <div class="ds-panel-head" data-od-id="page-head">
+      <h1 class="hs-h1" data-od-id="page-title" data-i18n="pageTitle">Device activation secret console</h1>
+      <p class="hs-lead" data-i18n="pageLead">
+        Issue a 30-day temporary secret directly from this machine's hardware fingerprint, or sign in as an administrator to review the pulsed tenant context and issue or recreate a permanent secret.
+      </p>
+      <nav class="ds-jump" id="ds-jump" aria-label="Sections of this page" data-i18n-aria="jumpNavLabel" data-od-id="section-index">
+        <ul class="ds-jump__list">
+          <li><a href="#ds-temp-section" data-od-id="jump-temp" data-i18n="jumpTemp">Temporary secret</a></li>
+          <li><a href="#ds-admin-section" data-od-id="jump-admin" data-i18n="jumpAdmin">Permanent secret</a></li>
+          <li><a href="#ds-ctx-section" data-od-id="jump-context" data-i18n="jumpCtx">Tenant &amp; Customer Context</a></li>
+          <li><a href="#ds-dl-section" data-od-id="jump-downloads" data-i18n="jumpDl">Downloads</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="ds-status-slot" data-od-id="status-banner-slot">
+      <div class="hs-banner" id="ds-banner" data-tone="info" role="status" aria-live="polite" data-od-id="status-banner">
+        <svg id="ds-banner-icon" aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div class="hs-banner__body">
+          <strong id="ds-banner-title">Direct 30-day temporary issuance ready</strong>
+          <span class="ds-banner-title-sizer" id="ds-banner-title-sizer" aria-hidden="true"></span>
+          <span id="ds-banner-text">Verify the hardware fingerprint below and issue a 30-day temporary secret immediately. Permanent secrets require administrator sign-in.</span>
+        </div>
+        <button type="button" class="hs-btn" id="ds-banner-retry" hidden data-od-id="banner-retry-btn" data-i18n="tryAgain">Try again</button>
+        <span class="hs-btn ds-banner-retry-sizer" aria-hidden="true" data-i18n="tryAgain">Try again</span>
+      </div>
+    </div>
+
+    <div class="ds-col-main">
+      <!-- Section 1: Direct 30-day temporary secret issuance -->
+      <section class="hs-card" id="ds-temp-section" aria-labelledby="ds-temp-heading" aria-busy="false" data-od-id="temp-issuance-section">
+        <div class="hs-card__head">
+          <h2 class="hs-h2" id="ds-temp-heading" data-od-id="temp-heading" data-i18n="tempHeading">1. Direct 30-day temporary secret</h2>
+          <span class="hs-card__sub" data-i18n="tempSub">No sign-in required for initial 30-day activation</span>
+        </div>
+
+        <div class="hs-field">
+          <label class="hs-label" for="ds-hash" data-i18n="hashLabel">Hardware fingerprint</label>
+          <div class="ds-hash-row">
+            <textarea id="ds-hash" class="hs-input hs-input--mono ds-hash-value" rows="2" spellcheck="false" aria-describedby="ds-hash-hint" data-od-id="hardware-hash-input">7f8c2a1b9e4d036f5a8c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a</textarea>
+            <button type="button" class="hs-btn hs-stack" id="ds-copy-hash" data-od-id="copy-hash-btn">
+              <span data-v="idle" data-on="true" data-i18n="copyHash">Copy hash</span>
+              <span data-v="copied" data-on="false" data-i18n="copiedHash">Hash copied</span>
+              <span data-v="manual" data-on="false" data-i18n="copyHashManual">Selected: press Ctrl+C</span>
+            </button>
+          </div>
+          <span class="hs-hint hs-stack ds-hash-hint" id="ds-hash-hint">
+            <span data-v="ok" data-on="true" data-i18n="hashHint">Calculated locally by Hummingbird Setup. Changing machine hardware generates a new fingerprint and requires a fresh 30-day or permanent secret.</span>
+            <span data-v="invalid" data-on="false" data-i18n="hashInvalidHint">This fingerprint is not complete: it needs 64 characters from 0 to 9 and a to f. Copy it again from Hummingbird Setup.</span>
+          </span>
+        </div>
+
+        <dl class="ds-meta-list">
+          <div class="ds-meta-row" data-od-id="meta-mode">
+            <dt data-i18n="metaModeLabel">Activation mode</dt>
+            <dd id="ds-mode">Not issued yet</dd>
+          </div>
+          <div class="ds-meta-row" data-od-id="meta-window">
+            <dt data-i18n="metaWindowLabel">Validity window</dt>
+            <dd id="ds-window">30 days from issuance</dd>
+          </div>
+          <div class="ds-meta-row" data-od-id="meta-machine">
+            <dt data-i18n="metaMachineLabel">Machine label</dt>
+            <dd id="ds-machine">plant-host-01</dd>
+          </div>
+        </dl>
+
+        <div class="hs-field ds-secret-field" data-od-id="issued-secret-box">
+          <div class="ds-secret-head">
+            <span class="hs-label" id="ds-secret-box-title" data-i18n="secretBoxTitle">Issued activation secret</span>
+            <span class="ds-badge-slot">
+            <span class="hs-badge" id="ds-secret-badge" data-state="notrun" data-od-id="secret-status-badge">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+              <span id="ds-secret-badge-text">Not issued</span>
+            </span>
+            </span>
+          </div>
+          <code id="ds-secret-output" class="ds-secret-value hs-stack" role="textbox" aria-readonly="true" aria-labelledby="ds-secret-box-title" tabindex="0" data-od-id="secret-output">
+            <span data-v="none" data-on="true" data-i18n="secretPlaceholder">Issue a 30-day temporary secret to show it here.</span>
+            <span data-v="temp" data-on="false" id="ds-secret-temp"></span>
+          </code>
+          <div class="ds-secret-actions">
+            <span class="ds-copy-note hs-stack" id="ds-copy-status" role="status" aria-live="polite" data-od-id="copy-secret-status">
+              <span data-v="none" data-on="true"></span>
+              <span data-v="copied" data-on="false" data-i18n="copiedSecret">Secret copied to clipboard.</span>
+              <span data-v="manual" data-on="false" data-i18n="copyManualHint">The browser blocked copying. The secret is selected: press Ctrl+C to copy it.</span>
+            </span>
+            <button type="button" class="hs-btn" id="ds-copy-secret" disabled data-od-id="copy-secret-btn" data-i18n="copySecret">Copy secret</button>
+          </div>
+        </div>
+
+        <div class="hs-card__foot">
+          <div class="hs-slot" id="ds-temp-progress">
+            <span class="hs-card__sub" id="ds-temp-foot-note" data-v="note" data-on="true" data-i18n="tempFootNote">Paste the copied secret into Hummingbird Setup or Admin Dashboard.</span>
+            <div data-v="run" data-on="false" data-od-id="temp-progress-meter">
+              <div class="hs-meter__track" id="ds-temp-meter" role="progressbar" aria-label="Issuing 30-day temporary secret" data-i18n-aria="ariaTempProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="hs-meter__fill"></div>
+              </div>
+              <span class="hs-sr" id="ds-temp-progress-text" data-i18n="tempProgressText">Signing 30-day temporary activation secret…</span>
+              <div class="hs-meter__row">
+                <span class="hs-meter__phase" id="ds-temp-phase"></span>
+                <span class="hs-meter__pct" id="ds-temp-pct">0 %</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="hs-btn hs-btn--primary hs-stack" id="ds-issue-temp" data-od-id="issue-temp-btn">
+            <span data-v="idle" data-on="true" data-i18n="issueTempBtn">Issue 30-day temporary secret</span>
+            <span data-v="busy" data-on="false" data-i18n="issuingBtn">Issuing…</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: Admin sign-in & permanent secret issuance / recreation -->
+      <section class="hs-card" id="ds-admin-section" aria-labelledby="ds-admin-heading" aria-busy="false" data-od-id="admin-permanent-section">
+        <div class="hs-card__head">
+          <h2 class="hs-h2" id="ds-admin-heading" data-od-id="admin-heading" data-i18n="adminHeading">2. Permanent secret issuance and recreation</h2>
+          <span class="hs-card__sub" data-i18n="adminSub">Administrator sign-in required</span>
+        </div>
+
+        <!-- Inputs: the signed-out fields and the signed-in panel share one grid
+             cell, so signing in or out changes nothing below. -->
+        <div class="ds-admin-views ds-admin-inputs">
+        <div class="ds-admin-view" id="ds-admin-login-view" data-on="true" data-od-id="admin-login-form">
+          <div class="ds-form-grid">
+            <div class="hs-field">
+              <label class="hs-label" for="ds-admin-user" data-i18n="adminUserLabel">Administrator username</label>
+              <input id="ds-admin-user" class="hs-input" type="text" autocomplete="username" placeholder="e.g. seal.operator" data-od-id="admin-username-input">
+            </div>
+            <div class="hs-field">
+              <label class="hs-label" for="ds-admin-pass" data-i18n="adminPassLabel">Password</label>
+              <input id="ds-admin-pass" class="hs-input" type="password" autocomplete="current-password" placeholder="Enter administrator password" data-od-id="admin-password-input">
+            </div>
+          </div>
+          <p class="hs-hint ds-admin-lead" data-i18n="adminAccessHint">Use an account with Device Seal signing authority. Signing in opens permanent issuance and recreation for this session.</p>
+        </div>
+        <div class="ds-admin-view" id="ds-admin-signed-view" data-on="false" inert data-od-id="admin-signed-panel">
+          <div class="ds-admin-bar">
+            <div class="ds-admin-bar__who">
+              <span class="ds-admin-bar__name" id="ds-admin-identity">Signed in as seal.operator</span>
+              <span class="ds-admin-bar__role" data-i18n="adminRoleNote">Permanent signing authority active for this session</span>
+            </div>
+            <button type="button" class="hs-btn" id="ds-admin-signout" data-od-id="admin-signout-btn" data-i18n="signOut">Sign out</button>
+          </div>
+
+          <div class="hs-field">
+            <label class="hs-label" for="ds-perm-reason" data-i18n="permReasonLabel">Issuance or recreation reason</label>
+            <input id="ds-perm-reason" class="hs-input" type="text" value="Initial permanent activation after customer verification" data-od-id="perm-reason-input">
+            <span class="hs-hint" data-i18n="permReasonHint">Recorded in the Device Seal audit log alongside the hardware fingerprint and tenant slug.</span>
+          </div>
+        </div>
+        </div>
+
+        <!-- The permanent secret is shown here, next to the action that issues it. -->
+        <div class="hs-field ds-secret-field" data-od-id="issued-permanent-secret-box">
+          <div class="ds-secret-head">
+            <span class="hs-label" id="ds-perm-secret-title" data-i18n="permSecretTitle">Issued permanent secret</span>
+            <span class="ds-badge-slot">
+            <span class="hs-badge" id="ds-perm-secret-badge" data-state="notrun" data-od-id="perm-secret-status-badge">
+              <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+              <span id="ds-perm-secret-badge-text">Not issued</span>
+            </span>
+            </span>
+          </div>
+          <code id="ds-perm-secret-output" class="ds-secret-value hs-stack" role="textbox" aria-readonly="true" aria-labelledby="ds-perm-secret-title" tabindex="0" data-od-id="perm-secret-output">
+            <span data-v="none" data-on="true" data-i18n="permSecretPlaceholder">Sign in as administrator and issue a permanent secret to show it here.</span>
+            <span data-v="none-issue" data-on="false" data-i18n="permSecretPlaceholderIssue">Issue the permanent secret to show it here.</span>
+            <span data-v="none-recreate" data-on="false" data-i18n="permSecretPlaceholderRecreate">Recreate the permanent secret to show the new one here.</span>
+            <span data-v="perm" data-on="false" id="ds-secret-perm"></span>
+          </code>
+          <div class="ds-secret-actions">
+            <span class="ds-copy-note hs-stack" id="ds-perm-copy-status" role="status" aria-live="polite" data-od-id="copy-perm-secret-status">
+              <span data-v="none" data-on="true"></span>
+              <span data-v="copied" data-on="false" data-i18n="copiedSecret">Secret copied to clipboard.</span>
+              <span data-v="manual" data-on="false" data-i18n="copyManualHint">The browser blocked copying. The secret is selected: press Ctrl+C to copy it.</span>
+            </span>
+            <button type="button" class="hs-btn" id="ds-copy-perm-secret" disabled data-od-id="copy-perm-secret-btn" data-i18n="copySecret">Copy secret</button>
+          </div>
+        </div>
+
+        <!-- Feet: sign in while signed out, issue permanent while signed in. -->
+        <div class="ds-admin-views ds-admin-feet">
+        <div class="ds-admin-view" id="ds-admin-login-foot" data-on="true" data-od-id="admin-login-foot">
+          <div class="hs-card__foot">
+            <div class="hs-slot" id="ds-signin-progress">
+              <span class="hs-card__sub" data-v="note" data-on="true" data-i18n="adminLoginHint">Verify the pulsed Tenant and Customer Context before issuing a permanent secret.</span>
+              <p class="hs-statusline" id="ds-login-msg" data-v="msg" data-on="false" data-tone="refused" role="status" aria-live="polite" data-od-id="admin-login-message"><svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><polygon points="5.2,1.5 10.8,1.5 14.5,5.2 14.5,10.8 10.8,14.5 5.2,14.5 1.5,10.8 1.5,5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="ds-login-msg-text"></span></p>
+              <div data-v="run" data-on="false" data-od-id="signin-progress-meter">
+                <div class="hs-meter__track" id="ds-signin-meter" role="progressbar" aria-label="Signing in as administrator" data-i18n-aria="ariaSigninProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="hs-meter__fill"></div>
+                </div>
+                <span class="hs-sr" id="ds-signin-progress-text" data-i18n="signinProgressText">Checking the administrator sign-in…</span>
+                <div class="hs-meter__row">
+                  <span class="hs-meter__phase" id="ds-signin-phase"></span>
+                  <span class="hs-meter__pct" id="ds-signin-pct">0 %</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="hs-btn hs-stack" id="ds-admin-signin" data-od-id="admin-signin-btn">
+              <span data-v="idle" data-on="true" data-i18n="adminSigninBtn">Sign in as administrator</span>
+              <span data-v="busy" data-on="false" data-i18n="signingInBtn">Signing in…</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ds-admin-view" id="ds-admin-signed-foot" data-on="false" inert data-od-id="admin-signed-foot">
+          <div class="hs-card__foot">
+            <div class="hs-slot" id="ds-perm-progress">
+              <span class="hs-card__sub" id="ds-perm-foot-note" data-v="note" data-on="true" data-i18n="permFootNote">Replaces any previous secret for this hardware fingerprint.</span>
+              <div data-v="run" data-on="false" data-od-id="perm-progress-meter">
+                <div class="hs-meter__track" id="ds-perm-meter" role="progressbar" aria-label="Issuing permanent activation secret" data-i18n-aria="ariaPermProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="hs-meter__fill"></div>
+                </div>
+                <span class="hs-sr" id="ds-perm-progress-text" data-i18n="permProgressText">Signing permanent activation secret…</span>
+                <div class="hs-meter__row">
+                  <span class="hs-meter__phase" id="ds-perm-phase"></span>
+                  <span class="hs-meter__pct" id="ds-perm-pct">0 %</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="hs-btn hs-btn--primary hs-stack" id="ds-issue-perm" data-od-id="issue-perm-btn">
+              <span data-v="idle" data-on="true" data-i18n="issuePermBtn">Issue permanent secret</span>
+              <span data-v="recreate" data-on="false" data-i18n="recreatePermBtn">Recreate permanent secret</span>
+              <span data-v="busy" data-on="false" data-i18n="issuingBtn">Issuing…</span>
+            </button>
+          </div>
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right column: Pulsed Tenant & Customer Context -->
+    <aside class="ds-col-context" aria-labelledby="ds-ctx-heading" data-od-id="tenant-context-aside">
+      <section class="hs-card" id="ds-ctx-section" aria-busy="false" data-od-id="tenant-context-section">
+        <div class="hs-card__head">
+          <h2 class="hs-h2" id="ds-ctx-heading" data-od-id="context-heading" data-i18n="ctxHeading">Tenant &amp; Customer Context</h2>
+          <span class="ds-badge-slot">
+          <span class="hs-badge" id="ds-ctx-badge" data-state="passed" data-od-id="context-status-badge">
+            <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="ds-ctx-badge-text">Pulsed</span>
+          </span>
+          </span>
+        </div>
+
+        <div class="ds-ctx-views">
+        <div id="ds-ctx-empty" class="hs-empty ds-ctx-view" data-on="false" inert data-od-id="context-empty-state">
+          <div class="hs-empty__glyph" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+          </div>
+          <strong data-i18n="ctxEmptyTitle">No pulsed tenant context yet</strong>
+          <p data-i18n="ctxEmptyText">Save the first tenant profile in Hummingbird Setup or Admin Dashboard to pulse customer details, enabled modules, and software versions here.</p>
+          <button type="button" class="hs-btn" id="ds-ctx-check-empty" data-od-id="context-check-empty-btn" data-i18n="ctxRefreshBtn">Check for pulsed context</button>
+        </div>
+
+        <div id="ds-ctx-populated" class="ds-ctx-view" data-on="true" data-od-id="context-populated-state">
+          <dl class="ds-context-dl">
+            <div class="ds-context-row" data-od-id="ctx-customer">
+              <dt data-i18n="ctxCustomer">Customer</dt>
+              <dd id="ds-ctx-customer">Hartwig Zerspanungstechnik GmbH</dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-tenant">
+              <dt data-i18n="ctxTenant">Tenant</dt>
+              <dd id="ds-ctx-tenant" data-i18n="sampleTenant">Pforzheim plant, hall 3</dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-slug">
+              <dt data-i18n="ctxSlug">Tenant slug</dt>
+              <dd><code class="hs-code" id="ds-ctx-slug">hartwig-pfz-h3</code></dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-contact">
+              <dt data-i18n="ctxContact">Contact</dt>
+              <dd id="ds-ctx-contact">fertigung-it@hartwig-zerspanung.invalid</dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-country">
+              <dt data-i18n="ctxCountry">Country</dt>
+              <dd id="ds-ctx-country" data-i18n="sampleCountry">Germany</dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-hw-changes">
+              <dt data-i18n="ctxHwChanges">Hardware changes</dt>
+              <dd id="ds-ctx-hw-changes">
+                <span class="hs-badge" id="ds-hw-count-badge" data-state="passed" data-od-id="hw-change-count-badge">
+                  <svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span id="ds-hw-count-text">0 changes</span>
+                </span>
+              </dd>
+            </div>
+            <div class="ds-context-row" data-od-id="ctx-last-pulse">
+              <dt data-i18n="ctxLastPulse">Last pulse received</dt>
+              <dd id="ds-ctx-last-pulse">2026-11-20 09:42 UTC</dd>
+            </div>
+          </dl>
+
+          <h3 class="ds-subhead">
+            <span data-i18n="ctxModulesHeading">Enabled modules</span>
+            <span class="hs-card__sub" id="ds-mod-count">4 active</span>
+          </h3>
+          <ul class="ds-chip-list" id="ds-modules-list" data-od-id="enabled-modules-list">
+            <li><span class="hs-tag">Admin Dashboard</span></li>
+            <li><span class="hs-tag">User Management</span></li>
+            <li><span class="hs-tag">CoreDaemon v2</span></li>
+            <li><span class="hs-tag">System Sync</span></li>
+          </ul>
+
+          <h3 class="ds-subhead">
+            <span data-i18n="ctxInventoryHeading">Software inventory</span>
+          </h3>
+          <div class="ds-filter-row">
+            <div class="hs-lc__pills" role="group" aria-label="Filter software inventory" data-i18n-aria="ariaInvFilter" data-od-id="inventory-filter-group">
+              <button type="button" class="hs-pill" data-inv-filter="all" aria-pressed="true" data-od-id="inv-filter-all">All (4)</button>
+              <button type="button" class="hs-pill" data-inv-filter="active" aria-pressed="false" data-od-id="inv-filter-active">Active (3)</button>
+              <button type="button" class="hs-pill" data-inv-filter="attention" aria-pressed="false" data-od-id="inv-filter-attention">Needs attention (1)</button>
+            </div>
+            <span class="ds-filter-count" id="ds-inv-count" role="status" aria-live="polite">Showing 4 of 4 components</span>
+          </div>
+
+          <div class="ds-inv-wrap">
+            <table class="ds-inv-table" data-od-id="software-inventory-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="invColComponent">Component</th>
+                  <th scope="col" data-i18n="invColVersion">Version</th>
+                  <th scope="col" data-i18n="invColState">State</th>
+                </tr>
+              </thead>
+              <tbody id="ds-inv-tbody"></tbody>
+            </table>
+          </div>
+          <div class="hs-card__foot ds-inv-issue" data-od-id="inventory-issue-system-sync">
+            <div class="hs-slot" id="ds-sync-progress">
+              <p class="hs-statusline" data-tone="unknown" data-v="note" data-on="true" id="ds-sync-msg" role="status" aria-live="polite" data-od-id="system-sync-warning">
+                <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.5.2-.6.5-.6 1M8 11.2v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <span class="hs-stack" id="ds-sync-text">
+                  <span data-v="first" data-on="true" data-i18n="syncIssueText">System Sync sent no health check with the last pulse, so its state on this machine is unknown. Select Check again to read it now.</span>
+                  <span data-v="again" data-on="false" data-i18n="syncIssueAgain">System Sync still sends no health check. Restart the System Sync service on this machine, then select Check again.</span>
+                </span>
+              </p>
+              <div data-v="run" data-on="false" data-od-id="system-sync-check-meter">
+                <div class="hs-meter__track" role="progressbar" aria-label="Checking System Sync" data-i18n-aria="ariaSyncProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="hs-meter__fill"></div>
+                </div>
+                <div class="hs-meter__row">
+                  <span class="hs-meter__phase"></span>
+                  <span class="hs-meter__pct">0 %</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="hs-btn hs-stack" id="ds-sync-check" aria-describedby="ds-sync-msg" data-od-id="system-sync-check-btn">
+              <span data-v="idle" data-on="true" data-i18n="syncCheckBtn">Check again</span>
+              <span data-v="busy" data-on="false" data-i18n="syncCheckingBtn">Checking…</span>
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <div class="hs-card__foot">
+          <div class="hs-slot" id="ds-ctx-progress">
+            <span class="hs-card__sub" data-v="note" data-on="true" data-i18n="ctxFootNote">Updated automatically by Setup and Admin Dashboard.</span>
+            <p class="hs-statusline" data-tone="unknown" id="ds-ctx-stale" role="status" aria-live="polite" data-v="stale" data-on="false" data-od-id="context-unreachable-message">
+              <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.5.2-.6.5-.6 1M8 11.2v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span id="ds-ctx-stale-text"></span>
+            </p>
+            <div data-v="run" data-on="false" data-od-id="context-progress-meter">
+              <div class="hs-meter__track" id="ds-ctx-meter" role="progressbar" aria-label="Refreshing pulsed tenant context" data-i18n-aria="ariaCtxProgress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="hs-meter__fill"></div>
+              </div>
+              <span class="hs-sr" data-i18n="ctxProgressText">Reading latest pulsed tenant context…</span>
+              <div class="hs-meter__row">
+                <span class="hs-meter__phase" id="ds-ctx-phase"></span>
+                <span class="hs-meter__pct" id="ds-ctx-pct">0 %</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="hs-btn" id="ds-ctx-refresh" data-od-id="context-refresh-btn" data-i18n="refreshContext">Refresh context</button>
+        </div>
+      </section>
+    </aside>
+    </div>
+
+    <!-- Second task: Hummingbird Update downloads -->
+    <section class="ds-dl" id="ds-dl-section" aria-labelledby="ds-dl-heading" aria-busy="false" data-od-id="downloads-section">
+      <div class="ds-dl__head">
+        <div class="ds-dl__title">
+          <h2 class="hs-h2" id="ds-dl-heading" data-od-id="downloads-heading" data-i18n="dlHeading">Downloads</h2>
+          <p class="hs-card__sub" id="ds-dl-sub" data-i18n="dlSub">Current Hummingbird Update release for the machine you are setting up.</p>
+        </div>
+        <div class="ds-dl-release ds-dl__release-meta" id="ds-dl-release" data-od-id="downloads-release">
+          <dl class="hs-kv">
+            <div><dt data-i18n="dlVersionLabel">Version</dt><dd id="ds-dl-version">—</dd></div>
+            <div><dt data-i18n="dlDateLabel">Released</dt><dd class="ds-nowrap" id="ds-dl-date">—</dd></div>
+            <div><dt data-i18n="dlCountLabel">Packages</dt><dd id="ds-dl-count">—</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hs-stack ds-dl-body" id="ds-dl-body" data-od-id="downloads-body">
+        <div class="ds-dl-content" id="ds-dl-content" data-v="content" data-on="true">
+          <!-- Unsigned-release guidance; version populated from the API response. -->
+          <div class="hs-banner" id="ds-dl-trust" data-tone="unknown" role="note" data-od-id="downloads-trust-notice">
+            <svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.6M8 10.9v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div class="hs-banner__body">
+              <strong id="ds-dl-trust-title"></strong>
+              <span id="ds-dl-trust-text" data-i18n="dlTrustText">Windows and macOS show a warning the first time you start the program. Before you open a package, select Copy checksum in its row and compare the value with the SHA-256 checksum of the file you downloaded.</span>
+              <ul class="ds-dl-steps" id="ds-dl-steps" data-od-id="downloads-first-start-steps">
+                <li id="ds-dl-step-win" data-i18n="dlStepWin">Windows: in the SmartScreen dialog choose "More info", then "Run anyway".</li>
+                <li id="ds-dl-step-mac" data-i18n="dlStepMac">macOS: open the app once with right-click (Control-click) and "Open", or allow it in System Settings, Privacy &amp; Security, "Open Anyway".</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Package rows are populated dynamically from GET /api/downloads (no hard-coded file names or values in markup). -->
+          <ul class="ds-dl-list" id="ds-dl-list" aria-labelledby="ds-dl-heading" data-od-id="downloads-package-list"></ul>
+        </div>
+
+        <div class="hs-empty ds-dl-panel ds-dl-panel--wide" id="ds-dl-loading" data-v="loading" data-on="false" data-od-id="downloads-release-loading">
+          <strong id="ds-dl-loading-title" data-i18n="dlLoadingTitle">Reading the release information…</strong>
+          <div class="hs-slot" id="ds-dl-release-progress">
+            <div data-v="run" data-on="true">
+              <div class="hs-meter__track" id="ds-dl-release-meter" role="progressbar" aria-label="Reading the release information" data-i18n-aria="ariaDlRelease" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="hs-meter__fill"></div>
+              </div>
+              <div class="hs-meter__row">
+                <span class="hs-meter__phase" id="ds-dl-release-phase"></span>
+                <span class="hs-meter__pct" id="ds-dl-release-pct">0 %</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hs-empty ds-dl-panel" id="ds-dl-unavailable" data-v="unavail" data-on="false" data-od-id="downloads-release-unavailable">
+          <div class="hs-empty__glyph" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><polygon points="5.2,1.5 10.8,1.5 14.5,5.2 14.5,10.8 10.8,14.5 5.2,14.5 1.5,10.8 1.5,5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <strong id="ds-dl-unavailable-title" data-i18n="dlUnavailTitle">Release information is not available</strong>
+          <p id="ds-dl-unavailable-text" data-i18n="dlUnavailText">The release server did not answer, so no package can be offered. Check the network connection of this machine and select Try again. Issuing activation secrets is not affected.</p>
+          <button type="button" class="hs-btn" id="ds-dl-release-retry" data-act="release-retry" aria-describedby="ds-dl-unavailable-text" data-od-id="downloads-release-retry-btn" data-i18n="tryAgain">Try again</button>
+          <div class="hs-stack hs-card__sub" id="ds-dl-unavail-status" role="status" aria-live="polite">
+            <span data-v="idle" data-on="true" data-i18n="dlUnavailIdle">Last tried: 2026-11-24 08:15 UTC.</span>
+            <span data-v="checked" data-on="false" data-i18n="dlUnavailChecked">Tried again: the release server still did not answer.</span>
+          </div>
+        </div>
+
+        <div class="hs-empty ds-dl-panel" id="ds-dl-none" data-v="none" data-on="false" data-od-id="downloads-release-none">
+          <div class="hs-empty__glyph" aria-hidden="true">
+            <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>
+          </div>
+          <strong id="ds-dl-none-title" data-i18n="dlNoneTitle">No release published yet</strong>
+          <p id="ds-dl-none-text" data-i18n="dlNoneText">Hummingbird Update has no published release, so there is no package to download. Ask your OPEN MIND contact for the release date, then select Check again.</p>
+          <button type="button" class="hs-btn" id="ds-dl-release-check" data-act="release-check" aria-describedby="ds-dl-none-text" data-od-id="downloads-release-check-btn" data-i18n="dlCheckAgain">Check again</button>
+          <div class="hs-stack hs-card__sub" id="ds-dl-none-status" role="status" aria-live="polite">
+            <span data-v="idle" data-on="true" data-i18n="dlNoneIdle">Last checked: 2026-11-22 09:42 UTC.</span>
+            <span data-v="checked" data-on="false" data-i18n="dlNoneChecked">Checked again: still no release.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hs-footer" data-od-id="footer">
+    <div class="hs-footer__inner">
+      <svg class="hs-icon" aria-hidden="true" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <p data-i18n="footerNote">30-day temporary secrets expire automatically. Apply a permanent secret in Admin Dashboard before day 30 to keep services running without interruption.</p>
+      <a href="#ds-work" id="ds-to-top-link" data-od-id="back-to-top-link" data-i18n="backToTop">Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      /* Scenes by URL (?scene=<name>); the state controls of the first ones
+         (release states first) are the ones the layout check presses. */
+      var SCENES = ['release-unavailable', 'release-none', 'release-loading', 'idle', 'temporary-issued', 'admin-signed-in',
+        'permanent-issued', 'hardware-changed', 'loading', 'empty', 'error', 'package-running', 'package-fetched',
+        'package-failed', 'fingerprint-invalid', 'temporary-refused', 'permanent-refused', 'signin-refused', 'copy-manual'];
+      var params = new URLSearchParams(window.location.search);
+      var scene = (params.get('scene') || 'ready').toLowerCase();
+      if (SCENES.indexOf(scene) < 0) scene = 'ready';
+      if (scene === 'idle') scene = 'ready';
+      var lang = (params.get('lang') || 'en').toLowerCase() === 'de' ? 'de' : 'en';
+      document.documentElement.lang = lang;
+
+      var ICONS = {
+        passed: '<svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        refused: '<svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="5.2,1.5 10.8,1.5 14.5,5.2 14.5,10.8 10.8,14.5 5.2,14.5 1.5,10.8 1.5,5.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+        unknown: '<svg aria-hidden="true" viewBox="0 0 16 16"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.6 6.4a1.5 1.5 0 1 1 2 1.4c-.5.2-.6.5-.6 1M8 11.2v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+        notrun: '<svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.5 2.2"/></svg>',
+        info: '<svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 7v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+      };
+
+      var STR = {
+        en: {
+          docTitle: 'Hummingbird Device Seal — Activation Console',
+          skipLink: 'Skip to activation console',
+          brandName: 'Hummingbird Device Seal',
+          brandBy: 'powered by OPEN MIND',
+          pageTitle: 'Device activation secret console',
+          pageLead: 'Issue a 30-day temporary secret directly from this machine\'s hardware fingerprint, or sign in as an administrator to review the pulsed tenant context and issue or recreate a permanent secret.',
+          tryAgain: 'Try again',
+          tempHeading: '1. Direct 30-day temporary secret',
+          tempSub: 'No sign-in required for initial 30-day activation',
+          hashLabel: 'Hardware fingerprint',
+          copyHash: 'Copy hash',
+          copiedHash: 'Hash copied',
+          hashHint: 'Calculated locally by Hummingbird Setup. Changing machine hardware generates a new fingerprint and requires a fresh 30-day or permanent secret.',
+          hashInvalidHint: 'This fingerprint is not complete: it needs 64 characters from 0 to 9 and a to f. Copy it again from Hummingbird Setup.',
+          adminAccessHint: 'Use an account with Device Seal signing authority. Signing in opens permanent issuance and recreation for this session.',
+          metaModeLabel: 'Activation mode',
+          metaWindowLabel: 'Validity window',
+          metaMachineLabel: 'Machine label',
+          secretBoxTitle: 'Issued activation secret',
+          secretPlaceholder: 'Issue a 30-day temporary secret to show it here.',
+          permSecretTitle: 'Issued permanent secret',
+          permSecretPlaceholder: 'Sign in as administrator and issue a permanent secret to show it here.',
+          permSecretPlaceholderIssue: 'Issue the permanent secret to show it here.',
+          permSecretPlaceholderRecreate: 'Recreate the permanent secret to show the new one here.',
+          copySecret: 'Copy secret',
+          copiedSecret: 'Secret copied to clipboard.',
+          tempProgressText: 'Signing 30-day temporary activation secret…',
+          tempFootNote: 'Paste the copied secret into Hummingbird Setup or Admin Dashboard.',
+          issueTempBtn: 'Issue 30-day temporary secret',
+          issuingBtn: 'Issuing…',
+          adminHeading: '2. Permanent secret issuance and recreation',
+          adminSub: 'Administrator sign-in required',
+          adminUserLabel: 'Administrator username',
+          adminPassLabel: 'Password',
+          adminPassPlaceholder: 'Enter administrator password',
+          adminLoginHint: 'Verify the pulsed Tenant and Customer Context before issuing a permanent secret.',
+          adminSigninBtn: 'Sign in as administrator',
+          signingInBtn: 'Signing in…',
+          signedInAs: 'Signed in as ',
+          adminRoleNote: 'Permanent signing authority active for this session',
+          signOut: 'Sign out',
+          permReasonLabel: 'Issuance or recreation reason',
+          permReasonDefault: 'Initial permanent activation after customer verification',
+          permReasonHw: 'Recreate permanent secret after verified hardware replacement',
+          permReasonHint: 'Recorded in the Device Seal audit log alongside the hardware fingerprint and tenant slug.',
+          permProgressText: 'Signing permanent activation secret…',
+          permFootNote: 'Replaces any previous secret for this hardware fingerprint.',
+          issuePermBtn: 'Issue permanent secret',
+          recreatePermBtn: 'Recreate permanent secret',
+          ctxHeading: 'Tenant & Customer Context',
+          ctxEmptyTitle: 'No pulsed tenant context yet',
+          ctxEmptyText: 'Save the first tenant profile in Hummingbird Setup or Admin Dashboard to pulse customer details, enabled modules, and software versions here.',
+          ctxRefreshBtn: 'Check for pulsed context',
+          ctxCustomer: 'Customer',
+          ctxTenant: 'Tenant',
+          ctxSlug: 'Tenant slug',
+          ctxContact: 'Contact',
+          ctxCountry: 'Country',
+          ctxHwChanges: 'Hardware changes',
+          ctxLastPulse: 'Last pulse received',
+          ctxModulesHeading: 'Enabled modules',
+          ctxInventoryHeading: 'Software inventory',
+          invColComponent: 'Component',
+          invColVersion: 'Version',
+          invColState: 'State',
+          ctxProgressText: 'Reading latest pulsed tenant context…',
+          ctxFootNote: 'Updated automatically by Setup and Admin Dashboard.',
+          refreshContext: 'Refresh context',
+          ctxUnreachableText: function (t) { return 'The tenant context service could not be reached. The values shown are the last ones received, at ' + t + '. Select Refresh context to read it again.'; },
+          footerNote: '30-day temporary secrets expire automatically. Apply a permanent secret in Admin Dashboard before day 30 to keep services running without interruption.',
+          loginMissing: 'Enter both administrator username and password to sign in.',
+          loginRefused: 'Sign-in refused: the username or password is not correct. Enter both again and select Sign in as administrator.',
+          adminUserPlaceholder: 'e.g. seal.operator',
+          signinProgressText: 'Checking the administrator sign-in…',
+          ariaTempProgress: 'Issuing 30-day temporary secret',
+          ariaPermProgress: 'Issuing permanent activation secret',
+          ariaCtxProgress: 'Refreshing pulsed tenant context',
+          jumpNavLabel: 'Sections of this page',
+          jumpTemp: 'Temporary secret',
+          jumpAdmin: 'Permanent secret',
+          jumpCtx: 'Tenant & Customer Context',
+          jumpDl: 'Downloads',
+          backToTop: 'Back to top',
+          ariaSigninProgress: 'Signing in as administrator',
+          ariaInvFilter: 'Filter software inventory',
+          phaseSent: 'Request sent',
+          phaseSigned: 'Signed',
+          phaseStored: 'Stored',
+          phaseShown: 'Shown',
+          phaseChecked: 'Credentials checked',
+          phaseSession: 'Session opened',
+          phaseReceived: 'Context received',
+          phaseOf: function (i, n, name) { return 'Step ' + i + ' of ' + n + ': ' + name; },
+          pct: function (p) { return p + ' %'; },
+          hashInvalidTitle: 'Hardware fingerprint is not valid',
+          hashInvalidText: 'Copy it again from Hummingbird Setup into the field below, then issue again.',
+          hashInvalidBadge: 'Fingerprint not valid',
+          tempFailedTitle: 'Could not issue the 30-day secret',
+          permFailedTitle: 'Could not issue the permanent secret',
+          issueFailedText: 'The signing service did not answer. No secret was issued.',
+          issueFailedBadge: 'Not issued',
+          issueFailedResult: 'Issuing failed',
+          copyManualHint: 'The browser blocked copying. The secret is selected: press Ctrl+C to copy it.',
+          copyHashManual: 'Selected: press Ctrl+C',
+          sampleCountry: 'Germany',
+          sampleTenant: 'Pforzheim plant, hall 3',
+          dlHeading: 'Downloads',
+          dlSub: 'Current Hummingbird Update release for the machine you are setting up.',
+          dlVersionLabel: 'Version',
+          dlDateLabel: 'Released',
+          dlCountLabel: 'Packages',
+          dlTrustTitleFn: function (v) { return 'Version ' + v + ' is not code-signed'; },
+          dlTrustText: 'Windows and macOS show a warning the first time you start the program. Before you open a package, select Copy checksum in its row and compare the value with the SHA-256 checksum of the file you downloaded.',
+          dlDefaultTag: 'For this machine',
+          dlWinX64: 'Windows x64',
+          dlMacArm: 'macOS Apple silicon (arm64)',
+          dlMacX64: 'macOS Intel (x64)',
+          dlSumLabel: 'SHA-256 checksum',
+          dlCopySum: 'Copy checksum',
+          dlSumCopied: 'Checksum copied',
+          dlSumManual: 'Selected: press Ctrl+C',
+          dlDownload: 'Download',
+          dlDownloading: 'Downloading…',
+          dlAgain: 'Download again',
+          dlIdle: 'Not downloaded yet.',
+          dlDone: 'Download finished. Compare the checksum before you open the file.',
+          dlFailed: 'Download stopped: the connection to the release server was lost. Select Try again.',
+          ariaDlPkg: function (name, v) { return 'Downloading ' + name + ' package, version ' + v; },
+          dlStepWin: 'Windows: in the SmartScreen dialog choose "More info", then "Run anyway".',
+          dlStepMac: 'macOS: open the app once with right-click (Control-click) and "Open", or allow it in System Settings, Privacy & Security, "Open Anyway".',
+          ariaDlRelease: 'Reading the release information',
+          dlLoadingTitle: 'Reading the release information…',
+          dlUnavailTitle: 'Release information is not available',
+          dlUnavailText: 'The release server did not answer, so no package can be offered. Check the network connection of this machine and select Try again. Issuing activation secrets is not affected.',
+          dlUnavailIdle: 'Last tried: 2026-11-24 08:15 UTC.',
+          dlUnavailChecked: 'Tried again: the release server still did not answer.',
+          dlNoneTitle: 'No release published yet',
+          dlNoneText: 'Hummingbird Update has no published release, so there is no package to download. Ask your OPEN MIND contact for the release date, then select Check again.',
+          dlCheckAgain: 'Check again',
+          dlNoneIdle: 'Last checked: 2026-11-22 09:42 UTC.',
+          dlNoneChecked: 'Checked again: still no release.',
+          phaseReleaseReceived: 'Release information received',
+          dlSize: function (bytes) { return (bytes / (1024 * 1024)).toFixed(1) + ' MB'; },
+          dlBytesOf: function (a, b) { return a.toFixed(1) + ' of ' + b.toFixed(1) + ' MB'; },
+          activeLabel: 'Active',
+          attentionLabel: 'Needs attention',
+          syncIssueText: 'System Sync sent no health check with the last pulse, so its state on this machine is unknown. Select Check again to read it now.',
+          syncIssueAgain: 'System Sync still sends no health check. Restart the System Sync service on this machine, then select Check again.',
+          syncCheckBtn: 'Check again',
+          syncCheckingBtn: 'Checking…',
+          ariaSyncProgress: 'Checking System Sync',
+          phaseSyncAnswer: 'Waiting for System Sync',
+          filterAll: 'All',
+          filterActive: 'Active',
+          filterAttention: 'Needs attention',
+          showingOf: function (a, b) { return 'Showing ' + a + ' of ' + b + ' components'; },
+          hwChangesCount: function (n) { return n === 1 ? '1 change' : n + ' changes'; },
+          modsActive: function (n) { return n + ' active'; },
+          scenes: {
+            ready: {
+              headerState: 'notrun', headerText: 'Ready to issue',
+              tone: 'info',
+              title: 'Direct 30-day temporary issuance ready',
+              text: 'Verify the hardware fingerprint below and issue a 30-day temporary secret immediately. Permanent secrets require administrator sign-in.',
+              mode: 'Not issued yet', window: '30 days from issuance',
+              secretState: 'notrun', secretBadge: 'Not issued', secretValue: '',
+              permState: 'notrun', permBadge: 'Not issued',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Pulsed'
+            },
+            'temporary-issued': {
+              headerState: 'passed', headerText: '30-day secret issued',
+              tone: 'info',
+              title: '30-day temporary secret issued',
+              text: 'Paste it into Hummingbird Setup. Replace it with a permanent secret before 2026-12-20.',
+              mode: '30-day temporary', window: 'Expires 2026-12-20',
+              secretState: 'passed', secretBadge: '30-day temporary',
+              secretValue: 'HBSEAL-TEMP-V1.eyJmaW5nZXJwcmludCI6IjdmOGMyYTFiOWU0ZDAzNmYiLCJ0eXBlIjoidGVtcG9yYXJ5IiwiZXhwaXJlc0F0IjoiMjAyNi0xMi0yMFQwOTo0NTowMFoifQ.9k3mP2vX8qR4tL7nW1cB6zY0hJ5dF2gA',
+              permState: 'notrun', permBadge: 'Not issued',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Pulsed'
+            },
+            'admin-signed-in': {
+              headerState: 'passed', headerText: 'Administrator signed in',
+              tone: 'info',
+              title: 'Administrator session active',
+              text: 'Review the tenant context, then issue or recreate the permanent secret.',
+              mode: '30-day temporary', window: '24 days remaining',
+              secretState: 'passed', secretBadge: '30-day temporary', secretValue: 'temp',
+              permState: 'notrun', permBadge: 'Ready for permanent',
+              adminSignedIn: true, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Pulsed'
+            },
+            'permanent-issued': {
+              headerState: 'passed', headerText: 'Permanent secret issued',
+              tone: 'info',
+              title: 'Permanent activation secret issued',
+              text: 'Copy it into Admin Dashboard. It does not expire for this hardware fingerprint.',
+              mode: 'Permanent', window: 'No expiration',
+              secretState: 'notrun', secretBadge: 'Not issued', secretValue: '',
+              permValue: 'HBSEAL-PERM-V1.eyJmaW5nZXJwcmludCI6IjdmOGMyYTFiOWU0ZDAzNmYiLCJ0ZW5hbnQiOiJoYXJ0d2lnLXBmei1oMyIsInR5cGUiOiJwZXJtYW5lbnQiLCJpc3N1ZWRCeSI6InNlYWwub3BlcmF0b3IifQ.4vN8xQ2wK7mR9pL3tC5bZ1yH6jD0fS8e',
+              permState: 'passed', permBadge: 'Permanent',
+              adminSignedIn: true, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Pulsed'
+            },
+            'hardware-changed': {
+              headerState: 'unknown', headerText: 'Hardware changed',
+              tone: 'unknown',
+              title: 'Hardware change recorded on plant-host-01',
+              text: '2 hardware changes recorded. Issue a new 30-day secret, or recreate the permanent secret.',
+              mode: 'Re-activation required', window: 'Previous secret invalidated',
+              secretState: 'unknown', secretBadge: 'Fingerprint changed', secretValue: '',
+              permState: 'unknown', permBadge: 'Fingerprint changed',
+              adminSignedIn: true, hwChanges: 2, ctxState: 'unknown', ctxBadge: 'Hardware changed'
+            },
+            loading: {
+              headerState: 'notrun', headerText: 'Signing…',
+              tone: 'info',
+              title: 'Contacting Hummingbird Device Seal authority',
+              text: 'Signing the activation secret and loading the latest pulsed tenant context.',
+              mode: 'Checking…', window: '—',
+              secretState: 'notrun', secretBadge: 'Working…', secretValue: '',
+              permState: 'notrun', permBadge: 'Not issued',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'notrun', ctxBadge: 'Loading', busy: true
+            },
+            empty: {
+              headerState: 'notrun', headerText: 'No tenant pulse',
+              tone: 'info',
+              title: 'No pulsed tenant context for this fingerprint',
+              text: 'You can still issue a 30-day secret. Save the first tenant in Hummingbird Setup.',
+              mode: 'Not issued yet', window: '30 days from issuance',
+              secretState: 'notrun', secretBadge: 'Not issued', secretValue: '',
+              permState: 'notrun', permBadge: 'Not issued',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'notrun', ctxBadge: 'No pulse', emptyCtx: true
+            },
+            error: {
+              headerState: 'refused', headerText: 'Signing unavailable',
+              tone: 'refused',
+              title: 'Signing service not reachable',
+              text: 'Issuing is blocked. Check that the Device Seal service runs.',
+              mode: 'Unavailable', window: '—',
+              secretState: 'refused', secretBadge: 'Unavailable', secretValue: '',
+              permState: 'refused', permBadge: 'Unavailable',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'refused', ctxBadge: 'Unreachable', showRetry: true, signingBlocked: true
+            }
+          }
+        },
+        de: {
+          docTitle: 'Hummingbird Device Seal — Aktivierungskonsole',
+          skipLink: 'Zur Aktivierungskonsole springen',
+          brandName: 'Hummingbird Device Seal',
+          brandBy: 'powered by OPEN MIND',
+          pageTitle: 'Konsole für Geräte-Aktivierungsgeheimnisse',
+          pageLead: 'Erstellen Sie direkt aus dem Hardware-Fingerabdruck dieses Servers ein 30-Tage-Übergangsgeheimnis oder melden Sie sich als Administrator an, um den übermittelten Mandantenkontext zu prüfen und ein dauerhaftes Geheimnis auszustellen oder neu zu erzeugen.',
+          tryAgain: 'Erneut versuchen',
+          tempHeading: '1. Direktes 30-Tage-Übergangsgeheimnis',
+          tempSub: 'Für die erste 30-Tage-Aktivierung ist keine Anmeldung erforderlich',
+          hashLabel: 'Hardware-Fingerabdruck',
+          copyHash: 'Hash kopieren',
+          copiedHash: 'Hash kopiert',
+          hashHint: 'Wird lokal von Hummingbird Setup berechnet. Bei einer Hardware-Änderung entsteht ein neuer Fingerabdruck, für den ein neues 30-Tage- oder dauerhaftes Geheimnis nötig ist.',
+          hashInvalidHint: 'Dieser Fingerabdruck ist unvollständig: Er braucht 64 Zeichen aus 0 bis 9 und a bis f. Kopieren Sie ihn erneut aus Hummingbird Setup.',
+          adminAccessHint: 'Verwenden Sie ein Konto mit Device-Seal-Signierberechtigung. Nach der Anmeldung können Sie in dieser Sitzung dauerhafte Geheimnisse ausstellen und neu erstellen.',
+          metaModeLabel: 'Aktivierungsmodus',
+          metaWindowLabel: 'Gültigkeitsdauer',
+          metaMachineLabel: 'Rechnerbezeichnung',
+          secretBoxTitle: 'Ausgestelltes Aktivierungsgeheimnis',
+          secretPlaceholder: 'Stellen Sie ein 30-Tage-Übergangsgeheimnis aus, um es hier anzuzeigen.',
+          permSecretTitle: 'Ausgestelltes dauerhaftes Geheimnis',
+          permSecretPlaceholder: 'Melden Sie sich als Administrator an und stellen Sie ein dauerhaftes Geheimnis aus, um es hier anzuzeigen.',
+          permSecretPlaceholderIssue: 'Stellen Sie das dauerhafte Geheimnis aus, um es hier anzuzeigen.',
+          permSecretPlaceholderRecreate: 'Erzeugen Sie das dauerhafte Geheimnis neu, um das neue hier anzuzeigen.',
+          copySecret: 'Geheimnis kopieren',
+          copiedSecret: 'Geheimnis in die Zwischenablage kopiert.',
+          tempProgressText: '30-Tage-Übergangsgeheimnis wird signiert…',
+          tempFootNote: 'Fügen Sie das kopierte Geheimnis in Hummingbird Setup oder im Admin Dashboard ein.',
+          issueTempBtn: '30-Tage-Übergangsgeheimnis ausstellen',
+          issuingBtn: 'Wird ausgestellt…',
+          adminHeading: '2. Dauerhaftes Geheimnis ausstellen und neu erzeugen',
+          adminSub: 'Administrator-Anmeldung erforderlich',
+          adminUserLabel: 'Administrator-Benutzername',
+          adminPassLabel: 'Passwort',
+          adminPassPlaceholder: 'Administrator-Passwort eingeben',
+          adminLoginHint: 'Prüfen Sie den übermittelten Mandanten- und Kundenkontext, bevor Sie ein dauerhaftes Geheimnis ausstellen.',
+          adminSigninBtn: 'Als Administrator anmelden',
+          signingInBtn: 'Wird angemeldet…',
+          signedInAs: 'Angemeldet als ',
+          adminRoleNote: 'Berechtigung zur dauerhaften Signierung in dieser Sitzung aktiv',
+          signOut: 'Abmelden',
+          permReasonLabel: 'Grund für Ausstellung oder Neuerzeugung',
+          permReasonDefault: 'Erste dauerhafte Aktivierung nach Kundenprüfung',
+          permReasonHw: 'Neuerzeugung nach bestätigtem Hardware-Tausch',
+          permReasonHint: 'Wird zusammen mit dem Hardware-Fingerabdruck und dem Mandanten-Kürzel im Device-Seal-Prüfprotokoll gespeichert.',
+          permProgressText: 'Dauerhaftes Aktivierungsgeheimnis wird signiert…',
+          permFootNote: 'Ersetzt jedes bisherige Geheimnis für diesen Hardware-Fingerabdruck.',
+          issuePermBtn: 'Dauerhaftes Geheimnis ausstellen',
+          recreatePermBtn: 'Dauerhaftes Geheimnis neu erzeugen',
+          ctxHeading: 'Mandanten- & Kundenkontext',
+          ctxEmptyTitle: 'Noch kein übermittelter Mandantenkontext',
+          ctxEmptyText: 'Speichern Sie das erste Mandantenprofil in Hummingbird Setup oder im Admin Dashboard, damit Kundendaten, aktivierte Module und Softwarestände hier erscheinen.',
+          ctxRefreshBtn: 'Auf Mandantenkontext prüfen',
+          ctxCustomer: 'Kunde',
+          ctxTenant: 'Mandant',
+          ctxSlug: 'Mandanten-Kürzel',
+          ctxContact: 'Kontakt',
+          ctxCountry: 'Land',
+          ctxHwChanges: 'Hardware-Änderungen',
+          ctxLastPulse: 'Letzte Übermittlung',
+          ctxModulesHeading: 'Aktivierte Module',
+          ctxInventoryHeading: 'Software-Inventar',
+          invColComponent: 'Komponente',
+          invColVersion: 'Version',
+          invColState: 'Status',
+          ctxProgressText: 'Aktueller Mandantenkontext wird geladen…',
+          ctxFootNote: 'Wird von Setup und Admin Dashboard automatisch aktualisiert.',
+          refreshContext: 'Kontext aktualisieren',
+          ctxUnreachableText: function (t) { return 'Der Dienst für den Mandantenkontext war nicht erreichbar. Die angezeigten Werte sind die zuletzt empfangenen, vom ' + t + '. Wählen Sie Kontext aktualisieren, um ihn erneut zu lesen.'; },
+          footerNote: '30-Tage-Übergangsgeheimnisse laufen automatisch ab. Hinterlegen Sie vor Tag 30 ein dauerhaftes Geheimnis im Admin Dashboard, damit alle Dienste ohne Unterbrechung weiterlaufen.',
+          loginMissing: 'Bitte geben Sie sowohl den Administrator-Benutzernamen als auch das Passwort ein.',
+          loginRefused: 'Anmeldung abgelehnt: Benutzername oder Passwort stimmt nicht. Geben Sie beide erneut ein und wählen Sie Als Administrator anmelden.',
+          adminUserPlaceholder: 'z. B. seal.operator',
+          signinProgressText: 'Administrator-Anmeldung wird geprüft…',
+          ariaTempProgress: '30-Tage-Übergangsgeheimnis wird ausgestellt',
+          ariaPermProgress: 'Dauerhaftes Aktivierungsgeheimnis wird ausgestellt',
+          ariaCtxProgress: 'Übermittelter Mandantenkontext wird aktualisiert',
+          jumpNavLabel: 'Abschnitte dieser Seite',
+          jumpTemp: 'Übergangsgeheimnis',
+          jumpAdmin: 'Dauerhaftes Geheimnis',
+          jumpCtx: 'Mandanten- und Kundenkontext',
+          jumpDl: 'Downloads',
+          backToTop: 'Zum Seitenanfang',
+          ariaSigninProgress: 'Anmeldung als Administrator läuft',
+          ariaInvFilter: 'Software-Inventar filtern',
+          phaseSent: 'Anfrage gesendet',
+          phaseSigned: 'Signiert',
+          phaseStored: 'Gespeichert',
+          phaseShown: 'Angezeigt',
+          phaseChecked: 'Zugangsdaten geprüft',
+          phaseSession: 'Sitzung geöffnet',
+          phaseReceived: 'Kontext empfangen',
+          phaseOf: function (i, n, name) { return 'Schritt ' + i + ' von ' + n + ': ' + name; },
+          pct: function (p) { return p + ' %'; },
+          hashInvalidTitle: 'Hardware-Fingerabdruck ist ungültig',
+          hashInvalidText: 'Kopieren Sie ihn erneut aus Hummingbird Setup in das Feld unten und stellen Sie erneut aus.',
+          hashInvalidBadge: 'Fingerabdruck ungültig',
+          tempFailedTitle: 'Kein 30-Tage-Geheimnis ausgestellt',
+          permFailedTitle: 'Kein dauerhaftes Geheimnis ausgestellt',
+          issueFailedText: 'Der Signierdienst hat nicht geantwortet.',
+          issueFailedBadge: 'Nicht ausgestellt',
+          issueFailedResult: 'Ausstellung fehlgeschlagen',
+          copyManualHint: 'Der Browser hat das Kopieren blockiert. Das Geheimnis ist markiert: Drücken Sie Strg+C, um es zu kopieren.',
+          copyHashManual: 'Markiert: Strg+C drücken',
+          sampleCountry: 'Deutschland',
+          sampleTenant: 'Werk Pforzheim, Halle 3',
+          dlHeading: 'Downloads',
+          dlSub: 'Aktuelle Version von Hummingbird Update für den Rechner, den Sie einrichten.',
+          dlVersionLabel: 'Version',
+          dlDateLabel: 'Veröffentlicht',
+          dlCountLabel: 'Pakete',
+          dlTrustTitleFn: function (v) { return 'Version ' + v + ' ist nicht codesigniert'; },
+          dlTrustText: 'Windows und macOS zeigen beim ersten Start des Programms eine Warnung. Wählen Sie vor dem Öffnen eines Pakets in seiner Zeile „Prüfsumme kopieren“ und vergleichen Sie den Wert mit der SHA-256-Prüfsumme der heruntergeladenen Datei.',
+          dlDefaultTag: 'Für diesen Rechner',
+          dlWinX64: 'Windows x64',
+          dlMacArm: 'macOS Apple Silicon (arm64)',
+          dlMacX64: 'macOS Intel (x64)',
+          dlSumLabel: 'SHA-256-Prüfsumme',
+          dlCopySum: 'Prüfsumme kopieren',
+          dlSumCopied: 'Prüfsumme kopiert',
+          dlSumManual: 'Markiert: Strg+C drücken',
+          dlDownload: 'Herunterladen',
+          dlDownloading: 'Wird heruntergeladen…',
+          dlAgain: 'Erneut herunterladen',
+          dlIdle: 'Noch nicht heruntergeladen.',
+          dlDone: 'Herunterladen abgeschlossen. Vergleichen Sie die Prüfsumme, bevor Sie die Datei öffnen.',
+          dlFailed: 'Herunterladen abgebrochen: Die Verbindung zum Release-Server ging verloren. Wählen Sie Erneut versuchen.',
+          ariaDlPkg: function (name, v) { return 'Paket für ' + name + ', Version ' + v + ', wird heruntergeladen'; },
+          dlStepWin: 'Windows: Wählen Sie im SmartScreen-Dialog „Weitere Informationen“ und dann „Trotzdem ausführen“.',
+          dlStepMac: 'macOS: Öffnen Sie die App einmal mit Rechtsklick (Ctrl-Klick) und „Öffnen“, oder erlauben Sie sie unter Systemeinstellungen, Datenschutz & Sicherheit, „Dennoch öffnen“.',
+          ariaDlRelease: 'Versionsinformationen werden gelesen',
+          dlLoadingTitle: 'Versionsinformationen werden gelesen…',
+          dlUnavailTitle: 'Versionsinformationen sind nicht verfügbar',
+          dlUnavailText: 'Der Release-Server hat nicht geantwortet, daher kann kein Paket angeboten werden. Prüfen Sie die Netzwerkverbindung dieses Rechners und wählen Sie Erneut versuchen. Das Ausstellen von Aktivierungsgeheimnissen ist davon nicht betroffen.',
+          dlUnavailIdle: 'Zuletzt versucht: 2026-11-24 08:15 UTC.',
+          dlUnavailChecked: 'Erneut versucht: Der Release-Server hat weiterhin nicht geantwortet.',
+          dlNoneTitle: 'Noch keine Version veröffentlicht',
+          dlNoneText: 'Für Hummingbird Update ist noch keine Version veröffentlicht, daher gibt es kein Paket zum Herunterladen. Fragen Sie Ihre Ansprechperson bei OPEN MIND nach dem Veröffentlichungstermin und wählen Sie dann Erneut prüfen.',
+          dlCheckAgain: 'Erneut prüfen',
+          dlNoneIdle: 'Zuletzt geprüft: 2026-11-22 09:42 UTC.',
+          dlNoneChecked: 'Erneut geprüft: weiterhin keine Version.',
+          phaseReleaseReceived: 'Versionsinformationen empfangen',
+          dlSize: function (bytes) { return (bytes / (1024 * 1024)).toFixed(1).replace('.', ',') + ' MB'; },
+          dlBytesOf: function (a, b) { return a.toFixed(1).replace('.', ',') + ' von ' + b.toFixed(1).replace('.', ',') + ' MB'; },
+          activeLabel: 'Aktiv',
+          attentionLabel: 'Prüfung nötig',
+          syncIssueText: 'System Sync hat mit der letzten Übermittlung keine Zustandsprüfung gesendet, daher ist sein Zustand auf diesem Server unbekannt. Wählen Sie Erneut prüfen, um ihn jetzt zu lesen.',
+          syncIssueAgain: 'System Sync sendet weiterhin keine Zustandsprüfung. Starten Sie den System-Sync-Dienst auf diesem Server neu und wählen Sie dann Erneut prüfen.',
+          syncCheckBtn: 'Erneut prüfen',
+          syncCheckingBtn: 'Wird geprüft…',
+          ariaSyncProgress: 'System Sync wird geprüft',
+          phaseSyncAnswer: 'Warten auf System Sync',
+          filterAll: 'Alle',
+          filterActive: 'Aktiv',
+          filterAttention: 'Prüfung nötig',
+          showingOf: function (a, b) { return a + ' von ' + b + ' Komponenten angezeigt'; },
+          hwChangesCount: function (n) { return n === 1 ? '1 Änderung' : n + ' Änderungen'; },
+          modsActive: function (n) { return n + ' aktiv'; },
+          scenes: {
+            ready: {
+              headerState: 'notrun', headerText: 'Bereit zur Ausstellung',
+              tone: 'info',
+              title: 'Direkte 30-Tage-Ausstellung bereit',
+              text: 'Prüfen Sie den Hardware-Fingerabdruck unten und stellen Sie direkt ein 30-Tage-Übergangsgeheimnis aus. Dauerhafte Geheimnisse erfordern eine Administrator-Anmeldung.',
+              mode: 'Noch nicht ausgestellt', window: '30 Tage ab Ausstellung',
+              secretState: 'notrun', secretBadge: 'Nicht ausgestellt', secretValue: '',
+              permState: 'notrun', permBadge: 'Nicht ausgestellt',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Übermittelt'
+            },
+            'temporary-issued': {
+              headerState: 'passed', headerText: '30-Tage-Geheimnis ausgestellt',
+              tone: 'info',
+              title: '30-Tage-Übergangsgeheimnis ausgestellt',
+              text: 'Fügen Sie es in Hummingbird Setup ein. Ersetzen Sie es vor dem 2026-12-20 durch ein dauerhaftes.',
+              mode: '30-Tage-Übergang', window: 'Läuft ab am 2026-12-20',
+              secretState: 'passed', secretBadge: '30-Tage-Übergang',
+              secretValue: 'HBSEAL-TEMP-V1.eyJmaW5nZXJwcmludCI6IjdmOGMyYTFiOWU0ZDAzNmYiLCJ0eXBlIjoidGVtcG9yYXJ5IiwiZXhwaXJlc0F0IjoiMjAyNi0xMi0yMFQwOTo0NTowMFoifQ.9k3mP2vX8qR4tL7nW1cB6zY0hJ5dF2gA',
+              permState: 'notrun', permBadge: 'Nicht ausgestellt',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Übermittelt'
+            },
+            'admin-signed-in': {
+              headerState: 'passed', headerText: 'Administrator angemeldet',
+              tone: 'info',
+              title: 'Administrator-Sitzung aktiv',
+              text: 'Prüfen Sie den Mandantenkontext und stellen Sie dann das dauerhafte Geheimnis aus oder erzeugen Sie es neu.',
+              mode: '30-Tage-Übergang', window: 'Noch 24 Tage gültig',
+              secretState: 'passed', secretBadge: '30-Tage-Übergang', secretValue: 'temp',
+              permState: 'notrun', permBadge: 'Bereit für dauerhaft',
+              adminSignedIn: true, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Übermittelt'
+            },
+            'permanent-issued': {
+              headerState: 'passed', headerText: 'Dauerhaftes Geheimnis ausgestellt',
+              tone: 'info',
+              title: 'Dauerhaftes Aktivierungsgeheimnis ausgestellt',
+              text: 'Tragen Sie es im Admin Dashboard ein. Es ist für diesen Fingerabdruck unbefristet gültig.',
+              mode: 'Dauerhaft', window: 'Kein Ablaufdatum',
+              secretState: 'notrun', secretBadge: 'Nicht ausgestellt', secretValue: '',
+              permValue: 'HBSEAL-PERM-V1.eyJmaW5nZXJwcmludCI6IjdmOGMyYTFiOWU0ZDAzNmYiLCJ0ZW5hbnQiOiJoYXJ0d2lnLXBmei1oMyIsInR5cGUiOiJwZXJtYW5lbnQiLCJpc3N1ZWRCeSI6InNlYWwub3BlcmF0b3IifQ.4vN8xQ2wK7mR9pL3tC5bZ1yH6jD0fS8e',
+              permState: 'passed', permBadge: 'Dauerhaft',
+              adminSignedIn: true, hwChanges: 0, ctxState: 'passed', ctxBadge: 'Übermittelt'
+            },
+            'hardware-changed': {
+              headerState: 'unknown', headerText: 'Hardware geändert',
+              tone: 'unknown',
+              title: 'Hardware-Änderung auf plant-host-01',
+              text: '2 Hardware-Änderungen registriert. Stellen Sie ein neues 30-Tage-Geheimnis aus oder erzeugen Sie das dauerhafte neu.',
+              mode: 'Neuaktivierung nötig', window: 'Vorheriges Geheimnis ungültig',
+              secretState: 'unknown', secretBadge: 'Fingerabdruck geändert', secretValue: '',
+              permState: 'unknown', permBadge: 'Fingerabdruck geändert',
+              adminSignedIn: true, hwChanges: 2, ctxState: 'unknown', ctxBadge: 'Hardware geändert'
+            },
+            loading: {
+              headerState: 'notrun', headerText: 'Wird signiert…',
+              tone: 'info',
+              title: 'Verbindung zur Device-Seal-Signierstelle wird hergestellt',
+              text: 'Das Aktivierungsgeheimnis wird signiert und der aktuelle Mandantenkontext geladen.',
+              mode: 'Wird geprüft…', window: '—',
+              secretState: 'notrun', secretBadge: 'Läuft…', secretValue: '',
+              permState: 'notrun', permBadge: 'Nicht ausgestellt',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'notrun', ctxBadge: 'Lädt', busy: true
+            },
+            empty: {
+              headerState: 'notrun', headerText: 'Kein Mandanten­kontext',
+              tone: 'info',
+              title: 'Kein Mandantenkontext für diesen Fingerabdruck',
+              text: 'Ein 30-Tage-Geheimnis ist trotzdem möglich. Speichern Sie den ersten Mandanten in Hummingbird Setup.',
+              mode: 'Noch nicht ausgestellt', window: '30 Tage ab Ausstellung',
+              secretState: 'notrun', secretBadge: 'Nicht ausgestellt', secretValue: '',
+              permState: 'notrun', permBadge: 'Nicht ausgestellt',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'notrun', ctxBadge: 'Ohne Daten', emptyCtx: true
+            },
+            error: {
+              headerState: 'refused', headerText: 'Signierung nicht erreichbar',
+              tone: 'refused',
+              title: 'Signierdienst nicht erreichbar',
+              text: 'Ausstellen blockiert. Prüfen Sie, ob der Device-Seal-Dienst läuft.',
+              mode: 'Nicht verfügbar', window: '—',
+              secretState: 'refused', secretBadge: 'Nicht verfügbar', secretValue: '',
+              permState: 'refused', permBadge: 'Nicht verfügbar',
+              adminSignedIn: false, hwChanges: 0, ctxState: 'refused', ctxBadge: 'Nicht erreichbar', showRetry: true, signingBlocked: true
+            }
+          }
+        }
+      };
+
+      var T = STR[lang];
+      document.title = T.docTitle;
+
+      var i18nNodes = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < i18nNodes.length; i++) {
+        var key = i18nNodes[i].getAttribute('data-i18n');
+        if (T[key]) i18nNodes[i].textContent = T[key];
+      }
+      var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+      for (var a = 0; a < ariaNodes.length; a++) {
+        var ariaKey = ariaNodes[a].getAttribute('data-i18n-aria');
+        if (T[ariaKey]) ariaNodes[a].setAttribute('aria-label', T[ariaKey]);
+      }
+      document.getElementById('ds-admin-pass').placeholder = T.adminPassPlaceholder;
+      document.getElementById('ds-admin-user').placeholder = T.adminUserPlaceholder;
+
+      var INVENTORY = [
+        { name: 'Admin Dashboard', version: '2.4.1', state: 'active' },
+        { name: 'User Management', version: '1.9.0', state: 'active' },
+        { name: 'CoreDaemon v2', version: '2.0.23', state: 'active' },
+        { name: 'System Sync', version: '2.1.4', state: 'attention' }
+      ];
+
+      /* Each badge slot gets invisible copies of every text its badge can show,
+         read from the language table, so the slot is as wide and tall as the
+         longest one and a new status never moves the row. */
+      function fillSizers(badgeId, texts) {
+        var badge = document.getElementById(badgeId);
+        var slot = badge.parentNode;
+        texts.forEach(function (t) {
+          if (!t) return;
+          var s = document.createElement('span');
+          s.className = 'hs-badge';
+          s.setAttribute('data-sizer', '');
+          s.setAttribute('aria-hidden', 'true');
+          s.innerHTML = ICONS.notrun + '<span></span>';
+          s.lastChild.textContent = t;
+          slot.insertBefore(s, badge);
+        });
+      }
+      function sceneTexts(field) {
+        return Object.keys(T.scenes).map(function (k) { return T.scenes[k][field]; });
+      }
+      fillSizers('ds-header-badge', sceneTexts('headerText').concat([T.hashInvalidBadge, T.issueFailedBadge]));
+      fillSizers('ds-secret-badge', sceneTexts('secretBadge').concat([T.issueFailedResult]));
+      fillSizers('ds-perm-secret-badge', sceneTexts('permBadge').concat([T.issueFailedResult]));
+      fillSizers('ds-ctx-badge', sceneTexts('ctxBadge'));
+      (function () {
+        var sizer = document.getElementById('ds-banner-title-sizer');
+        sceneTexts('title').concat([T.hashInvalidTitle, T.tempFailedTitle, T.permFailedTitle]).forEach(function (t) {
+          if (!t) return;
+          var s = document.createElement('strong');
+          s.textContent = t;
+          sizer.appendChild(s);
+        });
+      })();
+
+      /* The header holds brand and status on one row; at narrow widths the
+         brand text wraps. Its real height is published for setup.css, so every
+         jump and focus stops below it. */
+      var headerEl = document.querySelector('.hs-header');
+      function publishHeader() {
+        document.documentElement.style.setProperty('--hs-header-h', headerEl.getBoundingClientRect().height + 'px');
+      }
+      publishHeader();
+      if (window.ResizeObserver) new ResizeObserver(publishHeader).observe(headerEl);
+
+      function setBadge(el, textEl, state, label) {
+        el.setAttribute('data-state', state);
+        el.innerHTML = (ICONS[state] || ICONS.notrun) + '<span id="' + textEl.id + '"></span>';
+        document.getElementById(textEl.id).textContent = label;
+      }
+
+      /* Problem scenes are drawn on top of an existing scene. */
+      var PROBLEM_BASE = {
+        'fingerprint-invalid': 'ready',
+        'temporary-refused': 'ready',
+        'permanent-refused': 'admin-signed-in',
+        'signin-refused': 'ready',
+        'copy-manual': 'temporary-issued'
+      };
+      var cfg = T.scenes[PROBLEM_BASE[scene] || scene] || T.scenes.ready;
+
+      /* Completion follows the phases the service reports: phases done / phases in total. */
+      var PHASES = {
+        issue: ['phaseSent', 'phaseSigned', 'phaseStored', 'phaseShown'],
+        signin: ['phaseSent', 'phaseChecked', 'phaseSession'],
+        context: ['phaseSent', 'phaseReceived', 'phaseShown'],
+        sync: ['phaseSent', 'phaseSyncAnswer', 'phaseShown'],
+        release: ['phaseSent', 'phaseReleaseReceived', 'phaseShown']
+      };
+      /* A slot (.hs-slot) shows one variant: its resting line or message, or
+         the meter ("run") while work runs. When the work ends the slot shows
+         again the variant it showed before. */
+      function shownV(slot) {
+        var on = slot.querySelector(':scope > [data-on="true"]');
+        return on ? on.getAttribute('data-v') : '';
+      }
+      function setMeter(slot, pct, phaseText) {
+        var bar = slot.querySelector('[role="progressbar"]');
+        bar.setAttribute('aria-valuenow', String(pct));
+        bar.setAttribute('aria-valuetext', phaseText ? T.pct(pct) + ', ' + phaseText : T.pct(pct));
+        bar.style.setProperty('--hs-pct', String(pct));
+        slot.querySelector('.hs-meter__phase').textContent = phaseText;
+        slot.querySelector('.hs-meter__pct').textContent = T.pct(pct);
+      }
+      function setProgress(slot, kind, step) {
+        var names = PHASES[kind];
+        var pct = Math.round(step / names.length * 100);
+        setMeter(slot, pct, step > 0 ? T.phaseOf(step, names.length, T[names[step - 1]]) : '');
+        if (step > 0) {
+          if (!slot.hasAttribute('data-rest')) slot.setAttribute('data-rest', shownV(slot));
+          setV(slot, 'run');
+        } else if (slot.hasAttribute('data-rest')) {
+          setV(slot, slot.getAttribute('data-rest'));
+          slot.removeAttribute('data-rest');
+        }
+      }
+      /* An action button holds its idle and busy labels in one place (.hs-stack),
+         so CSS keeps its width; the script only switches which label shows. */
+      function setBusyLabel(btn) {
+        btn.disabled = true;
+        setV(btn, 'busy');
+      }
+      function clearBusyLabel(btn, v) {
+        btn.disabled = false;
+        setV(btn, v || 'idle');
+      }
+      function runPhases(slot, kind, done) {
+        var step = 1;
+        setProgress(slot, kind, step);
+        var timer = setInterval(function () {
+          step += 1;
+          if (step <= PHASES[kind].length) {
+            setProgress(slot, kind, step);
+          } else {
+            clearInterval(timer);
+            setProgress(slot, kind, 0);
+            done();
+          }
+        }, 250);
+      }
+      var headerBadge = document.getElementById('ds-header-badge');
+      var headerBadgeText = document.getElementById('ds-header-badge-text');
+      var banner = document.getElementById('ds-banner');
+      var bannerIcon = document.getElementById('ds-banner-icon');
+      var bannerTitle = document.getElementById('ds-banner-title');
+      var bannerText = document.getElementById('ds-banner-text');
+      var bannerRetry = document.getElementById('ds-banner-retry');
+      var modeEl = document.getElementById('ds-mode');
+      var windowEl = document.getElementById('ds-window');
+      var secretBadge = document.getElementById('ds-secret-badge');
+      var secretBadgeText = document.getElementById('ds-secret-badge-text');
+      var secretOutput = document.getElementById('ds-secret-output');
+      var copySecretBtn = document.getElementById('ds-copy-secret');
+      var copyStatus = document.getElementById('ds-copy-status');
+      var tempSection = document.getElementById('ds-temp-section');
+      var tempProgress = document.getElementById('ds-temp-progress');
+      var issueTempBtn = document.getElementById('ds-issue-temp');
+      var adminSection = document.getElementById('ds-admin-section');
+      var adminLoginView = document.getElementById('ds-admin-login-view');
+      var adminSignedView = document.getElementById('ds-admin-signed-view');
+      var adminIdentity = document.getElementById('ds-admin-identity');
+      var permReasonInput = document.getElementById('ds-perm-reason');
+      var permProgress = document.getElementById('ds-perm-progress');
+      var issuePermBtn = document.getElementById('ds-issue-perm');
+      var ctxSection = document.getElementById('ds-ctx-section');
+      var ctxBadge = document.getElementById('ds-ctx-badge');
+      var ctxBadgeText = document.getElementById('ds-ctx-badge-text');
+      var ctxEmpty = document.getElementById('ds-ctx-empty');
+      var ctxPopulated = document.getElementById('ds-ctx-populated');
+      var ctxProgress = document.getElementById('ds-ctx-progress');
+      var hwCountBadge = document.getElementById('ds-hw-count-badge');
+      var hwCountText = document.getElementById('ds-hw-count-text');
+      var modCount = document.getElementById('ds-mod-count');
+      var invTbody = document.getElementById('ds-inv-tbody');
+      var invCount = document.getElementById('ds-inv-count');
+
+      /* Card 1 shows the 30-day secret, card 2 the permanent one. Each field
+         holds its placeholder and its value in one place. */
+      document.getElementById('ds-secret-temp').textContent = T.scenes['temporary-issued'].secretValue;
+      document.getElementById('ds-secret-perm').textContent = T.scenes['permanent-issued'].permValue;
+      var permSecretBadge = document.getElementById('ds-perm-secret-badge');
+      var permSecretBadgeText = document.getElementById('ds-perm-secret-badge-text');
+      var permSecretOutput = document.getElementById('ds-perm-secret-output');
+      var copyPermSecretBtn = document.getElementById('ds-copy-perm-secret');
+      var permCopyStatus = document.getElementById('ds-perm-copy-status');
+      function setSecret(value) {
+        setV(secretOutput, value ? 'temp' : 'none');
+        setPrimary();
+      }
+      /* Once a permanent secret exists, the card-2 action has one label in
+         every scene and after a live issue: Recreate permanent secret. */
+      function setPermSecret(value) {
+        cfgPermSecret = value || '';
+        copyPermSecretBtn.disabled = !cfgPermSecret;
+        if (cfgPermSecret) { permRecreate = true; setV(issuePermBtn, 'recreate'); }
+        showPermField();
+        setPrimary();
+      }
+      /* The empty permanent field names the next step: sign in while signed
+         out; once signed in, the action the button offers (Issue, or Recreate
+         when a permanent secret already exists). */
+      var permRecreate = false;
+      function showPermField() {
+        setV(permSecretOutput, cfgPermSecret ? 'perm' : (!adminSignedIn ? 'none' : (permRecreate ? 'none-recreate' : 'none-issue')));
+      }
+      function secretText() {
+        return cfgSecret ? document.getElementById('ds-secret-temp').textContent : '';
+      }
+      var cfgSecret = '';
+      var cfgPermSecret = '';
+
+      setBadge(headerBadge, headerBadgeText, cfg.headerState, cfg.headerText);
+      banner.setAttribute('data-tone', cfg.tone);
+      bannerIcon.outerHTML = (ICONS[cfg.tone] || ICONS.info).replace('<svg ', '<svg id="ds-banner-icon" ');
+      bannerTitle.textContent = cfg.title;
+      bannerText.textContent = cfg.text;
+      bannerRetry.hidden = !cfg.showRetry;
+
+      modeEl.textContent = cfg.mode;
+      windowEl.textContent = cfg.window;
+      setBadge(secretBadge, secretBadgeText, cfg.secretState, cfg.secretBadge);
+      cfgSecret = cfg.secretValue;
+      setSecret(cfgSecret);
+      copySecretBtn.disabled = !cfgSecret;
+      setBadge(permSecretBadge, permSecretBadgeText, cfg.permState, cfg.permBadge);
+      setPermSecret(cfg.permValue);
+
+      /* One primary action per screen (design system rule). The script picks
+         exactly one: Try again while issuing is blocked; otherwise, while the
+         administrator is signed in, card 2's next step (Copy secret once a
+         permanent secret exists, else Issue or Recreate permanent secret);
+         while signed out, card 1's next step (Copy secret once the 30-day
+         secret exists, else Issue 30-day temporary secret). Every other
+         button is secondary; Sign in stays secondary. Only colours change,
+         never sizes. */
+      var adminLoginFoot = document.getElementById('ds-admin-login-foot');
+      var adminSignedFoot = document.getElementById('ds-admin-signed-foot');
+      var adminSignedIn = false;
+      /* While the signing service is not reachable, both issue actions are
+         disabled and secondary, and Try again on the banner is the one primary
+         action. Only colours and the disabled flag change, never sizes. */
+      var signingBlocked = false;
+      function setPrimary() {
+        var primary = signingBlocked ? bannerRetry
+          : adminSignedIn ? (cfgPermSecret ? copyPermSecretBtn : issuePermBtn)
+          : (cfgSecret ? copySecretBtn : issueTempBtn);
+        [issueTempBtn, copySecretBtn, issuePermBtn, copyPermSecretBtn, bannerRetry].forEach(function (b) {
+          b.classList.toggle('hs-btn--primary', b === primary);
+        });
+      }
+      function setSigningBlocked(blocked) {
+        signingBlocked = !!blocked;
+        issueTempBtn.disabled = signingBlocked;
+        issuePermBtn.disabled = signingBlocked;
+        setPrimary();
+      }
+      function setAdminView(signedIn) {
+        adminSignedIn = !!signedIn;
+        [adminLoginView, adminLoginFoot].forEach(function (el) {
+          el.setAttribute('data-on', signedIn ? 'false' : 'true');
+          el.inert = !!signedIn;
+        });
+        [adminSignedView, adminSignedFoot].forEach(function (el) {
+          el.setAttribute('data-on', signedIn ? 'true' : 'false');
+          el.inert = !signedIn;
+        });
+        showPermField();
+        setPrimary();
+      }
+      permRecreate = cfg.hwChanges > 0 || !!cfg.permValue;
+      setAdminView(!!cfg.adminSignedIn);
+      setSigningBlocked(!!cfg.signingBlocked);
+      adminIdentity.textContent = T.signedInAs + 'seal.operator';
+      permReasonInput.value = cfg.hwChanges > 0 ? T.permReasonHw : T.permReasonDefault;
+      setV(issuePermBtn, permRecreate ? 'recreate' : 'idle');
+
+      function setCtxEmpty(isEmpty) {
+        ctxEmpty.setAttribute('data-on', isEmpty ? 'true' : 'false');
+        ctxEmpty.inert = !isEmpty;
+        ctxPopulated.setAttribute('data-on', isEmpty ? 'false' : 'true');
+        ctxPopulated.inert = !!isEmpty;
+      }
+      setBadge(ctxBadge, ctxBadgeText, cfg.ctxState, cfg.ctxBadge);
+      setCtxEmpty(!!cfg.emptyCtx);
+
+      /* Context service not reachable: say that the values are the last ones
+         received, at the time the card already shows, and name the control. */
+      document.getElementById('ds-ctx-stale-text').textContent =
+        T.ctxUnreachableText(document.getElementById('ds-ctx-last-pulse').textContent);
+      if (cfg.ctxState === 'refused') {
+        setV(ctxProgress, 'stale');
+        document.getElementById('ds-ctx-refresh').setAttribute('aria-describedby', 'ds-ctx-stale');
+      }
+
+      var hwState = cfg.hwChanges > 0 ? 'unknown' : 'passed';
+      setBadge(hwCountBadge, hwCountText, hwState, T.hwChangesCount(cfg.hwChanges));
+      modCount.textContent = T.modsActive(4);
+
+      var hashInput = document.getElementById('ds-hash');
+      var signinBtn = document.getElementById('ds-admin-signin');
+      var signinProgress = document.getElementById('ds-signin-progress');
+      var retryAction = null;
+      /* The sign-in message replaces the foot note in the same slot; an empty
+         message shows the note again. */
+      document.getElementById('ds-login-msg-text').textContent = T.loginRefused;
+      function showLoginMsg(text) {
+        if (text) document.getElementById('ds-login-msg-text').textContent = text;
+        setV(signinProgress, text ? 'msg' : 'note');
+      }
+
+      function setBanner(tone, title, text) {
+        banner.setAttribute('data-tone', tone);
+        document.getElementById('ds-banner-icon').outerHTML = (ICONS[tone] || ICONS.info).replace('<svg ', '<svg id="ds-banner-icon" ');
+        bannerTitle.textContent = title;
+        bannerText.textContent = text;
+      }
+      function showProblem(titleKey, textKey, badgeKey, retry) {
+        setBanner('refused', T[titleKey], T[textKey]);
+        setBadge(headerBadge, headerBadgeText, 'refused', T[badgeKey]);
+        retryAction = retry || null;
+        bannerRetry.hidden = !retry;
+      }
+      var hashHint = document.getElementById('ds-hash-hint');
+      function markHash(invalid) {
+        if (invalid) hashInput.setAttribute('aria-invalid', 'true');
+        else hashInput.removeAttribute('aria-invalid');
+        setV(hashHint, invalid ? 'invalid' : 'ok');
+      }
+      hashInput.addEventListener('input', function () {
+        if (hashInput.getAttribute('aria-invalid') === 'true' && /^[0-9a-f]{64}$/i.test(hashInput.value.trim())) markHash(false);
+      });
+      function hashIsValid() {
+        var ok = /^[0-9a-f]{64}$/i.test(hashInput.value.trim());
+        if (ok) {
+          markHash(false);
+        } else {
+          markHash(true);
+          showProblem('hashInvalidTitle', 'hashInvalidText', 'hashInvalidBadge', null);
+          hashInput.focus();
+        }
+        return ok;
+      }
+
+      if (cfg.busy) {
+        tempSection.setAttribute('aria-busy', 'true');
+        setProgress(tempProgress, 'issue', 2);
+        ctxSection.setAttribute('aria-busy', 'true');
+        setProgress(ctxProgress, 'context', 1);
+        /* Same running label as a live issue, through the same routine. */
+        setBusyLabel(issueTempBtn);
+        document.getElementById('ds-ctx-refresh').disabled = true;
+      }
+
+      var activeFilter = 'all';
+      var filterBtns = document.querySelectorAll('[data-inv-filter]');
+      function updateFilterLabels() {
+        var counts = {
+          all: INVENTORY.length,
+          active: INVENTORY.filter(function (x) { return x.state === 'active'; }).length,
+          attention: INVENTORY.filter(function (x) { return x.state === 'attention'; }).length
+        };
+        for (var j = 0; j < filterBtns.length; j++) {
+          var f = filterBtns[j].getAttribute('data-inv-filter');
+          var label = f === 'all' ? T.filterAll : (f === 'active' ? T.filterActive : T.filterAttention);
+          filterBtns[j].textContent = label + ' (' + counts[f] + ')';
+          filterBtns[j].setAttribute('aria-pressed', f === activeFilter ? 'true' : 'false');
+        }
+      }
+
+      /* Every component keeps its table row. The filter only hides the rows that
+         do not match, so the table and everything after it keep their place. */
+      function renderInventory() {
+        var k;
+        if (!invTbody.firstElementChild) {
+          for (k = 0; k < INVENTORY.length; k++) {
+            var tr = document.createElement('tr');
+            var stateKey = INVENTORY[k].state === 'active' ? 'passed' : 'unknown';
+            var stateLabel = INVENTORY[k].state === 'active' ? T.activeLabel : T.attentionLabel;
+            tr.setAttribute('data-inv-state', INVENTORY[k].state);
+            tr.innerHTML =
+              '<td>' + INVENTORY[k].name + '</td>' +
+              '<td class="ds-mono-cell">' + INVENTORY[k].version + '</td>' +
+              '<td><span class="hs-badge" data-state="' + stateKey + '">' + ICONS[stateKey] + '<span>' + stateLabel + '</span></span></td>';
+            invTbody.appendChild(tr);
+          }
+        }
+        var shown = 0;
+        for (k = 0; k < invTbody.rows.length; k++) {
+          var match = activeFilter === 'all' || invTbody.rows[k].getAttribute('data-inv-state') === activeFilter;
+          invTbody.rows[k].setAttribute('data-match', match ? 'true' : 'false');
+          if (match) invTbody.rows[k].removeAttribute('aria-hidden');
+          else invTbody.rows[k].setAttribute('aria-hidden', 'true');
+          if (match) shown += 1;
+        }
+        invCount.textContent = T.showingOf(shown, INVENTORY.length);
+        updateFilterLabels();
+      }
+      renderInventory();
+
+      for (var m = 0; m < filterBtns.length; m++) {
+        filterBtns[m].addEventListener('click', function () {
+          activeFilter = this.getAttribute('data-inv-filter');
+          renderInventory();
+        });
+      }
+
+      /* Copies text. A browser that blocks the clipboard gets the value selected instead. */
+      /* field: an input/textarea, or any element; text: what to copy. */
+      function copyText(field, copied, blocked, text) {
+        var value = text != null ? text : field.value;
+        function manual() {
+          field.focus();
+          if (field.select) {
+            field.select();
+          } else {
+            var shown = field.querySelector('[data-on="true"]') || field;
+            var range = document.createRange();
+            range.selectNodeContents(shown);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+          blocked();
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          manual();
+          return;
+        }
+        navigator.clipboard.writeText(value).then(copied, manual);
+      }
+
+      document.getElementById('ds-copy-hash').addEventListener('click', function () {
+        var btn = this;
+        copyText(hashInput, function () {
+          setV(btn, 'copied');
+          setTimeout(function () { setV(btn, 'idle'); }, 1500);
+        }, function () {
+          setV(btn, 'manual');
+          setTimeout(function () { setV(btn, 'idle'); }, 4000);
+        });
+      });
+
+      /* The copy result line holds both texts in one place; only one is visible. */
+      function setCopyStatus(v) {
+        setV(copyStatus, v);
+      }
+      copySecretBtn.addEventListener('click', function () {
+        if (!cfgSecret) return;
+        copyText(secretOutput, function () {
+          setCopyStatus('copied');
+          setTimeout(function () { setCopyStatus('none'); }, 2400);
+        }, function () {
+          setCopyStatus('manual');
+        }, secretText());
+      });
+      copyPermSecretBtn.addEventListener('click', function () {
+        if (!cfgPermSecret) return;
+        copyText(permSecretOutput, function () {
+          setV(permCopyStatus, 'copied');
+          setTimeout(function () { setV(permCopyStatus, 'none'); }, 2400);
+        }, function () {
+          setV(permCopyStatus, 'manual');
+        }, document.getElementById('ds-secret-perm').textContent);
+      });
+
+      /* Issuing one kind of secret updates only its own card; the other card
+         keeps what it shows. */
+      function showIssued(sceneName) {
+        var issued = T.scenes[sceneName];
+        setBadge(headerBadge, headerBadgeText, issued.headerState, issued.headerText);
+        modeEl.textContent = issued.mode;
+        windowEl.textContent = issued.window;
+        if (issued.permValue) {
+          setBadge(permSecretBadge, permSecretBadgeText, issued.permState, issued.permBadge);
+          setPermSecret(issued.permValue);
+          setV(permCopyStatus, 'none');
+        } else {
+          setBadge(secretBadge, secretBadgeText, issued.secretState, issued.secretBadge);
+          cfgSecret = issued.secretValue;
+          setSecret(cfgSecret);
+          copySecretBtn.disabled = false;
+          setCopyStatus('none');
+        }
+        setBanner(issued.tone, issued.title, issued.text);
+        retryAction = null;
+        bannerRetry.hidden = true;
+      }
+
+      function issueTemp() {
+        if (!hashIsValid()) return;
+        tempSection.setAttribute('aria-busy', 'true');
+        setBusyLabel(issueTempBtn);
+        runPhases(tempProgress, 'issue', function () {
+          tempSection.setAttribute('aria-busy', 'false');
+          clearBusyLabel(issueTempBtn);
+          showIssued('temporary-issued');
+        });
+      }
+      issueTempBtn.addEventListener('click', issueTemp);
+
+      signinBtn.addEventListener('click', function () {
+        var user = document.getElementById('ds-admin-user').value.trim();
+        var pass = document.getElementById('ds-admin-pass').value;
+        if (!user || !pass) {
+          showLoginMsg(T.loginMissing);
+          return;
+        }
+        showLoginMsg('');
+        adminSection.setAttribute('aria-busy', 'true');
+        setBusyLabel(signinBtn);
+        runPhases(signinProgress, 'signin', function () {
+          adminSection.setAttribute('aria-busy', 'false');
+          clearBusyLabel(signinBtn);
+          adminIdentity.textContent = T.signedInAs + user;
+          setAdminView(true);
+          issuePermBtn.focus();
+        });
+      });
+
+      document.getElementById('ds-admin-signout').addEventListener('click', function () {
+        setAdminView(false);
+        signinBtn.focus();
+      });
+
+      function issuePerm() {
+        if (!hashIsValid()) return;
+        adminSection.setAttribute('aria-busy', 'true');
+        setBusyLabel(issuePermBtn);
+        runPhases(permProgress, 'issue', function () {
+          adminSection.setAttribute('aria-busy', 'false');
+          clearBusyLabel(issuePermBtn, 'recreate');
+          showIssued('permanent-issued');
+        });
+      }
+      issuePermBtn.addEventListener('click', issuePerm);
+
+      function triggerContextRefresh() {
+        var refreshBtn = document.getElementById('ds-ctx-refresh');
+        var checkBtn = document.getElementById('ds-ctx-check-empty');
+        ctxSection.setAttribute('aria-busy', 'true');
+        refreshBtn.disabled = true;
+        checkBtn.disabled = true;
+        runPhases(ctxProgress, 'context', function () {
+          ctxSection.setAttribute('aria-busy', 'false');
+          refreshBtn.disabled = false;
+          checkBtn.disabled = false;
+          setCtxEmpty(false);
+          setBadge(ctxBadge, ctxBadgeText, 'passed', T.scenes.ready.ctxBadge);
+          /* Context read again: the resting note replaces the stale-values
+             line in the same slot. */
+          setV(ctxProgress, 'note');
+          refreshBtn.removeAttribute('aria-describedby');
+        });
+      }
+
+      if (scene === 'fingerprint-invalid') {
+        hashInput.value = hashInput.value.slice(0, 40);
+        markHash(true);
+        showProblem('hashInvalidTitle', 'hashInvalidText', 'hashInvalidBadge', null);
+      } else if (scene === 'temporary-refused') {
+        /* The signing service did not answer: issuing is blocked until Try
+           again succeeds, and card 1 shows the failure beside its result. */
+        showProblem('tempFailedTitle', 'issueFailedText', 'issueFailedBadge', issueTemp);
+        setBadge(secretBadge, secretBadgeText, 'refused', T.issueFailedResult);
+        setSigningBlocked(true);
+      } else if (scene === 'permanent-refused') {
+        showProblem('permFailedTitle', 'issueFailedText', 'issueFailedBadge', issuePerm);
+        setBadge(permSecretBadge, permSecretBadgeText, 'refused', T.issueFailedResult);
+        setSigningBlocked(true);
+      } else if (scene === 'signin-refused') {
+        showLoginMsg(T.loginRefused);
+      } else if (scene === 'copy-manual') {
+        setCopyStatus('manual');
+      }
+
+      /* ---- Hummingbird Update downloads ---- */
+      /* Shows one variant of a stacked element. Every variant keeps its place,
+         so the element has the same size in every state. */
+      function setV(el, v) {
+        for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+          if (c.hasAttribute('data-v')) c.setAttribute('data-on', c.getAttribute('data-v') === v ? 'true' : 'false');
+        }
+      }
+
+      /* Preview fallback payload used only when GET /api/downloads is not served
+         (static design preview). Matches the exact /api/downloads JSON contract. */
+      var PREVIEW_DOWNLOADS = {
+        products: [
+          {
+            name: 'Hummingbird Update',
+            versions: [
+              {
+                version: '0.3.0',
+                releaseDate: '2026-11-23',
+                files: [
+                  {
+                    name: 'hummingbird-update-0.3.0-win-x64.zip',
+                    platform: 'win-x64',
+                    os: 'windows',
+                    arch: 'x64',
+                    size: 72246886,
+                    sha256: '5e2a7c90d14b6f38a2e9c057b1d4f6a83e0c92b7d5a1f46e8c3b07d29a6e1f54',
+                    url: '#download-win-x64'
+                  },
+                  {
+                    name: 'hummingbird-update-0.3.0-macos-arm64.zip',
+                    platform: 'mac-arm64',
+                    os: 'macos',
+                    arch: 'arm64',
+                    size: 67947725,
+                    sha256: 'c92f0d7a4e61b83c5a17e9d204f6b8a3d05e7c19f4a26b80c3e5d17a9f402b6e',
+                    url: '#download-mac-arm64'
+                  },
+                  {
+                    name: 'hummingbird-update-0.3.0-macos-x64.zip',
+                    platform: 'mac-x64',
+                    os: 'macos',
+                    arch: 'x64',
+                    size: 70359450,
+                    sha256: '7a14e6b902cf5d38a0e7b41c96f2d85a3c0b7e149d6f2a58b31c4e70a9d5f263',
+                    url: '#download-mac-x64'
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+
+      var dlSection = document.getElementById('ds-dl-section');
+      var dlHeading = document.getElementById('ds-dl-heading');
+      var dlBody = document.getElementById('ds-dl-body');
+      var dlList = document.getElementById('ds-dl-list');
+      var dlVersionEl = document.getElementById('ds-dl-version');
+      var dlDateEl = document.getElementById('ds-dl-date');
+      var dlCountEl = document.getElementById('ds-dl-count');
+      var dlTrustTitle = document.getElementById('ds-dl-trust-title');
+      var releaseProgress = document.getElementById('ds-dl-release-progress');
+      var noneStatus = document.getElementById('ds-dl-none-status');
+      var unavailStatus = document.getElementById('ds-dl-unavail-status');
+      dlHeading.setAttribute('tabindex', '-1');
+
+      var PACKAGES = {};
+      var dlTimers = {};
+      var firstPackageId = '';
+
+      function dlEl(id, part) { return document.getElementById('ds-dl-' + id + '-' + part); }
+
+      function platformKey(file) {
+        var os = String(file.os || '').toLowerCase();
+        var arch = String(file.arch || '').toLowerCase();
+        if (os === 'windows' || os === 'win32' || os === 'win') return 'win-x64';
+        if ((os === 'macos' || os === 'darwin') && (arch === 'arm64' || arch === 'aarch64')) return 'mac-arm64';
+        if (os === 'macos' || os === 'darwin') return 'mac-x64';
+        return String(file.platform || (os + '-' + arch)).replace(/[^a-z0-9_-]/gi, '-').toLowerCase();
+      }
+
+      function platformLabel(key) {
+        if (key === 'win-x64') return T.dlWinX64;
+        if (key === 'mac-arm64') return T.dlMacArm;
+        if (key === 'mac-x64') return T.dlMacX64;
+        return key;
+      }
+
+      function compareSemver(a, b) {
+        var pa = String(a || '0').replace(/^v/i, '').split('.').map(function (n) { return parseInt(n, 10) || 0; });
+        var pb = String(b || '0').replace(/^v/i, '').split('.').map(function (n) { return parseInt(n, 10) || 0; });
+        var len = Math.max(pa.length, pb.length);
+        for (var idx = 0; idx < len; idx++) {
+          var da = pa[idx] || 0;
+          var db = pb[idx] || 0;
+          if (da !== db) return db - da;
+        }
+        return 0;
+      }
+
+      function selectNewestRelease(payload) {
+        if (!payload || !Array.isArray(payload.products)) return null;
+        var product = null;
+        for (var idx = 0; idx < payload.products.length; idx++) {
+          if (payload.products[idx] && payload.products[idx].name === 'Hummingbird Update') {
+            product = payload.products[idx];
+            break;
+          }
+        }
+        if (!product || !Array.isArray(product.versions) || !product.versions.length) return null;
+        var sorted = product.versions.slice().sort(function (a, b) { return compareSemver(a.version, b.version); });
+        return sorted[0];
+      }
+
+      /* state: idle | run | done | failed. pct is the share of the file received. */
+      function setDownload(id, state, pct) {
+        var pkg = PACKAGES[id];
+        if (!pkg) return;
+        var mb = pkg.size / (1024 * 1024);
+        var p = state === 'run' ? pct : 0;
+        var bytes = T.dlBytesOf(mb * p / 100, mb);
+        var bar = dlEl(id, 'meter');
+        var btn = dlEl(id, 'btn');
+        var copyBtn = dlEl(id, 'copy');
+        var row = dlEl(id, 'row');
+        var status = dlEl(id, 'status');
+        row.setAttribute('aria-busy', state === 'run' ? 'true' : 'false');
+        setV(btn, state);
+        btn.disabled = state === 'run';
+        setV(status, state);
+        /* Bind each state message to its recovery control in the same package row:
+           Try again for package-failed, Copy checksum for package-fetched. */
+        btn.setAttribute('aria-describedby', state === 'failed'
+          ? 'ds-dl-' + id + '-file ds-dl-' + id + '-failed-msg'
+          : 'ds-dl-' + id + '-file');
+        if (copyBtn) {
+          copyBtn.setAttribute('aria-describedby', state === 'done'
+            ? 'ds-dl-' + id + '-file ds-dl-' + id + '-done-msg'
+            : 'ds-dl-' + id + '-file');
+        }
+        bar.setAttribute('aria-valuenow', String(p));
+        bar.setAttribute('aria-valuetext', T.pct(p) + ', ' + bytes);
+        bar.style.setProperty('--hs-pct', String(p));
+        dlEl(id, 'bytes').textContent = bytes;
+        dlEl(id, 'pct').textContent = T.pct(p);
+      }
+
+      function runDownload(id) {
+        var p = 5;
+        clearInterval(dlTimers[id]);
+        setDownload(id, 'run', p);
+        dlTimers[id] = setInterval(function () {
+          p += 5;
+          if (p <= 100) {
+            setDownload(id, 'run', p);
+          } else {
+            clearInterval(dlTimers[id]);
+            setDownload(id, 'done', 0);
+          }
+        }, 120);
+      }
+
+      function copySum(id) {
+        var code = dlEl(id, 'sum');
+        var btn = dlEl(id, 'copy');
+        if (!code || !btn) return;
+        function back() { setV(btn, 'idle'); }
+        function manual() {
+          var range = document.createRange();
+          range.selectNodeContents(code);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          setV(btn, 'manual');
+          setTimeout(back, 4000);
+        }
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+          manual();
+          return;
+        }
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          setV(btn, 'copied');
+          setTimeout(back, 1800);
+        }, manual);
+      }
+
+      function renderDownloads(release) {
+        PACKAGES = {};
+        firstPackageId = '';
+        dlList.innerHTML = '';
+        if (!release || !Array.isArray(release.files) || !release.files.length) {
+          dlVersionEl.textContent = '—';
+          dlDateEl.textContent = '—';
+          dlCountEl.textContent = '0';
+          return;
+        }
+        dlVersionEl.textContent = release.version || '—';
+        dlDateEl.textContent = release.releaseDate || '—';
+        dlCountEl.textContent = String(release.files.length);
+        dlTrustTitle.textContent = T.dlTrustTitleFn(release.version || '');
+
+        var order = { 'win-x64': 0, 'mac-arm64': 1, 'mac-x64': 2 };
+        var files = release.files.slice().sort(function (a, b) {
+          var ka = platformKey(a);
+          var kb = platformKey(b);
+          var oa = ka in order ? order[ka] : 99;
+          var ob = kb in order ? order[kb] : 99;
+          return oa - ob;
+        });
+
+        files.forEach(function (file, idx) {
+          var id = platformKey(file);
+          var label = platformLabel(id);
+          if (!firstPackageId) firstPackageId = id;
+          PACKAGES[id] = file;
+
+          var li = document.createElement('li');
+          li.className = 'ds-dl-row';
+          li.id = 'ds-dl-' + id + '-row';
+          li.setAttribute('aria-busy', 'false');
+          li.setAttribute('data-od-id', 'download-row-' + id);
+
+          var defaultTagHtml = idx === 0
+            ? '<span class="hs-tag hs-tag--plan" id="ds-dl-' + id + '-default">' + T.dlDefaultTag + '</span>'
+            : '';
+
+          var sumHtml = file.sha256
+            ? '<div class="ds-dl-row__sum">' +
+                '<span class="ds-dl-row__sumlabel">' + T.dlSumLabel + '</span>' +
+                '<code class="hs-code" id="ds-dl-' + id + '-sum"></code>' +
+                '<button type="button" class="hs-btn hs-stack" id="ds-dl-' + id + '-copy" aria-describedby="ds-dl-' + id + '-file" data-od-id="download-copy-' + id + '">' +
+                  '<span data-v="idle" data-on="true">' + T.dlCopySum + '</span>' +
+                  '<span data-v="copied" data-on="false">' + T.dlSumCopied + '</span>' +
+                  '<span data-v="manual" data-on="false">' + T.dlSumManual + '</span>' +
+                '</button>' +
+              '</div>'
+            : '';
+
+          var btnPrimaryClass = idx === 0 ? ' hs-btn--primary' : '';
+
+          li.innerHTML =
+            '<div class="ds-dl-row__id">' +
+              '<span class="ds-dl-row__title">' +
+                '<span class="ds-dl-row__name" id="ds-dl-' + id + '-name"></span>' +
+                defaultTagHtml +
+              '</span>' +
+              '<span class="ds-dl-row__file" id="ds-dl-' + id + '-file"></span>' +
+              '<span class="ds-dl-row__size" id="ds-dl-' + id + '-size"></span>' +
+            '</div>' +
+            sumHtml +
+            '<div class="ds-dl-row__act">' +
+              '<button type="button" class="hs-btn' + btnPrimaryClass + ' hs-stack" id="ds-dl-' + id + '-btn" aria-describedby="ds-dl-' + id + '-file" data-od-id="download-btn-' + id + '">' +
+                '<span data-v="idle" data-on="true">' + T.dlDownload + '</span>' +
+                '<span data-v="run" data-on="false">' + T.dlDownloading + '</span>' +
+                '<span data-v="done" data-on="false">' + T.dlAgain + '</span>' +
+                '<span data-v="failed" data-on="false">' + T.tryAgain + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="hs-slot ds-dl-row__status" id="ds-dl-' + id + '-status" role="status" aria-live="polite">' +
+              '<span class="hs-statusline" data-v="idle" data-on="true">' + T.dlIdle + '</span>' +
+              '<div data-v="run" data-on="false">' +
+                '<div class="hs-meter__track" id="ds-dl-' + id + '-meter" role="progressbar" aria-label="" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
+                  '<div class="hs-meter__fill"></div>' +
+                '</div>' +
+                '<div class="hs-meter__row">' +
+                  '<span class="hs-meter__phase" id="ds-dl-' + id + '-bytes"></span>' +
+                  '<span class="hs-meter__pct" id="ds-dl-' + id + '-pct">0 %</span>' +
+                '</div>' +
+              '</div>' +
+              '<span class="hs-statusline" data-tone="passed" data-v="done" data-on="false" id="ds-dl-' + id + '-done-msg">' +
+                ICONS.passed.replace('<svg ', '<svg class="hs-icon" ') +
+                '<span>' + T.dlDone + '</span>' +
+              '</span>' +
+              '<span class="hs-statusline" data-tone="refused" data-v="failed" data-on="false" id="ds-dl-' + id + '-failed-msg">' +
+                ICONS.refused.replace('<svg ', '<svg class="hs-icon" ') +
+                '<span>' + T.dlFailed + '</span>' +
+              '</span>' +
+            '</div>';
+
+          dlList.appendChild(li);
+          dlEl(id, 'name').textContent = label;
+          dlEl(id, 'file').textContent = file.name || '';
+          dlEl(id, 'size').textContent = typeof file.size === 'number' ? T.dlSize(file.size) : String(file.size || '');
+          dlEl(id, 'meter').setAttribute('aria-label', T.ariaDlPkg(label, release.version || ''));
+          if (file.sha256 && dlEl(id, 'sum')) dlEl(id, 'sum').textContent = file.sha256;
+
+          setDownload(id, 'idle', 0);
+          dlEl(id, 'btn').addEventListener('click', function () { runDownload(id); });
+          if (dlEl(id, 'copy')) dlEl(id, 'copy').addEventListener('click', function () { copySum(id); });
+        });
+      }
+
+      /* v: content | loading | unavail | none */
+      function setRelease(v) {
+        setV(dlBody, v);
+        dlSection.setAttribute('aria-busy', v === 'loading' ? 'true' : 'false');
+        var retryBtn = document.getElementById('ds-dl-release-retry');
+        var checkBtn = document.getElementById('ds-dl-release-check');
+        if (retryBtn) retryBtn.classList.toggle('hs-btn--primary', v === 'unavail');
+        if (checkBtn) checkBtn.classList.toggle('hs-btn--primary', v === 'none');
+      }
+
+      function readRelease(result) {
+        setRelease('loading');
+        dlHeading.focus({ preventScroll: true });
+        runPhases(releaseProgress, 'release', function () {
+          setRelease(result);
+          if (result === 'none') setV(noneStatus, 'checked');
+          if (result === 'unavail') setV(unavailStatus, 'checked');
+        });
+      }
+
+      /* A screen that opens in a short release state (reading, not available,
+         no release) leaves the package content out of the shared cell, so the
+         cell is only as tall as the tallest short panel: no empty area under
+         the message. */
+      function shortReleaseScreen() {
+        document.getElementById('ds-dl-content').hidden = true;
+        dlVersionEl.textContent = '—';
+        dlDateEl.textContent = '—';
+        dlCountEl.textContent = '—';
+      }
+      document.getElementById('ds-dl-release-retry').addEventListener('click', function () { readRelease('unavail'); });
+      document.getElementById('ds-dl-release-check').addEventListener('click', function () { readRelease('none'); });
+
+      function applyDownloadScene() {
+        var targetId = firstPackageId || 'win-x64';
+        if (scene === 'package-running') {
+          setDownload(targetId, 'run', 47);
+        } else if (scene === 'package-fetched') {
+          setDownload(targetId, 'done', 0);
+        } else if (scene === 'package-failed') {
+          setDownload(targetId, 'failed', 0);
+        } else if (scene === 'release-loading') {
+          shortReleaseScreen();
+          setRelease('loading');
+          setProgress(releaseProgress, 'release', 2);
+        } else if (scene === 'release-unavailable') {
+          shortReleaseScreen();
+          setRelease('unavail');
+        } else if (scene === 'release-none') {
+          shortReleaseScreen();
+          setRelease('none');
+        }
+      }
+
+      /* Populate from preview payload immediately for synchronous scene rendering,
+         and fetch GET /api/downloads when hosted on an HTTP origin in live mode. */
+      renderDownloads(selectNewestRelease(PREVIEW_DOWNLOADS));
+      applyDownloadScene();
+
+      if (window.fetch && /^https?:$/i.test(window.location.protocol) &&
+          scene !== 'release-loading' && scene !== 'release-unavailable' && scene !== 'release-none') {
+        fetch('/api/downloads', { headers: { Accept: 'application/json' } })
+          .then(function (res) { return res.ok ? res.json() : null; })
+          .then(function (data) {
+            var rel = selectNewestRelease(data);
+            if (rel && Array.isArray(rel.files) && rel.files.length) {
+              renderDownloads(rel);
+              applyDownloadScene();
+            }
+          })
+          .catch(function () { /* Preview or offline mode: keep rendered preview payload. */ });
+      }
+
+      /* Check again reads System Sync's health once more. The fixture service still
+         sends nothing, so the line then names the next fix (restart the service). */
+      var syncCheckBtn = document.getElementById('ds-sync-check');
+      var syncProgress = document.getElementById('ds-sync-progress');
+      syncCheckBtn.addEventListener('click', function () {
+        setBusyLabel(syncCheckBtn);
+        runPhases(syncProgress, 'sync', function () {
+          clearBusyLabel(syncCheckBtn);
+          setV(document.getElementById('ds-sync-text'), 'again');
+        });
+      });
+
+      document.getElementById('ds-ctx-refresh').addEventListener('click', triggerContextRefresh);
+      document.getElementById('ds-ctx-check-empty').addEventListener('click', triggerContextRefresh);
+      bannerRetry.addEventListener('click', function () {
+        if (retryAction) {
+          var again = retryAction;
+          retryAction = null;
+          bannerRetry.hidden = true;
+          setBanner('info', T.scenes.ready.title, T.scenes.ready.text);
+          /* Try again restores the issue actions before it starts the issue
+             again; the running issue then shows its own progress and result. */
+          setSigningBlocked(false);
+          again();
+          return;
+        }
+        bannerRetry.disabled = true;
+        triggerContextRefresh();
+        setTimeout(function () {
+          bannerRetry.hidden = true;
+          bannerRetry.disabled = false;
+          var readyCfg = T.scenes.ready;
+          setBanner(readyCfg.tone, readyCfg.title, readyCfg.text);
+          setBadge(headerBadge, headerBadgeText, readyCfg.headerState, readyCfg.headerText);
+          /* The signing service answers again: both cards return to the idle
+             scene and the issue actions are enabled again. */
+          if (signingBlocked) {
+            modeEl.textContent = readyCfg.mode;
+            windowEl.textContent = readyCfg.window;
+            setBadge(secretBadge, secretBadgeText, readyCfg.secretState, readyCfg.secretBadge);
+            setBadge(permSecretBadge, permSecretBadgeText, readyCfg.permState, readyCfg.permBadge);
+            setSigningBlocked(false);
+          }
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>
