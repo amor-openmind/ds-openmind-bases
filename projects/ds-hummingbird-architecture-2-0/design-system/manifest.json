@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "product": "Hummingbird Architecture 2.0 — Overview & Roadmap",
+ "odProjectId": "3f1a8ed8-39cb-4572-b964-4fdc8348ce3f",
+ "odDesignSystemId": "1dcb0ebd-cc34-4ce7-9853-1a8fbeb6f16b",
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/3f1a8ed8-39cb-4572-b964-4fdc8348ce3f",
+ "migratedAt": "2026-12-12T21:15:59.906Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/adherence.oxlintrc.json",
+   "sha256": "99455f1ea077542ba859d62bd2f5a8d696a21a51b929a5f08a62ed5cc3277dc9",
+   "bytes": 3996,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/assets/assets/hummingbird-logo.svg",
+   "sha256": "5d8e83ef626c8c54c8bf82f308013091e00d9aca7389962a4fe4b0d06272cbc8",
+   "bytes": 35806,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/openmind-logo.svg",
+   "sha256": "7c42f8d13bb6d592b286ea8a2ceb8350e6bc8711c44820daaa43332ae1c8c50c",
+   "bytes": 7267,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "c60c49083997f51a592df118c0068475337afd20b8cfd8e1cd9d5eb0c7e254f6",
+   "bytes": 66404,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/colors-and-type.css",
+   "sha256": "5c6946ce5f8ff86c198ba796ce55ae2f3ac2fc002dd3e2de86c6103520d62a43",
+   "bytes": 16363,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-bundle.js",
+   "sha256": "13c63d3ac44b24c2189e793502cf9bd1b459069ccaecd5f9e71507e61701626e",
+   "bytes": 387,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-manifest.json",
+   "sha256": "2a5203aef19a5686696d50bfa6bb06c8774dc0e56990e124c8e043d22b72a93f",
+   "bytes": 6440,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/pages/hb-architecture-2-0-roadmap.dc.html",
+   "sha256": "f38d6e436cbaa407b420e6c681824b78a261a9acbb6c7e180bfbc7f4c6ef3711",
+   "bytes": 51340,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/readme.md",
+   "sha256": "cfc4fafe2d40378e768b89d8df731e6fe3d620c671514188488e4d8a63b9f686",
+   "bytes": 3980,
+   "kind": "design-system"
+  }
+ ]
+}

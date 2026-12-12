@@ -1,0 +1,164 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": []
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Inter|JetBrains Mono))/i]",
+        "message": "Font not provided by the design system. Available: Inter, JetBrains Mono."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [
+      "--cust",
+      "--cust-2",
+      "--cust-autoriv",
+      "--cust-autoriv-2",
+      "--cust-awm",
+      "--cust-awm-2",
+      "--cust-ink",
+      "--doc-margin",
+      "--om-bg",
+      "--om-bg-muted",
+      "--om-bg-subtle",
+      "--om-border",
+      "--om-border-strong",
+      "--om-danger",
+      "--om-danger-bg",
+      "--om-danger-border",
+      "--om-fg",
+      "--om-fg-faint",
+      "--om-fg-muted",
+      "--om-fg-on-dark",
+      "--om-fg-subtle",
+      "--om-font-mono",
+      "--om-font-sans",
+      "--om-info",
+      "--om-info-bg",
+      "--om-info-border",
+      "--om-navy",
+      "--om-navy-2",
+      "--om-orange",
+      "--om-orange-50",
+      "--om-orange-600",
+      "--om-r-lg",
+      "--om-r-md",
+      "--om-r-sm",
+      "--om-red",
+      "--om-s-12",
+      "--om-s-16",
+      "--om-s-24",
+      "--om-s-32",
+      "--om-s-4",
+      "--om-s-48",
+      "--om-s-64",
+      "--om-s-8",
+      "--om-shadow-card",
+      "--om-slate",
+      "--om-steel",
+      "--om-success",
+      "--om-success-bg",
+      "--om-success-border",
+      "--om-surface",
+      "--om-surface-alt",
+      "--om-warning",
+      "--om-warning-bg",
+      "--om-warning-border"
+    ],
+    "tokenKinds": {
+      "--om-orange": "color",
+      "--om-orange-600": "color",
+      "--om-orange-50": "color",
+      "--om-navy": "color",
+      "--om-navy-2": "color",
+      "--om-steel": "color",
+      "--om-slate": "color",
+      "--om-red": "color",
+      "--cust": "color",
+      "--cust-2": "color",
+      "--cust-ink": "color",
+      "--cust-autoriv": "color",
+      "--cust-autoriv-2": "color",
+      "--cust-awm": "color",
+      "--cust-awm-2": "color",
+      "--om-bg": "color",
+      "--om-bg-subtle": "color",
+      "--om-bg-muted": "color",
+      "--om-surface": "color",
+      "--om-surface-alt": "color",
+      "--om-fg": "color",
+      "--om-fg-muted": "color",
+      "--om-fg-subtle": "color",
+      "--om-fg-faint": "color",
+      "--om-fg-on-dark": "color",
+      "--om-border": "color",
+      "--om-border-strong": "color",
+      "--om-success": "color",
+      "--om-success-bg": "color",
+      "--om-success-border": "color",
+      "--om-warning": "color",
+      "--om-warning-bg": "color",
+      "--om-warning-border": "color",
+      "--om-danger": "color",
+      "--om-danger-bg": "color",
+      "--om-danger-border": "color",
+      "--om-info": "color",
+      "--om-info-bg": "color",
+      "--om-info-border": "color",
+      "--om-font-sans": "font",
+      "--om-font-mono": "font",
+      "--om-s-4": "spacing",
+      "--om-s-8": "spacing",
+      "--om-s-12": "spacing",
+      "--om-s-16": "spacing",
+      "--om-s-24": "spacing",
+      "--om-s-32": "spacing",
+      "--om-s-48": "spacing",
+      "--om-s-64": "spacing",
+      "--om-r-sm": "spacing",
+      "--om-r-md": "spacing",
+      "--om-r-lg": "spacing",
+      "--om-shadow-card": "shadow",
+      "--doc-margin": "spacing"
+    },
+    "fontFamilies": [
+      "Inter",
+      "JetBrains Mono"
+    ]
+  }
+}
