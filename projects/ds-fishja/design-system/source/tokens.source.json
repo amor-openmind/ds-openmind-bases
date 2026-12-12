@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 80,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--paper",
+      "value": "#F6F2EC",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--charcoal",
+      "value": "#0F1216",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--paper-2",
+      "value": "#EDE7DE",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--paper-3",
+      "value": "#DCD3C5",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--ink-60",
+      "value": "#4A4E54",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--ink-40",
+      "value": "#7B7E83",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--canvas-2",
+      "value": "#171A1F",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--canvas-3",
+      "value": "#20242A",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--canvas-4",
+      "value": "#2C3038",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--paper-60",
+      "value": "#B8B4AE",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--paper-40",
+      "value": "#8A8682",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--teal-primary",
+      "value": "#1F6E78",
+      "source": "colors_and_type.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--teal-deep",
+      "value": "#12434C",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--teal-highlight",
+      "value": "#8FC2C7",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--success",
+      "value": "#2F7A4C",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--warning",
+      "value": "#B5791A",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--danger",
+      "value": "#B43A2F",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--bg",
+      "value": "var(--charcoal)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--bg-raised",
+      "value": "var(--canvas-2)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--bg-sunken",
+      "value": "#0B0E11",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--fg",
+      "value": "var(--paper)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--fg-2",
+      "value": "var(--paper-60)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--fg-3",
+      "value": "var(--paper-40)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hairline",
+      "value": "var(--canvas-3)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--divider",
+      "value": "var(--canvas-4)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--accent",
+      "value": "var(--teal-highlight)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--accent-ink",
+      "value": "var(--teal-deep)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--accent-deep",
+      "value": "var(--teal-primary)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--focus-ring",
+      "value": "var(--teal-highlight)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--font-sans",
+      "value": "'Inter Tight', 'BBC Reith Sans', system-ui, -apple-system, Segoe UI, sans-serif",
+      "source": "colors_and_type.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--font-arabic",
+      "value": "'Noto Naskh Arabic', 'BBC Reith Qalam', system-ui, sans-serif",
+      "source": "colors_and_type.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--font-mono",
+      "value": "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace",
+      "source": "colors_and_type.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--fs-display",
+      "value": "clamp(2.75rem, 1.5rem + 3vw, 4.5rem)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-h1",
+      "value": "clamp(2rem, 1.25rem + 2vw, 3rem)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-h2",
+      "value": "1.75rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-h3",
+      "value": "1.375rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-h4",
+      "value": "1.125rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-body",
+      "value": "1rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-small",
+      "value": "0.875rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--fs-micro",
+      "value": "0.75rem",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--lh-tight",
+      "value": "1.08",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--lh-snug",
+      "value": "1.2",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--lh-body",
+      "value": "1.6",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--lh-ui",
+      "value": "1.35",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--tracking-display",
+      "value": "-0.02em",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--tracking-tight",
+      "value": "-0.01em",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--tracking-normal",
+      "value": "0",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--tracking-label",
+      "value": "0.04em",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--space-1",
+      "value": "4px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-2",
+      "value": "8px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-3",
+      "value": "12px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-4",
+      "value": "16px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-5",
+      "value": "20px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-6",
+      "value": "24px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-8",
+      "value": "32px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-10",
+      "value": "40px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-12",
+      "value": "48px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-16",
+      "value": "64px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-20",
+      "value": "80px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--space-24",
+      "value": "96px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "spacing"
+    },
+    {
+      "name": "--radius-xs",
+      "value": "2px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "radius"
+    },
+    {
+      "name": "--radius-sm",
+      "value": "4px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "radius"
+    },
+    {
+      "name": "--radius-md",
+      "value": "8px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "radius"
+    },
+    {
+      "name": "--radius-lg",
+      "value": "12px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "radius"
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "radius"
+    },
+    {
+      "name": "--border-w",
+      "value": "1px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--border-w-2",
+      "value": "2px",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--ease",
+      "value": "cubic-bezier(.2, .7, .2, 1)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--ease-out",
+      "value": "cubic-bezier(0, 0, .2, 1)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--dur-fast",
+      "value": "120ms",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--dur-base",
+      "value": "200ms",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--dur-slow",
+      "value": "320ms",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--container-prose",
+      "value": "68ch",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--container-app",
+      "value": "1200px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--container-wide",
+      "value": "1440px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--tap-min",
+      "value": "44px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--bg",
+      "value": "var(--paper)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--bg-raised",
+      "value": "#FFFFFF",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--bg-sunken",
+      "value": "var(--paper-2)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--fg",
+      "value": "var(--charcoal)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>fishja — Internal · v2</title>
+<link rel="stylesheet" href="./app/tokens.css"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  /* page-local niceties */
+  .exam-grid { grid-template-columns: 1fr 280px !important; }
+  [data-device="mobile"] .exam-grid { grid-template-columns: 1fr !important; }
+  [data-device="mobile"] .exam-grid > .only-desktop { display: none !important; }
+  @media (max-width: 900px) {
+    .exam-grid { grid-template-columns: 1fr !important; }
+  }
+  .exam-result-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  [data-device="mobile"] .exam-result-grid,
+  [data-device="mobile"] .admin-grid,
+  [data-device="mobile"] .coverage-grid { grid-template-columns: 1fr !important; }
+  [data-device="mobile"] .coverage-grid > div { border-inline-end: 0 !important; border-block-end: 1px solid var(--rule); }
+  [data-device="mobile"] .coverage-grid > div:last-child { border-block-end: 0 !important; }
+  @media (max-width: 900px) {
+    .exam-result-grid, .admin-grid, .coverage-grid { grid-template-columns: 1fr !important; }
+    .coverage-grid > div { border-inline-end: 0 !important; border-block-end: 1px solid var(--rule); }
+    .coverage-grid > div:last-child { border-block-end: 0 !important; }
+  }
+
+  /* Tweaks panel */
+  .tweaks {
+    position: fixed;
+    inset-block-end: 20px; inset-inline-end: 20px;
+    inline-size: 280px;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    z-index: 60;
+    font-size: 13px;
+  }
+  .tweaks__head { display:flex; align-items:center; justify-content:space-between; margin-block-end: 10px; }
+  .tweaks__row { display:flex; flex-direction:column; gap:6px; margin-block-end: 10px; }
+  .tweaks__seg { display:flex; border:1px solid var(--rule-strong); border-radius: var(--r-md); overflow:hidden; }
+  .tweaks__seg > button { flex:1; padding:6px 8px; font-size:12px; background:transparent; color:var(--ink-60); }
+  .tweaks__seg > button[aria-pressed="true"] { background:var(--ink); color:var(--paper); }
+  .tweaks__lbl { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-60); font-weight:600; }
+
+  [data-device="mobile"] #root { max-inline-size: 430px; margin-inline:auto; border-inline:1px solid var(--rule); min-block-size:100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" src="./app/icons.jsx"></script>
+<script type="text/babel" src="./app/data.jsx"></script>
+<script type="text/babel" src="./app/shell.jsx"></script>
+<script type="text/babel" src="./app/surface_catalog.jsx"></script>
+<script type="text/babel" src="./app/surface_detail.jsx"></script>
+<script type="text/babel" src="./app/surface_practice.jsx"></script>
+<script type="text/babel" src="./app/surface_exam.jsx"></script>
+<script type="text/babel" src="./app/surface_chat.jsx"></script>
+<script type="text/babel" src="./app/surface_admin.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "locale": "en",
+  "surface": "chat",
+  "device": "mobile"
+}/*EDITMODE-END*/;
+
+function App() {
+  const stored = (() => { try { return JSON.parse(localStorage.getItem('fishja-v2') || '{}'); } catch { return {}; } })();
+  const initial = { ...TWEAK_DEFAULTS, ...stored };
+  return (
+    <AppProvider initial={initial}>
+      <Shell/>
+      <Tweaks/>
+    </AppProvider>
+  );
+}
+
+function Shell() {
+  const { surface, locale, device } = useApp();
+  useEffect(() => {
+    try { localStorage.setItem('fishja-v2', JSON.stringify({ surface, locale, device })); } catch {}
+  }, [surface, locale, device]);
+  const S = ({
+    catalog: CatalogSurface,
+    detail: DetailSurface,
+    practice: PracticeSurface,
+    exam: ExamSurface,
+    chat: ChatSurface,
+    admin: AdminSurface,
+  })[surface] || CatalogSurface;
+  return (
+    <div className="app" data-screen-label={'01 ' + surface}>
+      <TopNav/>
+      <main><S/></main>
+      <TabBar/>
+    </div>
+  );
+}
+
+function Tweaks() {
+  const { locale, surface, device, set } = useApp();
+  const [enabled, setEnabled] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const h = (e) => {
+      if (!e.data) return;
+      if (e.data.type === '__activate_edit_mode')   setEnabled(true);
+      if (e.data.type === '__deactivate_edit_mode') setEnabled(false);
+    };
+    window.addEventListener('message', h);
+    try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch {}
+    return () => window.removeEventListener('message', h);
+  }, []);
+
+  const persist = (edits) => {
+    set(edits);
+    try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*'); } catch {}
+  };
+
+  if (!enabled || !visible) return (
+    !enabled ? null :
+    <button className="btn btn--sm" style={{position:'fixed', insetBlockEnd:20, insetInlineEnd:20, zIndex:60}} onClick={()=>setVisible(true)}>Tweaks</button>
+  );
+
+  return (
+    <div className="tweaks" role="dialog" aria-label="Tweaks">
+      <div className="tweaks__head">
+        <span className="eyebrow">Tweaks</span>
+        <button onClick={()=>setVisible(false)} style={{color:'var(--ink-40)', fontSize:13}}>—</button>
+      </div>
+
+      <div className="tweaks__row">
+        <span className="tweaks__lbl">Surface</span>
+        <select className="input" style={{minBlockSize:32, fontSize:13, padding:'4px 8px'}} value={surface} onChange={e=>persist({ surface: e.target.value })}>
+          <option value="catalog">Catalog · /review/all</option>
+          <option value="detail">Question detail · /review/all/[n]</option>
+          <option value="practice">Practice · /practice</option>
+          <option value="exam">Exam runner · /exam</option>
+          <option value="chat">Chat · /chat</option>
+          <option value="admin">Admin · /admin</option>
+        </select>
+      </div>
+
+      <div className="tweaks__row">
+        <span className="tweaks__lbl">Locale</span>
+        <div className="tweaks__seg">
+          {['de','en','fa','ar','ru'].map(lo => (
+            <button key={lo} aria-pressed={locale===lo} onClick={()=>persist({ locale: lo })}>{lo.toUpperCase()}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="tweaks__row">
+        <span className="tweaks__lbl">Viewport</span>
+        <div className="tweaks__seg">
+          <button aria-pressed={device==='desktop'} onClick={()=>persist({ device: 'desktop' })}>Desktop 1200+</button>
+          <button aria-pressed={device==='mobile'} onClick={()=>persist({ device: 'mobile' })}>Mobile ≤480</button>
+        </div>
+      </div>
+
+      <div className="tiny ink-40" style={{lineHeight:1.4, marginBlockStart:8}}>
+        Fa / ar flip to RTL with Persian-Indic / Eastern-Arabic digits. Keyboard hints shown on practice + exam.
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

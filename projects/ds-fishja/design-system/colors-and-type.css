@@ -1,0 +1,250 @@
+/* ============================================================
+   fishja — colors & type foundations
+   Dark canvas default. Swap to light via [data-theme="light"].
+   Logical properties throughout for RTL safety (fa, ar).
+   ============================================================ */
+
+/* ---- Webfonts ----
+   BBC Reith Sans is proprietary; we substitute with Inter Tight
+   as the closest free humanist news-sans. Swap the @font-face
+   declarations below when you have the real Reith files. */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---------- Neutrals ---------- */
+  --paper:        #F6F2EC;
+  --charcoal:     #0F1216;
+
+  /* Derived neutrals (OKLCH-mixed from paper + charcoal; no new hues) */
+  --paper-2:      #EDE7DE;  /* hairline against paper */
+  --paper-3:      #DCD3C5;  /* deeper hairline, dividers on paper */
+  --ink-60:       #4A4E54;  /* secondary text on paper */
+  --ink-40:       #7B7E83;  /* tertiary text on paper */
+  --canvas-2:     #171A1F;  /* raised surface on charcoal */
+  --canvas-3:     #20242A;  /* hairline against charcoal */
+  --canvas-4:     #2C3038;  /* deeper divider on charcoal */
+  --paper-60:     #B8B4AE;  /* secondary text on charcoal */
+  --paper-40:     #8A8682;  /* tertiary text on charcoal */
+
+  /* ---------- Accent: Bavarian alpine lake teal ---------- */
+  --teal-primary: #1F6E78;
+  --teal-deep:    #12434C;
+  --teal-highlight: #8FC2C7;
+
+  /* ---------- Semantic ---------- */
+  --success:      #2F7A4C;
+  --warning:      #B5791A;
+  --danger:       #B43A2F;
+
+  /* ---------- Theme tokens — dark canvas (default) ---------- */
+  --bg:           var(--charcoal);
+  --bg-raised:    var(--canvas-2);
+  --bg-sunken:    #0B0E11;
+  --fg:           var(--paper);
+  --fg-2:         var(--paper-60);
+  --fg-3:         var(--paper-40);
+  --hairline:     var(--canvas-3);
+  --divider:      var(--canvas-4);
+  --accent:       var(--teal-highlight);  /* readable on dark */
+  --accent-ink:   var(--teal-deep);       /* text on accent fill */
+  --accent-deep:  var(--teal-primary);
+  --focus-ring:   var(--teal-highlight);
+
+  /* ---------- Type families ---------- */
+  --font-sans:    'Inter Tight', 'BBC Reith Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-arabic:  'Noto Naskh Arabic', 'BBC Reith Qalam', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* ---------- Type scale (editorial; rem-based) ---------- */
+  --fs-display:   clamp(2.75rem, 1.5rem + 3vw, 4.5rem);   /* 44-72 */
+  --fs-h1:        clamp(2rem, 1.25rem + 2vw, 3rem);        /* 32-48 */
+  --fs-h2:        1.75rem;     /* 28 */
+  --fs-h3:        1.375rem;    /* 22 */
+  --fs-h4:        1.125rem;    /* 18 */
+  --fs-body:      1rem;        /* 16 */
+  --fs-small:     0.875rem;    /* 14 */
+  --fs-micro:     0.75rem;     /* 12 — labels, captions only */
+
+  --lh-tight:     1.08;   /* display + h1 */
+  --lh-snug:      1.2;    /* h2–h4 */
+  --lh-body:      1.6;    /* body prose — generous */
+  --lh-ui:        1.35;   /* ui controls */
+
+  --tracking-display: -0.02em;
+  --tracking-tight:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-label:   0.04em;   /* micro caps labels */
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* ---------- Radii (restrained) ---------- */
+  --radius-xs:  2px;   /* chips, tags */
+  --radius-sm:  4px;   /* inputs, buttons */
+  --radius-md:  8px;   /* cards */
+  --radius-lg:  12px;  /* sheets, large surfaces */
+  --radius-pill: 999px;
+
+  /* ---------- Borders ---------- */
+  --border-w:   1px;
+  --border-w-2: 2px;       /* focus rings */
+
+  /* ---------- Motion ---------- */
+  --ease:          cubic-bezier(.2, .7, .2, 1);
+  --ease-out:      cubic-bezier(0, 0, .2, 1);
+  --dur-fast:      120ms;
+  --dur-base:      200ms;
+  --dur-slow:      320ms;
+
+  /* ---------- Layout ---------- */
+  --container-prose: 68ch;
+  --container-app:   1200px;
+  --container-wide:  1440px;
+  --tap-min:         44px;
+}
+
+/* ---- Light theme swap ---- */
+[data-theme="light"] {
+  --bg:         var(--paper);
+  --bg-raised:  #FFFFFF;
+  --bg-sunken:  var(--paper-2);
+  --fg:         var(--charcoal);
+  --fg-2:       var(--ink-60);
+  --fg-3:       var(--ink-40);
+  --hairline:   var(--paper-2);
+  --divider:    var(--paper-3);
+  --accent:     var(--teal-primary);
+  --accent-ink: var(--paper);
+  --accent-deep: var(--teal-deep);
+  --focus-ring: var(--teal-primary);
+}
+
+/* ---- RTL: fa, ar ---- */
+[lang="fa"], [lang="ar"], [dir="rtl"] {
+  font-family: var(--font-arabic);
+}
+
+/* ==========================================================
+   Semantic element styles
+   ========================================================== */
+html {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { margin: 0; }
+
+.display, h1.display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  margin-block: 0 var(--space-6);
+}
+
+h1 {
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  margin-block: 0 var(--space-5);
+}
+
+h2 {
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+  margin-block: var(--space-10) var(--space-4);
+}
+
+h3 {
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-snug);
+  margin-block: var(--space-8) var(--space-3);
+}
+
+h4 {
+  font-weight: 700;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-snug);
+  margin-block: var(--space-6) var(--space-2);
+}
+
+p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+  margin-block: 0 var(--space-4);
+  max-inline-size: var(--container-prose);
+}
+
+small, .small { font-size: var(--fs-small); line-height: var(--lh-ui); }
+
+.eyebrow, .label-caps {
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+/* Legal-code / paragraph-citation: mono ONLY here */
+.legal-code, code.legal, .para-cite {
+  font-family: var(--font-mono);
+  font-size: 0.9375em;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  color: var(--fg);
+}
+
+/* Inline code (non-legal): not mono in fishja — stays in sans with a hairline */
+code:not(.legal):not(.para-cite) {
+  font-family: var(--font-sans);
+  background: var(--bg-raised);
+  border: var(--border-w) solid var(--hairline);
+  border-radius: var(--radius-xs);
+  padding-inline: 0.35em;
+  padding-block: 0.05em;
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--border-w) solid var(--divider);
+  margin-block: var(--space-8);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: var(--border-w-2) solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--teal-highlight); color: var(--teal-deep); }

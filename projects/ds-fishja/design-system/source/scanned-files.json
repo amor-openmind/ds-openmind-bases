@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/claude-design-depot/design-systems/fishja Design System",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9839,
+      "kind": "readme"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 1598,
+      "kind": "other"
+    },
+    {
+      "path": "colors_and_type.css",
+      "bytes": 7557,
+      "kind": "style"
+    },
+    {
+      "path": "components.css",
+      "bytes": 6635,
+      "kind": "style"
+    },
+    {
+      "path": "preview/_card.css",
+      "bytes": 963,
+      "kind": "style"
+    },
+    {
+      "path": "preview/brand-icon-variants.html",
+      "bytes": 1214,
+      "kind": "other"
+    },
+    {
+      "path": "preview/brand-lockup-dark.html",
+      "bytes": 275,
+      "kind": "other"
+    },
+    {
+      "path": "preview/brand-lockup-light.html",
+      "bytes": 296,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-accent-teal.html",
+      "bytes": 1131,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-canvases.html",
+      "bytes": 1138,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-neutrals.html",
+      "bytes": 864,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-semantic.html",
+      "bytes": 1120,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-alerts.html",
+      "bytes": 1338,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-badges.html",
+      "bytes": 1601,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-buttons.html",
+      "bytes": 1344,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-card.html",
+      "bytes": 871,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-fields.html",
+      "bytes": 1239,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-menu.html",
+      "bytes": 1425,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-progress.html",
+      "bytes": 729,
+      "kind": "other"
+    },
+    {
+      "path": "preview/comp-quiz-question.html",
+      "bytes": 1275,
+      "kind": "other"
+    },
+    {
+      "path": "preview/spacing-elevation.html",
+      "bytes": 1092,
+      "kind": "other"
+    },
+    {
+      "path": "preview/spacing-radii.html",
+      "bytes": 1318,
+      "kind": "other"
+    },
+    {
+      "path": "preview/spacing-scale.html",
+      "bytes": 1427,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type-arabic.html",
+      "bytes": 1093,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type-body.html",
+      "bytes": 524,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type-display.html",
+      "bytes": 432,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type-headings.html",
+      "bytes": 598,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type-mono.html",
+      "bytes": 849,
+      "kind": "other"
+    },
+    {
+      "path": "uploads/icon-teal-on-paper.svg",
+      "bytes": 8148,
+      "kind": "asset"
+    },
+    {
+      "path": "uploads/lockup-dark.svg",
+      "bytes": 8211,
+      "kind": "asset"
+    },
+    {
+      "path": "uploads/lockup-light.svg",
+      "bytes": 8211,
+      "kind": "asset"
+    },
+    {
+      "path": "uploads/source.svg",
+      "bytes": 16146,
+      "kind": "asset"
+    },
+    {
+      "path": "uploads/wordmark.svg",
+      "bytes": 8020,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/favicon.svg",
+      "bytes": 8126,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/icon-charcoal.svg",
+      "bytes": 8148,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/icon-paper-on-teal.svg",
+      "bytes": 8148,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/icon-teal-on-paper.svg",
+      "bytes": 8148,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/lockup-dark.svg",
+      "bytes": 8211,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/lockup-light.svg",
+      "bytes": 8211,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/source.svg",
+      "bytes": 16146,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/wordmark-paper.svg",
+      "bytes": 8033,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/logo/wordmark.svg",
+      "bytes": 8020,
+      "kind": "asset"
+    },
+    {
+      "path": "ui_kits/web/ChatAssistant.jsx",
+      "bytes": 4629,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/Header.jsx",
+      "bytes": 3473,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/Landing.jsx",
+      "bytes": 2244,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/Primitives.jsx",
+      "bytes": 2492,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/QuizPractice.jsx",
+      "bytes": 3422,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/QuizReview.jsx",
+      "bytes": 4314,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/README.md",
+      "bytes": 620,
+      "kind": "readme"
+    },
+    {
+      "path": "ui_kits/web/SignIn.jsx",
+      "bytes": 2206,
+      "kind": "component"
+    },
+    {
+      "path": "ui_kits/web/index.html",
+      "bytes": 2784,
+      "kind": "other"
+    }
+  ]
+}

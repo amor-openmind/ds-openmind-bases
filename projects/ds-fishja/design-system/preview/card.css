@@ -1,0 +1,21 @@
+/* Preview card shell — used by every preview/*.html */
+@import url('../colors_and_type.css');
+
+html, body { block-size: 100%; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+body.light { --bg: var(--paper); --fg: var(--charcoal); --bg-raised: #fff; --hairline: var(--paper-2); --divider: var(--paper-3); --fg-2: var(--ink-60); --fg-3: var(--ink-40); --accent: var(--teal-primary); --accent-ink: var(--paper); --focus-ring: var(--teal-primary); }
+body.center { justify-content: center; }
+
+.row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.col { display: flex; flex-direction: column; gap: 8px; }
+.mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--fg-3); }
+.tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); }

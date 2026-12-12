@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "format": "od-design-tokens/v1",
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-11-06T11:34:24.744Z",
+  "source": {
+    "tokensCss": "tokens.css",
+    "tokenContractReport": "source/token-contract.report.json"
+  },
+  "summary": {
+    "totalTokens": 56,
+    "declaredTokens": 56,
+    "sourceBackedTokens": 23,
+    "sourceBackedA1": 6,
+    "requiredA1": 26,
+    "fallbackTokens": 29,
+    "aliasTokens": 4,
+    "score": 35,
+    "grade": "needs-rebuild",
+    "recommendRebuild": true
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "value": "#FFFFFF",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "medium",
+      "reason": "Mapped source token --bg-raised to --bg by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:120"
+      ],
+      "sourceName": "--bg-raised"
+    },
+    {
+      "name": "--surface",
+      "value": "#ffffff",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--surface-warm",
+      "value": "var(--surface)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--surface).",
+      "sources": []
+    },
+    {
+      "name": "--fg",
+      "value": "#111827",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--fg-2",
+      "value": "var(--fg)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--fg).",
+      "sources": []
+    },
+    {
+      "name": "--muted",
+      "value": "#6b7280",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--meta",
+      "value": "var(--muted)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--muted).",
+      "sources": []
+    },
+    {
+      "name": "--border",
+      "value": "#d1d5db",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--border-soft",
+      "value": "var(--border)",
+      "type": "color",
+      "layer": "B-slot",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--border).",
+      "sources": []
+    },
+    {
+      "name": "--accent",
+      "value": "#1F6E78",
+      "type": "color",
+      "layer": "A1-identity",
+      "confidence": "medium",
+      "reason": "Mapped source token --teal-primary to --accent by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:30"
+      ],
+      "sourceName": "--teal-primary"
+    },
+    {
+      "name": "--accent-on",
+      "value": "#ffffff",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-hover",
+      "value": "color-mix(in oklab, var(--accent), black 8%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-active",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--success",
+      "value": "#2F7A4C",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --success matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:35"
+      ],
+      "sourceName": "--success"
+    },
+    {
+      "name": "--warn",
+      "value": "#B5791A",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "medium",
+      "reason": "Mapped source token --warning to --warn by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:36"
+      ],
+      "sourceName": "--warning"
+    },
+    {
+      "name": "--danger",
+      "value": "#B43A2F",
+      "type": "color",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --danger matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:37"
+      ],
+      "sourceName": "--danger"
+    },
+    {
+      "name": "--font-display",
+      "value": "'Inter Tight', 'BBC Reith Sans', system-ui, -apple-system, Segoe UI, sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "medium",
+      "reason": "Mapped source token --font-sans to --font-display by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:54"
+      ],
+      "sourceName": "--font-sans"
+    },
+    {
+      "name": "--font-body",
+      "value": "'Inter Tight', 'BBC Reith Sans', system-ui, -apple-system, Segoe UI, sans-serif",
+      "type": "fontFamily",
+      "layer": "A1-identity",
+      "confidence": "medium",
+      "reason": "Mapped source token --font-sans to --font-body by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:54"
+      ],
+      "sourceName": "--font-sans"
+    },
+    {
+      "name": "--font-mono",
+      "value": "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace",
+      "type": "fontFamily",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --font-mono matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:56"
+      ],
+      "sourceName": "--font-mono"
+    },
+    {
+      "name": "--text-xs",
+      "value": "0.75rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-sm",
+      "value": "0.875rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-base",
+      "value": "1rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-lg",
+      "value": "1.125rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-xl",
+      "value": "1.375rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-2xl",
+      "value": "1.75rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-3xl",
+      "value": "2.25rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-4xl",
+      "value": "3rem",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-body",
+      "value": "1.55",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-tight",
+      "value": "1.15",
+      "type": "number",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--tracking-display",
+      "value": "-0.02em",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "high",
+      "reason": "Exact source token --tracking-display matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:73"
+      ],
+      "sourceName": "--tracking-display"
+    },
+    {
+      "name": "--space-1",
+      "value": "4px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-1 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:79"
+      ],
+      "sourceName": "--space-1"
+    },
+    {
+      "name": "--space-2",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-2 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:80"
+      ],
+      "sourceName": "--space-2"
+    },
+    {
+      "name": "--space-3",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-3 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:81"
+      ],
+      "sourceName": "--space-3"
+    },
+    {
+      "name": "--space-4",
+      "value": "16px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-4 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:82"
+      ],
+      "sourceName": "--space-4"
+    },
+    {
+      "name": "--space-5",
+      "value": "20px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-5 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:83"
+      ],
+      "sourceName": "--space-5"
+    },
+    {
+      "name": "--space-6",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-6 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:84"
+      ],
+      "sourceName": "--space-6"
+    },
+    {
+      "name": "--space-8",
+      "value": "32px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-8 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:85"
+      ],
+      "sourceName": "--space-8"
+    },
+    {
+      "name": "--space-12",
+      "value": "48px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --space-12 matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:87"
+      ],
+      "sourceName": "--space-12"
+    },
+    {
+      "name": "--section-y-desktop",
+      "value": "96px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-tablet",
+      "value": "68px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-phone",
+      "value": "48px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--radius-sm",
+      "value": "4px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --radius-sm matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:94"
+      ],
+      "sourceName": "--radius-sm"
+    },
+    {
+      "name": "--radius-md",
+      "value": "8px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --radius-md matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:95"
+      ],
+      "sourceName": "--radius-md"
+    },
+    {
+      "name": "--radius-lg",
+      "value": "12px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --radius-lg matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:96"
+      ],
+      "sourceName": "--radius-lg"
+    },
+    {
+      "name": "--radius-pill",
+      "value": "999px",
+      "type": "dimension",
+      "layer": "A2",
+      "confidence": "high",
+      "reason": "Exact source token --radius-pill matched TOKEN_SCHEMA.",
+      "sources": [
+        "colors_and_type.css:97"
+      ],
+      "sourceName": "--radius-pill"
+    },
+    {
+      "name": "--elev-flat",
+      "value": "none",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-ring",
+      "value": "0 0 0 1px var(--border)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-raised",
+      "value": "0 2px 8px color-mix(in oklab, var(--fg), transparent 92%)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--focus-ring",
+      "value": "0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%)",
+      "type": "shadow",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-fast",
+      "value": "150ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-base",
+      "value": "200ms",
+      "type": "duration",
+      "layer": "A2",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--ease-standard",
+      "value": "cubic-bezier(.2, .7, .2, 1)",
+      "type": "cubicBezier",
+      "layer": "A2",
+      "confidence": "medium",
+      "reason": "Mapped source token --ease to --ease-standard by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:104"
+      ],
+      "sourceName": "--ease"
+    },
+    {
+      "name": "--container-max",
+      "value": "1200px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "medium",
+      "reason": "Mapped source token --container-app to --container-max by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:112"
+      ],
+      "sourceName": "--container-app"
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "value": "32px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "value": "24px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-phone",
+      "value": "16px",
+      "type": "dimension",
+      "layer": "A1-structure",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    }
+  ]
+}

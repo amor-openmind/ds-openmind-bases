@@ -1,0 +1,767 @@
+{
+ "version": 1,
+ "product": "fishja landing v2",
+ "odProjectId": "7492336d-3851-40e0-a33a-f3f122885259",
+ "odDesignSystemId": null,
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/7492336d-3851-40e0-a33a-f3f122885259",
+ "migratedAt": "2026-12-12T21:12:36.735Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/assets/app/data.jsx",
+   "sha256": "14ae9dcbb925ae1bd3bada0231d3ad69344a8873eff3617753857ab86578df5b",
+   "bytes": 25351,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/icons.jsx",
+   "sha256": "2302ed72df29673b0de0d5c80a5f48bea2a87891dd08f98fdf03fbc15a39b3a3",
+   "bytes": 4661,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/landing.jsx",
+   "sha256": "786a2e9e1d9c116c5653579c3b0341b7ac17dd942e30c0e9210edb26110dc36e",
+   "bytes": 38538,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/shell.jsx",
+   "sha256": "d5f0d69e6e20c71629c9f57e1524fcbc611e97d94ed67132bc3ff0efe04a61da",
+   "bytes": 7638,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-admin.jsx",
+   "sha256": "a969a999f1c32bc30365651ad268f9a22aff44a0d71d006f2fec5b35b606d0f0",
+   "bytes": 12616,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-catalog.jsx",
+   "sha256": "f4bfe1e9b9cee72dbfe7525ad066bf30a8af19fb42d96463952ba55e25c89b7f",
+   "bytes": 11329,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-chat.jsx",
+   "sha256": "d4de59709b4c4d3f857619ee9fc8b7215f93dd3bbf10d52b9416866b83997903",
+   "bytes": 8090,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-detail.jsx",
+   "sha256": "84bdef9eb2f253004bb55d587850123f9283811cb4443c0b88faf0c0aeeba008",
+   "bytes": 7349,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-exam.jsx",
+   "sha256": "858da207e4e3d8b068f38c98d4393fa2b8eb1792bc3a8e86f793f5faa7454d18",
+   "bytes": 15712,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/surface-practice.jsx",
+   "sha256": "8ee7dbe477cbfbebced56f3bee98daa4e51716016b6ae0cc5c8a54b539879a1e",
+   "bytes": 10544,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/app/tokens.css",
+   "sha256": "d725a0db762848a2c2b3f214b8f076406f4889edcf7b55d54c11915b80a5971b",
+   "bytes": 14914,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/favicon.svg",
+   "sha256": "bbc0be69672e1a01a34f878c1eae47086a12b47f028ab43107f33b7f7d61ba16",
+   "bytes": 8126,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/icon-charcoal.svg",
+   "sha256": "dd0f7842d242f6a6bcdf643eca815ef50ca9f11966f954fbb27067096a342e87",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/icon-paper-on-teal.svg",
+   "sha256": "b84935f294aed2e48563147bc484ea11d494e1293c6790fbf80b7c764a1a0485",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/icon-teal-on-paper.svg",
+   "sha256": "21f38f4a0d3cc04b6c0477649d3890fefa5a9d7712243a9cd05cdc8044434bb6",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo.svg",
+   "sha256": "a451d4b44aeab00417b1e4e0417bf67958d8493dd3743de928d37669fa076373",
+   "bytes": 526,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/favicon.svg",
+   "sha256": "bbc0be69672e1a01a34f878c1eae47086a12b47f028ab43107f33b7f7d61ba16",
+   "bytes": 8126,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/icon-charcoal.svg",
+   "sha256": "dd0f7842d242f6a6bcdf643eca815ef50ca9f11966f954fbb27067096a342e87",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/icon-paper-on-teal.svg",
+   "sha256": "b84935f294aed2e48563147bc484ea11d494e1293c6790fbf80b7c764a1a0485",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/icon-teal-on-paper.svg",
+   "sha256": "21f38f4a0d3cc04b6c0477649d3890fefa5a9d7712243a9cd05cdc8044434bb6",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/lockup-dark.svg",
+   "sha256": "f6be6af98be622c46a2a830bd4d5e6d8782e55e66e2a96b9235de842f25821eb",
+   "bytes": 8211,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/lockup-light.svg",
+   "sha256": "e6f301e8ddddd283339e2dda9dde01a15d4466e01e1d48176ad71616b1b74b44",
+   "bytes": 8211,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/source.svg",
+   "sha256": "a63ccdddedd92ca9f7724af288eb0f4618c28dd17bf9e913a1d3352379a9d91d",
+   "bytes": 16146,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/wordmark-paper.svg",
+   "sha256": "b21302e0046e27eb6fb699cc470388683b2989dc6fe4437a810df3da4670a20c",
+   "bytes": 8033,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo/wordmark.svg",
+   "sha256": "ced57715d2f042247c40e3473aa038dcab101b5b791093e445cf4075bd7316f4",
+   "bytes": 8020,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/wordmark-paper.svg",
+   "sha256": "b21302e0046e27eb6fb699cc470388683b2989dc6fe4437a810df3da4670a20c",
+   "bytes": 8033,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/wordmark.svg",
+   "sha256": "ced57715d2f042247c40e3473aa038dcab101b5b791093e445cf4075bd7316f4",
+   "bytes": 8020,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/ds/colors-and-type.css",
+   "sha256": "f20a8389bca08e31248c89124b94ee68323b965d85bf3cb6d255d64c0453b529",
+   "bytes": 7557,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/ds/components.css",
+   "sha256": "599ab858525eccbf0dd05b6d52820709710a104c0251141e05c1f2deb95dd7b7",
+   "bytes": 6635,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/index.html",
+   "sha256": "a6e54ecc1987f63c0f9e069b6571c4d1a14450a4da93ec365aedb55b2a64ef3d",
+   "bytes": 7626,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/landing-v2.html",
+   "sha256": "060d433c1679ccface07dac0dbb557af84f3c835617ceaf988648486356102e7",
+   "bytes": 1926,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/landing.html",
+   "sha256": "c4b9233daa94ad784b052e915db75f57f3d1d65c5dfec75c9fc306a4c8826549",
+   "bytes": 3637,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/app.jsx",
+   "sha256": "98f24c6ee9ebd648f7ffad5222654c5a2041ed22fef4dd1471885d721ae18033",
+   "bytes": 1854,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/footer.jsx",
+   "sha256": "b9b8050af2c5a17073bf9516cfeaad5ba57f8cbe6f1a7c830c07a10f226c0782",
+   "bytes": 3045,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/header.jsx",
+   "sha256": "81273e717ad8fe4e6f4a58976b1c85c327a501e04f48ab9060138504738559dc",
+   "bytes": 2721,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/hero.jsx",
+   "sha256": "b0e83c2ff83f77ddfdcf407d7120c2a920ac61efb634d036c9540911ffc3f62f",
+   "bytes": 2086,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/howitworks.jsx",
+   "sha256": "c53b201438129a6b8277b9b9aeffd56c0ccf400436d4bc9034a8ef082d44b5f2",
+   "bytes": 1591,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/i18n.jsx",
+   "sha256": "406eefa26cebb7ea62e791e780a225c4f70e66974725b008538d55699224ed73",
+   "bytes": 13569,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/icons.jsx",
+   "sha256": "a132f4c4e2c2c378c659d1940198440700fd5e879873ee4f385539f0911c3e5e",
+   "bytes": 2736,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/illustrations.jsx",
+   "sha256": "3148999fa8b78b0f0b46b7b302bf010b5e358aad01ab6d91759bae71ff430973",
+   "bytes": 7311,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/proof.jsx",
+   "sha256": "2c9e09858cf899438c1fbfc7d545af0a0fa12354f517fc66f6bc041c226088e7",
+   "bytes": 2201,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/source.jsx",
+   "sha256": "61e1896489cdda3c22b6571fada2780eace2e2efd80732608452afadc88f54a3",
+   "bytes": 1330,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/src/tweaks.jsx",
+   "sha256": "f4442c71dffe83f7d9676298452e2cbe94f79745b8f2cc19f8f1e38db1b97e76",
+   "bytes": 1670,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/styles/landing.css",
+   "sha256": "533be541301496891a715647d1b6b73d9eb4617101783333b3168be1294fcc8e",
+   "bytes": 19556,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/uploads/icon-teal-on-paper.svg",
+   "sha256": "a483bf0884b6a8527e30889808c33ddb855541ba13f0fbf8f7969610e09ba6f3",
+   "bytes": 8148,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/uploads/lockup-dark.svg",
+   "sha256": "5a74ea36cd323241e8035460a4b1c7d7ea0242ce029909b4dead791847c29c59",
+   "bytes": 8211,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/uploads/lockup-light.svg",
+   "sha256": "a049b55d3040982c792cbcfc3dbb46288453b73c62bc8cb5126dd5aea169f2bf",
+   "bytes": 8211,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/uploads/source.svg",
+   "sha256": "2cf390ecfd6423310935bc793fe4da8b036f461ab25ae852e7b7a6ff3508264f",
+   "bytes": 16146,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/uploads/wordmark.svg",
+   "sha256": "b5b5df3a9ec0af6bbbd3cb91a6567838b292b65cc260dde0b813467620d2edbe",
+   "bytes": 8020,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/colors-and-type.css",
+   "sha256": "f20a8389bca08e31248c89124b94ee68323b965d85bf3cb6d255d64c0453b529",
+   "bytes": 7557,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.css",
+   "sha256": "599ab858525eccbf0dd05b6d52820709710a104c0251141e05c1f2deb95dd7b7",
+   "bytes": 6635,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.html",
+   "sha256": "3a2fed309677b05a070eac989b0684ef0e4d2f89b2b584f17aa20145d59dbd74",
+   "bytes": 4642,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.manifest.json",
+   "sha256": "0b5f1d86e4e1273b9f53722eed70e4d65726398261cf254a9164df6e80678218",
+   "bytes": 5618,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/context/provenance.json",
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "bytes": 3,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/context/provenance.md",
+   "sha256": "8e753e0b747c6b54387bd7361326c69bc521bbbf628a2117213f1cdf057e6ceb",
+   "bytes": 105,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design-tokens.json",
+   "sha256": "fa676678e5663eb2c949f93851bd868c2677f6fa7008beb0e26e66b7b1b475d6",
+   "bytes": 16653,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design.md",
+   "sha256": "60a69f8872bab4cb0c3684659c5dff33394c3a7187c3ae515cb2b1f44eed50ce",
+   "bytes": 10931,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/index.html",
+   "sha256": "5090d055c5e78001f1edbea7461b92f0a3d263b6706c12faca88783da5bf1c2d",
+   "bytes": 6104,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/package.json",
+   "sha256": "d382f48e9afcde36ac071990131de987816a0e42084a64b74ad52b6bbaffbd02",
+   "bytes": 129,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/app.html",
+   "sha256": "4e3ad5319ba99853a7898db860d0982d9ee8d8dcb8a635fb56f285c8b43f80e9",
+   "bytes": 2405,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-assets.html",
+   "sha256": "fb4f9a22b303120e63105f68d973b16ce3d5bead61160fc0e099c2157951f9b8",
+   "bytes": 5389,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-icon-variants.html",
+   "sha256": "b0460a1c0a88517100f14cf59954c82787cbeccda6c84c15b041f6de763a6497",
+   "bytes": 1214,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-lockup-dark.html",
+   "sha256": "6e53a2c7adeef6313af58aec7808583c389184f1a3d2dd22388425aa85e51d1c",
+   "bytes": 275,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-lockup-light.html",
+   "sha256": "d9a00e8405cbda010201ed24d7203005afd897d7b1e06a9aaee80bd6885fa46a",
+   "bytes": 296,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/card.css",
+   "sha256": "11681422889fcad3e3c972ff1d4e938157e252bda78445b1cf6c98e984ce2df9",
+   "bytes": 963,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-accent-teal.html",
+   "sha256": "640c2fa5d2836c93ccb044843a5f66b32073c598854703a4fc481dc7c83801c9",
+   "bytes": 1131,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-canvases.html",
+   "sha256": "89e985393016ffd9466bdaafc675276b448f1283552798c05fe9cf97754b1f82",
+   "bytes": 1138,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-neutrals.html",
+   "sha256": "8141e9f453e25f8db65e5dbc43e73f380f7e293a11a83c2abe7056d4d275ec1b",
+   "bytes": 864,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-primary.html",
+   "sha256": "ba0578e2c7b51860e33441218a6fa7cec83c7d813a2f2b07d4054a3d95907c63",
+   "bytes": 5069,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-semantic.html",
+   "sha256": "d4c4063ca57b64337b803eec521c7734bc8d8f672c9dacf16ca9dcb479d9dc83",
+   "bytes": 1120,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-dark.html",
+   "sha256": "864d8004b3dbd0dd4da1f7687b468bcd22510c52d5c75df49f50cabca2f08996",
+   "bytes": 5081,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-light.html",
+   "sha256": "9522557120a9333aa12a39eaeec85725f2d16ef6f405abcc3a5d4b0621be3245",
+   "bytes": 5084,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors.html",
+   "sha256": "5bd8c65d1ddc77cd4c5352ae7a147ea2c58bc4d53f6fe5415e23c0ddc0cdabf5",
+   "bytes": 3267,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-alerts.html",
+   "sha256": "3eb22e3126ce2fa574b4b46456c4432677097b5cb5e1020df11303b250e1cff0",
+   "bytes": 1338,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-badges.html",
+   "sha256": "33f9996f3dc410a0958c5bb92cd1915f2c4ce40f449fc491ef268ec8aedfa6b9",
+   "bytes": 1601,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-buttons.html",
+   "sha256": "0a813965c75792aa560148f30047a09b1b5e0e31c61068360d67f1626bbd76ae",
+   "bytes": 1344,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-card.html",
+   "sha256": "26bd320f3ad5e2bd35e0b7046ad74359293f161212a23cab8fba354393026133",
+   "bytes": 871,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-fields.html",
+   "sha256": "67ab45d0d44ce5b86815ece8918a3d4c45133495e798b652b21aaa7bcd046887",
+   "bytes": 1239,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-menu.html",
+   "sha256": "755addd91f9a851c3f3e0e5cae5286b185fc7c5369316e3f6080b3efc405ce9c",
+   "bytes": 1425,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-progress.html",
+   "sha256": "ebdb62b59530c22b1040414c6462042c8d601fd147a238ceb5e6e2057713bac3",
+   "bytes": 729,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/comp-quiz-question.html",
+   "sha256": "cb1b6e1f88a696d87a6be0d98d026f8c3009e2e0cf020a9ce049167226cdc6f0",
+   "bytes": 1275,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-buttons.html",
+   "sha256": "acf09a42918d9d5422319bce0d780202304973d690d500f20ea299a9370a4e0e",
+   "bytes": 4569,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-inputs.html",
+   "sha256": "3ee21bbe9a3bf813b3a46487eff9a1fa960b29c31076d3f90705ce83c6d0347b",
+   "bytes": 4637,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-elevation.html",
+   "sha256": "7daf59d6078d98910987a8da6fa0ae90ad385637a749e8fe686a05b42c8a91fe",
+   "bytes": 1092,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-radii.html",
+   "sha256": "63c99423d59c99713d3fce2e4b6ff411f0696c29f8204768bf92fcc0d0f62dd1",
+   "bytes": 1318,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-radius.html",
+   "sha256": "bcd05c58299f53f6152c297b36c382cc66823798a5fb4ae1463bafb4ea55d64b",
+   "bytes": 5094,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-scale.html",
+   "sha256": "792a15fde8051e8a4450013565ad1696f664c195c03c2ecfe1acf1cd96973794",
+   "bytes": 1427,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-shadows.html",
+   "sha256": "e54b83368609352c5e7fb6be67ae301da00a2fb64b165987fc3e33f77772d49b",
+   "bytes": 5103,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-tokens.html",
+   "sha256": "7ed48308a5a1c6870bf9af6993ed7539bf74a0dcbb57b6794b62b22fe26ab18d",
+   "bytes": 5097,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing.html",
+   "sha256": "7b1b11af4dd83ea74cdfc30b3bc2d349a6d71d893082941930620223eecaad7d",
+   "bytes": 2851,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/type-arabic.html",
+   "sha256": "d4692f42759b0b8d1d652a8ecc46653ed85c7f55e9be618ad57451a7eb617375",
+   "bytes": 1093,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/type-body.html",
+   "sha256": "5912ffde55d21454e7314f0ebe6eca5b1fc9485c17771a0d79b29a44d8c6dfbf",
+   "bytes": 524,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/type-display.html",
+   "sha256": "e56e31b3a7c0164c462309321ed52ef9eda24e74058f940d651ffc271260d86c",
+   "bytes": 432,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/type-headings.html",
+   "sha256": "44a672c1f6009beafab0c1f1963520198ad4b8f654198582bcc1d11da4f4109b",
+   "bytes": 598,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/type-mono.html",
+   "sha256": "f558f26daef7abb1feaca758f17eaf9ac58e3b019c39d0a7d213f439a18392f2",
+   "bytes": 849,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography-specimens.html",
+   "sha256": "5816e08f2ae53892637e8c45eb39f6e45ee8532f23ac672c30eac40b600e1ec0",
+   "bytes": 4655,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography.html",
+   "sha256": "df86d1258caf881f6b4ec36608d961fa6fe5f85f8be466417a02af3429f15a29",
+   "bytes": 2320,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/readme.md",
+   "sha256": "24d84875778759e59dbc560fb9294183a803e47a0e73fc5cb05b6f6853e97e19",
+   "bytes": 9839,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/skill.md",
+   "sha256": "044886d97f58678a05f38fe5f7883a61147bd59753710dd5d2cf0063539df29e",
+   "bytes": 1702,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/evidence.md",
+   "sha256": "c78fc5888441eacab6e8d7f119a04a987c98e9ceb011d6556a89c82f7a652f2f",
+   "bytes": 2696,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/scanned-files.json",
+   "sha256": "9d82534f17105760c81b921de28d7df92618523310084f6f4203b41c23aa1f92",
+   "bytes": 5184,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/snippets/index.json",
+   "sha256": "4ff909e7542bb0b9c685ac105729abeed2a5e4e47f0d7d6c9574073c3a47c567",
+   "bytes": 43,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/token-contract.report.json",
+   "sha256": "2189627f3ac3d37e98cfecfa0321caf866d060b2e052aef51b755d6a8a7e4aba",
+   "bytes": 15592,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/tokens.source.json",
+   "sha256": "bcf2aabdab58c395aeb81a5bfac7b707953b43051ffda7189bb05b2512e25f97",
+   "bytes": 10151,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/assets/readme.md",
+   "sha256": "14bd2b6591107125abbbf71bea1a972ca137b540ac746df0fe5d293fc19d1ec8",
+   "bytes": 85,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/components/design-system-reference.tsx",
+   "sha256": "2f9242f8a7623dc9e6872772b17ab6040fd26a902e18e35d4b439ed778b3b3f2",
+   "bytes": 237,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/tailwind-v4.css",
+   "sha256": "a7b994dcb47b5b3e53f25f2b1de2bac12e2db95e8d09237a3d115e26806ece0b",
+   "bytes": 2235,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/tokens.css",
+   "sha256": "d7616172d44969dbf4bbc5ae25f71a13193b4fe4d4216c6fc52530cc369c3369",
+   "bytes": 1834,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/app.jsx",
+   "sha256": "10a3c7aa813e7adfde6e01bf4bbda4c86373035c9119185b60497cab11320791",
+   "bytes": 1864,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/assistantslist.jsx",
+   "sha256": "a1b2d356a23e13f951de60a87cf877ef5f53aaafc6300669122fbaeb06df9352",
+   "bytes": 1962,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/chatarea.jsx",
+   "sha256": "75b17a7fd3d03afe9938e7fa3232a689be0e0c3d2db55294856862d52abb7df7",
+   "bytes": 1782,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/inputbar.jsx",
+   "sha256": "fede4df84a22657daab31828d616dcc30cb65322b6f181b74262e495cca53bae",
+   "bytes": 1468,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/messagebubble.jsx",
+   "sha256": "584c35fbe9d07672fc81e58e37e9b06c76020868df9256577913e873c3db94a2",
+   "bytes": 1285,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/sidebar.jsx",
+   "sha256": "a95341bb85fa39d3a7442aa9acd8b6c4eb4f1cb93ccf3435ca0a9415cb49da67",
+   "bytes": 1707,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/index.html",
+   "sha256": "92e8fabce385bedd68a06c4af561ebfdc1155da9ae5894855bd0cbe3bb5796ed",
+   "bytes": 2111,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/readme.md",
+   "sha256": "f3dbc0feec4f2954f693692774cfcb873d55286fd50fc206a8ee745355f265fe",
+   "bytes": 1462,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/chatassistant.jsx",
+   "sha256": "f141d8951854b6ea5a10af1862ff2475401fda399022640cb897aafb2bbf9739",
+   "bytes": 4629,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/header.jsx",
+   "sha256": "2c1b959c43c9267eb1ed5f70f01f862e58c35a7a518fc4d34404d15b501cae0b",
+   "bytes": 3473,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/index.html",
+   "sha256": "6f9b7d921289154c9be60278446833ddb6d36a4abb8af95a8e4596068b64b6d5",
+   "bytes": 2784,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/landing.jsx",
+   "sha256": "0455514c781574d0ae0dfc82f9c1e16e2debc7838513d1e94402f269ad7f2657",
+   "bytes": 2244,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/primitives.jsx",
+   "sha256": "ebadf77174ed93019ca4e60e01a1fd0e1c35fde14a692d632d06f37bf72bf2c9",
+   "bytes": 2492,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/quizpractice.jsx",
+   "sha256": "23cfef8c2bb1951e3c49aea905e4c684ad8fe36dd4647958a4a86f947fb8656a",
+   "bytes": 3422,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/quizreview.jsx",
+   "sha256": "7bfa0365c18df136b40f843e081c0e36a36670d3242d5def668ace38b340fbec",
+   "bytes": 4314,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/readme.md",
+   "sha256": "336f9b68bdf66120ade491fe580be7e42a81589663da99c51e757985e2fea906",
+   "bytes": 620,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/web/signin.jsx",
+   "sha256": "f6ad31191bf0e80bf039f9465fb1c9bebd7ac23cfe7c332ff2834b55500db164",
+   "bytes": 2206,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/usage.md",
+   "sha256": "f2066bb3018b4c22a13b030f6d7aaae9e144885154714fcfc393ec27cd3cd558",
+   "bytes": 1048,
+   "kind": "material"
+  }
+ ]
+}
