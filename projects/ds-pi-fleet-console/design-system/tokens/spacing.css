@@ -1,0 +1,11 @@
+:root {
+  --gut: 34px;            /* page gutter; 20px under 900px, 16px under 380px */
+  --frame-max: 1440px;    /* hd-frame max width, bordered left/right */
+  --grid-size: 72px;      /* background graph-paper cell; 40px on mobile */
+  --nav-h: 60px;
+  --space-1: 4px; --space-2: 7px; --space-3: 11px; --space-4: 14px; --space-5: 20px;
+  --space-6: 26px; --space-7: 40px; --space-8: 56px; --space-9: 68px; --space-10: 96px;
+  --radius: 0;            /* the site chassis is square. Everywhere. */
+  --radius-term: 2px;     /* terminal overlays only */
+  --border-w: 1px;
+}

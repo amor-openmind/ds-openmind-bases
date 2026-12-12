@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pi Fleet Console — TUI</title>
+    <script src="../assets/support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" />
+        <script src="../assets/pi-fleet-tui/tui.js"></script>
+        <style>
+          html,body{margin:0;background:#0a0c0b;color:#d6d3c7}
+          a{color:#7fc4c9}
+          a:hover{color:#d6d3c7}
+          .pg{min-height:100vh;display:flex;flex-direction:column;gap:16px;padding:24px;box-sizing:border-box;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}
+          .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+          .brand{font-size:15px;font-weight:700;letter-spacing:.02em}
+          .sub{font-size:12px;color:#6e736a}
+          .navs{display:flex;flex-wrap:wrap;gap:6px}
+          .nav{font:inherit;font-size:12px;padding:4px 10px;background:transparent;color:#a3a69b;border:1px solid #2f3631;border-radius:0;cursor:pointer}
+          .nav:hover{color:#d6d3c7;border-color:#6e736a}
+          .nav.on{background:#7fc4c9;color:#0e100f;border-color:#7fc4c9;font-weight:700}
+          .stage{max-width:100%;overflow-x:auto;border:1px solid #2f3631;align-self:flex-start;background:#0e100f}
+          .stage .pft-term{font-size:15px;line-height:18px}
+          .note{margin:0;font-size:12px;color:#6e736a;text-wrap:pretty}
+          .k{color:#7fc4c9;font-weight:700}
+          .g1{display:inline-block;width:1ch;overflow:hidden;text-align:center;vertical-align:top}
+        </style>
+      </helmet>
+      <div class="pg" data-screen-label="Fleet Console">
+        <header class="hd">
+          <div class="brand">Pi Fleet Console</div>
+          <div class="sub">Ratatui TUI · 120×36 cells · design source of truth · {{ current }}</div>
+        </header>
+        <nav class="navs">
+          <sc-for list="{{ items }}" as="item" hint-placeholder-count="14">
+            <button class="{{ item.cls }}" onClick="{{ item.onClick }}">{{ item.l }}</button>
+          </sc-for>
+        </nav>
+        <div class="stage">
+          <pre class="pft-term" ref="{{ termRef }}"></pre>
+        </div>
+        <p class="note"><span class="k">Tab</span>/<span class="k">Shift-Tab</span> views · <span class="k">Enter</span> inspect · <span class="k">←/→</span> inspector tabs · <span class="k">a</span> actions · <span class="k">f</span> filter · <span class="k">?</span> help · <span class="k">m t b d u</span> jump · <span class="k">Esc</span> back. Every character is one terminal cell; colors resolve from tokens.json (truecolor → ansi256 → ansi16).</p>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{
+  "screen": { "editor": "enum", "default": "fleet", "options": ["fleet","inspector","inspector-external","placement-unified_table","placement-split_sections","placement-panes_view","placement-herdr_tree","inspector-timeline","machines","lineage","blocked","decisions","usage","actions","help","filter","disconnected","empty","narrow"], "tsType": "string" }
+}'>
+      var PFT_SCREENS = [["fleet","Fleet"],["inspector","Inspector"],["inspector-external","Non-Pi"],["inspector-timeline","Timeline"],["machines","Machines"],["lineage","Lineage"],["blocked","Blocked"],["decisions","Decisions"],["usage","Usage"],["actions","Actions"],["help","Help"],["filter","Filter"],["disconnected","Disconnected"],["empty","Empty"],["narrow","80×24"],["placement-unified_table","A unified ✓"],["placement-split_sections","B split"],["placement-panes_view","C panes"],["placement-herdr_tree","D tree"]];
+      var PFT_VIEWS = ["fleet","machines","lineage","blocked","decisions","usage"];
+      var PFT_KEYS = { Enter: "inspector", a: "actions", "?": "help", f: "filter", Escape: "fleet", m: "machines", t: "lineage", b: "blocked", d: "decisions", u: "usage" };
+      // Pin every non-ASCII glyph to exactly one cell so browser font fallback cannot shift columns (terminals already do this).
+      function pftCells(html) { return html.replace(/[^\x00-\x7F]/g, function (g) { return '<span class="g1">' + g + "</span>"; }); }
+      class Component extends DCLogic {
+        componentDidMount() {
+          this._key = (e) => this.onKey(e);
+          window.addEventListener("keydown", this._key);
+          this.paint();
+        }
+        componentWillUnmount() { window.removeEventListener("keydown", this._key); clearTimeout(this._t); }
+        componentDidUpdate() { this.paint(); }
+        cur() { return (this.state && this.state.screen) || this.props.screen || "fleet"; }
+        go(s) { this.setState({ screen: s }); }
+        onKey(e) {
+          var t = e.target;
+          if (t && (t.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(t.tagName))) return;
+          var c = this.cur(), n = null;
+          if (e.key === "Tab") { var i = PFT_VIEWS.indexOf(c); n = PFT_VIEWS[((i < 0 ? 0 : i) + (e.shiftKey ? -1 : 1) + PFT_VIEWS.length) % PFT_VIEWS.length]; e.preventDefault(); }
+          else if (c.indexOf("inspector") === 0 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) n = c === "inspector" ? "inspector-timeline" : "inspector";
+          else if (PFT_KEYS[e.key]) n = PFT_KEYS[e.key];
+          if (n) this.go(n);
+        }
+        paint() {
+          var el = this.termRef && this.termRef.current;
+          if (!el) return;
+          if (!window.PFT) { clearTimeout(this._t); this._t = setTimeout(() => this.paint(), 60); return; }
+          var s = this.cur();
+          if (el.getAttribute("data-s") === s && el.innerHTML) return;
+          el.innerHTML = pftCells(window.PFT.render(s).toHTML());
+          el.setAttribute("data-s", s);
+        }
+        renderVals() {
+          this.termRef = this.termRef || React.createRef();
+          var cur = this.cur(), self = this, label = "";
+          var items = PFT_SCREENS.map(function (p) { if (p[0] === cur) label = p[1]; return { k: p[0], l: p[1], cls: p[0] === cur ? "nav on" : "nav", onClick: function () { self.go(p[0]); } }; });
+          return { termRef: this.termRef, items: items, current: label };
+        }
+      }
+    </script>
+  </body>
+</html>

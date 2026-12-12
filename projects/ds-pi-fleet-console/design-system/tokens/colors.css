@@ -1,0 +1,63 @@
+/* Colours — lifted from herdr.dev site.css (ink/paper grounds) and style.css (catppuccin terminal palette). */
+:root {
+  /* ink ground (default) */
+  --bg: #17171a; --panel: #1e1e22; --mass: #26262b;
+  --ink: #eae8ee; --dim: #cdccd2; --faint: #b0afb6; --faint2: #908f96;
+  --line: #26262b; --line2: #35353d;
+  --spot: #cba6f7; --spot-ink: #17171a;
+  --grid: #202024;
+
+  /* catppuccin mocha — herdr's default TUI theme */
+  --ctp-base: #1e1e2e; --ctp-mantle: #181825; --ctp-crust: #11111b;
+  --ctp-surface0: #313244; --ctp-surface1: #45475a; --ctp-overlay0: #6c7086; --ctp-overlay2: #9399b2;
+  --ctp-text: #cdd6f4; --ctp-rosewater: #f5e0dc;
+  --ctp-mauve: #cba6f7; --ctp-blue: #89b4fa; --ctp-green: #a6e3a1; --ctp-yellow: #f9e2af;
+  --ctp-red: #f38ba8; --ctp-teal: #94e2d5; --ctp-peach: #fab387;
+  --red: var(--ctp-red); --yellow: var(--ctp-yellow); --green: var(--ctp-green);
+
+  /* agent states — the four words the whole product is built around */
+  --st-blocked: var(--ctp-red);
+  --st-working: var(--ctp-yellow);
+  --st-idle: var(--ctp-green);
+  --st-done: var(--ctp-teal);
+  /* liveness beats (server up, connected) */
+  --run: #5fae74; --wait: #d3a027; --idle: #5a615c; --done: #6f6a86;
+
+  /* terminal surface (the herd mock / TUI) */
+  --term-bg: #11111b; --term-sidebar-bg: #181825; --term-active-bg: #1e1e2e;
+  --term-tab-bg: #1e1e2e; --term-tab-active-bg: var(--spot); --term-tab-active-text: var(--spot-ink);
+  --term-border: #313244; --term-text: #cdd6f4; --term-muted: #6c7086; --term-dim: #9399b2;
+  --term-prompt: var(--spot); --term-cmd: #a6e3a1; --term-str: #f9e2af; --term-blue: var(--spot);
+  --term-green-bright: #a6e3a1;
+
+  /* third-party agent colours used inside panes (Claude Code, opencode) */
+  --agent-claude: #d97757; --agent-opencode: #b481d4; --agent-opencode-y: #d9b66b;
+  --cc-file: #b1b9f9; --cc-cyan: #4ec9d4; --cc-yellow: #d7ba7d; --cc-coral: #ff6b80;
+
+  /* fixed brand accent for the announcement ribbon */
+  --ribbon: #a6e3a1; --ribbon-ink: #17171a;
+
+  /* semantic aliases */
+  --surface-page: var(--bg);
+  --surface-panel: var(--panel);
+  --surface-mass: var(--mass);
+  --surface-hover: color-mix(in srgb, var(--spot) 5%, transparent);
+  --text-strong: var(--ink);
+  --text-body: var(--dim);
+  --text-muted: var(--faint);
+  --text-subtle: var(--faint2);
+  --border-soft: var(--line);
+  --border-strong: var(--line2);
+  --accent: var(--spot);
+  --accent-ink: var(--spot-ink);
+}
+
+/* paper ground — set data-mode="paper" on <html> */
+[data-mode="paper"] {
+  --bg: #efece5; --panel: #e7e3da; --mass: #ddd8cc;
+  --ink: #15140f; --dim: #55534a; --faint: #86826f; --faint2: #928e79;
+  --line: #e2ded4; --line2: #cbc5b6;
+  --spot: #8839ef; --spot-ink: #fff;
+  --grid: #e4e0d6;
+  --st-done: #2aa198;
+}

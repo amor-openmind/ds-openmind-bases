@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "product": "Pi Fleet Console — TUI Pages",
+ "odProjectId": "320ff61e-2bf0-4780-8b65-fc197bd783a1",
+ "odDesignSystemId": "3b3f099f-1d00-41cb-bef8-318778a9d9f9",
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/320ff61e-2bf0-4780-8b65-fc197bd783a1",
+ "migratedAt": "2026-12-12T21:14:07.042Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/adherence.oxlintrc.json",
+   "sha256": "55a34bd9a7ee5c63aaa1c1cf0f29e14a2e37627c06a9a87d397bd3858b8b5cd5",
+   "bytes": 19668,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/assets/fonts/archivo-600.woff2",
+   "sha256": "7150c0ec5ad356453013d11affec1fbab95de0dd2dcecb043b4f1cb7f87c4ba4",
+   "bytes": 34940,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/archivo-800.woff2",
+   "sha256": "7150c0ec5ad356453013d11affec1fbab95de0dd2dcecb043b4f1cb7f87c4ba4",
+   "bytes": 34940,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/archivo-900.woff2",
+   "sha256": "7150c0ec5ad356453013d11affec1fbab95de0dd2dcecb043b4f1cb7f87c4ba4",
+   "bytes": 34940,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/inter-400.woff2",
+   "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+   "bytes": 48432,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/inter-500.woff2",
+   "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+   "bytes": 48432,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/inter-600.woff2",
+   "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+   "bytes": 48432,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/fonts/jetbrainsmono.woff2",
+   "sha256": "1fc266ecab6201ab47de344923a909c7f1f22186e0b73c3d646ce702b5a2ee30",
+   "bytes": 30496,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/pi-fleet-tui/tui.js",
+   "sha256": "671920f8c0f2c81e307afd479795756c09402c855f4d93d8c6281182465d3398",
+   "bytes": 89435,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "c60c49083997f51a592df118c0068475337afd20b8cfd8e1cd9d5eb0c7e254f6",
+   "bytes": 66404,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components/components.css",
+   "sha256": "9c632b082b0f21887d2d1e63b1d34b898085764724894709bd15f97225bac152",
+   "bytes": 17855,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-bundle.js",
+   "sha256": "97290e3828987fac11e5db60fcae3d562342d000cea91b0ade1d3e0f6fc2b8cd",
+   "bytes": 75176,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/ds-manifest.json",
+   "sha256": "a3b46066088866fd9c92c574ef7bd97a018ebffc8e43fd01d31cc466f3487fd7",
+   "bytes": 23823,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/pages/all-screens.dc.html",
+   "sha256": "030f543f16acc6b06c24a2dc23d201f1976a4074d21c88e920e00c927dbc8b8e",
+   "bytes": 4302,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/fleet-console.dc.html",
+   "sha256": "2e74c0260a51674c6c5b5599cb8d3289b161368c9610195fb921a40af232e5e6",
+   "bytes": 6390,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/readme.md",
+   "sha256": "fc4cf3d6d96e9c1be9ef5c5349293cbde11ded6e3c2d46680df97b0578da3b49",
+   "bytes": 10321,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/styles.css",
+   "sha256": "67aada707e9175b19d81f407ffff5580c9b59abcec65aaae53cbd9f7f904a9df",
+   "bytes": 214,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/base.css",
+   "sha256": "746c4105f8bf469ad5f595c6f091395819e0b5459aa157a3d34da38158b452d0",
+   "bytes": 1356,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/colors.css",
+   "sha256": "03d23f4614c13e6e108726562e2ea1a350ecd3774b3604b3aee8e10aa6712a12",
+   "bytes": 2739,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/effects.css",
+   "sha256": "d60454f6ffdba718bf0190fa586331444bd1ad746e1e1b49569816691db49fce",
+   "bytes": 1082,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/fonts.css",
+   "sha256": "5eecbe8f63458a98c71c6ede4c9f591e3b5216e1490ecba8ad9fb003f01192c0",
+   "bytes": 1406,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/spacing.css",
+   "sha256": "d1f3fc63e21ce78fdfcca76a9a8a9c0033aee9d7e3371d7315235f0f28b44a87",
+   "bytes": 574,
+   "kind": "design-system"
+  },
+  {
+   "path": "design-system/tokens/typography.css",
+   "sha256": "029b18affe74c644993de9dca8d66dbb2ffde3e66bfad4021e26c2a8f451707d",
+   "bytes": 1898,
+   "kind": "design-system"
+  }
+ ]
+}

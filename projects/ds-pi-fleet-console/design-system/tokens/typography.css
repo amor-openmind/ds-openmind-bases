@@ -1,0 +1,27 @@
+:root {
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; /* @kind font */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Helvetica, sans-serif; /* @kind font */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* @kind font */
+  --disp: var(--font-display); /* @kind font */ --body: var(--font-body); /* @kind font */ --mono: var(--font-mono); /* @kind font */
+
+  /* display — Archivo 900, very tight */
+  --fs-hero: clamp(38px, 6.6vw, 132px); /* @kind other */   --lh-hero: .88; /* @kind other */ --ls-hero: -.055em; /* @kind other */
+  --fs-page: clamp(34px, 5vw, 72px); /* @kind other */      --lh-page: .92; /* @kind other */ --ls-page: -.05em; /* @kind other */
+  --fs-close: clamp(36px, 5.4vw, 70px); /* @kind other */   --lh-close: .93; /* @kind other */
+  --fs-article: clamp(30px, 3.6vw, 52px); /* @kind other */ --lh-article: .95; /* @kind other */ --ls-article: -.045em; /* @kind other */
+  --fs-stat: clamp(26px, 3vw, 40px); /* @kind other */
+  --fs-index: 44px; /* @kind other */                       /* 01–05 row numerals */
+  --fs-h2: 26px; /* @kind other */ --fs-h3: 21px; /* @kind other */ --ls-h3: -.03em; /* @kind other */
+
+  /* body — Inter */
+  --fs-lede: 16px; /* @kind other */  --lh-lede: 1.7; /* @kind other */
+  --fs-prose: 16px; /* @kind other */ --lh-prose: 1.75; /* @kind other */
+  --fs-body: 14.5px; /* @kind other */ --lh-body: 1.65; /* @kind other */
+  --fs-small: 13.5px; /* @kind other */
+
+  /* mono labels — uppercase, tracked */
+  --fs-label: 11.5px; /* @kind other */ --ls-label: .07em; /* @kind other */   /* nav links, buttons */
+  --fs-micro: 10.5px; /* @kind other */ --ls-micro: .2em; /* @kind other */    /* figure heads, stat captions */
+  --fs-eyebrow: 11px; /* @kind other */ --ls-eyebrow: .3em; /* @kind other */
+  --fs-code: 13.5px; /* @kind other */
+}
