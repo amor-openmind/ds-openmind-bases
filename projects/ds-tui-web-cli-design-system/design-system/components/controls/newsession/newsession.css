@@ -1,0 +1,13 @@
+/* NewSession — the start block: the target (harness · profile), a working directory, one primary
+   button, and a note line that reports failures and attachments in place.
+
+   THE TARGET IS THE ONLY HARNESS DIFFERENCE IN THE WHOLE UI. One select, four fixed entries —
+   Claude · gateway / Claude · ali.m / Claude · alireza.morabbi / Codex · alireza.morabbi — built
+   from what the server advertises at /api/config, so a target that cannot act is not offered. */
+
+.tui-new { display: flex; flex-direction: column; gap: var(--tui-s-2);
+           padding: var(--tui-s-3) var(--tui-s-3) var(--tui-s-4); border-bottom: var(--tui-hair); }
+
+.tui-new .tui-btn { width: 100%; padding: 9px 0; }
+
+.tui-new-note { min-height: 16px; color: var(--tui-warn); }

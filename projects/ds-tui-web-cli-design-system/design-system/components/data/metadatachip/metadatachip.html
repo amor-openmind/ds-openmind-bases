@@ -1,0 +1,54 @@
+<!-- @dsCard group="Data Display" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata chip</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Data Display · Metadata chip</div>
+<p class="sp-h">What a row is, and where it comes from: harness · profile · machine.</p>
+<p class="sp-note">One line of micro chips under a session title. Ink + hairline + tint, drawn as pills:
+each family is a token triple, one set per mode. The harness pair is the system's only tint:
+<b>claude warm, codex cool</b>. The order is fixed so a column of rows scans vertically, and a chip that
+would say nothing is not rendered.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">The set</span>
+  <div class="sp-row" style="gap:14px">
+    <span class="tui-chip tui-chip--claude" title="design system session">claude</span>
+    <span class="tui-chip tui-chip--codex" title="Codex CLI session">codex</span>
+    <span class="tui-chip tui-chip--prof" title="profile — the transcript lives in C:/Users/Ali/.claude">claude-primary-iso</span>
+    <span class="tui-chip tui-chip--host" title="served by om-23 as Ali — the session runs on this machine">om-23</span>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">On a row — full, minimal, none</span>
+  <div class="sp-frame" style="width:360px">
+    <div class="tui-item tui-item--active">
+      <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+      <div class="tui-chips">
+        <span class="tui-chip tui-chip--claude">claude</span>
+        <span class="tui-chip tui-chip--prof" title="profile — the transcript lives in C:/Users/Ali/.claude">claude-primary</span>
+        <span class="tui-chip tui-chip--host" title="served by om-23 as Ali">om-23</span>
+      </div>
+      <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+    </div>
+    <div class="tui-item">
+      <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+      <div class="tui-chips">
+        <span class="tui-chip tui-chip--codex">codex</span>
+        <span class="tui-chip tui-chip--host" title="served by macmini as amorabbi">macmini</span>
+      </div>
+      <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · live elsewhere</div>
+    </div>
+    <div class="tui-item">
+      <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span></div>
+      <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB</div>
+    </div>
+  </div>
+</div>
+
+</body></html>

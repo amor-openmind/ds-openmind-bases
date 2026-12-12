@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/.claude/audits/hummingbird-update-02bc4444/hummingbird-setup-design-system",
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "bytes": 7090,
+      "kind": "other"
+    },
+    {
+      "path": "components.html",
+      "bytes": 2791,
+      "kind": "other"
+    },
+    {
+      "path": "logo.svg",
+      "bytes": 594,
+      "kind": "asset"
+    },
+    {
+      "path": "setup.css",
+      "bytes": 21240,
+      "kind": "style"
+    },
+    {
+      "path": "tokens.css",
+      "bytes": 3503,
+      "kind": "style"
+    }
+  ]
+}

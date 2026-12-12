@@ -1,0 +1,53 @@
+/* ContextPanel — what the System-One context proxy holds for the focused lane. A read-only readout:
+   a head that always says something true, then one section per disposition (mandatory · selected by
+   Jev · summarized · deferred · rejected), then the budget line. It is composed from the system's own
+   vocabulary — cap, note, row, hairline — and adds no colour, face, size or control of its own.
+
+   The panel is off unless the machine enables it, and it is spliced into the page as its own fragment
+   rather than living on every page: a machine without the panel serves a page with none of these
+   bytes. So this sheet is NOT part of the page bundle — scripts/inject-design.cjs delivers it into
+   public/context-panel.html, which is why it is listed here for the specimen while the injector keeps
+   it out of the page's own <style id="tui-design"> block.
+
+   There is deliberately no control that admits, evicts or changes context. The panel only reads. */
+
+.tui-ctx {
+  display: flex; flex-direction: column; gap: var(--tui-s-1);
+  padding: var(--tui-s-3) var(--tui-s-4);
+  border: 1px solid var(--tui-line);
+  border-left: 3px solid var(--tui-line-strong);
+  border-radius: var(--tui-r-2);
+  background: var(--tui-card);
+  color: var(--tui-text);
+  max-height: 44vh;
+  overflow: auto;
+}
+
+/* the head: the caption, then the one sentence that is always true — a real figure when there is a
+   manifest, and otherwise the state that is actually the case (never a blank, never a zero) */
+.tui-ctx-head { display: flex; align-items: baseline; gap: var(--tui-s-2); flex-wrap: wrap; }
+.tui-ctx-now { font: var(--tui-w) var(--tui-t-ui) var(--tui-mono); color: var(--tui-strong); }
+
+/* one section per disposition; the caption carries the exact count beside it */
+.tui-ctx-sec { display: flex; flex-direction: column; gap: 2px; margin-top: var(--tui-s-1); }
+.tui-ctx-sec > .tui-cap { display: flex; align-items: baseline; gap: var(--tui-s-2); }
+.tui-ctx-n { color: var(--tui-faint); }
+
+/* a row: what it is (mono, never truncated away first), why, and what it cost */
+.tui-ctx-row { display: flex; align-items: baseline; gap: var(--tui-s-2); min-width: 0;
+               font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); color: var(--tui-dim); }
+.tui-ctx-id { flex: none; max-width: 46ch; font: var(--tui-w) var(--tui-t-meta) var(--tui-mono);
+              color: var(--tui-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tui-ctx-why { min-width: 0; color: var(--tui-faint); white-space: nowrap; overflow: hidden;
+               text-overflow: ellipsis; }
+.tui-ctx-tok { flex: none; margin-left: auto; font: var(--tui-w) var(--tui-t-meta) var(--tui-mono);
+               color: var(--tui-faint); }
+
+/* the budget line, on the hairline above it */
+.tui-ctx-saved { margin-top: var(--tui-s-1); padding-top: var(--tui-s-2); border-top: var(--tui-hair);
+                 font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); color: var(--tui-dim); }
+.tui-ctx-saved b { color: var(--tui-strong); }
+
+/* the one word allowed to rise: an unmeasured window, an unreachable server. Not an error fill — the
+   warn ink, on the row, the way every other state on this surface speaks (README rule 5). */
+.tui-ctx-bad { color: var(--tui-warn); }

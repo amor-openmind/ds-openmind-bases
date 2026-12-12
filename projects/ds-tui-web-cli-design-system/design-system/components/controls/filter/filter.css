@@ -1,0 +1,39 @@
+/* Filter — narrow the list by title, path, id or harness; the archived toggle is a small checkbox.
+   The toggle brightens when archived rows are shown, so a list that looks short is always explainable. */
+
+.tui-filter { display: flex; flex-direction: column; gap: var(--tui-s-2);
+              padding: var(--tui-s-2) var(--tui-s-3) var(--tui-s-3); border-bottom: var(--tui-hair); }
+
+/* the row form (popup.dc.html, direction A, 2026-09-16): the toggle joins the field's row. The block
+   itself is drawn only while it holds something — a word, a #tag predicate, the archived toggle — or
+   while its door holds focus; the page owns that fold, the component has no folded state. The tag
+   index — when one exists — takes its own line under the row, in its DOM place after the toggle: it
+   scrolls and never wraps (Tags.css), so it must own the full width rather than fight the field for it. */
+.tui-filter--row { flex-direction: row; flex-wrap: wrap; align-items: center;
+                   padding: var(--tui-s-2) var(--tui-s-3); }
+.tui-filter--row .tui-find { flex: 1; min-width: 0; }
+.tui-filter--row .tui-field { flex: 1; min-width: 0; }
+.tui-filter--row .tui-check { flex: none; white-space: nowrap; }
+.tui-filter--row .tui-tagbar { order: 1; flex: 1 1 100%; min-width: 0; }
+
+.tui-check { display: flex; align-items: center; gap: 7px; cursor: pointer; user-select: none;
+             font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); color: var(--tui-dim); }
+
+.tui-check input { flex: none; width: 14px; height: 14px; margin: 0; accent-color: var(--tui-accent); cursor: pointer; }
+.tui-check:hover { color: var(--tui-text); }
+.tui-check.on { color: var(--tui-text); font-weight: 600; }
+
+/* the field with its own reset — the clear (× U+00D7) lives inside the recess at the trailing edge
+   and is drawn only while the field has content: the field is where the query lives, so the field
+   carries the query's whole-query exit. At rest one step under the ink, full ink on hover. */
+.tui-find { position: relative; display: flex; }
+
+.tui-find .tui-field { padding-right: 30px; }
+
+.tui-find-x { position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+              display: inline-flex; align-items: center; justify-content: center;
+              width: 20px; height: 20px; padding: 0; cursor: pointer; background: none; border: 0;
+              border-radius: var(--tui-r-1);
+              font: var(--tui-w) var(--tui-t-body) / 1 var(--tui-mono); color: var(--tui-faint); }
+.tui-find-x:hover { color: var(--tui-text); }
+.tui-find-x:focus-visible { outline: var(--tui-focus-ring); outline-offset: 1px; }

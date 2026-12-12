@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Background sync status</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --fg: #14181f;
+      --fg-muted: #4b5563;
+      --border: #d8dee6;
+      --border-strong: #b9c3cf;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-sweep: #60a5fa;
+      --accent-fg: #ffffff;
+
+      --ok-bg: #ecfdf5;
+      --ok-fg: #065f46;
+      --ok-border: #a7f3d0;
+
+      --warn-bg: #fffbeb;
+      --warn-fg: #92400e;
+      --warn-border: #fde68a;
+
+      --err-bg: #fef2f2;
+      --err-fg: #991b1b;
+      --err-border: #fecaca;
+
+      --neutral-bg: #f3f4f6;
+      --neutral-fg: #374151;
+      --neutral-border: #d1d5db;
+
+      --focus-ring: #1d4ed8;
+
+      --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+      --s-1: 4px;
+      --s-2: 8px;
+      --s-3: 12px;
+      --s-4: 16px;
+      --s-5: 20px;
+      --s-6: 24px;
+      --s-8: 32px;
+
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-full: 999px;
+
+      --lh-tight: 1.25;
+      --lh-body: 1.5;
+      --lh-small: 1.45;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: var(--lh-body);
+      padding: var(--s-8) var(--s-4);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .sync-shell {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .sync-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: var(--s-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-5);
+    }
+
+    /* Header row: title + status badge on left, completion percentage on right */
+    .sync-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--s-4);
+      flex-wrap: wrap;
+    }
+
+    .sync-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .sync-title {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: var(--lh-tight);
+      letter-spacing: -0.01em;
+      color: var(--fg);
+    }
+
+    .sync-badge-row {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      flex-wrap: wrap;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-1) var(--s-3);
+      border-radius: var(--r-full);
+      border: 1px solid var(--neutral-border);
+      background: var(--neutral-bg);
+      color: var(--neutral-fg);
+      font-size: 13px;
+      font-weight: 550;
+      line-height: var(--lh-small);
+      white-space: nowrap;
+    }
+
+    .sync-badge[data-tone="running"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-sweep);
+    }
+
+    .sync-badge[data-tone="done"] {
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-color: var(--ok-border);
+    }
+
+    .sync-badge[data-tone="error"] {
+      background: var(--err-bg);
+      color: var(--err-fg);
+      border-color: var(--err-border);
+    }
+
+    .sync-badge[data-tone="empty"] {
+      background: var(--neutral-bg);
+      color: var(--neutral-fg);
+      border-color: var(--neutral-border);
+    }
+
+    .sync-badge-icon {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 14px;
+    }
+
+    .sync-badge[data-busy="true"] .sync-badge-icon {
+      animation: sync-spin 1.1s linear infinite;
+    }
+
+    .sync-pct-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--s-1);
+      flex: 0 0 auto;
+    }
+
+    .sync-pct {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 600;
+      line-height: var(--lh-tight);
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+
+    .sync-pct-label {
+      font-size: 12px;
+      line-height: var(--lh-small);
+      color: var(--fg-muted);
+    }
+
+    /* Progress bar block */
+    .sync-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+
+    .sync-track {
+      position: relative;
+      width: 100%;
+      height: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      overflow: hidden;
+    }
+
+    .sync-fill {
+      position: relative;
+      height: 100%;
+      width: var(--sync-pct, 0%);
+      background: var(--accent);
+      border-radius: var(--r-full);
+      overflow: hidden;
+      transition: width 260ms ease, background-color 180ms ease;
+    }
+
+    .sync-fill[data-tone="done"] {
+      background: var(--ok-fg);
+    }
+
+    .sync-fill[data-tone="error"] {
+      background: var(--err-fg);
+    }
+
+    .sync-fill[data-tone="empty"] {
+      background: var(--border-strong);
+    }
+
+    .sync-sweep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      background: var(--accent-sweep);
+      opacity: 0;
+      border-radius: var(--r-full);
+      transform: translateX(-120%);
+    }
+
+    .sync-fill[data-active="true"] .sync-sweep {
+      opacity: 0.55;
+      animation: sync-sweep-move 1.4s ease-in-out infinite;
+    }
+
+    .sync-step-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-3);
+      flex-wrap: wrap;
+      font-size: 13px;
+      line-height: var(--lh-small);
+      color: var(--fg-muted);
+      min-height: 20px;
+    }
+
+    .sync-records {
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    /* Metadata grid */
+    .sync-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-4);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border);
+    }
+
+    .sync-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-1);
+      min-width: 0;
+    }
+
+    .sync-meta-label {
+      font-size: 12px;
+      line-height: var(--lh-small);
+      color: var(--fg-muted);
+    }
+
+    .sync-meta-value {
+      font-size: 14px;
+      font-weight: 550;
+      line-height: var(--lh-small);
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+    }
+
+    /* Reserved status feedback banner (fixed min-height so state transitions never shift layout) */
+    .sync-notice {
+      min-height: 44px;
+      padding: var(--s-3) var(--s-4);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--fg);
+      font-size: 13px;
+      line-height: var(--lh-small);
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+    }
+
+    .sync-notice[data-tone="error"] {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-fg);
+    }
+
+    .sync-notice[data-tone="done"] {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-fg);
+    }
+
+    .sync-notice[data-tone="running"] {
+      background: var(--accent-soft);
+      border-color: var(--accent-sweep);
+      color: var(--accent);
+    }
+
+    .sync-notice-icon {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+    }
+
+    /* Footer action bar */
+    .sync-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-4);
+      padding-top: var(--s-4);
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .sync-feedback {
+      font-size: 13px;
+      line-height: var(--lh-small);
+      color: var(--fg-muted);
+      min-height: 20px;
+      flex: 1 1 200px;
+    }
+
+    .sync-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-2);
+      min-height: 36px;
+      padding: var(--s-2) var(--s-4);
+      border-radius: var(--r-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 550;
+      line-height: var(--lh-small);
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .sync-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .sync-btn:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .sync-btn:disabled {
+      cursor: wait;
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+      color: var(--fg-muted);
+    }
+
+    .sync-btn-icon {
+      width: 15px;
+      height: 15px;
+      flex: 0 0 15px;
+    }
+
+    .sync-btn[data-busy="true"] .sync-btn-icon {
+      animation: sync-spin 0.9s linear infinite;
+    }
+
+    @keyframes sync-sweep-move {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(320%); }
+    }
+
+    @keyframes sync-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sync-badge[data-busy="true"] .sync-badge-icon,
+      .sync-btn[data-busy="true"] .sync-btn-icon,
+      .sync-fill[data-active="true"] .sync-sweep {
+        animation: none;
+      }
+      .sync-fill[data-active="true"] .sync-sweep {
+        opacity: 0.35;
+        transform: translateX(100%);
+      }
+      .sync-fill {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: var(--s-4) var(--s-3);
+      }
+      .sync-card {
+        padding: var(--s-4);
+      }
+      .sync-meta {
+        grid-template-columns: 1fr;
+        gap: var(--s-3);
+      }
+      .sync-pct-block {
+        align-items: flex-start;
+      }
+      .sync-btn {
+        width: 100%;
+        min-height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sync-shell" data-od-id="sync-shell">
+    <section
+      class="sync-card"
+      id="sync-card"
+      aria-labelledby="sync-job-title"
+      aria-busy="false"
+      data-od-id="sync-status-card"
+    >
+      <header class="sync-head" data-od-id="sync-card-header">
+        <div class="sync-title-wrap">
+          <h1 class="sync-title" id="sync-job-title" data-od-id="sync-job-title">Catalog inventory sync</h1>
+          <div class="sync-badge-row">
+            <span class="sync-badge" id="sync-badge" data-tone="running" data-busy="true" data-od-id="sync-status-badge">
+              <svg class="sync-badge-icon" id="sync-badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+              </svg>
+              <span id="sync-badge-text">Syncing</span>
+            </span>
+          </div>
+        </div>
+        <div class="sync-pct-block" data-od-id="sync-percentage-block">
+          <span class="sync-pct" id="sync-pct-value" data-od-id="sync-pct-value">64%</span>
+          <span class="sync-pct-label" id="sync-pct-label">Completed</span>
+        </div>
+      </header>
+
+      <div class="sync-progress-wrap" data-od-id="sync-progress-section">
+        <div
+          class="sync-track"
+          id="sync-progressbar"
+          role="progressbar"
+          aria-label="Catalog inventory sync progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="64"
+          aria-valuetext="64% complete"
+          data-od-id="sync-progress-bar"
+        >
+          <div class="sync-fill" id="sync-fill" data-tone="running" data-active="true" style="--sync-pct: 64%;">
+            <span class="sync-sweep" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="sync-step-row">
+          <span class="sync-records" id="sync-records" data-od-id="sync-records-count">640 of 1,000 items synced</span>
+          <span id="sync-phase" data-od-id="sync-phase-label">Transferring batch 7 of 10</span>
+        </div>
+      </div>
+
+      <dl class="sync-meta" data-od-id="sync-metadata-grid">
+        <div class="sync-meta-item">
+          <dt class="sync-meta-label" id="lbl-source">Source</dt>
+          <dd class="sync-meta-value" id="val-source">Staging</dd>
+        </div>
+        <div class="sync-meta-item">
+          <dt class="sync-meta-label" id="lbl-target">Target</dt>
+          <dd class="sync-meta-value" id="val-target">Production</dd>
+        </div>
+        <div class="sync-meta-item">
+          <dt class="sync-meta-label" id="lbl-checked">Last checked</dt>
+          <dd class="sync-meta-value" id="val-checked">14:22 UTC</dd>
+        </div>
+      </dl>
+
+      <div class="sync-notice" id="sync-notice" role="status" aria-live="polite" data-tone="running" data-od-id="sync-notice-banner">
+        <svg class="sync-notice-icon" id="sync-notice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <span id="sync-notice-text">Background sync is running. Use Refresh to read the latest status.</span>
+      </div>
+
+      <footer class="sync-footer" data-od-id="sync-card-footer">
+        <span class="sync-feedback" id="sync-feedback" aria-live="polite" data-od-id="sync-action-feedback">Status current as of 14:22 UTC.</span>
+        <button
+          type="button"
+          class="sync-btn"
+          id="sync-refresh-btn"
+          data-busy="false"
+          data-od-id="sync-refresh-button"
+        >
+          <svg class="sync-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          <span id="sync-btn-label">Refresh</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var SCENES = ['running', 'loading', 'done', 'empty', 'error'];
+
+      var COPY = {
+        en: {
+          pageTitle: 'Background sync status',
+          jobTitle: 'Catalog inventory sync',
+          completed: 'Completed',
+          progressAria: 'Catalog inventory sync progress',
+          sourceLabel: 'Source',
+          targetLabel: 'Target',
+          checkedLabel: 'Last checked',
+          sourceVal: 'Staging',
+          targetVal: 'Production',
+          btnRefresh: 'Refresh',
+          btnRefreshing: 'Refreshing…',
+          btnRetry: 'Retry sync',
+          btnStart: 'Start sync',
+          statusRefreshing: 'Refreshing',
+          feedbackRefreshing: 'Checking latest sync progress…',
+          noticeRefreshing: 'Reading updated progress from the background worker…',
+          feedbackUpdated: 'Refreshed just now. Progress updated to {pct}%.',
+          scenes: {
+            running: {
+              tone: 'running',
+              busy: true,
+              pct: 64,
+              badge: 'Syncing',
+              records: '640 of 1,000 items synced',
+              phase: 'Transferring batch 7 of 10',
+              checked: '14:22 UTC',
+              notice: 'Background sync is running. Use Refresh to read the latest status.',
+              feedback: 'Status current as of 14:22 UTC.',
+              btn: 'Refresh'
+            },
+            loading: {
+              tone: 'running',
+              busy: true,
+              pct: 18,
+              badge: 'Loading status',
+              records: '180 of 1,000 items synced',
+              phase: 'Reading current job progress',
+              checked: 'Updating…',
+              notice: 'Reading current background sync progress (18%).',
+              feedback: 'Refreshing status from worker…',
+              btn: 'Refreshing…'
+            },
+            done: {
+              tone: 'done',
+              busy: false,
+              pct: 100,
+              badge: 'Completed',
+              records: '1,000 of 1,000 items synced',
+              phase: 'All 10 batches verified',
+              checked: '14:25 UTC',
+              notice: 'Sync finished with all items verified on Production.',
+              feedback: 'Completed at 14:25 UTC.',
+              btn: 'Refresh'
+            },
+            empty: {
+              tone: 'empty',
+              busy: false,
+              pct: 0,
+              badge: 'No active job',
+              records: '0 of 0 items queued',
+              phase: 'Idle',
+              checked: '14:20 UTC',
+              notice: 'No background sync is running. Start a sync to transfer catalog changes.',
+              feedback: 'Ready to start a new sync.',
+              btn: 'Start sync'
+            },
+            error: {
+              tone: 'error',
+              busy: false,
+              pct: 42,
+              badge: 'Sync paused',
+              records: '420 of 1,000 items synced',
+              phase: 'Stopped on batch 5 of 10',
+              checked: '14:21 UTC',
+              notice: 'Target Production did not respond during batch 5. Select Retry sync to resume.',
+              feedback: 'Action needed on target Production.',
+              btn: 'Retry sync'
+            }
+          }
+        },
+        de: {
+          pageTitle: 'Status der Hintergrundsynchronisation',
+          jobTitle: 'Katalogbestand-Synchronisation',
+          completed: 'Abgeschlossen',
+          progressAria: 'Fortschritt der Katalogbestand-Synchronisation',
+          sourceLabel: 'Quelle',
+          targetLabel: 'Ziel',
+          checkedLabel: 'Zuletzt geprüft',
+          sourceVal: 'Staging',
+          targetVal: 'Production',
+          btnRefresh: 'Aktualisieren',
+          btnRefreshing: 'Aktualisiere…',
+          btnRetry: 'Synchronisation wiederholen',
+          btnStart: 'Synchronisation starten',
+          statusRefreshing: 'Wird aktualisiert',
+          feedbackRefreshing: 'Aktueller Fortschritt wird abgefragt…',
+          noticeRefreshing: 'Aktualisierter Fortschritt wird vom Hintergrunddienst gelesen…',
+          feedbackUpdated: 'Gerade aktualisiert. Fortschritt auf {pct} % erhöht.',
+          scenes: {
+            running: {
+              tone: 'running',
+              busy: true,
+              pct: 64,
+              badge: 'Wird synchronisiert',
+              records: '640 von 1.000 Einträgen synchronisiert',
+              phase: 'Übertrage Paket 7 von 10',
+              checked: '14:22 UTC',
+              notice: 'Hintergrundsynchronisation läuft. Klicken Sie auf Aktualisieren für den neuesten Stand.',
+              feedback: 'Stand von 14:22 UTC.',
+              btn: 'Aktualisieren'
+            },
+            loading: {
+              tone: 'running',
+              busy: true,
+              pct: 18,
+              badge: 'Status wird geladen',
+              records: '180 von 1.000 Einträgen synchronisiert',
+              phase: 'Aktueller Fortschritt wird gelesen',
+              checked: 'Wird aktualisiert…',
+              notice: 'Aktueller Fortschritt der Hintergrundsynchronisation wird gelesen (18 %).',
+              feedback: 'Status wird abgefragt…',
+              btn: 'Aktualisiere…'
+            },
+            done: {
+              tone: 'done',
+              busy: false,
+              pct: 100,
+              badge: 'Abgeschlossen',
+              records: '1.000 von 1.000 Einträgen synchronisiert',
+              phase: 'Alle 10 Pakete geprüft',
+              checked: '14:25 UTC',
+              notice: 'Synchronisation abgeschlossen; alle Einträge auf Production geprüft.',
+              feedback: 'Abgeschlossen um 14:25 UTC.',
+              btn: 'Aktualisieren'
+            },
+            empty: {
+              tone: 'empty',
+              busy: false,
+              pct: 0,
+              badge: 'Kein aktiver Auftrag',
+              records: '0 von 0 Einträgen in Warteschlange',
+              phase: 'Inaktiv',
+              checked: '14:20 UTC',
+              notice: 'Derzeit läuft keine Synchronisation. Starten Sie einen Lauf zum Übertragen.',
+              feedback: 'Bereit für einen neuen Lauf.',
+              btn: 'Synchronisation starten'
+            },
+            error: {
+              tone: 'error',
+              busy: false,
+              pct: 42,
+              badge: 'Synchronisation angehalten',
+              records: '420 von 1.000 Einträgen synchronisiert',
+              phase: 'Angehalten bei Paket 5 von 10',
+              checked: '14:21 UTC',
+              notice: 'Zielsystem Production hat bei Paket 5 nicht geantwortet. Wählen Sie Synchronisation wiederholen.',
+              feedback: 'Eingriff für Zielsystem Production erforderlich.',
+              btn: 'Synchronisation wiederholen'
+            }
+          }
+        }
+      };
+
+      var ICONS = {
+        running: '<path d="M21 12a9 9 0 1 1-6.219-8.56"></path>',
+        done: '<path d="M20 6 9 17l-5-5"></path>',
+        error: '<circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path>',
+        empty: '<circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path>'
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get('lang') === 'de' ? 'de' : 'en';
+      var rawScene = params.get('scene') || 'running';
+      var activeScene = SCENES.indexOf(rawScene) >= 0 ? rawScene : 'running';
+      var t = COPY[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.pageTitle;
+
+      var cardEl = document.getElementById('sync-card');
+      var titleEl = document.getElementById('sync-job-title');
+      var badgeEl = document.getElementById('sync-badge');
+      var badgeIconEl = document.getElementById('sync-badge-icon');
+      var badgeTextEl = document.getElementById('sync-badge-text');
+      var pctValEl = document.getElementById('sync-pct-value');
+      var pctLblEl = document.getElementById('sync-pct-label');
+      var pbarEl = document.getElementById('sync-progressbar');
+      var fillEl = document.getElementById('sync-fill');
+      var recordsEl = document.getElementById('sync-records');
+      var phaseEl = document.getElementById('sync-phase');
+      var lblSourceEl = document.getElementById('lbl-source');
+      var lblTargetEl = document.getElementById('lbl-target');
+      var lblCheckedEl = document.getElementById('lbl-checked');
+      var valSourceEl = document.getElementById('val-source');
+      var valTargetEl = document.getElementById('val-target');
+      var valCheckedEl = document.getElementById('val-checked');
+      var noticeEl = document.getElementById('sync-notice');
+      var noticeTextEl = document.getElementById('sync-notice-text');
+      var feedbackEl = document.getElementById('sync-feedback');
+      var btnEl = document.getElementById('sync-refresh-btn');
+      var btnLblEl = document.getElementById('sync-btn-label');
+
+      titleEl.textContent = t.jobTitle;
+      pctLblEl.textContent = t.completed;
+      pbarEl.setAttribute('aria-label', t.progressAria);
+      lblSourceEl.textContent = t.sourceLabel;
+      lblTargetEl.textContent = t.targetLabel;
+      lblCheckedEl.textContent = t.checkedLabel;
+      valSourceEl.textContent = t.sourceVal;
+      valTargetEl.textContent = t.targetVal;
+
+      var currentPct = 64;
+      var refreshTimer = null;
+
+      function applyState(state) {
+        currentPct = state.pct;
+        var pctStr = state.pct + '%';
+        cardEl.setAttribute('aria-busy', state.busy ? 'true' : 'false');
+        badgeEl.setAttribute('data-tone', state.tone);
+        badgeEl.setAttribute('data-busy', state.busy ? 'true' : 'false');
+        badgeIconEl.innerHTML = ICONS[state.tone] || ICONS.running;
+        badgeTextEl.textContent = state.badge;
+        pctValEl.textContent = pctStr;
+        pbarEl.setAttribute('aria-valuenow', String(state.pct));
+        pbarEl.setAttribute('aria-valuetext', pctStr);
+        fillEl.style.setProperty('--sync-pct', pctStr);
+        fillEl.setAttribute('data-tone', state.tone);
+        fillEl.setAttribute('data-active', state.busy ? 'true' : 'false');
+        recordsEl.textContent = state.records;
+        phaseEl.textContent = state.phase;
+        valCheckedEl.textContent = state.checked;
+        noticeEl.setAttribute('data-tone', state.tone);
+        noticeTextEl.textContent = state.notice;
+        feedbackEl.textContent = state.feedback;
+        btnLblEl.textContent = state.btn;
+        var isLoadingScene = activeScene === 'loading';
+        btnEl.disabled = isLoadingScene;
+        btnEl.setAttribute('data-busy', isLoadingScene ? 'true' : 'false');
+      }
+
+      applyState(t.scenes[activeScene]);
+
+      btnEl.addEventListener('click', function () {
+        if (btnEl.disabled) return;
+        if (refreshTimer) {
+          window.clearTimeout(refreshTimer);
+          refreshTimer = null;
+        }
+
+        // Immediate visible status change on click
+        var nextPct = currentPct >= 100 ? 100 : Math.min(100, currentPct === 0 ? 12 : currentPct + 14);
+        btnEl.disabled = true;
+        btnEl.setAttribute('data-busy', 'true');
+        btnLblEl.textContent = t.btnRefreshing;
+        cardEl.setAttribute('aria-busy', 'true');
+        badgeEl.setAttribute('data-tone', 'running');
+        badgeEl.setAttribute('data-busy', 'true');
+        badgeIconEl.innerHTML = ICONS.running;
+        badgeTextEl.textContent = t.statusRefreshing;
+        fillEl.setAttribute('data-tone', 'running');
+        fillEl.setAttribute('data-active', 'true');
+        noticeEl.setAttribute('data-tone', 'running');
+        noticeTextEl.textContent = t.noticeRefreshing;
+        feedbackEl.textContent = t.feedbackRefreshing;
+
+        refreshTimer = window.setTimeout(function () {
+          activeScene = nextPct >= 100 ? 'done' : 'running';
+          var syncedItems = Math.round(nextPct * 10);
+          var batchNum = Math.min(10, Math.max(1, Math.ceil(nextPct / 10)));
+          var nowText = '14:23 UTC';
+          var isDone = nextPct >= 100;
+          applyState({
+            tone: isDone ? 'done' : 'running',
+            busy: !isDone,
+            pct: nextPct,
+            badge: isDone ? t.scenes.done.badge : t.scenes.running.badge,
+            records: lang === 'de'
+              ? syncedItems.toLocaleString('de-DE') + ' von 1.000 Einträgen synchronisiert'
+              : syncedItems.toLocaleString('en-US') + ' of 1,000 items synced',
+            phase: isDone
+              ? t.scenes.done.phase
+              : (lang === 'de'
+                ? 'Übertrage Paket ' + batchNum + ' von 10'
+                : 'Transferring batch ' + batchNum + ' of 10'),
+            checked: nowText,
+            notice: isDone ? t.scenes.done.notice : t.scenes.running.notice,
+            feedback: t.feedbackUpdated.replace('{pct}', String(nextPct)),
+            btn: t.btnRefresh
+          });
+          btnEl.disabled = false;
+          btnEl.setAttribute('data-busy', 'false');
+        }, 700);
+      });
+    })();
+  </script>
+</body>
+</html>

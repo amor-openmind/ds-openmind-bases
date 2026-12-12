@@ -1,0 +1,170 @@
+<!-- @dsCard group="Shell" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal frame</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+<style>
+  /* specimen chrome for the pane figures only — the frames inside are the system's own */
+  .tf-panes { height: 300px; }
+  .tf-panes--grid { height: 420px; }
+  .tf-mock { font: var(--tui-term-size)/1.6 var(--tui-mono); white-space: pre; overflow: hidden; }
+</style>
+</head><body>
+
+<div class="sp-eyebrow">Shell · Terminal frame</div>
+<p class="sp-h">The instrument — one framed panel, or up to four side by side.</p>
+<p class="sp-note">The frame adds chrome <b>around</b> the terminal and never styles the terminal itself:
+its colours come from the generated theme (both modes are generated from the two ANSI tables), its size
+from <code>--tui-term-size</code>. The strip names the attached session and speaks the pane's own state;
+the focused pane wears the accent edge. The specimen mocks the CLI's output with plain spans.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">A session running (mock of real output)</span>
+  <div class="sp-frame">
+    <div class="tui-term-wrap" style="height:280px">
+      <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span>
+        <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+        <button class="tui-term-x" type="button" title="close this pane — the session keeps running">&times;</button></div>
+      <div class="tui-term" style="font:13px/1.6 var(--tui-mono);white-space:pre;">
+        <span style="color:var(--tui-ansi-bright-black)">╭──────────────────────────────────────────────╮</span>
+        <span style="color:var(--tui-ansi-bright-black)">│</span> <span style="color:var(--tui-ansi-white);font-weight:600">✻ Welcome to design system</span>                  <span style="color:var(--tui-ansi-bright-black)">│</span>
+        <span style="color:var(--tui-ansi-bright-black)">│</span>   <span style="color:var(--tui-ansi-bright-black)">/help for help · cwd: C:/om/Codes</span>       <span style="color:var(--tui-ansi-bright-black)">│</span>
+        <span style="color:var(--tui-ansi-bright-black)">╰──────────────────────────────────────────────╯</span>
+
+        <span style="color:var(--tui-ansi-blue)">❯</span> run the smoke test against the local service
+        <span style="color:var(--tui-ansi-green)">●</span> Bash(node smoke.mjs)
+          <span style="color:var(--tui-ansi-bright-black)">session 17cbee created in C:/om/Codes</span>
+          <span style="color:var(--tui-ansi-bright-black)">answer received: true | occurrences of marker: 2</span>
+        <span style="color:var(--tui-ansi-cyan)">✻</span> The smoke test passed — SMOKE-OK arrived twice<span style="color:var(--tui-ansi-bright-black)"> (1.2s)</span>
+        <span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Two panes — columns; the left one focused, the right one running unfocused</span>
+  <div class="sp-frame">
+    <div class="tui-panes tui-panes--2 tf-panes">
+      <div class="tui-term-wrap tui-term-wrap--focus">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-blue)">❯</span> gate 15 on the ff85b81f build
+<span style="color:var(--tui-ansi-cyan)">✻</span> Running the unit suite first<span style="color:var(--tui-ansi-bright-black)"> (3m)</span>
+<span style="color:var(--tui-ansi-green)">●</span> Bash(scripts/system-tests.sh)
+  <span style="color:var(--tui-ansi-bright-black)">▶ system-tests  14:02</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+      </div>
+      <div class="tui-term-wrap">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — C:/om/Codes/camdepot — alireza.morabbi</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-bright-black)">> </span>wire the D5 gate into the release job
+<span style="color:var(--tui-ansi-green)">✓</span> Edited deployment/gate-d5.yml
+<span style="color:var(--tui-ansi-bright-black)">  + 14  - 2</span>
+<span style="color:var(--tui-ansi-cyan)">•</span> running the e2e pack<span style="color:var(--tui-ansi-bright-black)"> (48s)</span>
+<span style="color:var(--tui-ansi-bright-black)">> </span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Four panes — 2×2, the maximum; the last one is the focused pane</span>
+  <div class="sp-frame">
+    <div class="tui-panes tui-panes--4 tf-panes--grid">
+      <div class="tui-term-wrap">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-blue)">❯</span> status of the mirror run
+<span style="color:var(--tui-ansi-cyan)">✻</span> Reading the verifier's log<span style="color:var(--tui-ansi-bright-black)"> (2s)</span></div>
+      </div>
+      <div class="tui-term-wrap">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-blue)">❯</span> push the follow-ups branch
+<span style="color:var(--tui-ansi-green)">●</span> Bash(git push origin fix/hbdev-2898-followups)</div>
+      </div>
+      <div class="tui-term-wrap">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/BigDataConnector</span>
+          <span class="tui-status tui-status--dead"><span class="tui-dot"></span>exited (1)</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-bright-black)">[process exited with code 1]</span></div>
+      </div>
+      <div class="tui-term-wrap tui-term-wrap--focus">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — C:/om/Codes/camdepot</span>
+          <span class="tui-status tui-status--warn"><span class="tui-dot"></span>disconnected — retrying in 4s</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-bright-black)">… last frame 6s ago, reconnecting</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Maximized — this frame fills the grid; the other panes stay open behind it</span>
+  <div class="sp-frame tf-panes">
+    <div class="tui-panes tui-panes--2 tui-panes--max tf-panes">
+      <div class="tui-term-wrap tui-term-wrap--focus tui-term-wrap--max">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="restore — back to the split">⧉</button>
+          <button class="tui-term-x" type="button" title="close this pane — the session keeps running">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-blue)">❯</span> maximize hides the other frames, it never closes them
+<span style="color:var(--tui-ansi-cyan)">✻</span> every socket stays open; the split comes back where it was left<span style="color:var(--tui-ansi-bright-black)"> (0 lost)</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+      </div>
+      <div class="tui-term-wrap">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — C:/om/Codes/camdepot</span>
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+          <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+          <button class="tui-term-x" type="button">&times;</button></div>
+        <div class="tui-term tf-mock"><span style="color:var(--tui-ansi-bright-black)">… hidden by tui-panes--max, still running</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note">The ⤢ sits one step ahead of the × in the trailing edge and turns to ⧉ while its pane
+  is maximized. It shows and hides frames — it never opens, closes or restarts a session — so a hidden
+  pane keeps its socket, its scrollback and its state word, and is repainted where it was left. The
+  control is not drawn while only one pane is open: there is nothing to maximize to.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The strip, close and per-pane state — the four words a pane can wear</span>
+  <div class="sp-frame" style="display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--tui-bg)">
+    <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+      <i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span>
+      <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+      <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+      <button class="tui-term-x" type="button">&times;</button></div>
+    <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+      <i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+      <span class="tui-status"><span class="tui-dot"></span>attaching…</span>
+      <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+      <button class="tui-term-x" type="button">&times;</button></div>
+    <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+      <i></i><i></i><i></i><span class="t">claude — …/BigDataConnector</span>
+      <span class="tui-status tui-status--warn"><span class="tui-dot"></span>disconnected — retrying in 4s</span>
+      <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+      <button class="tui-term-x" type="button">&times;</button></div>
+    <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+      <i></i><i></i><i></i><span class="t">claude — C:/om/Codes/scratch</span>
+      <span class="tui-status tui-status--dead"><span class="tui-dot"></span>exited (1)</span>
+      <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+      <button class="tui-term-x" type="button">&times;</button></div>
+  </div>
+</div>
+
+</body></html>

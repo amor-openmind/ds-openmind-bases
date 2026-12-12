@@ -1,0 +1,52 @@
+/* Specimen chrome for the design-system cards, foundations and page canvases.
+   NOT part of the product stylesheet — never injected into the served pages. */
+
+body { display: block; padding: 22px; background: var(--tui-bg); }
+.sp-eyebrow { font: var(--tui-w-strong) var(--tui-t-micro) / 1 var(--tui-mono); letter-spacing: .15em;
+              text-transform: uppercase; color: var(--tui-accent); margin: 0 0 14px; }
+.sp-h { margin: 0 0 6px; font: var(--tui-w-strong) var(--tui-t-lg) / 1.3 var(--tui-mono); color: var(--tui-strong); }
+.sp-note { margin: 0 0 16px; font: var(--tui-w) var(--tui-t-meta) / 1.6 var(--tui-sans);
+           color: var(--tui-dim); max-width: 74ch; }
+.sp-note b { color: var(--tui-text); font-weight: 600; }
+.sp-sec { margin: 26px 0 0; padding-top: 16px; border-top: var(--tui-hair); }
+.sp-sec:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+.sp-cap { display: block; font: var(--tui-w-strong) var(--tui-t-micro) / 1 var(--tui-mono);
+          letter-spacing: var(--tui-track-caps); text-transform: uppercase; color: var(--tui-faint); margin: 0 0 10px; }
+.sp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sp-col { display: flex; flex-direction: column; gap: 12px; }
+.sp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+           gap: 24px; align-items: start; }
+.sp-row > *, .sp-col > *, .sp-grid > * { min-width: 0; max-width: 100%; }
+
+/* frames — a specimen never widens the page */
+.sp-frame { border: var(--tui-hair); background: var(--tui-bg); overflow: hidden; max-width: 100%; min-width: 0; }
+.sp-frame--wide { width: 760px; }
+.sp-frame--page { width: 980px; }
+.sp-frame--pane { width: 560px; }
+
+/* swatches */
+.sp-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.sp-sw > div { border: var(--tui-hair); background: var(--tui-panel); }
+.sp-sw i { display: block; height: 46px; }
+.sp-sw b { display: block; padding: 8px 9px 2px; font: var(--tui-w) var(--tui-t-micro) / 1.3 var(--tui-mono); color: var(--tui-text); }
+.sp-sw small { display: block; padding: 0 9px 8px; font: var(--tui-w) var(--tui-t-micro) / 1.45 var(--tui-sans); color: var(--tui-faint); }
+
+.sp-type > div { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: var(--tui-hair); }
+.sp-type > div > code { flex: none; width: 200px; font: var(--tui-w) var(--tui-t-micro) var(--tui-mono); color: var(--tui-faint); }
+
+.sp-tbl { border-collapse: collapse; font: var(--tui-w) var(--tui-t-meta) / 1.5 var(--tui-sans);
+          color: var(--tui-text); width: 100%; }
+.sp-tbl td, .sp-tbl th { padding: 7px 14px 7px 0; border-bottom: var(--tui-hair); text-align: left; vertical-align: middle; }
+.sp-tbl th { font: var(--tui-w-strong) var(--tui-t-micro) / 1 var(--tui-mono); letter-spacing: var(--tui-track-caps);
+             text-transform: uppercase; color: var(--tui-faint); }
+.sp-tbl code { font: var(--tui-w) var(--tui-t-micro) var(--tui-mono); background: var(--tui-field); padding: 1px 4px; border-radius: 3px; }
+.sp-tbl .m { color: var(--tui-dim); }
+
+.sp-bad { outline: 1px solid var(--tui-danger); }
+.sp-good { outline: 1px solid var(--tui-ok); }
+
+@media (max-width: 480px) {
+  body { padding: 14px; }
+  .sp-type > div > code { width: 130px; }
+  .sp-tbl { display: block; overflow-x: auto; }
+}

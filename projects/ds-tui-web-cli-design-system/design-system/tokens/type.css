@@ -1,0 +1,23 @@
+/* TUI Web CLI Design System — type tokens.
+   The interface speaks mono; prose speaks sans. A label is never sans; a sentence is never caps.
+   The terminal is never styled beyond --tui-term-size and the ANSI table. */
+
+:root {
+  /* faces — system-resident only; none of them is shipped */
+  --tui-mono: "Cascadia Mono", Consolas, ui-monospace, "SF Mono", Menlo, monospace;
+  --tui-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* scale — five sizes, all of them used */
+  --tui-t-micro: 10px;   /* caps labels, row actions */
+  --tui-t-meta: 11px;    /* meta lines, notes, code chips */
+  --tui-t-ui: 12px;      /* buttons, inputs, names, bar */
+  --tui-t-body: 13px;    /* prose, terminal */
+  --tui-t-lg: 15px;      /* drop overlay title */
+
+  --tui-term-size: 13px; /* xterm fontSize — generated into the page, never typed by hand */
+
+  --tui-track-caps: .1em;
+  --tui-w: 400;
+  --tui-w-strong: 600;
+  --tui-lh: 1.45;
+}

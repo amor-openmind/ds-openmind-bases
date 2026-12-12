@@ -1,0 +1,181 @@
+/* TUI Web CLI Design System — colour tokens, BOTH MODES.
+   Direction B: the chrome is a light desk, the terminal a dark instrument on it. Every token below is
+   defined twice — the dark set is the base (`:root`), the light set overrides under
+   `:root[data-tui-appearance="light"]`, and `prefers-color-scheme: light` carries the System mode for
+   an un-stamped page. Appearance attribute values: "light" | "dark"; absent or "system" = follow the OS. */
+
+:root {
+  /* grounds */
+  --tui-bg: #12151b;            /* page ground behind the desk */
+  --tui-panel: #171b22;         /* sidebar */
+  --tui-head: #1b2029;          /* bar, section heads, header strip */
+  --tui-raised: #1d222b;        /* hover ground, secondary controls */
+  --tui-field: #0c0f14;         /* inputs — a recess below the panel */
+  --tui-card: #171b22;          /* surfaces drawn as cards (bar, terminal frame) */
+
+  /* hairlines */
+  --tui-line: #232936;
+  --tui-line-strong: #2a3242;
+  --tui-line-faint: #1b2029;
+  --tui-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .35);
+
+  /* ink */
+  --tui-text: #d7dbe2;
+  --tui-strong: #eef1f5;
+  --tui-dim: #7b8492;
+  --tui-faint: #5d6673;
+
+  /* the one signal accent */
+  --tui-accent: #4c8dff;
+  --tui-accent-ink: #ffffff;
+  --tui-accent-line: rgba(76, 141, 255, .55);
+  --tui-accent-glow: rgba(76, 141, 255, .13);
+  --tui-accent-tint: rgba(76, 141, 255, .14);
+  --tui-focus-ring: 2px solid rgba(76, 141, 255, .5);
+  --tui-primary-bg: var(--tui-accent);
+  --tui-primary-ink: #ffffff;
+
+  /* state */
+  --tui-ok: #4ecb84;
+  --tui-ok-tint: rgba(78, 203, 132, .16);
+  --tui-warn: #e0b15e;
+  --tui-warn-tint: rgba(224, 177, 94, .10);
+  --tui-warn-line: rgba(224, 177, 94, .40);
+  --tui-warn-halo: rgba(224, 177, 94, .15);
+  --tui-dead: #4a525e;
+  --tui-danger: #e06c75;
+  --tui-danger-tint: rgba(224, 108, 117, .09);
+  --tui-danger-line: rgba(224, 108, 117, .45);
+
+  /* identity chips — claude warm, codex cool, machine blue, profile neutral */
+  --tui-harness-claude: #f0b489;
+  --tui-harness-claude-bg: #2b2119;
+  --tui-harness-claude-line: #4a3526;
+  --tui-harness-codex: #8fd8ce;
+  --tui-harness-codex-bg: #152624;
+  --tui-harness-codex-line: #274743;
+  --tui-profile-ink: #aab4c4;
+  --tui-profile-bg: #1d222b;
+  --tui-profile-line: #2a3242;
+  --tui-host-ink: #9cc0ff;
+  --tui-host-bg: #172238;
+  --tui-host-line: #2b4368;
+
+  /* source washes — the row's own ground (SessionItem): machine · harness · seat · cwd → one class.
+     Twelve hues 30° apart; the veil is what hover lays over whatever ground the row has. */
+  --tui-src-0: #281818;  --tui-src-1: #282018; --tui-src-2: #282817;  --tui-src-3: #1f2817;
+  --tui-src-4: #172817;  --tui-src-5: #182820; --tui-src-6: #182929;  --tui-src-7: #182129;
+  --tui-src-8: #181829;  --tui-src-9: #201829; --tui-src-10: #281828; --tui-src-11: #281820;
+  --tui-src-veil-hover: rgba(255, 255, 255, .055);
+}
+
+/* LIGHT — the desk. Set explicitly, or automatically when System is the choice and the OS is light. */
+:root[data-tui-appearance="light"] {
+  --tui-bg: #eef0f4;
+  --tui-panel: #ffffff;
+  --tui-head: #f7f8fa;
+  --tui-raised: #f2f4f7;
+  --tui-field: #f7f8fa;
+  --tui-card: #ffffff;
+
+  --tui-line: #e3e6ec;
+  --tui-line-strong: #dfe3ea;
+  --tui-line-faint: #eef0f4;
+  --tui-shadow: 0 1px 2px rgba(28, 36, 48, .06), 0 8px 24px rgba(28, 36, 48, .07);
+
+  --tui-text: #1c2430;
+  --tui-strong: #11161d;
+  --tui-dim: #6d7686;
+  --tui-faint: #98a1b0;
+
+  --tui-accent: #2f6bff;
+  --tui-accent-ink: #ffffff;
+  --tui-accent-line: rgba(47, 107, 255, .5);
+  --tui-accent-glow: rgba(47, 107, 255, .14);
+  --tui-accent-tint: rgba(47, 107, 255, .10);
+  --tui-focus-ring: 2px solid rgba(47, 107, 255, .45);
+  --tui-primary-bg: #16202e;
+  --tui-primary-ink: #ffffff;
+
+  --tui-ok: #2f9e63;
+  --tui-ok-tint: rgba(47, 158, 99, .15);
+  --tui-warn: #c98f2c;
+  --tui-warn-tint: rgba(201, 143, 44, .10);
+  --tui-warn-line: rgba(201, 143, 44, .38);
+  --tui-warn-halo: rgba(201, 143, 44, .18);
+  --tui-dead: #b3bac6;
+  --tui-danger: #d1444f;
+  --tui-danger-tint: rgba(209, 68, 79, .08);
+  --tui-danger-line: rgba(209, 68, 79, .40);
+
+  --tui-harness-claude: #8a4a17;
+  --tui-harness-claude-bg: #fdf0e4;
+  --tui-harness-claude-line: #f2d9c0;
+  --tui-harness-codex: #0f6d61;
+  --tui-harness-codex-bg: #e4f6f3;
+  --tui-harness-codex-line: #c4e8e2;
+  --tui-profile-ink: #4a5568;
+  --tui-profile-bg: #f2f4f7;
+  --tui-profile-line: #e0e4ea;
+  --tui-host-ink: #274b8f;
+  --tui-host-bg: #e8f0fe;
+  --tui-host-line: #cdddf8;
+
+  --tui-src-0: #f9eeee;  --tui-src-1: #f9f4ee; --tui-src-2: #f9f9ef;  --tui-src-3: #f4f9ef;
+  --tui-src-4: #eff9ef;  --tui-src-5: #eef9f4; --tui-src-6: #edf9f9;  --tui-src-7: #edf3f9;
+  --tui-src-8: #ededf9;  --tui-src-9: #f3edf9; --tui-src-10: #f9eef9; --tui-src-11: #f9eef3;
+  --tui-src-veil-hover: rgba(28, 36, 48, .05);
+}
+
+/* System mode: the OS decides — un-stamped (or "system") follows prefers-color-scheme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-tui-appearance="dark"]):not([data-tui-appearance="light"]) {
+    --tui-bg: #eef0f4;
+    --tui-panel: #ffffff;
+    --tui-head: #f7f8fa;
+    --tui-raised: #f2f4f7;
+    --tui-field: #f7f8fa;
+    --tui-card: #ffffff;
+    --tui-line: #e3e6ec;
+    --tui-line-strong: #dfe3ea;
+    --tui-line-faint: #eef0f4;
+    --tui-shadow: 0 1px 2px rgba(28, 36, 48, .06), 0 8px 24px rgba(28, 36, 48, .07);
+    --tui-text: #1c2430;
+    --tui-strong: #11161d;
+    --tui-dim: #6d7686;
+    --tui-faint: #98a1b0;
+    --tui-accent: #2f6bff;
+    --tui-accent-line: rgba(47, 107, 255, .5);
+    --tui-accent-glow: rgba(47, 107, 255, .14);
+    --tui-accent-tint: rgba(47, 107, 255, .10);
+    --tui-focus-ring: 2px solid rgba(47, 107, 255, .45);
+    --tui-primary-bg: #16202e;
+    --tui-primary-ink: #ffffff;
+    --tui-ok: #2f9e63;
+    --tui-ok-tint: rgba(47, 158, 99, .15);
+    --tui-warn: #c98f2c;
+    --tui-warn-tint: rgba(201, 143, 44, .10);
+    --tui-warn-line: rgba(201, 143, 44, .38);
+    --tui-warn-halo: rgba(201, 143, 44, .18);
+    --tui-dead: #b3bac6;
+    --tui-danger: #d1444f;
+    --tui-danger-tint: rgba(209, 68, 79, .08);
+    --tui-danger-line: rgba(209, 68, 79, .40);
+    --tui-harness-claude: #8a4a17;
+    --tui-harness-claude-bg: #fdf0e4;
+    --tui-harness-claude-line: #f2d9c0;
+    --tui-harness-codex: #0f6d61;
+    --tui-harness-codex-bg: #e4f6f3;
+    --tui-harness-codex-line: #c4e8e2;
+    --tui-profile-ink: #4a5568;
+    --tui-profile-bg: #f2f4f7;
+    --tui-profile-line: #e0e4ea;
+    --tui-host-ink: #274b8f;
+    --tui-host-bg: #e8f0fe;
+    --tui-host-line: #cdddf8;
+    --tui-src-0: #f9eeee;  --tui-src-1: #f9f4ee; --tui-src-2: #f9f9ef;  --tui-src-3: #f4f9ef;
+    --tui-src-4: #eff9ef;  --tui-src-5: #eef9f4; --tui-src-6: #edf9f9;  --tui-src-7: #edf3f9;
+    --tui-src-8: #ededf9;  --tui-src-9: #f3edf9; --tui-src-10: #f9eef9; --tui-src-11: #f9eef3;
+    --tui-src-veil-hover: rgba(28, 36, 48, .05);
+  }
+}

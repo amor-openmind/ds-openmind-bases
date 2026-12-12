@@ -1,0 +1,92 @@
+{
+  "plugins": ["import"],
+  "rules": {
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": ["components/**"],
+            "message": "Link or inject the design-system stylesheet 'styles.css' once; do not import component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex colour in product code — use a TUI Web CLI token via var(--tui-…). Exception: the injected block and design/tokens/*.css, where the tokens are defined."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\"]?(?:Cascadia Mono|Consolas|ui-monospace|SF Mono|Menlo|system-ui|-apple-system|Segoe UI|var\\(--tui-(?:mono|sans)\\)))/i]",
+        "message": "Font not in the TUI Web CLI system. Use var(--tui-mono) or var(--tui-sans)."
+      },
+      {
+        "selector": "Literal[value=/--color-mnja-|--x-|--color-stone-|Plus Jakarta Sans|JetBrains Mono|Iowan Old Style|_ds_bundle/]",
+        "message": "Foreign design-system token, font or bundle reference — this project has its own system (--tui-)."
+      },
+      {
+        "selector": "Literal[value=/style\\.(?:color|background|display|border)\\s*=/]",
+        "message": "Inline style writes are not the design's to make: toggle a tui- class (tui-status--*, tui-banner--shown, tui-drop--shown, hidden) instead."
+      }
+    ]
+  },
+  "x-omelette": {
+    "components": {
+      "Sidebar": { "replaces": [] },
+      "StatusBar": { "replaces": [] },
+      "TerminalFrame": { "replaces": [] },
+      "EmptyState": { "replaces": [] },
+      "DropOverlay": { "replaces": [] },
+      "Banner": { "replaces": [] },
+      "Button": { "replaces": [] },
+      "Field": { "replaces": [] },
+      "NewSession": { "replaces": [] },
+      "Filter": { "replaces": [] },
+      "SessionItem": { "replaces": [] },
+      "SectionHead": { "replaces": [] }
+    },
+    "tokens": [
+      "--tui-accent", "--tui-accent-glow", "--tui-accent-ink", "--tui-accent-line", "--tui-active",
+      "--tui-ansi-black", "--tui-ansi-blue", "--tui-ansi-bright-black", "--tui-ansi-bright-blue",
+      "--tui-ansi-bright-cyan", "--tui-ansi-bright-green", "--tui-ansi-bright-magenta",
+      "--tui-ansi-bright-red", "--tui-ansi-bright-white", "--tui-ansi-bright-yellow", "--tui-ansi-cyan",
+      "--tui-ansi-green", "--tui-ansi-magenta", "--tui-ansi-red", "--tui-ansi-white", "--tui-ansi-yellow",
+      "--tui-bg", "--tui-danger", "--tui-danger-line", "--tui-danger-tint", "--tui-dead", "--tui-dim",
+      "--tui-ease", "--tui-faint", "--tui-field", "--tui-focus-ring", "--tui-hair", "--tui-hair-faint",
+      "--tui-head", "--tui-line", "--tui-line-faint", "--tui-line-strong", "--tui-lh", "--tui-mono",
+      "--tui-ok", "--tui-ok-tint", "--tui-panel", "--tui-r-1", "--tui-r-2", "--tui-raised", "--tui-s-1",
+      "--tui-s-2", "--tui-s-3", "--tui-s-4", "--tui-s-5", "--tui-s-6", "--tui-sans", "--tui-side",
+      "--tui-side-min", "--tui-strong", "--tui-t-body", "--tui-t-lg", "--tui-t-meta", "--tui-t-micro",
+      "--tui-t-ui", "--tui-tap-min", "--tui-term-bg", "--tui-term-cursor", "--tui-term-fg",
+      "--tui-term-selection", "--tui-term-size", "--tui-text", "--tui-track-caps", "--tui-w",
+      "--tui-w-strong", "--tui-warn", "--tui-warn-halo", "--tui-warn-line", "--tui-warn-tint"
+    ],
+    "tokenKinds": {
+      "--tui-bg": "color", "--tui-panel": "color", "--tui-head": "color", "--tui-raised": "color",
+      "--tui-active": "color", "--tui-field": "color", "--tui-line": "color", "--tui-line-strong": "color",
+      "--tui-line-faint": "color", "--tui-text": "color", "--tui-strong": "color", "--tui-dim": "color",
+      "--tui-faint": "color", "--tui-accent": "color", "--tui-accent-ink": "color", "--tui-accent-line": "color",
+      "--tui-accent-glow": "color", "--tui-focus-ring": "border", "--tui-ok": "color", "--tui-ok-tint": "color",
+      "--tui-warn": "color", "--tui-warn-tint": "color", "--tui-warn-line": "color", "--tui-warn-halo": "color",
+      "--tui-dead": "color", "--tui-danger": "color", "--tui-danger-tint": "color", "--tui-danger-line": "color",
+      "--tui-mono": "font", "--tui-sans": "font", "--tui-t-micro": "font-size", "--tui-t-meta": "font-size",
+      "--tui-t-ui": "font-size", "--tui-t-body": "font-size", "--tui-t-lg": "font-size",
+      "--tui-term-size": "font-size", "--tui-track-caps": "letter-spacing", "--tui-w": "font-weight",
+      "--tui-w-strong": "font-weight", "--tui-lh": "line-height", "--tui-s-1": "spacing", "--tui-s-2": "spacing",
+      "--tui-s-3": "spacing", "--tui-s-4": "spacing", "--tui-s-5": "spacing", "--tui-s-6": "spacing",
+      "--tui-r-1": "radius", "--tui-r-2": "radius", "--tui-hair": "border", "--tui-hair-faint": "border",
+      "--tui-side": "spacing", "--tui-side-min": "spacing", "--tui-tap-min": "spacing", "--tui-ease": "motion",
+      "--tui-ansi-black": "color", "--tui-ansi-red": "color", "--tui-ansi-green": "color", "--tui-ansi-yellow": "color",
+      "--tui-ansi-blue": "color", "--tui-ansi-magenta": "color", "--tui-ansi-cyan": "color", "--tui-ansi-white": "color",
+      "--tui-ansi-bright-black": "color", "--tui-ansi-bright-red": "color", "--tui-ansi-bright-green": "color",
+      "--tui-ansi-bright-yellow": "color", "--tui-ansi-bright-blue": "color", "--tui-ansi-bright-magenta": "color",
+      "--tui-ansi-bright-cyan": "color", "--tui-ansi-bright-white": "color", "--tui-term-bg": "color",
+      "--tui-term-fg": "color", "--tui-term-cursor": "color", "--tui-term-selection": "color"
+    },
+    "fontFamilies": ["Cascadia Mono", "Consolas", "ui-monospace", "SF Mono", "Menlo", "system-ui", "-apple-system", "Segoe UI"],
+    "classPrefix": "tui-",
+    "forbiddenClassPrefixes": ["x-", "mnja-", "ds-"]
+  }
+}

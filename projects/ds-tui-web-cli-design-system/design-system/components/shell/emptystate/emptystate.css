@@ -1,0 +1,16 @@
+/* Empty state — the idle screen inside the terminal frame's place. Centered, quiet, self-explaining:
+   what this page is, where new sessions run, and how files get in. */
+
+.tui-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             gap: var(--tui-s-2); padding: var(--tui-s-5); text-align: center; color: var(--tui-dim);
+             font: var(--tui-w) var(--tui-t-body) / 1.65 var(--tui-sans); }
+
+.tui-empty-rule { width: 36px; height: 2px; background: var(--tui-line-strong);
+                  margin-bottom: var(--tui-s-3); border-radius: 1px; }
+
+.tui-empty-t { margin: 0; font: var(--tui-w-strong) var(--tui-t-ui) var(--tui-mono);
+               letter-spacing: var(--tui-track-caps); text-transform: uppercase; color: var(--tui-text); }
+
+.tui-empty p { margin: 0; max-width: 56ch; }
+.tui-empty b { color: var(--tui-dim); font-weight: 600; }
+.tui-empty .tui-empty-hint { font-size: var(--tui-t-ui); color: var(--tui-faint); }

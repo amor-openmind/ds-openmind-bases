@@ -1,0 +1,196 @@
+<!-- @dsCard group="Foundations" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations — TUI Web CLI Design System</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">TUI Web CLI Design System · Foundations</div>
+<p class="sp-h">Bench instrument: the chrome of a terminal companion.</p>
+<p class="sp-note">The page carries a real CLI. Everything here exists to keep that terminal first:
+the chrome is a desk, the terminal an instrument on it, and the one accent means one thing.
+<b>System · Light · Dark</b> — <code>data-tui-appearance</code> on <code>&lt;html&gt;</code>, System
+following the OS; the swatches below are the dark base and every token has a light sibling (see the
+Light appearance section).</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Grounds</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-bg)"></i><b>--tui-bg</b><small>the desk — page ground; the terminal keeps its own</small></div>
+    <div><i style="background:var(--tui-panel)"></i><b>--tui-panel</b><small>the session column — a panel on the desk</small></div>
+    <div><i style="background:var(--tui-card)"></i><b>--tui-card</b><small>surfaces drawn as cards — the bar, the terminal frame</small></div>
+    <div><i style="background:var(--tui-head)"></i><b>--tui-head</b><small>header strip, section heads</small></div>
+    <div><i style="background:var(--tui-raised)"></i><b>--tui-raised</b><small>hover ground</small></div>
+    <div><i style="background:var(--tui-src-5)"></i><b>--tui-src-0…11</b><small>source washes — the row's ground</small></div>
+    <div><i style="background:var(--tui-field)"></i><b>--tui-field</b><small>inputs — a recess</small></div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Light appearance — the same tokens, the desk lit (set <code>data-tui-appearance="light"</code> to see them live)</span>
+  <div class="sp-sw">
+    <div><i style="background:#eef0f4"></i><b>--tui-bg</b><small>the desk</small></div>
+    <div><i style="background:#ffffff"></i><b>--tui-panel</b><small>sidebar, cards</small></div>
+    <div><i style="background:#f7f8fa"></i><b>--tui-head / --tui-field</b><small>heads, recessed fields</small></div>
+    <div><i style="background:#f9f4ee"></i><b>--tui-src-0…11</b><small>source washes — the twelve, re-derived for the desk</small></div>
+    <div><i style="background:#1c2430"></i><b>--tui-text</b><small>ink</small></div>
+    <div><i style="background:#2f6bff"></i><b>--tui-accent</b><small>the one accent</small></div>
+    <div><i style="background:#16202e"></i><b>--tui-primary-bg</b><small>primary button — dark ink on the desk</small></div>
+    <div><i style="background:#e3e6ec"></i><b>--tui-line</b><small>the hairline</small></div>
+  </div>
+  <p class="sp-note" style="margin-top:10px">The terminal follows the mode too: light carries the
+  One-Light ANSI family from <code>tokens/ansi.css</code>, and the injector generates <b>both</b> xterm
+  themes from that one file.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Ink &amp; lines</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-text)"></i><b>--tui-text</b><small>default ink</small></div>
+    <div><i style="background:var(--tui-strong)"></i><b>--tui-strong</b><small>brand, active name</small></div>
+    <div><i style="background:var(--tui-dim)"></i><b>--tui-dim</b><small>meta, status</small></div>
+    <div><i style="background:var(--tui-faint)"></i><b>--tui-faint</b><small>labels, placeholders</small></div>
+    <div><i style="background:var(--tui-line)"></i><b>--tui-line</b><small>the hairline</small></div>
+    <div><i style="background:var(--tui-line-strong)"></i><b>--tui-line-strong</b><small>hover edges, scrollbars</small></div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The one accent · state</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-accent)"></i><b>--tui-accent</b><small>the active row's edge, focus, drop · the primary ground in dark</small></div>
+    <div><i style="background:var(--tui-ok)"></i><b>--tui-ok</b><small>attached here</small></div>
+    <div><i style="background:var(--tui-warn)"></i><b>--tui-warn</b><small>live elsewhere · notices</small></div>
+    <div><i style="background:var(--tui-dead)"></i><b>--tui-dead</b><small>exited, gone</small></div>
+    <div><i style="background:var(--tui-danger)"></i><b>--tui-danger</b><small>refusals, errors</small></div>
+    <div><i style="background:var(--tui-term-selection)"></i><b>--tui-term-selection</b><small>terminal selection</small></div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Identity chips — the tinted pills: ink · tint ground · hairline, one triple per family</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-harness-claude)"></i><b>--tui-harness-claude</b><small>claude — warm</small></div>
+    <div><i style="background:var(--tui-harness-codex)"></i><b>--tui-harness-codex</b><small>codex — cool</small></div>
+    <div><i style="background:var(--tui-profile-ink)"></i><b>--tui-profile-ink</b><small>profile — neutral</small></div>
+    <div><i style="background:var(--tui-host-ink)"></i><b>--tui-host-ink</b><small>machine — cool blue</small></div>
+  </div>
+  <div class="sp-row" style="margin-top:12px;gap:14px">
+    <span class="tui-chip tui-chip--claude">claude</span>
+    <span class="tui-chip tui-chip--codex">codex</span>
+    <span class="tui-chip tui-chip--prof">claude-primary-iso</span>
+    <span class="tui-chip tui-chip--host">om-23</span>
+  </div>
+  <p class="sp-note" style="margin-top:10px">Each family is a triple — ink, tint ground (<code>-bg</code>)
+  and hairline (<code>-line</code>), one set per mode — so the pills sit on either desk. The harness pair is
+  the distinction that matters: <b>claude warm, codex cool</b>.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Source washes — the row's own ground (SessionItem · canvas <code>sources.dc.html</code>, 2026-09-16)</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-src-0)"></i><b>--tui-src-0</b><small>0°</small></div>
+    <div><i style="background:var(--tui-src-1)"></i><b>--tui-src-1</b><small>30°</small></div>
+    <div><i style="background:var(--tui-src-2)"></i><b>--tui-src-2</b><small>60°</small></div>
+    <div><i style="background:var(--tui-src-3)"></i><b>--tui-src-3</b><small>90°</small></div>
+    <div><i style="background:var(--tui-src-4)"></i><b>--tui-src-4</b><small>120°</small></div>
+    <div><i style="background:var(--tui-src-5)"></i><b>--tui-src-5</b><small>150°</small></div>
+    <div><i style="background:var(--tui-src-6)"></i><b>--tui-src-6</b><small>180°</small></div>
+    <div><i style="background:var(--tui-src-7)"></i><b>--tui-src-7</b><small>210°</small></div>
+    <div><i style="background:var(--tui-src-8)"></i><b>--tui-src-8</b><small>240°</small></div>
+    <div><i style="background:var(--tui-src-9)"></i><b>--tui-src-9</b><small>270°</small></div>
+    <div><i style="background:var(--tui-src-10)"></i><b>--tui-src-10</b><small>300°</small></div>
+    <div><i style="background:var(--tui-src-11)"></i><b>--tui-src-11</b><small>330°</small></div>
+  </div>
+  <p class="sp-note" style="margin-top:10px">A row's ground is its <b>source</b> — machine · harness · seat ·
+  cwd, hashed to one of these twelve. The wheel is matching, not vocabulary: the chips keep the words, and
+  a collision (two sources, one wash) is admitted. Hover and active are veils over the wash
+  (<code>--tui-src-veil-hover</code>, <code>--tui-accent-tint</code>), never new colours; the washes are
+  the one fill family besides the accent, the primary button and the notice tints, and only rows wear them.
+  <code>--tui-active</code> retired with this change — the accent veil over the row's own wash is the
+  attached-row tint now.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The terminal's own colours — the ANSI table is design, not defaults</span>
+  <div class="sp-sw">
+    <div><i style="background:var(--tui-ansi-black)"></i><b>black</b><small>--tui-ansi-black</small></div>
+    <div><i style="background:var(--tui-ansi-red)"></i><b>red</b><small>--tui-ansi-red</small></div>
+    <div><i style="background:var(--tui-ansi-green)"></i><b>green</b><small>--tui-ansi-green</small></div>
+    <div><i style="background:var(--tui-ansi-yellow)"></i><b>yellow</b><small>--tui-ansi-yellow</small></div>
+    <div><i style="background:var(--tui-ansi-blue)"></i><b>blue</b><small>--tui-ansi-blue</small></div>
+    <div><i style="background:var(--tui-ansi-magenta)"></i><b>magenta</b><small>--tui-ansi-magenta</small></div>
+    <div><i style="background:var(--tui-ansi-cyan)"></i><b>cyan</b><small>--tui-ansi-cyan</small></div>
+    <div><i style="background:var(--tui-ansi-white)"></i><b>white</b><small>--tui-ansi-white</small></div>
+    <div><i style="background:var(--tui-ansi-bright-black)"></i><b>bright black</b><small>--tui-ansi-bright-black</small></div>
+    <div><i style="background:var(--tui-ansi-bright-red)"></i><b>bright red</b><small>--tui-ansi-bright-red</small></div>
+    <div><i style="background:var(--tui-ansi-bright-green)"></i><b>bright green</b><small>--tui-ansi-bright-green</small></div>
+    <div><i style="background:var(--tui-ansi-bright-yellow)"></i><b>bright yellow</b><small>--tui-ansi-bright-yellow</small></div>
+    <div><i style="background:var(--tui-ansi-bright-blue)"></i><b>bright blue</b><small>--tui-ansi-bright-blue</small></div>
+    <div><i style="background:var(--tui-ansi-bright-magenta)"></i><b>bright magenta</b><small>--tui-ansi-bright-magenta</small></div>
+    <div><i style="background:var(--tui-ansi-bright-cyan)"></i><b>bright cyan</b><small>--tui-ansi-bright-cyan</small></div>
+    <div><i style="background:var(--tui-ansi-bright-white)"></i><b>bright white</b><small>--tui-ansi-bright-white</small></div>
+  </div>
+  <p class="sp-note" style="margin-top:10px">The xterm theme object is generated from this table
+  (<code>scripts/inject-design.cjs</code>); the CLI renders inside it. Nothing in the page picks a terminal
+  colour by hand.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Type — sentences speak sans; data speaks mono</span>
+  <div class="sp-type">
+    <div><code>--tui-mono · t-micro 10 · caps</code><span style="font:600 10px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-dim)">CLAUDE SESSIONS · 4</span></div>
+    <div><code>--tui-mono · t-meta 11</code><span style="font:400 11px var(--tui-mono);color:var(--tui-dim)">C:/om/Codes · 4m · 512KB · attached</span></div>
+    <div><code>--tui-sans · t-ui 12</code><span style="font:400 12px var(--tui-sans);color:var(--tui-faint)">Attach a file by dragging it onto this page.</span></div>
+    <div><code>--tui-sans · t-ui 12 · strong</code><span style="font:600 12px var(--tui-sans);letter-spacing:-.01em;color:var(--tui-strong)">Real Claude/Codex CLI sessions in TUI</span></div>
+    <div><code>--tui-mono · t-ui 12 · caps</code><span style="font:600 12px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-text)">no session attached</span></div>
+    <div><code>--tui-sans · t-body 13</code><span style="font:400 13px var(--tui-sans);color:var(--tui-dim)">New sessions run in C:/om/Codes on the router's DeepSeek model.</span></div>
+    <div><code>--tui-mono · t-lg 15</code><span style="font:600 15px var(--tui-mono);color:var(--tui-text)">drop to attach</span></div>
+  </div>
+  <p class="sp-note" style="margin-top:10px">A sentence is never mono; a path is never sans. Caps labels ride
+  the mono side — they are the interface's voice, never prose. The terminal's own size is
+  <code>--tui-term-size</code> (13px) and is not part of this scale — it belongs to the CLI.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Spacing &amp; radii</span>
+  <div class="sp-tbl">
+    <table class="sp-tbl">
+      <tr><th>token</th><th>value</th><th>used for</th></tr>
+      <tr><td><code>--tui-s-1…6</code></td><td>4 · 8 · 12 · 16 · 24 · 32</td><td class="m">the 4px grid; every gap in the system is one of these</td></tr>
+      <tr><td><code>--tui-r-1</code></td><td>8px</td><td class="m">controls — buttons, fields, code, row actions</td></tr>
+      <tr><td><code>--tui-r-2</code></td><td>10px</td><td class="m">the bar card, the banner</td></tr>
+      <tr><td><code>--tui-r-3</code></td><td>12px</td><td class="m">the terminal frame, the drop overlay</td></tr>
+      <tr><td><code>--tui-r-pill</code></td><td>99px</td><td class="m">origin chips, the machine pill</td></tr>
+      <tr><td><code>--tui-hair</code> / <code>-strong</code> / <code>-faint</code></td><td>1px solid --tui-line / --tui-line-strong / --tui-line-faint</td><td class="m">every boundary in the app; row separators take the faint one</td></tr>
+      <tr><td><code>--tui-side</code> / <code>--tui-side-min</code></td><td>312px / 220px</td><td class="m">the session column</td></tr>
+      <tr><td><code>--tui-tap-min</code></td><td>40px</td><td class="m">every control on touch</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The rules that travel with every component</span>
+  <div class="sp-tbl">
+    <table class="sp-tbl">
+      <tr><th>#</th><th>rule</th></tr>
+      <tr><td>1</td><td>The chrome is a desk; the terminal is an instrument on it. The terminal keeps its own ground (<code>--tui-term-bg</code>, per mode) inside a framed panel; the chrome paints the mode's tokens around it. In dark the desk darkens with the terminal — the layout is identical in both modes.</td></tr>
+      <tr><td>2</td><td>The chrome stays quieter than the terminal. No gradients; no coloured fills except the one accent, the primary button and the notice tints; exactly one shadow, and only on raised frames (<code>--tui-shadow</code>).</td></tr>
+      <tr><td>3</td><td>Labels and sentences speak sans; data speaks mono. Titles, buttons, status, toggle labels: <code>--tui-sans</code>; cwd, ages, sizes, ids, paths, chips and everything the terminal prints: <code>--tui-mono</code>. A sentence is never mono; a path is never sans.</td></tr>
+      <tr><td>4</td><td>One signal accent (<code>--tui-accent</code>): the active row's edge, focus, the drop target — nowhere else. The primary button takes <code>--tui-primary-bg</code>: dark ink on the light desk, the accent in the dark.</td></tr>
+      <tr><td>5</td><td>State is triple-encoded — dot + word + weight, never colour alone. Filled dot = attached here · ringed dot = live elsewhere · hollow dot = exited or gone; the meta line always carries the word too.</td></tr>
+      <tr><td>6</td><td>Nothing is interactive until it can act: controls appear (<code>hidden</code>) only when they would do something; a banner that cannot say something actionable is not drawn, and a start target the server cannot spawn is not offered.</td></tr>
+      <tr><td>7</td><td>A row is a title line, an optional origin-chips line and a meta line. Recency (<code>4m</code>) and size (<code>512KB</code>) are suffix tokens in the meta line, never columns; every line is single-line ellipsis; a row with no chips is two lines, not a row with an empty line.</td></tr>
+      <tr><td>8</td><td>The terminal is never styled beyond its generated theme — its colours are the ANSI table (one per mode), its size <code>--tui-term-size</code>. Nothing in the page picks a terminal colour by hand.</td></tr>
+      <tr><td>9</td><td><b>System · Light · Dark</b> (the Appearance component): <code>data-tui-appearance</code> on <code>&lt;html&gt;</code>, System following the OS, the choice persisting; the terminal theme switches with the mode.</td></tr>
+      <tr><td>10</td><td>A pin is one state on both surfaces, not a badge: the pin shown is the desktop app's own — pinning here pins the session in the app (every roster copy it holds) and a pin in the app arrives here pinned, an unpin is a tombstone event and the newest event wins, and both machines' services exchange the events so a pin holds the row on every page; a codex row has no desktop side and pins with the list alone. The drawing is unchanged: the row moves into the <b>Pinned</b> group at the top (it appears exactly once), says <code>pinned</code> in its meta line immediately before the state word, and offers pin|unpin as a row action beside archive — no glyph, no chip, no extra colour, and no sort by pin time. One ordering rule (last change, newest first) holds everywhere.</td></tr>
+      <tr><td>11</td><td>One UI, one list: Claude and Codex share every surface; the harness rides the row — its chips and its source ground (13) — and the start block, never a separate page, column or section.</td></tr>
+      <tr><td>12</td><td>A tag is the operator's own word, not a badge: a <code>#token</code> on the meta line right after the cwd — never a chip, never coloured, never a glyph — at most two plus <code>+n</code>: the filter's own tags first, then ticket-key-shaped tags, then the rest alphabetical, and every row the page draws wears them — live fallback rows and <code>(starting…)</code> rows included — whenever the store holds them; it never moves a row between groups. The row action <code>tag</code> edits in place; the index under the filter is the one surface that acts, and it is absent entirely while no tag exists.</td></tr>
+      <tr><td>13</td><td>A row wears its source ground (rule 2 amended for the list rows alone): machine · harness · seat · cwd hash (FNV-1a 32-bit, <code>% 12</code>) to one of twelve washes — <code>tui-item--src-0…11</code> on <code>--tui-src-*</code>, both modes — computed as the page builds the row, never stored. The washes are the one fill family beyond the accent, the primary button and the notice tints; the ground is matching, not vocabulary — the chips keep the words, and a collision is admitted and harmless. Hover and active are veils over the wash (<code>--tui-src-veil-hover</code>, <code>--tui-accent-tint</code>), archived keeps its wash under the 0.62, pinned keeps it in the Pinned group, and nothing moves a row. <code>--tui-active</code> retired with the change.</td></tr>
+    </table>
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "od-cpamc-model-test.dc.html",
+  "entry": "od-cpamc-model-test.dc.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-21T22:17:40.567Z",
+  "updatedAt": "2026-11-21T22:17:40.567Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

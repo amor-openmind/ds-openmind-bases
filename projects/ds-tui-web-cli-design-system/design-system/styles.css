@@ -1,0 +1,33 @@
+/* TUI Web CLI Design System — the single stylesheet entry. Link this one file.
+   <link rel="stylesheet" href="styles.css">
+   No JavaScript, no web font, no framework: tokens (both appearance modes) + base + seventeen
+   component sheets. The served page does not link this file — scripts/inject-design.cjs inlines
+   this exact bundle into the served HTML and generates BOTH xterm themes from tokens/ansi.css. */
+
+@import "./tokens/color.css";
+@import "./tokens/type.css";
+@import "./tokens/layout.css";
+@import "./tokens/ansi.css";
+@import "./base.css";
+
+@import "./components/shell/Sidebar/Sidebar.css";
+@import "./components/shell/Appearance/Appearance.css";
+@import "./components/shell/Resizer/Resizer.css";
+@import "./components/shell/StatusBar/StatusBar.css";
+@import "./components/shell/TerminalFrame/TerminalFrame.css";
+@import "./components/shell/EmptyState/EmptyState.css";
+@import "./components/shell/DropOverlay/DropOverlay.css";
+@import "./components/shell/Popover/Popover.css";
+
+@import "./components/notices/Banner/Banner.css";
+
+@import "./components/controls/Button/Button.css";
+@import "./components/controls/Field/Field.css";
+@import "./components/controls/NewSession/NewSession.css";
+@import "./components/controls/Filter/Filter.css";
+@import "./components/controls/Tags/Tags.css";
+
+@import "./components/data/SessionItem/SessionItem.css";
+@import "./components/data/SectionHead/SectionHead.css";
+@import "./components/data/MetadataChip/MetadataChip.css";
+@import "./components/data/ContextPanel/ContextPanel.css";

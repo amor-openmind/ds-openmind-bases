@@ -1,0 +1,428 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 80,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--tui-ansi-black",
+      "value": "#12151b",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-red",
+      "value": "#e06c75",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-green",
+      "value": "#98c379",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-yellow",
+      "value": "#e5c07b",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-blue",
+      "value": "#61afef",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-magenta",
+      "value": "#c678dd",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-cyan",
+      "value": "#56b6c2",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-white",
+      "value": "#d7dbe2",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-black",
+      "value": "#5d6673",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-red",
+      "value": "#ff8087",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-green",
+      "value": "#aad48a",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-yellow",
+      "value": "#f2d192",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-blue",
+      "value": "#82c2ff",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-magenta",
+      "value": "#da9ceb",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-cyan",
+      "value": "#6fd6e2",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-white",
+      "value": "#eef1f5",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-bg",
+      "value": "#0f1216",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--tui-term-fg",
+      "value": "#d7dbe2",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--tui-term-cursor",
+      "value": "#d7dbe2",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-selection",
+      "value": "#27406e",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-black",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-red",
+      "value": "#cf222e",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-green",
+      "value": "#116329",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-yellow",
+      "value": "#7a5b00",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-blue",
+      "value": "#0969da",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-magenta",
+      "value": "#8250df",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-cyan",
+      "value": "#116d78",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-white",
+      "value": "#6e7781",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-black",
+      "value": "#57606a",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-red",
+      "value": "#a40e26",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-green",
+      "value": "#1a7f37",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-yellow",
+      "value": "#9a6700",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-blue",
+      "value": "#218bff",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-magenta",
+      "value": "#a475f9",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-cyan",
+      "value": "#3192aa",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-white",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-bg",
+      "value": "#fbfbfd",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--tui-term-fg",
+      "value": "#24292f",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--tui-term-cursor",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-selection",
+      "value": "#cfe0ff",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-black",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-red",
+      "value": "#cf222e",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-green",
+      "value": "#116329",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-yellow",
+      "value": "#7a5b00",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-blue",
+      "value": "#0969da",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-magenta",
+      "value": "#8250df",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-cyan",
+      "value": "#116d78",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-white",
+      "value": "#6e7781",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-black",
+      "value": "#57606a",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-red",
+      "value": "#a40e26",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-green",
+      "value": "#1a7f37",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-yellow",
+      "value": "#9a6700",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-blue",
+      "value": "#218bff",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-magenta",
+      "value": "#a475f9",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-cyan",
+      "value": "#3192aa",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-white",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-bg",
+      "value": "#fbfbfd",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--tui-term-fg",
+      "value": "#24292f",
+      "source": "tokens/ansi.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--tui-term-cursor",
+      "value": "#24292f",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-selection",
+      "value": "#cfe0ff",
+      "source": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-bg",
+      "value": "#12151b",
+      "source": "tokens/color.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--tui-panel",
+      "value": "#171b22",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-head",
+      "value": "#1b2029",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-raised",
+      "value": "#1d222b",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-field",
+      "value": "#0c0f14",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-card",
+      "value": "#171b22",
+      "source": "tokens/color.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--tui-line",
+      "value": "#232936",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-line-strong",
+      "value": "#2a3242",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-line-faint",
+      "value": "#1b2029",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-shadow",
+      "value": "0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .35)",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-text",
+      "value": "#d7dbe2",
+      "source": "tokens/color.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--tui-strong",
+      "value": "#eef1f5",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-dim",
+      "value": "#7b8492",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-faint",
+      "value": "#5d6673",
+      "source": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent",
+      "value": "#4c8dff",
+      "source": "tokens/color.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--tui-accent-ink",
+      "value": "#ffffff",
+      "source": "tokens/color.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--tui-accent-line",
+      "value": "rgba(76, 141, 255, .55)",
+      "source": "tokens/color.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--tui-accent-glow",
+      "value": "rgba(76, 141, 255, .13)",
+      "source": "tokens/color.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--tui-accent-tint",
+      "value": "rgba(76, 141, 255, .14)",
+      "source": "tokens/color.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--tui-focus-ring",
+      "value": "2px solid rgba(76, 141, 255, .5)",
+      "source": "tokens/color.css"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+/* Resizer — the sidebar's grip: a hairline column between the list and the desk.
+   Drag widens the list; double-click resets. The line brightens to the accent while active. */
+
+.tui-split { flex: 0 0 6px; cursor: col-resize;
+             background-image: linear-gradient(to right, transparent 0 2px, var(--tui-line) 2px 3px, transparent 3px 6px); }
+
+.tui-split:hover, body.tui-dragging .tui-split {
+  background-image: linear-gradient(to right, transparent 0 1px, var(--tui-accent) 1px 5px, transparent 5px 6px);
+}
+
+body.tui-dragging { cursor: col-resize; user-select: none; }
+body.tui-dragging .tui-main { pointer-events: none; }   /* no text selection in the terminal while dragging */

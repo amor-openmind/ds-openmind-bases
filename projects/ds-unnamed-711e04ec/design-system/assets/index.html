@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Project Brief — Aperture Mobile Onboarding Redesign</title>
+<style>
+  :root {
+    --bg:      oklch(98% 0.004 95);
+    --surface: oklch(100% 0.002 95);
+    --fg:      oklch(20% 0.018 70);
+    --muted:   oklch(48% 0.012 70);
+    --faint:   oklch(63% 0.010 70);
+    --border:  oklch(90% 0.006 95);
+    --hair:    oklch(93% 0.005 95);
+    --accent:  oklch(52% 0.13 250);
+    --accent-soft: oklch(96% 0.02 250);
+    --good:    oklch(52% 0.11 155);
+    --warn:    oklch(58% 0.12 70);
+    --danger:  oklch(53% 0.15 28);
+
+    --font-display: 'Iowan Old Style', 'Charter', 'Georgia', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+    --maxw: 860px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding: clamp(24px, 5vw, 72px) 20px 96px;
+  }
+
+  .sheet {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: clamp(28px, 6vw, 72px);
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead { border-bottom: 2px solid var(--fg); padding-bottom: 22px; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+  .eyebrow .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .doc-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 5.4vw, 46px);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    margin: 14px 0 10px;
+    text-wrap: balance;
+  }
+  .doc-sub {
+    font-size: clamp(16px, 2.2vw, 19px);
+    color: var(--muted);
+    max-width: 58ch;
+    text-wrap: pretty;
+  }
+
+  /* ---------- meta grid ---------- */
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--hair);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    margin: 26px 0 4px;
+    overflow: hidden;
+  }
+  .meta div { background: var(--surface); padding: 12px 14px; }
+  .meta dt {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 4px;
+  }
+  .meta dd { font-size: 14.5px; font-weight: 550; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600;
+  }
+  .pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+
+  /* ---------- section rhythm ---------- */
+  section { margin-top: 46px; }
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  .kicker .num { color: var(--faint); }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(21px, 3.2vw, 27px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+  }
+  h3 {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+    font-weight: 650;
+  }
+  p { max-width: 68ch; text-wrap: pretty; margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+  .lead { font-size: 18px; color: var(--fg); }
+  strong { font-weight: 650; }
+  em { color: var(--muted); font-style: italic; }
+
+  /* ---------- callout ---------- */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    margin: 18px 0;
+  }
+  .callout p { margin: 0; max-width: none; }
+  .callout .label {
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 6px; display: block;
+  }
+
+  /* ---------- objectives / KPI table ---------- */
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  thead th {
+    font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--faint); font-weight: 500;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child td { border-bottom: 0; }
+  td .metric { font-variant-numeric: tabular-nums; font-weight: 600; font-family: var(--font-mono); }
+  .from { color: var(--faint); }
+  .to { color: var(--good); font-weight: 650; }
+
+  /* ---------- scope columns ---------- */
+  .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--hair); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden; }
+  .scope > div { background: var(--surface); padding: 18px 20px; }
+  .scope ul { list-style: none; }
+  .scope li { padding: 7px 0 7px 24px; position: relative; font-size: 14.5px; border-bottom: 1px dashed var(--hair); }
+  .scope li:last-child { border-bottom: 0; }
+  .scope li::before { position: absolute; left: 0; top: 7px; font-family: var(--font-mono); font-size: 13px; }
+  .scope .in li::before { content: "+"; color: var(--good); }
+  .scope .out li::before { content: "–"; color: var(--danger); }
+
+  /* ---------- personas ---------- */
+  .personas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .persona { border: 1px solid var(--border); border-radius: 6px; padding: 18px 20px; }
+  .persona .who { font-family: var(--font-display); font-size: 19px; letter-spacing: -0.01em; margin-bottom: 2px; }
+  .persona .role { font-size: 12.5px; color: var(--faint); font-family: var(--font-mono); letter-spacing: 0.04em; margin-bottom: 12px; }
+  .persona .line { font-size: 13.5px; color: var(--muted); padding: 5px 0; border-top: 1px solid var(--hair); }
+  .persona .line b { color: var(--fg); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 1px; }
+
+  /* ---------- timeline ---------- */
+  .timeline { border-left: 2px solid var(--border); margin-left: 6px; padding-left: 0; }
+  .phase { position: relative; padding: 0 0 22px 26px; }
+  .phase::before {
+    content: ""; position: absolute; left: -7px; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--accent);
+  }
+  .phase:last-child { padding-bottom: 0; }
+  .phase .when { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+  .phase .what { font-weight: 600; font-size: 15px; margin: 2px 0 3px; }
+  .phase .detail { font-size: 13.5px; color: var(--muted); }
+  .phase .gate { display: inline-block; margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 3px; padding: 2px 8px; }
+
+  /* ---------- risks ---------- */
+  .risks { font-size: 14.5px; }
+  .risks th:last-child, .risks td:last-child { text-align: left; }
+  .sev { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
+  .sev.high { background: oklch(94% 0.05 28); color: var(--danger); }
+  .sev.med { background: oklch(95% 0.05 70); color: var(--warn); }
+  .sev.low { background: oklch(95% 0.04 155); color: var(--good); }
+
+  /* ---------- signoff ---------- */
+  .signoff { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 18px; }
+  .sig { border-top: 1.5px solid var(--fg); padding-top: 8px; }
+  .sig .name { font-weight: 600; font-size: 14px; }
+  .sig .title { font-size: 12px; color: var(--faint); font-family: var(--font-mono); letter-spacing: 0.03em; }
+  .sig .rule { height: 26px; }
+
+  footer {
+    margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--hair);
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em;
+    color: var(--faint); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  .note {
+    max-width: var(--maxw); margin: 0 auto 20px; font-size: 13px; color: var(--muted);
+    font-style: italic; padding: 0 8px;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 640px) {
+    .meta { grid-template-columns: 1fr 1fr; }
+    .scope, .personas, .signoff { grid-template-columns: 1fr; }
+    .personas { gap: 12px; }
+  }
+
+  /* ---------- print ---------- */
+  @media print {
+    body { background: #fff; padding: 0; font-size: 11pt; }
+    .sheet { border: 0; border-radius: 0; max-width: none; padding: 0 12mm; }
+    .note { display: none; }
+    section { margin-top: 22px; page-break-inside: avoid; }
+    .persona, .phase, tr { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+  <p class="note" data-od-id="editor-note">Model brief — every value below is a worked example. Replace the project name, dates, owners, targets, and copy with your own; the structure is the improvement.</p>
+
+  <article class="sheet" data-od-id="brief-sheet">
+
+    <header class="masthead" data-od-id="masthead">
+      <div class="eyebrow"><span class="dot"></span> Project Brief · Confidential · v2.0</div>
+      <h1 class="doc-title" data-od-id="doc-title">Aperture — Mobile Onboarding Redesign</h1>
+      <p class="doc-sub" data-od-id="doc-sub">Rebuild first-run onboarding to move new users from install to first captured photo in under two minutes, and lift week-one retention out of its current decline.</p>
+
+      <dl class="meta" data-od-id="brief-meta">
+        <div><dt>Owner</dt><dd>R. Okafor · Product</dd></div>
+        <div><dt>Sponsor</dt><dd>M. Delacroix · VP Growth</dd></div>
+        <div><dt>Target ship</dt><dd>Q3 · Sprint 14</dd></div>
+        <div><dt>Status</dt><dd><span class="pill">Approved to build</span></dd></div>
+      </dl>
+    </header>
+
+    <section data-od-id="section-summary">
+      <div class="kicker"><span class="num">01</span> Summary</div>
+      <h2>What we're doing and why it matters now</h2>
+      <p class="lead">Aperture's onboarding was written for the 2022 feature set and has drifted. New users hit an eight-screen tour before they can take a single photo, and analytics show 41% abandon before the camera ever opens. This project replaces the tour with a guided first capture, cuts the permission asks to the two we actually need, and instruments every step so we can see where people stall.</p>
+      <p>We are not redesigning the whole app. Scope is deliberately narrow: the path from cold install to the first saved photo, plus the account moment that follows it.</p>
+    </section>
+
+    <section data-od-id="section-problem">
+      <div class="kicker"><span class="num">02</span> Problem</div>
+      <h2>The problem, stated precisely</h2>
+      <p>New users are asked to invest before they receive any value. The current flow requests camera, location, notifications, and contacts permissions up front — three of which are unnecessary for a first capture — then walks through a feature carousel most users swipe past without reading.</p>
+      <div class="callout" data-od-id="problem-evidence">
+        <span class="label">Evidence, not assertion</span>
+        <p><strong>41%</strong> of installs never reach the camera. Of those who do, <strong>1 in 3</strong> drop at the location-permission prompt. Week-one retention has fallen from 34% to <strong>27%</strong> over two quarters, tracking the same period the permission prompts were added. <em>(Source: Amplitude funnel, trailing 90 days.)</em></p>
+      </div>
+      <p>The root cause is sequencing, not visual design. Users are made to pay a trust cost before we've earned it.</p>
+    </section>
+
+    <section data-od-id="section-objectives">
+      <div class="kicker"><span class="num">03</span> Objectives</div>
+      <h2>Measurable success criteria</h2>
+      <p>Every objective is a number with a baseline, a target, and a source. If we can't measure it, it isn't an objective — it's a hope.</p>
+      <table data-od-id="kpi-table">
+        <thead>
+          <tr><th>Metric</th><th>Baseline</th><th>Target</th><th>Measured by</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Install → first photo</td>
+            <td><span class="metric from">— 41% drop</span></td>
+            <td><span class="metric to">≤ 18% drop</span></td>
+            <td>Amplitude funnel</td>
+          </tr>
+          <tr>
+            <td>Time to first capture</td>
+            <td><span class="metric from">3m 20s median</span></td>
+            <td><span class="metric to">≤ 2m 00s</span></td>
+            <td>Event timestamps</td>
+          </tr>
+          <tr>
+            <td>Week-one retention</td>
+            <td><span class="metric from">27%</span></td>
+            <td><span class="metric to">≥ 33%</span></td>
+            <td>Cohort report</td>
+          </tr>
+          <tr>
+            <td>Permission grant rate (camera)</td>
+            <td><span class="metric from">62%</span></td>
+            <td><span class="metric to">≥ 80%</span></td>
+            <td>OS prompt telemetry</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px"><em>Guardrail:</em> no regression to crash-free-sessions rate (currently 99.4%) or App Store rating (4.6).</p>
+    </section>
+
+    <section data-od-id="section-scope">
+      <div class="kicker"><span class="num">04</span> Scope</div>
+      <h2>In scope, and explicitly out</h2>
+      <div class="scope" data-od-id="scope-grid">
+        <div>
+          <h3>In scope</h3>
+          <ul class="in">
+            <li>Cold-install → first saved photo flow</li>
+            <li>Just-in-time permission prompts (camera, then notifications)</li>
+            <li>Optional account creation after first capture</li>
+            <li>Empty, loading, and permission-denied states</li>
+            <li>Full funnel instrumentation & dashboard</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Out of scope</h3>
+          <ul class="out">
+            <li>Editing tools & filters redesign</li>
+            <li>Returning-user home screen</li>
+            <li>Social / sharing flows</li>
+            <li>Backend account service changes</li>
+            <li>Tablet & web onboarding (fast-follow)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" data-od-id="scope-note">
+        <span class="label">Change control</span>
+        <p>Anything not in the left column is a change request, sized and re-approved by the sponsor before it enters a sprint. Silent scope creep is the failure mode this section exists to prevent.</p>
+      </div>
+    </section>
+
+    <section data-od-id="section-audience">
+      <div class="kicker"><span class="num">05</span> Audience</div>
+      <h2>Who this is for</h2>
+      <div class="personas" data-od-id="persona-grid">
+        <div class="persona" data-od-id="persona-first-timer">
+          <div class="who">The First-Timer</div>
+          <div class="role">62% of new installs</div>
+          <div class="line"><b>Wants</b> To see if the app is worth keeping in the next 30 seconds.</div>
+          <div class="line"><b>Blocked by</b> Permission walls before any payoff.</div>
+          <div class="line"><b>Win</b> A photo taken before being asked for anything.</div>
+        </div>
+        <div class="persona" data-od-id="persona-switcher">
+          <div class="who">The Switcher</div>
+          <div class="role">23% of new installs</div>
+          <div class="line"><b>Wants</b> To import an existing library and pick up where they left off.</div>
+          <div class="line"><b>Blocked by</b> No clear import path during onboarding.</div>
+          <div class="line"><b>Win</b> An obvious "bring my photos" option post-capture.</div>
+        </div>
+      </div>
+    </section>
+
+    <section data-od-id="section-timeline">
+      <div class="kicker"><span class="num">06</span> Timeline</div>
+      <h2>Milestones &amp; decision gates</h2>
+      <div class="timeline" data-od-id="timeline">
+        <div class="phase">
+          <div class="when">Week 1–2 · Discovery</div>
+          <div class="what">Funnel audit &amp; flow map signed off</div>
+          <div class="detail">Confirm baselines, map the exact current screen order, agree the target flow.</div>
+          <span class="gate">Gate: baselines locked</span>
+        </div>
+        <div class="phase">
+          <div class="when">Week 3–4 · Design</div>
+          <div class="what">Interactive prototype tested with 8 users</div>
+          <div class="detail">Two directions → one, validated in moderated sessions before any code.</div>
+          <span class="gate">Gate: prototype passes usability</span>
+        </div>
+        <div class="phase">
+          <div class="when">Week 5–8 · Build</div>
+          <div class="what">Instrumented flow behind a feature flag</div>
+          <div class="detail">Ship dark, verify every event fires, run internal dogfood.</div>
+          <span class="gate">Gate: telemetry verified</span>
+        </div>
+        <div class="phase">
+          <div class="when">Week 9–10 · Rollout</div>
+          <div class="what">Staged A/B to 10% → 50% → 100%</div>
+          <div class="detail">Hold at each stage until metrics clear guardrails; roll back on regression.</div>
+          <span class="gate">Gate: targets met, no guardrail breach</span>
+        </div>
+      </div>
+    </section>
+
+    <section data-od-id="section-risks">
+      <div class="kicker"><span class="num">07</span> Risks</div>
+      <h2>Risks, dependencies &amp; mitigations</h2>
+      <table class="risks" data-od-id="risk-table">
+        <thead>
+          <tr><th>Risk / dependency</th><th>Sev.</th><th>Mitigation &amp; owner</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Deferring notification permission lowers opt-in overall</td>
+            <td><span class="sev high">High</span></td>
+            <td>Re-prompt at a value moment (first photo saved); measure grant rate against baseline. — R. Okafor</td>
+          </tr>
+          <tr>
+            <td>Account service can't support anonymous-first sessions</td>
+            <td><span class="sev high">High</span></td>
+            <td>Confirm with Platform team by Week 2; fallback to a lightweight local session. — Platform</td>
+          </tr>
+          <tr>
+            <td>A/B needs 3 weeks to reach significance, squeezing the ship date</td>
+            <td><span class="sev med">Med</span></td>
+            <td>Pre-register sample size; start rollout early behind flag. — Data Science</td>
+          </tr>
+          <tr>
+            <td>Store review delay on the release build</td>
+            <td><span class="sev low">Low</span></td>
+            <td>Submit a week ahead; keep the flag server-controlled to decouple release from launch. — Release Eng</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section data-od-id="section-signoff">
+      <div class="kicker"><span class="num">08</span> Sign-off</div>
+      <h2>Approval</h2>
+      <p>This brief is approved when the three roles below sign. Changes after sign-off follow the change-control note in §04.</p>
+      <div class="signoff" data-od-id="signoff-grid">
+        <div class="sig"><div class="rule"></div><div class="name">M. Delacroix</div><div class="title">Sponsor · VP Growth</div></div>
+        <div class="sig"><div class="rule"></div><div class="name">R. Okafor</div><div class="title">Product Owner</div></div>
+        <div class="sig"><div class="rule"></div><div class="name">T. Lindqvist</div><div class="title">Eng Lead</div></div>
+      </div>
+    </section>
+
+    <footer data-od-id="brief-footer">
+      <span>Aperture · Product Brief</span>
+      <span>v2.0 · Review by end of Sprint 12</span>
+    </footer>
+
+  </article>
+
+</body>
+</html>

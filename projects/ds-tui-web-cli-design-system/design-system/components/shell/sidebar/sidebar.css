@@ -1,0 +1,38 @@
+/* Sidebar — the session column: header (mark, product, machine, the three doors), and ONE merged list.
+   The start block's home is the Popover anchored to the head; the filter block is drawn only while it
+   holds something (popup.dc.html, direction A, 2026-09-16). Direction B: a white panel on the desk,
+   hairlines, no shadows. The third door, `refresh`, was added 2026-09-22 — it needs no rule of its own,
+   because a door in this head is a `.tui-btn--sm` and nothing more. */
+
+.tui-side { width: var(--tui-side); min-width: var(--tui-side-min); display: flex; flex-direction: column;
+            background: var(--tui-panel); border-right: var(--tui-hair); overflow: hidden; }
+
+/* the head is the door row AND the popover's positioning context: the frame anchors under it and the
+   column's own overflow clips it inside the sidebar, which is the intent */
+.tui-side-head { position: relative; display: flex; align-items: center; gap: var(--tui-s-2);
+                 padding: var(--tui-s-3) var(--tui-s-3); border-bottom: var(--tui-hair); }
+
+.tui-mark { width: 24px; height: 24px; flex: none; border-radius: 7px; background: var(--tui-primary-bg);
+            color: var(--tui-primary-ink); display: flex; align-items: center; justify-content: center;
+            font: var(--tui-w-strong) 10px var(--tui-mono); letter-spacing: .02em; }
+
+/* the brand yields first: the machine pill and the doors are facts and controls, the product's name
+   is the one label that may truncate when the column is dragged narrow. With three doors it yields
+   sooner, which is that precedence working rather than a defect */
+.tui-brand { flex: 1; min-width: 0; font: 650 var(--tui-t-body) var(--tui-sans); letter-spacing: -.01em;
+             color: var(--tui-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* the head's doors are compact — the head is a fact line, not a toolbar. Measured at the 312 default
+   with the door wearing a 99+ count, the standard --sm padding left the brand 0 spare and clipped it;
+   the s-2 side padding returns ~5px to the one label that needs them */
+.tui-side-head .tui-btn--sm { padding: var(--tui-s-1) var(--tui-s-2); }
+
+/* the machine, as a pill — the one fact the chrome must never hide */
+.tui-host { flex: none; font: var(--tui-w-strong) var(--tui-t-micro) var(--tui-mono);
+            letter-spacing: .06em; text-transform: uppercase; color: var(--tui-host-ink);
+            background: var(--tui-host-bg); border: 1px solid var(--tui-host-line);
+            border-radius: var(--tui-r-pill); padding: 2px 9px; }
+
+.tui-list { flex: 1; overflow: auto; }
+
+@media (max-width: 640px) { .tui-side { width: var(--tui-side-min); } }

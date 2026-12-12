@@ -1,0 +1,792 @@
+{
+  "namespace": "Tui",
+  "runtime": "css",
+  "components": [
+    {
+      "name": "Sidebar",
+      "kind": "css+html",
+      "stylePath": "components/shell/Sidebar/Sidebar.css",
+      "specimenPath": "components/shell/Sidebar/Sidebar.html",
+      "promptPath": "components/shell/Sidebar/Sidebar.prompt.md"
+    },
+    {
+      "name": "Appearance",
+      "kind": "css+html",
+      "stylePath": "components/shell/Appearance/Appearance.css",
+      "specimenPath": "components/shell/Appearance/Appearance.html",
+      "promptPath": "components/shell/Appearance/Appearance.prompt.md"
+    },
+    {
+      "name": "Resizer",
+      "kind": "css+html",
+      "stylePath": "components/shell/Resizer/Resizer.css",
+      "specimenPath": "components/shell/Resizer/Resizer.html",
+      "promptPath": "components/shell/Resizer/Resizer.prompt.md"
+    },
+    {
+      "name": "StatusBar",
+      "kind": "css+html",
+      "stylePath": "components/shell/StatusBar/StatusBar.css",
+      "specimenPath": "components/shell/StatusBar/StatusBar.html",
+      "promptPath": "components/shell/StatusBar/StatusBar.prompt.md"
+    },
+    {
+      "name": "TerminalFrame",
+      "kind": "css+html",
+      "stylePath": "components/shell/TerminalFrame/TerminalFrame.css",
+      "specimenPath": "components/shell/TerminalFrame/TerminalFrame.html",
+      "promptPath": "components/shell/TerminalFrame/TerminalFrame.prompt.md"
+    },
+    {
+      "name": "EmptyState",
+      "kind": "css+html",
+      "stylePath": "components/shell/EmptyState/EmptyState.css",
+      "specimenPath": "components/shell/EmptyState/EmptyState.html",
+      "promptPath": "components/shell/EmptyState/EmptyState.prompt.md"
+    },
+    {
+      "name": "DropOverlay",
+      "kind": "css+html",
+      "stylePath": "components/shell/DropOverlay/DropOverlay.css",
+      "specimenPath": "components/shell/DropOverlay/DropOverlay.html",
+      "promptPath": "components/shell/DropOverlay/DropOverlay.prompt.md"
+    },
+    {
+      "name": "Popover",
+      "kind": "css+html",
+      "stylePath": "components/shell/Popover/Popover.css",
+      "specimenPath": "components/shell/Popover/Popover.html",
+      "promptPath": "components/shell/Popover/Popover.prompt.md"
+    },
+    {
+      "name": "Banner",
+      "kind": "css+html",
+      "stylePath": "components/notices/Banner/Banner.css",
+      "specimenPath": "components/notices/Banner/Banner.html",
+      "promptPath": "components/notices/Banner/Banner.prompt.md"
+    },
+    {
+      "name": "Button",
+      "kind": "css+html",
+      "stylePath": "components/controls/Button/Button.css",
+      "specimenPath": "components/controls/Button/Button.html",
+      "promptPath": "components/controls/Button/Button.prompt.md"
+    },
+    {
+      "name": "Field",
+      "kind": "css+html",
+      "stylePath": "components/controls/Field/Field.css",
+      "specimenPath": "components/controls/Field/Field.html",
+      "promptPath": "components/controls/Field/Field.prompt.md"
+    },
+    {
+      "name": "NewSession",
+      "kind": "css+html",
+      "stylePath": "components/controls/NewSession/NewSession.css",
+      "specimenPath": "components/controls/NewSession/NewSession.html",
+      "promptPath": "components/controls/NewSession/NewSession.prompt.md"
+    },
+    {
+      "name": "Filter",
+      "kind": "css+html",
+      "stylePath": "components/controls/Filter/Filter.css",
+      "specimenPath": "components/controls/Filter/Filter.html",
+      "promptPath": "components/controls/Filter/Filter.prompt.md"
+    },
+    {
+      "name": "Tags",
+      "kind": "css+html",
+      "stylePath": "components/controls/Tags/Tags.css",
+      "specimenPath": "components/controls/Tags/Tags.html",
+      "promptPath": "components/controls/Tags/Tags.prompt.md"
+    },
+    {
+      "name": "SessionItem",
+      "kind": "css+html",
+      "stylePath": "components/data/SessionItem/SessionItem.css",
+      "specimenPath": "components/data/SessionItem/SessionItem.html",
+      "promptPath": "components/data/SessionItem/SessionItem.prompt.md"
+    },
+    {
+      "name": "SectionHead",
+      "kind": "css+html",
+      "stylePath": "components/data/SectionHead/SectionHead.css",
+      "specimenPath": "components/data/SectionHead/SectionHead.html",
+      "promptPath": "components/data/SectionHead/SectionHead.prompt.md"
+    },
+    {
+      "name": "MetadataChip",
+      "kind": "css+html",
+      "stylePath": "components/data/MetadataChip/MetadataChip.css",
+      "specimenPath": "components/data/MetadataChip/MetadataChip.html",
+      "promptPath": "components/data/MetadataChip/MetadataChip.prompt.md"
+    }
+  ],
+  "startingPoints": [],
+  "cards": [
+    {
+      "path": "foundations.html",
+      "group": "Foundations"
+    },
+    {
+      "path": "components/shell/Appearance/Appearance.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/Sidebar/Sidebar.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/Resizer/Resizer.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/StatusBar/StatusBar.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/TerminalFrame/TerminalFrame.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/EmptyState/EmptyState.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/DropOverlay/DropOverlay.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/shell/Popover/Popover.html",
+      "group": "Shell"
+    },
+    {
+      "path": "components/notices/Banner/Banner.html",
+      "group": "Notices"
+    },
+    {
+      "path": "components/controls/Button/Button.html",
+      "group": "Controls"
+    },
+    {
+      "path": "components/controls/Field/Field.html",
+      "group": "Controls"
+    },
+    {
+      "path": "components/controls/NewSession/NewSession.html",
+      "group": "Controls"
+    },
+    {
+      "path": "components/controls/Filter/Filter.html",
+      "group": "Controls"
+    },
+    {
+      "path": "components/controls/Tags/Tags.html",
+      "group": "Controls"
+    },
+    {
+      "path": "components/data/SessionItem/SessionItem.html",
+      "group": "Data Display"
+    },
+    {
+      "path": "components/data/SectionHead/SectionHead.html",
+      "group": "Data Display"
+    },
+    {
+      "path": "components/data/MetadataChip/MetadataChip.html",
+      "group": "Data Display"
+    }
+  ],
+  "templates": [],
+  "hasThumbnailHtml": false,
+  "globalCssPaths": [
+    "styles.css"
+  ],
+  "tokens": [
+    {
+      "name": "--tui-bg",
+      "value": "#12151b",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-panel",
+      "value": "#171b22",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-head",
+      "value": "#1b2029",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-raised",
+      "value": "#1d222b",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-active",
+      "value": "#17233a",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-field",
+      "value": "#0c0f14",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-card",
+      "value": "#171b22",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-line",
+      "value": "#232936",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-line-strong",
+      "value": "#2a3242",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-line-faint",
+      "value": "#1b2029",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-shadow",
+      "value": "0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .35)",
+      "kind": "shadow",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-text",
+      "value": "#d7dbe2",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-strong",
+      "value": "#eef1f5",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-dim",
+      "value": "#7b8492",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-faint",
+      "value": "#5d6673",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent",
+      "value": "#4c8dff",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent-ink",
+      "value": "#ffffff",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent-line",
+      "value": "rgba(76, 141, 255, .55)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent-glow",
+      "value": "rgba(76, 141, 255, .13)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-accent-tint",
+      "value": "rgba(76, 141, 255, .14)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-focus-ring",
+      "value": "2px solid rgba(76, 141, 255, .5)",
+      "kind": "border",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-primary-bg",
+      "value": "var(--tui-accent)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-primary-ink",
+      "value": "#ffffff",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-ok",
+      "value": "#4ecb84",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-ok-tint",
+      "value": "rgba(78, 203, 132, .16)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-warn",
+      "value": "#e0b15e",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-warn-tint",
+      "value": "rgba(224, 177, 94, .10)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-warn-line",
+      "value": "rgba(224, 177, 94, .40)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-warn-halo",
+      "value": "rgba(224, 177, 94, .15)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-dead",
+      "value": "#4a525e",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-danger",
+      "value": "#e06c75",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-danger-tint",
+      "value": "rgba(224, 108, 117, .09)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-danger-line",
+      "value": "rgba(224, 108, 117, .45)",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-claude",
+      "value": "#f0b489",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-claude-bg",
+      "value": "#2b2119",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-claude-line",
+      "value": "#4a3526",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-codex",
+      "value": "#8fd8ce",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-codex-bg",
+      "value": "#152624",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-harness-codex-line",
+      "value": "#274743",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-profile-ink",
+      "value": "#aab4c4",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-profile-bg",
+      "value": "#1d222b",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-profile-line",
+      "value": "#2a3242",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-host-ink",
+      "value": "#9cc0ff",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-host-bg",
+      "value": "#172238",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-host-line",
+      "value": "#2b4368",
+      "kind": "color",
+      "definedIn": "tokens/color.css"
+    },
+    {
+      "name": "--tui-mono",
+      "value": "\"Cascadia Mono\", Consolas, ui-monospace, \"SF Mono\", Menlo, monospace",
+      "kind": "font",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-sans",
+      "value": "system-ui, -apple-system, \"Segoe UI\", sans-serif",
+      "kind": "font",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-t-micro",
+      "value": "10px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-t-meta",
+      "value": "11px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-t-ui",
+      "value": "12px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-t-body",
+      "value": "13px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-t-lg",
+      "value": "15px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-term-size",
+      "value": "13px",
+      "kind": "font-size",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-track-caps",
+      "value": ".1em",
+      "kind": "letter-spacing",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-w",
+      "value": "400",
+      "kind": "font-weight",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-w-strong",
+      "value": "600",
+      "kind": "font-weight",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-lh",
+      "value": "1.45",
+      "kind": "line-height",
+      "definedIn": "tokens/type.css"
+    },
+    {
+      "name": "--tui-s-1",
+      "value": "4px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-s-2",
+      "value": "8px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-s-3",
+      "value": "12px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-s-4",
+      "value": "16px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-s-5",
+      "value": "24px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-s-6",
+      "value": "32px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-r-1",
+      "value": "8px",
+      "kind": "radius",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-r-2",
+      "value": "10px",
+      "kind": "radius",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-r-3",
+      "value": "12px",
+      "kind": "radius",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-r-pill",
+      "value": "99px",
+      "kind": "radius",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-hair",
+      "value": "1px solid var(--tui-line)",
+      "kind": "border",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-hair-strong",
+      "value": "1px solid var(--tui-line-strong)",
+      "kind": "border",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-hair-faint",
+      "value": "1px solid var(--tui-line-faint)",
+      "kind": "border",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-side",
+      "value": "312px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-side-min",
+      "value": "220px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-tap-min",
+      "value": "40px",
+      "kind": "spacing",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-ease",
+      "value": ".15s ease",
+      "kind": "motion",
+      "definedIn": "tokens/layout.css"
+    },
+    {
+      "name": "--tui-ansi-black",
+      "value": "#12151b",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-red",
+      "value": "#e06c75",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-green",
+      "value": "#98c379",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-yellow",
+      "value": "#e5c07b",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-blue",
+      "value": "#61afef",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-magenta",
+      "value": "#c678dd",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-cyan",
+      "value": "#56b6c2",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-white",
+      "value": "#d7dbe2",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-black",
+      "value": "#5d6673",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-red",
+      "value": "#ff8087",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-green",
+      "value": "#aad48a",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-yellow",
+      "value": "#f2d192",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-blue",
+      "value": "#82c2ff",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-magenta",
+      "value": "#da9ceb",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-cyan",
+      "value": "#6fd6e2",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-ansi-bright-white",
+      "value": "#eef1f5",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-bg",
+      "value": "#0f1216",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-fg",
+      "value": "#d7dbe2",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-cursor",
+      "value": "#d7dbe2",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    },
+    {
+      "name": "--tui-term-selection",
+      "value": "#27406e",
+      "kind": "color",
+      "definedIn": "tokens/ansi.css"
+    }
+  ],
+  "themes": [],
+  "fonts": [],
+  "brandFonts": [
+    {
+      "family": "Cascadia Mono",
+      "status": "system",
+      "tokens": [
+        "--tui-mono"
+      ],
+      "fallback": "Consolas, ui-monospace, SF Mono, Menlo"
+    },
+    {
+      "family": "system-ui",
+      "status": "system",
+      "tokens": [
+        "--tui-sans"
+      ],
+      "fallback": "-apple-system, Segoe UI"
+    }
+  ],
+  "source": "hand-authored"
+}

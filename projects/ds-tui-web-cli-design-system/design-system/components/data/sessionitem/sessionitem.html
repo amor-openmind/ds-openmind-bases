@@ -1,0 +1,115 @@
+<!-- @dsCard group="Data Display" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session item</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Data Display · Session item</div>
+<p class="sp-h">One session: state dot, title, meta line, row actions.</p>
+<p class="sp-note">State is <b>triple-encoded</b> and never colour alone:
+filled dot = attached here · ringed dot = live elsewhere · hollow dot = exited or gone —
+and the meta line always carries the word too. The active row takes the accent tint and a 2px accent edge.
+The actions appear on hover, and stay visible on archived rows (they need unarchiving most).
+A <b>pinned</b> row lives in the Pinned group at the top of the list and says <code>pinned</code> in its meta
+line, immediately before the state word — the group, the word and the <code>unpin</code> action are the
+three encodings, and pinning adds no glyph, no chip and no colour.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Every state</span>
+  <div class="sp-frame" style="width:340px">
+    <div class="tui-list">
+      <div class="tui-item tui-item--active">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+        <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · live elsewhere</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">unpin</button></div>
+        <div class="tui-meta">C:/om/Codes · 1d · 214KB · pinned</div>
+      </div>
+      <div class="tui-item tui-item--archived" style="background:var(--tui-raised)">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span>
+          <button class="tui-item-btn" type="button">unarchive</button></div>
+        <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB · archived</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">just-started-session (starting…)</span></div>
+        <div class="tui-meta">C:/om/Codes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Source grounds — the row's wash (machine · harness · seat · cwd, hashed to one of twelve)</span>
+  <div class="sp-frame" style="width:340px">
+    <div class="tui-list">
+      <div class="tui-item tui-item--src-4">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+      </div>
+      <div class="tui-item tui-item--src-6 tui-item--active">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+      </div>
+      <div class="tui-item tui-item--src-7">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+      </div>
+      <div class="tui-item tui-item--src-7 tui-item--archived">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB · archived</div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="max-width:340px">Hover and active are veils (<code>--tui-src-veil-hover</code>,
+  <code>--tui-accent-tint</code>) laid over whatever ground the row has; the active edge stays the
+  accent's and archived is the row's own 0.62. The last two rows wear the same wash from different
+  sources — the collision case: twelve positions cannot promise uniqueness, and the chips still say
+  exactly which source each row is.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The actions — <code>pin</code>/<code>unpin</code> beside <code>archive</code> (drawn as on hover)</span>
+  <div class="sp-frame" style="width:340px">
+    <div class="tui-list">
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/BigDataConnector · 3d · 96KB</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">unpin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · pinned · live elsewhere</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+          <button class="tui-item-btn" type="button" disabled>pinning…</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · 1.1MB · pinning… · attached</div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="max-width:340px">At rest the actions are invisible but their space is
+  reserved — revealing them never reflows the title. Order is always <code>pin|unpin</code> then
+  <code>archive|unarchive</code>; an archived row shows only <code>unarchive</code>, because a pin on
+  something just hidden has nothing to say. An action <b>in flight</b> reads its verb and goes unmade —
+  <code>disabled</code> (hairline, faint, no fill) and kept visible while busy — and the same word rides
+  the meta line in the slot its outcome will land.</p>
+</div>
+
+</body></html>

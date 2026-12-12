@@ -1,0 +1,79 @@
+/* TUI Web CLI Design System — the terminal's own colours, one table per mode.
+   The 16-colour ANSI table is design, not defaults: the CLI renders inside it on every surface.
+   The xterm theme objects in the page are GENERATED from these tables by scripts/inject-design.cjs —
+   never hand-picked in JavaScript. The terminal FOLLOWS the appearance: light mode carries the
+   One-Light family; dark keeps the cold bench palette. */
+
+:root {
+  --tui-ansi-black: #12151b;
+  --tui-ansi-red: #e06c75;
+  --tui-ansi-green: #98c379;
+  --tui-ansi-yellow: #e5c07b;
+  --tui-ansi-blue: #61afef;
+  --tui-ansi-magenta: #c678dd;
+  --tui-ansi-cyan: #56b6c2;
+  --tui-ansi-white: #d7dbe2;
+  --tui-ansi-bright-black: #5d6673;
+  --tui-ansi-bright-red: #ff8087;
+  --tui-ansi-bright-green: #aad48a;
+  --tui-ansi-bright-yellow: #f2d192;
+  --tui-ansi-bright-blue: #82c2ff;
+  --tui-ansi-bright-magenta: #da9ceb;
+  --tui-ansi-bright-cyan: #6fd6e2;
+  --tui-ansi-bright-white: #eef1f5;
+
+  --tui-term-bg: #0f1216;
+  --tui-term-fg: #d7dbe2;
+  --tui-term-cursor: #d7dbe2;
+  --tui-term-selection: #27406e;
+}
+
+/* LIGHT — One-Light family across the same fifteen positions. */
+:root[data-tui-appearance="light"] {
+  --tui-ansi-black: #24292f;
+  --tui-ansi-red: #cf222e;
+  --tui-ansi-green: #116329;
+  --tui-ansi-yellow: #7a5b00;
+  --tui-ansi-blue: #0969da;
+  --tui-ansi-magenta: #8250df;
+  --tui-ansi-cyan: #116d78;
+  --tui-ansi-white: #6e7781;
+  --tui-ansi-bright-black: #57606a;
+  --tui-ansi-bright-red: #a40e26;
+  --tui-ansi-bright-green: #1a7f37;
+  --tui-ansi-bright-yellow: #9a6700;
+  --tui-ansi-bright-blue: #218bff;
+  --tui-ansi-bright-magenta: #a475f9;
+  --tui-ansi-bright-cyan: #3192aa;
+  --tui-ansi-bright-white: #24292f;
+
+  --tui-term-bg: #fbfbfd;
+  --tui-term-fg: #24292f;
+  --tui-term-cursor: #24292f;
+  --tui-term-selection: #cfe0ff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-tui-appearance="dark"]):not([data-tui-appearance="light"]) {
+    --tui-ansi-black: #24292f;
+    --tui-ansi-red: #cf222e;
+    --tui-ansi-green: #116329;
+    --tui-ansi-yellow: #7a5b00;
+    --tui-ansi-blue: #0969da;
+    --tui-ansi-magenta: #8250df;
+    --tui-ansi-cyan: #116d78;
+    --tui-ansi-white: #6e7781;
+    --tui-ansi-bright-black: #57606a;
+    --tui-ansi-bright-red: #a40e26;
+    --tui-ansi-bright-green: #1a7f37;
+    --tui-ansi-bright-yellow: #9a6700;
+    --tui-ansi-bright-blue: #218bff;
+    --tui-ansi-bright-magenta: #a475f9;
+    --tui-ansi-bright-cyan: #3192aa;
+    --tui-ansi-bright-white: #24292f;
+    --tui-term-bg: #fbfbfd;
+    --tui-term-fg: #24292f;
+    --tui-term-cursor: #24292f;
+    --tui-term-selection: #cfe0ff;
+  }
+}

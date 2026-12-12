@@ -1,0 +1,25 @@
+/* TUI Web CLI Design System — layout tokens. 4px grid; three radii; one hairline; one shadow. */
+
+:root {
+  --tui-s-1: 4px;
+  --tui-s-2: 8px;
+  --tui-s-3: 12px;
+  --tui-s-4: 16px;
+  --tui-s-5: 24px;
+  --tui-s-6: 32px;
+
+  --tui-r-1: 8px;    /* controls: buttons, fields, secondary chips */
+  --tui-r-2: 10px;   /* the bar */
+  --tui-r-3: 12px;   /* the terminal frame */
+  --tui-r-pill: 99px;
+
+  --tui-hair: 1px solid var(--tui-line);
+  --tui-hair-strong: 1px solid var(--tui-line-strong);
+  --tui-hair-faint: 1px solid var(--tui-line-faint);
+
+  --tui-side: 312px;      /* sidebar width */
+  --tui-side-min: 220px;  /* the sidebar never collapses below this */
+
+  --tui-tap-min: 40px;    /* every control on touch */
+  --tui-ease: .15s ease;
+}

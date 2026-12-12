@@ -1,0 +1,75 @@
+/* SessionItem — one session row in the merged list: a state dot, a title, origin chips, a meta
+   line, and row actions (pin | unpin · archive | unarchive). Direction B: hairline rows on the
+   panel, the row's own source wash as its ground, hover and active as veils over it, the active
+   row edge accented. */
+
+.tui-item { display: block; padding: 10px var(--tui-s-3) 11px; cursor: pointer;
+            border-bottom: var(--tui-hair-faint); border-left: 3px solid transparent;
+            transition: background-color var(--tui-ease), box-shadow var(--tui-ease); }
+
+/* source grounds — machine · harness · seat · cwd, hashed to one class by the page (see the prompt).
+   The wash is the row's ground; hover and active lay veils over it, archived dims it as a class. */
+.tui-item--src-0 { background-color: var(--tui-src-0); }
+.tui-item--src-1 { background-color: var(--tui-src-1); }
+.tui-item--src-2 { background-color: var(--tui-src-2); }
+.tui-item--src-3 { background-color: var(--tui-src-3); }
+.tui-item--src-4 { background-color: var(--tui-src-4); }
+.tui-item--src-5 { background-color: var(--tui-src-5); }
+.tui-item--src-6 { background-color: var(--tui-src-6); }
+.tui-item--src-7 { background-color: var(--tui-src-7); }
+.tui-item--src-8 { background-color: var(--tui-src-8); }
+.tui-item--src-9 { background-color: var(--tui-src-9); }
+.tui-item--src-10 { background-color: var(--tui-src-10); }
+.tui-item--src-11 { background-color: var(--tui-src-11); }
+
+.tui-item:hover { box-shadow: inset 0 0 0 9999px var(--tui-src-veil-hover); }
+.tui-item--active { box-shadow: inset 0 0 0 9999px var(--tui-accent-tint); border-left-color: var(--tui-accent); }
+.tui-item--active:hover { box-shadow: inset 0 0 0 9999px var(--tui-accent-tint); }
+.tui-item--archived { opacity: .62; }
+
+/* the active row carries the third leg of the state encoding (README rule 5): its title takes the
+   heavier weight and its meta line the brighter ink — the same ink the focused pane's own strip
+   label wears — so the mark survives a screenshot that has lost every colour (CLD-10199) */
+.tui-item--active .tui-name { font-weight: 700; }
+.tui-item--active .tui-meta { color: var(--tui-text); }
+
+.tui-item-row { display: flex; align-items: center; gap: var(--tui-s-2); min-width: 0; }
+
+.tui-dot { flex: none; width: 8px; height: 8px; border-radius: 50%;
+           background: transparent; border: 1.5px solid var(--tui-dead); }
+
+/* attached here — the session this server owns right now */
+.tui-dot--alive { background: var(--tui-ok); border-color: var(--tui-ok); box-shadow: 0 0 0 3px var(--tui-ok-tint); }
+/* live in another process — resumable, but not ours */
+.tui-dot--live { background: var(--tui-panel); border-color: var(--tui-warn); box-shadow: 0 0 0 3px var(--tui-warn-halo); }
+
+.tui-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            font: 600 var(--tui-t-ui) var(--tui-sans); letter-spacing: -.01em; color: var(--tui-strong); }
+
+.tui-meta { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+            font: var(--tui-w) var(--tui-t-meta) var(--tui-mono); color: var(--tui-dim); }
+
+/* the meta line is a lead, a middle and the state word: the lead (cwd · #tags) yields to the
+   ellipsis first, then the middle (age · size · pinned) — and the state word never truncates, so
+   the word that names the lane survives every column width (CLD-10199; a single nowrap run could
+   not promise that, measured at 220–260px where "· 14m · 17.4MB · pinned · on om-26" needs 226px
+   against a 182–222px box). The page emits all three spans for every store row; a plain .tui-meta
+   stays the one-run form. */
+.tui-meta--split { display: flex; }
+.tui-meta--split .tui-meta-lead { min-width: 0; overflow: hidden; text-overflow: ellipsis; flex-shrink: 100; }
+.tui-meta--split .tui-meta-mid { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding-left: 1ch; }
+.tui-meta--split .tui-meta-tail { flex: none; white-space: nowrap; padding-left: 1ch; }
+
+/* row actions (pin/unpin, archive/unarchive) — invisible at rest, their space always reserved */
+.tui-item-btn { flex: none; padding: 2px 8px; cursor: pointer; opacity: 0;
+                background: var(--tui-card); border: var(--tui-hair-strong); border-radius: var(--tui-r-1);
+                color: var(--tui-dim); font: var(--tui-w) var(--tui-t-micro) var(--tui-sans);
+                transition: opacity var(--tui-ease), color var(--tui-ease), border-color var(--tui-ease); }
+
+.tui-item:hover .tui-item-btn, .tui-item--archived .tui-item-btn, .tui-item-btn:focus-visible { opacity: 1; }
+.tui-item-btn:hover { color: var(--tui-text); }
+
+/* an action in flight — unmade (the Button's own disabled law: hairline, faint, no fill) and kept
+   visible while busy, since the pointer may have left the row it was pressed on */
+.tui-item-btn:disabled { opacity: 1; background: transparent; border-color: var(--tui-line);
+                         color: var(--tui-faint); cursor: default; }

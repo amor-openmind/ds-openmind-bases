@@ -1,0 +1,15 @@
+/* Popover — a raised frame anchored to the door that opened it: the start block's home since the
+   block left the column (2026-09-16, popup.dc.html, direction A). Non-modal: no scrim, no dimming —
+   the desk is never claimed, and the DropOverlay (z 10) stays the only window-claiming surface. */
+
+.tui-pop { position: absolute; z-index: 5; background: var(--tui-card);
+           border: var(--tui-hair); border-radius: var(--tui-r-2);
+           box-shadow: var(--tui-shadow); padding: var(--tui-s-3); }
+
+/* anchored under the head: the head is the positioning context (Sidebar.css); the frame spans the
+   column between the head's own insets, and the column's overflow clips it inside — the intent */
+.tui-pop--head { top: calc(100% + var(--tui-s-1)); left: var(--tui-s-3); right: var(--tui-s-3); }
+
+/* a block that carries its own frame drops it inside the popover — the frame owns the padding and
+   the edge; NewSession's standalone padding and hairline are for its in-flow drawings */
+.tui-pop .tui-new { padding: 0; border-bottom: 0; }

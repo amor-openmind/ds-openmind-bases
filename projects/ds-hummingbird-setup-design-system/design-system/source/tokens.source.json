@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 80,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--om-ink",
+      "value": "#0F1418",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-white",
+      "value": "#FFFFFF",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-warm",
+      "value": "#F7F8F9",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-line",
+      "value": "#E4E7EA",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-amber",
+      "value": "#F59E0B",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-amber-hover",
+      "value": "#D97706",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-success",
+      "value": "#15803D",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-warn",
+      "value": "#B45309",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-danger",
+      "value": "#B91C1C",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--om-slate",
+      "value": "#5B6F7C",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-bg",
+      "value": "var(--om-warm)",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--hs-surface",
+      "value": "var(--om-white)",
+      "source": "tokens.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--hs-surface-2",
+      "value": "#F1F3F5",
+      "source": "tokens.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--hs-fg",
+      "value": "var(--om-ink)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-muted",
+      "value": "var(--om-slate)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-border",
+      "value": "var(--om-line)",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--hs-border-strong",
+      "value": "#CBD2D8",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--hs-accent",
+      "value": "var(--om-amber)",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-hover",
+      "value": "var(--om-amber-hover)",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-on-accent",
+      "value": "var(--om-ink)",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-soft",
+      "value": "#FEF3C7",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-ink",
+      "value": "#92400E",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-focus",
+      "value": "#B45309",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-focus-ring",
+      "value": "0 0 0 2px var(--hs-surface), 0 0 0 4px var(--hs-focus)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--st-passed-fg",
+      "value": "var(--om-success)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-passed-bg",
+      "value": "#ECF8F0",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--st-passed-border",
+      "value": "#BBE5C8",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--st-refused-fg",
+      "value": "var(--om-danger)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-refused-bg",
+      "value": "#FDF0F0",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--st-refused-border",
+      "value": "#F5C6C6",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--st-unknown-fg",
+      "value": "var(--om-warn)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-unknown-bg",
+      "value": "#FEF6E7",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--st-unknown-border",
+      "value": "#F3D29C",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--st-notrun-fg",
+      "value": "var(--om-slate)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-notrun-bg",
+      "value": "#F1F3F5",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--st-notrun-border",
+      "value": "#CBD2D8",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--st-skipped-fg",
+      "value": "var(--om-slate)",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-skipped-bg",
+      "value": "transparent",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--st-skipped-border",
+      "value": "#CBD2D8",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--hs-font",
+      "value": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+      "source": "tokens.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--hs-mono",
+      "value": "ui-monospace, \"SF Mono\", SFMono-Regular, Consolas, \"Liberation Mono\", monospace",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-text-xs",
+      "value": "12px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-text-sm",
+      "value": "13px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-text-md",
+      "value": "15px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-text-lg",
+      "value": "17px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-text-xl",
+      "value": "22px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-text-2xl",
+      "value": "28px",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-r-sm",
+      "value": "8px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-r-md",
+      "value": "12px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-r-lg",
+      "value": "16px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-r-pill",
+      "value": "999px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-1",
+      "value": "4px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-2",
+      "value": "8px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-3",
+      "value": "12px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-4",
+      "value": "16px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-5",
+      "value": "20px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-6",
+      "value": "24px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-8",
+      "value": "32px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-10",
+      "value": "40px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-12",
+      "value": "48px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-shadow-1",
+      "value": "0 1px 2px rgba(15, 20, 24, 0.06)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-shadow-2",
+      "value": "0 1px 2px rgba(15, 20, 24, 0.06), 0 4px 16px rgba(15, 20, 24, 0.06)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-ease",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-fast",
+      "value": "150ms",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-base",
+      "value": "200ms",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-bg",
+      "value": "#0B0F12",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--hs-surface",
+      "value": "#12181D",
+      "source": "tokens.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--hs-surface-2",
+      "value": "#182027",
+      "source": "tokens.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--hs-fg",
+      "value": "#E8ECEF",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--hs-muted",
+      "value": "#9AABB6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--hs-border",
+      "value": "#25303A",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--hs-border-strong",
+      "value": "#34424E",
+      "source": "tokens.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--hs-accent",
+      "value": "#F59E0B",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-hover",
+      "value": "#FBBF24",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-on-accent",
+      "value": "#0F1418",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-soft",
+      "value": "#2A1F0A",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-accent-ink",
+      "value": "#FCD34D",
+      "source": "tokens.css",
+      "normalizedRole": "accent"
+    },
+    {
+      "name": "--hs-focus",
+      "value": "#FBBF24",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--st-passed-fg",
+      "value": "#4ADE80",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--st-passed-bg",
+      "value": "#0F2A1B",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    }
+  ]
+}

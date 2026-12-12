@@ -1,0 +1,43 @@
+/* Tags — the operator's own words on a session: a #token in the row's meta line, the index line
+   under the filter, and the inline editor a row action opens. A tag is text, never a chip: the
+   origin chips own harness · profile · machine and a second badge family is refused. The sigil is
+   the ASCII '#', so no glyph coverage is gambled and no colour taxonomy has to be maintained. The
+   one sign the component draws is the remove × (U+00D7) — an affordance, never vocabulary: Latin-1,
+   with the meta line's own · (U+00B7) as its neighbour, and never stored, typed or coloured. */
+
+/* the tag tokens ride the meta line right after the cwd — one step brighter than the line's own
+   ink, because these are the words the operator chose */
+.tui-tag { color: var(--tui-text); }
+
+/* the overflow token (+2) — quieter than the tags it hides; it is a count, not a tag */
+.tui-tag--over { color: var(--tui-faint); }
+
+/* the inline editor — takes the meta line's place while the row is being tagged */
+.tui-tagedit { display: flex; align-items: center; gap: var(--tui-s-2); min-width: 0; }
+.tui-tagedit .tui-field { flex: 1; min-width: 0; padding: 5px 9px; }
+
+/* a suggestion — a token found in the title, offered and not held: a dashed underline says so */
+.tui-tag--sug { color: var(--tui-dim); cursor: pointer; white-space: nowrap;
+                border-bottom: 1px dashed var(--tui-line-strong); }
+.tui-tag--sug:hover { color: var(--tui-text); border-bottom: 1px solid var(--tui-line-strong); }
+
+/* the index — one line inside the filter block (its padding and border carry it). It scrolls and
+   never wraps: a wrapped index re-flows the list beneath it. */
+.tui-tagbar { display: flex; align-items: baseline; gap: var(--tui-s-3); overflow-x: auto;
+              scrollbar-width: none; }
+.tui-tagbar::-webkit-scrollbar { display: none; }
+
+.tui-tagbar-t { flex: none; display: inline-flex; align-items: baseline; gap: 5px; cursor: pointer;
+                padding: 0; background: none; border: 0;
+                font: var(--tui-w) var(--tui-t-meta) var(--tui-mono); color: var(--tui-dim); }
+.tui-tagbar-t:hover { color: var(--tui-text); }
+.tui-tagbar-t.on { color: var(--tui-text); font-weight: var(--tui-w-strong); }
+
+.tui-tagbar-n { color: var(--tui-faint); }
+.tui-tagbar-t.on .tui-tagbar-n { color: var(--tui-dim); }
+
+/* the remove on a lit token — the token reads word · count · × inside the one button, so the whole
+   token is the target and the sign says what the click does. Drawn on the on-token only (an idle
+   token adds, a lit token removes); at rest one step under, full ink on the token's hover. */
+.tui-tagbar-x { color: var(--tui-faint); }
+.tui-tagbar-t:hover .tui-tagbar-x { color: var(--tui-text); }

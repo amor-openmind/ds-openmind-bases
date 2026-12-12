@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/design system-depot/design-systems/TUI Web CLI Design System",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 14905,
+      "kind": "readme"
+    },
+    {
+      "path": "_adherence.oxlintrc.json",
+      "bytes": 5818,
+      "kind": "other"
+    },
+    {
+      "path": "_ds_manifest.json",
+      "bytes": 19699,
+      "kind": "other"
+    },
+    {
+      "path": "base.css",
+      "bytes": 2129,
+      "kind": "style"
+    },
+    {
+      "path": "foundations.html",
+      "bytes": 18416,
+      "kind": "other"
+    },
+    {
+      "path": "pages-request-report.prompt.md",
+      "bytes": 6047,
+      "kind": "other"
+    },
+    {
+      "path": "specimen.css",
+      "bytes": 3358,
+      "kind": "style"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 1541,
+      "kind": "style"
+    },
+    {
+      "path": "tokens/ansi.css",
+      "bytes": 2622,
+      "kind": "style"
+    },
+    {
+      "path": "tokens/color.css",
+      "bytes": 6868,
+      "kind": "style"
+    },
+    {
+      "path": "tokens/layout.css",
+      "bytes": 746,
+      "kind": "style"
+    },
+    {
+      "path": "tokens/type.css",
+      "bytes": 946,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/Button/Button.css",
+      "bytes": 1306,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/Button/Button.html",
+      "bytes": 1458,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Button/Button.prompt.md",
+      "bytes": 1102,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Field/Field.css",
+      "bytes": 1164,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/Field/Field.html",
+      "bytes": 1221,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Field/Field.prompt.md",
+      "bytes": 708,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Filter/Filter.css",
+      "bytes": 2641,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/Filter/Filter.html",
+      "bytes": 5201,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Filter/Filter.prompt.md",
+      "bytes": 3255,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/NewSession/NewSession.css",
+      "bytes": 761,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/NewSession/NewSession.html",
+      "bytes": 2156,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/NewSession/NewSession.prompt.md",
+      "bytes": 1314,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Tags/Tags.css",
+      "bytes": 2747,
+      "kind": "style"
+    },
+    {
+      "path": "components/controls/Tags/Tags.html",
+      "bytes": 8281,
+      "kind": "other"
+    },
+    {
+      "path": "components/controls/Tags/Tags.prompt.md",
+      "bytes": 7697,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/ContextPanel/ContextPanel.css",
+      "bytes": 3277,
+      "kind": "style"
+    },
+    {
+      "path": "components/data/ContextPanel/ContextPanel.html",
+      "bytes": 5634,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/ContextPanel/ContextPanel.prompt.md",
+      "bytes": 5025,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/MetadataChip/MetadataChip.css",
+      "bytes": 1291,
+      "kind": "style"
+    },
+    {
+      "path": "components/data/MetadataChip/MetadataChip.html",
+      "bytes": 2828,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/MetadataChip/MetadataChip.prompt.md",
+      "bytes": 1412,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/SectionHead/SectionHead.css",
+      "bytes": 583,
+      "kind": "style"
+    },
+    {
+      "path": "components/data/SectionHead/SectionHead.html",
+      "bytes": 1682,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/SectionHead/SectionHead.prompt.md",
+      "bytes": 678,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/SessionItem/SessionItem.css",
+      "bytes": 5044,
+      "kind": "style"
+    },
+    {
+      "path": "components/data/SessionItem/SessionItem.html",
+      "bytes": 7604,
+      "kind": "other"
+    },
+    {
+      "path": "components/data/SessionItem/SessionItem.prompt.md",
+      "bytes": 12212,
+      "kind": "other"
+    },
+    {
+      "path": "components/notices/Banner/Banner.css",
+      "bytes": 1071,
+      "kind": "style"
+    },
+    {
+      "path": "components/notices/Banner/Banner.html",
+      "bytes": 1768,
+      "kind": "other"
+    },
+    {
+      "path": "components/notices/Banner/Banner.prompt.md",
+      "bytes": 1125,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Appearance/Appearance.css",
+      "bytes": 1058,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/Appearance/Appearance.html",
+      "bytes": 2295,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Appearance/Appearance.prompt.md",
+      "bytes": 1125,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/DropOverlay/DropOverlay.css",
+      "bytes": 1023,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/DropOverlay/DropOverlay.html",
+      "bytes": 1157,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/DropOverlay/DropOverlay.prompt.md",
+      "bytes": 887,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/EmptyState/EmptyState.css",
+      "bytes": 994,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/EmptyState/EmptyState.html",
+      "bytes": 1549,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/EmptyState/EmptyState.prompt.md",
+      "bytes": 1044,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Popover/Popover.css",
+      "bytes": 1055,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/Popover/Popover.html",
+      "bytes": 4217,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Popover/Popover.prompt.md",
+      "bytes": 2281,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Resizer/Resizer.css",
+      "bytes": 693,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/Resizer/Resizer.html",
+      "bytes": 2427,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Resizer/Resizer.prompt.md",
+      "bytes": 1075,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Sidebar/Sidebar.css",
+      "bytes": 2697,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/Sidebar/Sidebar.html",
+      "bytes": 7632,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/Sidebar/Sidebar.prompt.md",
+      "bytes": 4483,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/StatusBar/StatusBar.css",
+      "bytes": 1186,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/StatusBar/StatusBar.html",
+      "bytes": 2261,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/StatusBar/StatusBar.prompt.md",
+      "bytes": 965,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/TerminalFrame/TerminalFrame.css",
+      "bytes": 6351,
+      "kind": "style"
+    },
+    {
+      "path": "components/shell/TerminalFrame/TerminalFrame.html",
+      "bytes": 12734,
+      "kind": "other"
+    },
+    {
+      "path": "components/shell/TerminalFrame/TerminalFrame.prompt.md",
+      "bytes": 5978,
+      "kind": "other"
+    }
+  ]
+}

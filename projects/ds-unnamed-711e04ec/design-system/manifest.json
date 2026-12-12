@@ -1,0 +1,41 @@
+{
+ "version": 1,
+ "product": "711e04ec-62e6-4c95-8f97-7c3563f6b181",
+ "odProjectId": "711e04ec-62e6-4c95-8f97-7c3563f6b181",
+ "odDesignSystemId": null,
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/711e04ec-62e6-4c95-8f97-7c3563f6b181",
+ "migratedAt": "2026-12-12T21:17:41.069Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/assets/index.html",
+   "sha256": "8dfb1a7e55e74424e578b57e76b92ac744ccead2120a8f8ecebf634a301623d5",
+   "bytes": 20441,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/index.html.artifact.json",
+   "sha256": "c2bcc120f0b4b91c75ba0da3accbe53cde669d3767802c12b8631e3b0102ad99",
+   "bytes": 337,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/od-cpamc-model-test.dc.html.artifact.json",
+   "sha256": "2b2facd0d3caa0799d9e2fd05d376f81dbb4608c668505ddd860e6ea45331171",
+   "bytes": 371,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "c60c49083997f51a592df118c0068475337afd20b8cfd8e1cd9d5eb0c7e254f6",
+   "bytes": 66404,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/od-cpamc-model-test.dc.html",
+   "sha256": "cbbe4922a04f948922ebbd66cf135fc802ac6d991587d242fc71f12dbb8bb611",
+   "bytes": 27837,
+   "kind": "page"
+  }
+ ]
+}
