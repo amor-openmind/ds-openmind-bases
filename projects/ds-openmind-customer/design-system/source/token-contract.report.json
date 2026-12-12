@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-11-06T11:34:22.839Z",
+  "summary": {
+    "totalTokens": 56,
+    "declaredTokens": 56,
+    "sourceBackedTokens": 13,
+    "sourceBackedA1": 7,
+    "requiredA1": 26,
+    "fallbackTokens": 40,
+    "aliasTokens": 3,
+    "score": 34,
+    "grade": "needs-rebuild",
+    "recommendRebuild": true
+  },
+  "layers": {
+    "A1-identity": {
+      "total": 8,
+      "sourceBacked": 7,
+      "fallback": 1,
+      "alias": 0
+    },
+    "A1-structure": {
+      "total": 18,
+      "sourceBacked": 0,
+      "fallback": 18,
+      "alias": 0
+    },
+    "A2": {
+      "total": 26,
+      "sourceBacked": 5,
+      "fallback": 21,
+      "alias": 0
+    },
+    "B-slot": {
+      "total": 4,
+      "sourceBacked": 1,
+      "fallback": 0,
+      "alias": 3
+    }
+  },
+  "selfCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "layer": "A1-identity",
+      "value": "#FFFFFF",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-bg to --bg by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:40"
+      ],
+      "sourceName": "--om-bg"
+    },
+    {
+      "name": "--surface",
+      "layer": "A1-identity",
+      "value": "#FFFFFF",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-surface to --surface by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:43"
+      ],
+      "sourceName": "--om-surface"
+    },
+    {
+      "name": "--surface-warm",
+      "layer": "B-slot",
+      "value": "#F6F8FA",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-bg-subtle to --surface-warm by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:41"
+      ],
+      "sourceName": "--om-bg-subtle"
+    },
+    {
+      "name": "--fg",
+      "layer": "A1-identity",
+      "value": "#142430",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-fg to --fg by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:45"
+      ],
+      "sourceName": "--om-fg"
+    },
+    {
+      "name": "--fg-2",
+      "layer": "B-slot",
+      "value": "var(--fg)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--fg).",
+      "sources": []
+    },
+    {
+      "name": "--muted",
+      "layer": "A1-identity",
+      "value": "#ECEFF2",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-bg-muted to --muted by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:42"
+      ],
+      "sourceName": "--om-bg-muted"
+    },
+    {
+      "name": "--meta",
+      "layer": "B-slot",
+      "value": "var(--muted)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--muted).",
+      "sources": []
+    },
+    {
+      "name": "--border",
+      "layer": "A1-identity",
+      "value": "#E2E7EB",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-border to --border by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:50"
+      ],
+      "sourceName": "--om-border"
+    },
+    {
+      "name": "--border-soft",
+      "layer": "B-slot",
+      "value": "var(--border)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--border).",
+      "sources": []
+    },
+    {
+      "name": "--accent",
+      "layer": "A1-identity",
+      "value": "#2563eb",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--accent-on",
+      "layer": "A2",
+      "value": "#ffffff",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-hover",
+      "layer": "A2",
+      "value": "color-mix(in oklab, var(--accent), black 8%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-active",
+      "layer": "A2",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--success",
+      "layer": "A2",
+      "value": "#1B7F4B",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-success to --success by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:54"
+      ],
+      "sourceName": "--om-success"
+    },
+    {
+      "name": "--warn",
+      "layer": "A2",
+      "value": "#B45309",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-warning to --warn by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:55"
+      ],
+      "sourceName": "--om-warning"
+    },
+    {
+      "name": "--danger",
+      "layer": "A2",
+      "value": "#B91C1C",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-danger to --danger by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:56"
+      ],
+      "sourceName": "--om-danger"
+    },
+    {
+      "name": "--font-display",
+      "layer": "A1-identity",
+      "value": "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-font-sans to --font-display by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:60"
+      ],
+      "sourceName": "--om-font-sans"
+    },
+    {
+      "name": "--font-body",
+      "layer": "A1-identity",
+      "value": "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-font-sans to --font-body by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:60"
+      ],
+      "sourceName": "--om-font-sans"
+    },
+    {
+      "name": "--font-mono",
+      "layer": "A2",
+      "value": "'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-font-mono to --font-mono by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:61"
+      ],
+      "sourceName": "--om-font-mono"
+    },
+    {
+      "name": "--text-xs",
+      "layer": "A1-structure",
+      "value": "0.75rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-sm",
+      "layer": "A1-structure",
+      "value": "0.875rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-base",
+      "layer": "A1-structure",
+      "value": "1rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-lg",
+      "layer": "A1-structure",
+      "value": "1.125rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-xl",
+      "layer": "A1-structure",
+      "value": "1.375rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-2xl",
+      "layer": "A1-structure",
+      "value": "1.75rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-3xl",
+      "layer": "A1-structure",
+      "value": "2.25rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-4xl",
+      "layer": "A1-structure",
+      "value": "3rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-body",
+      "layer": "A1-structure",
+      "value": "1.55",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-tight",
+      "layer": "A1-structure",
+      "value": "1.15",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--tracking-display",
+      "layer": "A1-structure",
+      "value": "0",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--space-1",
+      "layer": "A2",
+      "value": "4px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-2",
+      "layer": "A2",
+      "value": "8px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-3",
+      "layer": "A2",
+      "value": "12px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-4",
+      "layer": "A2",
+      "value": "16px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-5",
+      "layer": "A2",
+      "value": "20px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-6",
+      "layer": "A2",
+      "value": "24px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-8",
+      "layer": "A2",
+      "value": "32px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-12",
+      "layer": "A2",
+      "value": "48px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-desktop",
+      "layer": "A1-structure",
+      "value": "96px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-tablet",
+      "layer": "A1-structure",
+      "value": "68px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-phone",
+      "layer": "A1-structure",
+      "value": "48px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--radius-sm",
+      "layer": "A2",
+      "value": "8px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-md",
+      "layer": "A2",
+      "value": "12px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-lg",
+      "layer": "A2",
+      "value": "16px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-pill",
+      "layer": "A2",
+      "value": "9999px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-flat",
+      "layer": "A2",
+      "value": "none",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-ring",
+      "layer": "A2",
+      "value": "0 0 0 1px var(--border)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-raised",
+      "layer": "A2",
+      "value": "0 1px 2px rgba(20,36,48,.05), 0 1px 3px rgba(20,36,48,.07)",
+      "confidence": "medium",
+      "reason": "Mapped source token --om-shadow-card to --elev-raised by role/name heuristic.",
+      "sources": [
+        "colors_and_type.css:70"
+      ],
+      "sourceName": "--om-shadow-card"
+    },
+    {
+      "name": "--focus-ring",
+      "layer": "A2",
+      "value": "0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-fast",
+      "layer": "A2",
+      "value": "150ms",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-base",
+      "layer": "A2",
+      "value": "200ms",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--ease-standard",
+      "layer": "A2",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--container-max",
+      "layer": "A1-structure",
+      "value": "1120px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "layer": "A1-structure",
+      "value": "32px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "layer": "A1-structure",
+      "value": "24px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-phone",
+      "layer": "A1-structure",
+      "value": "16px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    }
+  ]
+}

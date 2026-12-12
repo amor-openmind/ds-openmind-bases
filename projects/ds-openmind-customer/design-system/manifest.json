@@ -26,6 +26,12 @@
    "kind": "material"
   },
   {
+   "path": "design-system/assets/assets/autoriv-logo.svg",
+   "sha256": "2c4932fa6d2fb21747fb81495175e340436070254907c689c1b2b7ca5e47fb71",
+   "bytes": 21029,
+   "kind": "material"
+  },
+  {
    "path": "design-system/assets/assets/awm-logo.svg",
    "sha256": "ab8d1df5c489c851bc9e669058b2fe33471f44be719b723af7d75c07b33d99ba",
    "bytes": 8387,
@@ -59,6 +65,12 @@
    "path": "design-system/assets/assets/hummingbird-logo.svg",
    "sha256": "8ad8fe5fb2346e7c07c57e5fa0a6654a32d6909a4233b217b38c6b4bc90eb100",
    "bytes": 43580,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/logo.svg",
+   "sha256": "3a644f9eea3081d3e2f964ef3eeb45ff425f2d7d6ea68dbc0db13e3c2631cf49",
+   "bytes": 570,
    "kind": "material"
   },
   {
@@ -164,6 +176,48 @@
    "kind": "design-system"
   },
   {
+   "path": "design-system/components.html",
+   "sha256": "7ed052cf1c30743fcde7f54233c55d5690214f3069d744274de860696a592bb7",
+   "bytes": 4665,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.manifest.json",
+   "sha256": "a047f66ebd2f6071d30caf13d174c9e5d034e15f0b1ea1c965d52926d49c7179",
+   "bytes": 5662,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/context/provenance.json",
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "bytes": 3,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/context/provenance.md",
+   "sha256": "fa40d4533b2b261f06b9726fa3efb0ead01c114f43eaab9cf411e5bf751e0b25",
+   "bytes": 127,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/contrast-assessment.md",
+   "sha256": "4fff54ae349c49e9b74023267020d3721d8d060581b761fd27c9c94ba2e98266",
+   "bytes": 5026,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design-tokens.json",
+   "sha256": "676aa1ede254b2fc497d4738c37a5cb04f8d2725e54d7f8ddcd19ed6dc973283",
+   "bytes": 16156,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design.md",
+   "sha256": "5f47ec3caba563d04c4e016d896601b0630f4f435fb05189d78b051f5514c775",
+   "bytes": 4431,
+   "kind": "material"
+  },
+  {
    "path": "design-system/ds-bundle.js",
    "sha256": "13c63d3ac44b24c2189e793502cf9bd1b459069ccaecd5f9e71507e61701626e",
    "bytes": 387,
@@ -176,10 +230,40 @@
    "kind": "design-system"
   },
   {
+   "path": "design-system/index.html",
+   "sha256": "5f76e96dc4e8b520dfa1e1c78847545e7371531c836cfd8256cc66c168369b23",
+   "bytes": 6195,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/package.json",
+   "sha256": "cc32821f5cbf26f60d3892f7ebe5b349d120b610fadb88590f88ab9420f2526c",
+   "bytes": 151,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/awm-data-model-guide.html",
+   "sha256": "713d88068acd27dd4a5e2b039c78ac3e777eb188cdd5698450727f253fbc0b2b",
+   "bytes": 325430,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/awm-leitfaden-datenmodell.html",
+   "sha256": "d5ec3ff99c51f72f5d18bb2577415f22256132c9af8651a586997bd86a721d39",
+   "bytes": 327379,
+   "kind": "material"
+  },
+  {
    "path": "design-system/pages/awm-mirror-report.dc.html",
    "sha256": "1286887b6a2ce564b0d14943b51f0ca164a830c482ea8c723a06164154ee2d8b",
    "bytes": 150056,
    "kind": "page"
+  },
+  {
+   "path": "design-system/pages/awm-mirror-report.html",
+   "sha256": "3a9923dbfa61374c831ea95737211e5ef2ed07031a9fb4bcfd4a64b7de745b8c",
+   "bytes": 166173,
+   "kind": "material"
   },
   {
    "path": "design-system/pages/awm-powerbi-report.dc.html",
@@ -212,6 +296,12 @@
    "kind": "page"
   },
   {
+   "path": "design-system/pages/gewo-introduction.html",
+   "sha256": "43693055f6343c745d58dfb25f06270df8b33e7c0aeba658863602fd6b733df5",
+   "bytes": 207890,
+   "kind": "material"
+  },
+  {
    "path": "design-system/pages/gewo-offline-mirror-report.dc.html",
    "sha256": "1c6c0bb66856197cf1678fe5292b7c34696a1fe16d99edd2943cf19bca71d679",
    "bytes": 32475,
@@ -228,6 +318,12 @@
    "sha256": "14f53d07ebe672150f903ee1f90415f3321d14b1c17958885219b597cebb75c0",
    "bytes": 225041,
    "kind": "page"
+  },
+  {
+   "path": "design-system/pages/gewo-requirements.html",
+   "sha256": "fca8dd6f60dafad592910ffed3aececf4232b7288cbaff78be3c069923605592",
+   "bytes": 241161,
+   "kind": "material"
   },
   {
    "path": "design-system/pages/hummingbird-architecture-2-0-roadmap-v2.dc.html",
@@ -258,6 +354,18 @@
    "sha256": "6eaf3b786c6e12688758bf31503012e41172887bff3da031de78c1f68f55fe96",
    "bytes": 144065,
    "kind": "page"
+  },
+  {
+   "path": "design-system/pages/mds-introduction.html",
+   "sha256": "60c89ba62fb37eb1697d0eed10f49505c94ee35c9d4bc6f0412aa63556c30646",
+   "bytes": 160182,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/mds-requirements.html",
+   "sha256": "322759eb8860e3a08ebe61887fb770c1e682815ad891fafacfd19044c495e712",
+   "bytes": 193446,
+   "kind": "material"
   },
   {
    "path": "design-system/pages/pesch-bdc-20261008-ideas.dc.html",
@@ -296,10 +404,220 @@
    "kind": "page"
   },
   {
+   "path": "design-system/preview/app.html",
+   "sha256": "d4b4538f685e1ac1bd1b0f11d882d949378dec945596f4bd7b312c9342bec706",
+   "bytes": 2471,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-assets.html",
+   "sha256": "acc8ecf1e1c3eb211855cb3b53b15a83391737ebdb15ff2e6f183f94bcad55a9",
+   "bytes": 5499,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-primary.html",
+   "sha256": "ba0578e2c7b51860e33441218a6fa7cec83c7d813a2f2b07d4054a3d95907c63",
+   "bytes": 5069,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-dark.html",
+   "sha256": "864d8004b3dbd0dd4da1f7687b468bcd22510c52d5c75df49f50cabca2f08996",
+   "bytes": 5081,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-light.html",
+   "sha256": "9522557120a9333aa12a39eaeec85725f2d16ef6f405abcc3a5d4b0621be3245",
+   "bytes": 5084,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors.html",
+   "sha256": "72e6eb4ea8ff67e3a3deed21846f28e41a9c10b51f3a48db98350865082711af",
+   "bytes": 3289,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-buttons.html",
+   "sha256": "b635b4f8f1f72342458ae34eda54a2414cdfe27f05ef01a33910ceac6a97d009",
+   "bytes": 4613,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-inputs.html",
+   "sha256": "cd35be854b37b7142457a2d9a458509dea08a9fa1e50295bb667eb2f2dea8dfc",
+   "bytes": 4681,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components.html",
+   "sha256": "bb484f9fac6c000a75ba4b6b4447d1a90be0fd174a1ce25cb8be83f09f59bff0",
+   "bytes": 52044,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/foundations.html",
+   "sha256": "8d79750701cac7ed62985520fb7896e50e8c10e0785982734550cbfce37d9008",
+   "bytes": 90390,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-radius.html",
+   "sha256": "bcd05c58299f53f6152c297b36c382cc66823798a5fb4ae1463bafb4ea55d64b",
+   "bytes": 5094,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-shadows.html",
+   "sha256": "e54b83368609352c5e7fb6be67ae301da00a2fb64b165987fc3e33f77772d49b",
+   "bytes": 5103,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-tokens.html",
+   "sha256": "7ed48308a5a1c6870bf9af6993ed7539bf74a0dcbb57b6794b62b22fe26ab18d",
+   "bytes": 5097,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing.html",
+   "sha256": "6dfb7517b39fd14a816fc10413c2411791d09d47193a6e1339d8023aded8645b",
+   "bytes": 2873,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography-specimens.html",
+   "sha256": "b0cc01b6eda43036613407f5ff358ccd566703cae98b5cab3e298459f5bdc886",
+   "bytes": 4677,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography.html",
+   "sha256": "2f17963348c70ea4ba43d239a679c130e14162d3cb268e0462de39f0d315b0f8",
+   "bytes": 2342,
+   "kind": "material"
+  },
+  {
    "path": "design-system/readme.md",
    "sha256": "cfc4fafe2d40378e768b89d8df731e6fe3d620c671514188488e4d8a63b9f686",
    "bytes": 3980,
    "kind": "design-system"
+  },
+  {
+   "path": "design-system/skill.md",
+   "sha256": "8e99e0d6eb88ff93b36cd56be93e57e3d486a187d3e1df5655762cba2ad713d5",
+   "bytes": 1790,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/evidence.md",
+   "sha256": "d73e244f43bda3547cccc3bdd14b6ce5d1eae3f2ed1800ce7000640ca8bc4872",
+   "bytes": 2510,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/scanned-files.json",
+   "sha256": "c46901df99efbd678d260446416f497c647b479061f51f4c1855fb47b489f532",
+   "bytes": 2260,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/snippets/index.json",
+   "sha256": "4ff909e7542bb0b9c685ac105729abeed2a5e4e47f0d7d6c9574073c3a47c567",
+   "bytes": 43,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/token-contract.report.json",
+   "sha256": "8c1ab3a9ed8d291d18d5ecac8a1be6464782f39b7c92c7b6dca33b6171ea52a1",
+   "bytes": 15095,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/tokens.source.json",
+   "sha256": "d5be585ade51c55df38935263c50d59a54e49be76f59cd4ae79505dbe0b50401",
+   "bytes": 7024,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/assets/readme.md",
+   "sha256": "14bd2b6591107125abbbf71bea1a972ca137b540ac746df0fe5d293fc19d1ec8",
+   "bytes": 85,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/components/design-system-reference.tsx",
+   "sha256": "85dc09a5fd751d099b1b76864922d58c6d6fad13b8aaa3bdebcc012d8028ef41",
+   "bytes": 259,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/tailwind-v4.css",
+   "sha256": "a7b994dcb47b5b3e53f25f2b1de2bac12e2db95e8d09237a3d115e26806ece0b",
+   "bytes": 2235,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/tokens.css",
+   "sha256": "bd8eebc45830c9f291be9a179d6efb074891a774e72f11378d50ab3b67aae31f",
+   "bytes": 1813,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/app.jsx",
+   "sha256": "02af1a0bf3c70e8e814e74cd7e4a23932c2236a8f31b2823c40d83b928ae5a03",
+   "bytes": 1886,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/assistantslist.jsx",
+   "sha256": "1a495b48186df4dfece85933650487229316d5e82ae80f99b398da4814ba3ead",
+   "bytes": 1984,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/chatarea.jsx",
+   "sha256": "4c71f1a0e8999d6d3ce9cc31a6b73e7185404c638d69ca9b5c5e5268bd341523",
+   "bytes": 1826,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/inputbar.jsx",
+   "sha256": "392164bf884cbcb53016d47a4c4aadf2645527543f7df7c2df449ab7ad5017f7",
+   "bytes": 1490,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/messagebubble.jsx",
+   "sha256": "1b466905d8945dddc336101b9f903afcd2dfcf03082fcd5435b6247cc56b67f7",
+   "bytes": 1307,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/sidebar.jsx",
+   "sha256": "c63d9731033a80d49b6306e2dfcad326080685937b94c80fa142efc053458f39",
+   "bytes": 1729,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/index.html",
+   "sha256": "2fb6ff78f0920faa01bf48ed39b650bcfd260a362718e3ad0a972e1a8de7b413",
+   "bytes": 2199,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/readme.md",
+   "sha256": "e4fe20a7e01710030e5ebf4600be328c07d5621ff1eb93a5365d20baaf8d66e7",
+   "bytes": 1484,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/usage.md",
+   "sha256": "72625f8a82c83106d238a638062f5d82ebcf9b3ccb4704cbb34bc8ed3774cc60",
+   "bytes": 1070,
+   "kind": "material"
   }
  ]
 }

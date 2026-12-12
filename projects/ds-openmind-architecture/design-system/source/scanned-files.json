@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/claude-design-depot/design-systems/Openmind Architecture Design",
+  "files": [
+    {
+      "path": "Architecture Diagram Design System.dc.html",
+      "bytes": 16023,
+      "kind": "other"
+    },
+    {
+      "path": "UML Diagram Type and Relationship System.dc.html",
+      "bytes": 4921,
+      "kind": "other"
+    },
+    {
+      "path": "_adherence.oxlintrc.json",
+      "bytes": 967,
+      "kind": "other"
+    },
+    {
+      "path": "_ds_bundle.js",
+      "bytes": 354,
+      "kind": "other"
+    },
+    {
+      "path": "_ds_manifest.json",
+      "bytes": 727,
+      "kind": "other"
+    },
+    {
+      "path": "architecture.css",
+      "bytes": 8785,
+      "kind": "style"
+    },
+    {
+      "path": "connectors.js",
+      "bytes": 5911,
+      "kind": "other"
+    },
+    {
+      "path": "support.js",
+      "bytes": 61621,
+      "kind": "other"
+    }
+  ]
+}

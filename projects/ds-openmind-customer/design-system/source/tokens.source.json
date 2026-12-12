@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 55,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--om-orange",
+      "value": "#F57600",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-orange-600",
+      "value": "#EE7D00",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-orange-50",
+      "value": "#FFF3E6",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-navy",
+      "value": "#142430",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-navy-2",
+      "value": "#1E3446",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-steel",
+      "value": "#485868",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-slate",
+      "value": "#5B6F7C",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-red",
+      "value": "#ED1941",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust",
+      "value": "var(--cust-awm)",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust",
+      "value": "#0090D4",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-2",
+      "value": "#00A7D5",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-ink",
+      "value": "#1D1D1B",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-autoriv",
+      "value": "#0090D4",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-autoriv-2",
+      "value": "#00A7D5",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-awm",
+      "value": "#1B4586",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--cust-awm-2",
+      "value": "#2E5FA8",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-bg",
+      "value": "#FFFFFF",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-bg-subtle",
+      "value": "#F6F8FA",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-bg-muted",
+      "value": "#ECEFF2",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-surface",
+      "value": "#FFFFFF",
+      "source": "colors_and_type.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--om-surface-alt",
+      "value": "#FAFBFC",
+      "source": "colors_and_type.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--om-fg",
+      "value": "#142430",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--om-fg-muted",
+      "value": "#45535F",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--om-fg-subtle",
+      "value": "#6B7883",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--om-fg-faint",
+      "value": "#9AA6AF",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--om-fg-on-dark",
+      "value": "#C7D2DA",
+      "source": "colors_and_type.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--om-border",
+      "value": "#E2E7EB",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-border-strong",
+      "value": "#C6CED4",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-success",
+      "value": "#1B7F4B",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-success-bg",
+      "value": "#E7F5EC",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-success-border",
+      "value": "#BBE3C8",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-warning",
+      "value": "#B45309",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-warning-bg",
+      "value": "#FEF3E0",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-warning-border",
+      "value": "#F5CB81",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-danger",
+      "value": "#B91C1C",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-danger-bg",
+      "value": "#FDECEC",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-danger-border",
+      "value": "#F3BCBC",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-info",
+      "value": "#0090D4",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-info-bg",
+      "value": "#E6F4FB",
+      "source": "colors_and_type.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--om-info-border",
+      "value": "#B3DCF0",
+      "source": "colors_and_type.css",
+      "normalizedRole": "border"
+    },
+    {
+      "name": "--om-font-sans",
+      "value": "'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "source": "colors_and_type.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--om-font-mono",
+      "value": "'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace",
+      "source": "colors_and_type.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--om-s-4",
+      "value": "4px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-8",
+      "value": "8px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-12",
+      "value": "12px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-16",
+      "value": "16px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-24",
+      "value": "24px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-32",
+      "value": "32px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-48",
+      "value": "48px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-s-64",
+      "value": "64px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-r-sm",
+      "value": "4px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-r-md",
+      "value": "8px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-r-lg",
+      "value": "12px",
+      "source": "colors_and_type.css"
+    },
+    {
+      "name": "--om-shadow-card",
+      "value": "0 1px 2px rgba(20,36,48,.05), 0 1px 3px rgba(20,36,48,.07)",
+      "source": "colors_and_type.css",
+      "normalizedRole": "surface"
+    },
+    {
+      "name": "--doc-margin",
+      "value": "18mm",
+      "source": "colors_and_type.css"
+    }
+  ]
+}

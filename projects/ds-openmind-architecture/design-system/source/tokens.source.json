@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 5,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--blue",
+      "value": "#7ACFF5",
+      "source": "architecture.css"
+    },
+    {
+      "name": "--paper",
+      "value": "#F2F3F5",
+      "source": "architecture.css"
+    },
+    {
+      "name": "--white",
+      "value": "#FFF",
+      "source": "architecture.css"
+    },
+    {
+      "name": "--ink",
+      "value": "#000",
+      "source": "architecture.css"
+    },
+    {
+      "name": "--gray",
+      "value": "#C0C0C0",
+      "source": "architecture.css"
+    }
+  ]
+}

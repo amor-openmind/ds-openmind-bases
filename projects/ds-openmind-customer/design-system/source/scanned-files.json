@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/claude-design-depot/design-systems/OPEN MIND Customer Materials Design System",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3980,
+      "kind": "readme"
+    },
+    {
+      "path": "_adherence.oxlintrc.json",
+      "bytes": 3996,
+      "kind": "other"
+    },
+    {
+      "path": "_ds_bundle.js",
+      "bytes": 387,
+      "kind": "other"
+    },
+    {
+      "path": "_ds_manifest.json",
+      "bytes": 6440,
+      "kind": "other"
+    },
+    {
+      "path": "colors_and_type.css",
+      "bytes": 16363,
+      "kind": "style"
+    },
+    {
+      "path": "contrast-assessment.md",
+      "bytes": 5026,
+      "kind": "other"
+    },
+    {
+      "path": "assets/ateliers-pesch-logo-20261008-inline.svg",
+      "bytes": 16650,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/ateliers-pesch-logo-20261008.svg",
+      "bytes": 15892,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/autoriv-logo.svg",
+      "bytes": 21029,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/awm-logo.svg",
+      "bytes": 629,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/hummingbird-logo.svg",
+      "bytes": 35806,
+      "kind": "asset"
+    },
+    {
+      "path": "assets/openmind-logo.svg",
+      "bytes": 7305,
+      "kind": "asset"
+    },
+    {
+      "path": "pages/awm-data-model-guide.html",
+      "bytes": 325430,
+      "kind": "other"
+    },
+    {
+      "path": "pages/awm-leitfaden-datenmodell.html",
+      "bytes": 327379,
+      "kind": "other"
+    },
+    {
+      "path": "pages/awm-mirror-report.html",
+      "bytes": 166173,
+      "kind": "other"
+    },
+    {
+      "path": "pages/gewo-introduction.html",
+      "bytes": 207890,
+      "kind": "other"
+    },
+    {
+      "path": "pages/gewo-requirements.html",
+      "bytes": 241161,
+      "kind": "other"
+    },
+    {
+      "path": "pages/mds-introduction.html",
+      "bytes": 160182,
+      "kind": "other"
+    },
+    {
+      "path": "pages/mds-requirements.html",
+      "bytes": 193446,
+      "kind": "other"
+    },
+    {
+      "path": "preview/components.html",
+      "bytes": 52044,
+      "kind": "other"
+    },
+    {
+      "path": "preview/foundations.html",
+      "bytes": 90390,
+      "kind": "other"
+    }
+  ]
+}

@@ -8,6 +8,12 @@
  "basedOn": "design-system",
  "files": [
   {
+   "path": "design-system/adherence.oxlintrc.json",
+   "sha256": "da5e30bf78537ff2e550bfc75571634b494f30de5d7ef487bd12ed28ab7d4b6b",
+   "bytes": 967,
+   "kind": "material"
+  },
+  {
    "path": "design-system/architecture-diagram-design-system.dc.html",
    "sha256": "50eade68340fefe5f03066be203f31ffe32aa6d74003b13ecdc6c734ec0b6414",
    "bytes": 16023,
@@ -20,9 +26,33 @@
    "kind": "design-system"
   },
   {
+   "path": "design-system/assets/assets/logo.svg",
+   "sha256": "8e6b6b8a5d003f618ac507ccc227b0905a5b869fc9d1a7744678b59b7758cfbd",
+   "bytes": 542,
+   "kind": "material"
+  },
+  {
    "path": "design-system/assets/support.js",
    "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
    "bytes": 61621,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/colors-and-type.css",
+   "sha256": "592590e7aed3dc5dbc333684aa7e0231fac0d10a5d1b3682b536188f6877214e",
+   "bytes": 2471,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.html",
+   "sha256": "9b33110b8bc40cc5f2aef49f02db3fc3b33ae14285ad8dee48a88f4ff90ed735",
+   "bytes": 4694,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/components.manifest.json",
+   "sha256": "5cff169bb4ca24dc940d928595f996a21ea5118c8e7f41c8cd58e25387c59bbd",
+   "bytes": 5634,
    "kind": "material"
   },
   {
@@ -48,6 +78,54 @@
    "sha256": "e8811ef14d91ea5f51946c85cd5fb227da6d0a40b37bfb9df2123d0a8c8098ea",
    "bytes": 8397,
    "kind": "design-system"
+  },
+  {
+   "path": "design-system/context/provenance.json",
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "bytes": 3,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/context/provenance.md",
+   "sha256": "ef4df821fe53d05600acc8b0831155ce2cb53a6bc1ad7133c64211f5f05d98d6",
+   "bytes": 113,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design-tokens.json",
+   "sha256": "94e006309871edb09156774b87bede2083f537668282da50b46cbd930f575e15",
+   "bytes": 15171,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/design.md",
+   "sha256": "fbd5d92884c7d5852841d236d12332350ab245af3f5b6a0bca3bc0d6c164fff3",
+   "bytes": 1107,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ds-bundle.js",
+   "sha256": "ce49926d87170cbdb3ff7bb5d2cef8a21323b2db9de32c03e0a3170c31148095",
+   "bytes": 354,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ds-manifest.json",
+   "sha256": "992ecc8e5706296aa840e0473e41128ce8440b8a7f2d63d224d22b8a082639a2",
+   "bytes": 727,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/index.html",
+   "sha256": "ec7ed65066731a93164a73c4c697ae61242d43af383774f916effeca89d73f3c",
+   "bytes": 5889,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/package.json",
+   "sha256": "f5a6a95e3cf22c7172ca02fa31f1eff8af759e305a75846c2029c1adbd43071f",
+   "bytes": 137,
+   "kind": "material"
   },
   {
    "path": "design-system/pages/00-canonical-glossary---connector-and-tool-logistics-terms.dc.html",
@@ -168,6 +246,12 @@
    "sha256": "b9edf0d80c2e0123834b753fbb25727965e8922599f91c1ec876c79020639537",
    "bytes": 2130,
    "kind": "page"
+  },
+  {
+   "path": "design-system/pages/architecture-diagram-design-system.dc.html",
+   "sha256": "f85e48cea61b7730fe83c9b30262555f5fd5ce7904985fe48b017e6d2ee414fc",
+   "bytes": 16024,
+   "kind": "material"
   },
   {
    "path": "design-system/pages/bdc-act-01-activity-diagram---dry-run-inventory-jsonl-extraction-import-and-parity.dc.html",
@@ -1856,16 +1940,226 @@
    "kind": "page"
   },
   {
+   "path": "design-system/pages/uml-diagram-type-and-relationship-system.dc.html",
+   "sha256": "12cf96b29a1db837ebff2347a33d041efc9a6e2700431ef434c69f63b151a0c3",
+   "bytes": 4924,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/app.html",
+   "sha256": "347df240922aeb776179ce0f8eaa02b57d2ff2f56a82e9227b93fdcfbe348d01",
+   "bytes": 2429,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/brand-assets.html",
+   "sha256": "6ddb963591e18caf07ee30f044f22c0a38f5538117b9a51e9f51f7874bcbf2a7",
+   "bytes": 5429,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-primary.html",
+   "sha256": "ba0578e2c7b51860e33441218a6fa7cec83c7d813a2f2b07d4054a3d95907c63",
+   "bytes": 5069,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-dark.html",
+   "sha256": "864d8004b3dbd0dd4da1f7687b468bcd22510c52d5c75df49f50cabca2f08996",
+   "bytes": 5081,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors-theme-light.html",
+   "sha256": "9522557120a9333aa12a39eaeec85725f2d16ef6f405abcc3a5d4b0621be3245",
+   "bytes": 5084,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/colors.html",
+   "sha256": "a0b1f6f8b8132c9c5247a8b470bb0973be69618fefd6809611ab5b54aee677d0",
+   "bytes": 3275,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-buttons.html",
+   "sha256": "f5aecb5630e9ab5e4661ead69617d9081930c15f01f860cd221b2900432ad751",
+   "bytes": 4585,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/components-inputs.html",
+   "sha256": "1a1136ca0a52b987c58893ca5f1c856515d51b55bc287738707355933927f086",
+   "bytes": 4653,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-radius.html",
+   "sha256": "bcd05c58299f53f6152c297b36c382cc66823798a5fb4ae1463bafb4ea55d64b",
+   "bytes": 5094,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-shadows.html",
+   "sha256": "e54b83368609352c5e7fb6be67ae301da00a2fb64b165987fc3e33f77772d49b",
+   "bytes": 5103,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing-tokens.html",
+   "sha256": "7ed48308a5a1c6870bf9af6993ed7539bf74a0dcbb57b6794b62b22fe26ab18d",
+   "bytes": 5097,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/spacing.html",
+   "sha256": "5aac1a193f4d6bc159ba1de3dd722c14116ee45601ed35b27355216259a72aa3",
+   "bytes": 2859,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography-specimens.html",
+   "sha256": "274e84aeea3786707d0b0666731d29e1499ca13aa18b8f42e7b1933d8515ec71",
+   "bytes": 4663,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/preview/typography.html",
+   "sha256": "ce652f7020264d1403d594a93017893fb7c4ebca194fc555952d3ff7aac3bda5",
+   "bytes": 2328,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/readme.md",
+   "sha256": "1e02e25bd0970b2dbde3841b5f33d33dd94ac987820b6cfae4997d1d4ca74343",
+   "bytes": 1301,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/skill.md",
+   "sha256": "ce560db41b2eccc31d215b00c3ef711c0eb240da212ba803da0f7b679b7208ec",
+   "bytes": 1734,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/evidence.md",
+   "sha256": "600a164b435b68ec2172b5947a173edfd4b581ea9673bec71ce7ed66fe4b1886",
+   "bytes": 567,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/scanned-files.json",
+   "sha256": "e35e323d342336845df363d9fb29fb7c18f83a7cc53b371623a85c60a8230da2",
+   "bytes": 912,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/snippets/index.json",
+   "sha256": "4ff909e7542bb0b9c685ac105729abeed2a5e4e47f0d7d6c9574073c3a47c567",
+   "bytes": 43,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/token-contract.report.json",
+   "sha256": "7ae2fcc2e2edc74993dfcf85bb9485c4dae5bbcc80a733207dd9dec4c3ac56b4",
+   "bytes": 14110,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/source/tokens.source.json",
+   "sha256": "1e10403033638106acd6e2695246b6fcbe350f20b4cd00dada5483eebdea821d",
+   "bytes": 667,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/assets/readme.md",
+   "sha256": "14bd2b6591107125abbbf71bea1a972ca137b540ac746df0fe5d293fc19d1ec8",
+   "bytes": 85,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/src/components/design-system-reference.tsx",
+   "sha256": "d5bbc302dfb6d234747a9423bfe61c43cd6f3efa6e67a1b9b255536bb7871fca",
+   "bytes": 245,
+   "kind": "material"
+  },
+  {
    "path": "design-system/support.js",
    "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
    "bytes": 61621,
    "kind": "design-system"
   },
   {
+   "path": "design-system/tailwind-v4.css",
+   "sha256": "a7b994dcb47b5b3e53f25f2b1de2bac12e2db95e8d09237a3d115e26806ece0b",
+   "bytes": 2235,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/tokens.css",
+   "sha256": "ac97158bdb7b31424583778090d5ce7dbfdd9268527cadc2496749871b86cd9f",
+   "bytes": 1870,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/app.jsx",
+   "sha256": "611e129961278ae9ec73ca9e680652150f5829265e7b693099f787f2af61aad6",
+   "bytes": 1872,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/assistantslist.jsx",
+   "sha256": "67aec775b70a2c8ca59b4dc5d72a3866fe6541e88240fb69c9b22ea5f2be8cf8",
+   "bytes": 1970,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/chatarea.jsx",
+   "sha256": "7024010f4470f1c2e3f9ec682d6428193172aa453b2f471635119de1379a6291",
+   "bytes": 1798,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/inputbar.jsx",
+   "sha256": "f1d369b13a97f664335d9de62a05da0b89b3bdbeee3ef67c03f924cd7978d714",
+   "bytes": 1476,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/messagebubble.jsx",
+   "sha256": "f764401f9b932372eb274cde00708c73ef35f14a4e7efcca339e4b98010b68a3",
+   "bytes": 1293,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/components/sidebar.jsx",
+   "sha256": "f3e762693d4b7533bcd3140c9986270cbfb14988ae32817538b6ba261f39c899",
+   "bytes": 1715,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/index.html",
+   "sha256": "6a2df1836f158cd4c3c2e75257f1a913c1956bf49e41f4dc2e52dc2e753778ab",
+   "bytes": 2143,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/ui-kits/app/readme.md",
+   "sha256": "6e11411358467ebd9cafd8f1d20cf6b8268c634d94bfbeb3f9edbf552677ffaf",
+   "bytes": 1470,
+   "kind": "material"
+  },
+  {
    "path": "design-system/uml-diagram-type-and-relationship-system.dc.html",
    "sha256": "e990de6e3ae07d170d2f07e0ef089c55a6dec1d4ec2ee5d951a043e5a858fa26",
    "bytes": 4921,
    "kind": "design-system"
+  },
+  {
+   "path": "design-system/usage.md",
+   "sha256": "4b4ded2d376f7237bbd787a262eb352ccaf8cb8ad936e2fd8b208406bb5915bd",
+   "bytes": 1055,
+   "kind": "material"
   }
  ]
 }
