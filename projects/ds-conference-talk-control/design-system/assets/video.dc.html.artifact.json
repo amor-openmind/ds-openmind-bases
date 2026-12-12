@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "video.dc.html",
+  "entry": "video.dc.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-29T19:02:05.044Z",
+  "updatedAt": "2026-11-29T19:02:05.044Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Coding Agents — video</title>
+<style>
+:root{--c-black:#000000;--c-muted:#8a929c;--t-md:1rem;--s-5:24px;--f-sans:system-ui,"Segoe UI",-apple-system,sans-serif}
+html,body{margin:0;height:100%;background:var(--c-black);overflow:hidden;cursor:none}
+#v{width:100vw;height:100vh;object-fit:contain;display:block;background:var(--c-black)}
+#none{position:fixed;inset:0;display:grid;place-items:center;padding:var(--s-5);color:var(--c-muted);font:var(--t-md)/1.5 var(--f-sans);text-align:center;cursor:default}
+#none[hidden]{display:none}
+</style>
+</head>
+<body>
+<video id="v" preload="auto" playsinline disablepictureinpicture data-od-id="video"></video>
+<p id="none" hidden data-od-id="video-missing">No video file found. Put talk.mp4 next to this page, then press open video window again on the control page.</p>
+<script>
+(function(){
+var v=document.getElementById("v"),none=document.getElementById("none");
+var q=new URLSearchParams(location.search);
+if(q.get("lang")==="de")none.textContent="Keine Videodatei gefunden. Legen Sie talk.mp4 neben diese Seite und drücken Sie auf der Steuerseite erneut Videofenster öffnen.";
+if(q.get("scene")==="missing"){none.hidden=false;return}
+v.src=q.get("src")||"talk.mp4";
+v.addEventListener("error",function(){none.hidden=false});
+v.addEventListener("loadeddata",function(){v.pause();v.currentTime=0;if(window.opener)window.opener.postMessage({type:"video-ready",duration:v.duration},"*")});
+window.addEventListener("message",function(e){var d=e.data||{};
+  if(d.type==="play")v.play();else if(d.type==="pause")v.pause();
+  else if(d.type==="seek")v.currentTime=d.t;else if(d.type==="rate")v.playbackRate=d.r});
+})();
+</script>
+</body>
+</html>

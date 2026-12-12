@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "product": "conference-talk-control-2026",
+ "odProjectId": "conference-talk-control-2026",
+ "odDesignSystemId": null,
+ "sourcePath": "/Users/a.mor/Library/Application Support/Open Design/namespaces/release-stable/data/projects/conference-talk-control-2026",
+ "migratedAt": "2026-12-12T21:14:52.437Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/assets/control.dc.html.artifact.json",
+   "sha256": "5b0d36dae09542ca49bc9b2d49a70d1fe951c9521d13e5bc787b5a6adbf3fc3a",
+   "bytes": 347,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/control.states.md",
+   "sha256": "a9a2ce83d4988456dd47685b3756b68bbbb5303530f4275ca849c630f43662a7",
+   "bytes": 13767,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "414a7e13828d335d34bec602f1f7f9e6ba91d6b3fb5e2a6a424954580408e70a",
+   "bytes": 61621,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/video.dc.html.artifact.json",
+   "sha256": "a69622555dae38ae4463edb6af0643f3d18e8ac3871824da104d919f8faa430c",
+   "bytes": 343,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/control.dc.html",
+   "sha256": "90cd3b95709df344f1a6f7e503b2a60172d326d29e53d0c0f1cfc7d1456fa3b0",
+   "bytes": 29097,
+   "kind": "page"
+  },
+  {
+   "path": "design-system/pages/video.dc.html",
+   "sha256": "2a5b7da30fcfe2faffb852760f057a19d35be95384c0f10657a09b5ac62552eb",
+   "bytes": 1830,
+   "kind": "page"
+  }
+ ]
+}

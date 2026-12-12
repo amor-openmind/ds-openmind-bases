@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Coding Agents — talk control</title>
+<style>
+/* Page tokens: the project has no linked design system, so this block is the system (see control.states.md). */
+:root{
+  --c-bg:#0d1014; --c-surface:#161a20; --c-surface-2:#1e232b; --c-border:#2c333d;
+  --c-fg:#f2f4f7; --c-muted:#a3acb8; --c-now-bg:#1d2a3a; --c-accent:#6cb2ff;
+  --c-play:#17773f; --c-play-hover:#13652f; --c-pause:#b42318; --c-pause-hover:#991d14; --c-on-solid:#ffffff;
+  --c-amber:#f5b53d; --c-amber-bg:#2a2210; --c-amber-fg:#ffd98a; --c-warn-fg:#ffb4a8;
+  --f-sans:system-ui,"Segoe UI",-apple-system,sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+  --t-sm:.875rem; --t-md:1rem; --t-lg:1.25rem; --t-xl:1.6rem; --t-now:2rem; --t-clock:1.75rem;
+  --w-reg:400; --w-med:600; --w-bold:700;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-8:48px;
+  --r-1:6px; --r-2:10px; --b-1:1px; --b-2:2px; --b-3:3px;
+  --hit:44px; --hit-lg:56px; --hit-sm:32px; --col:46em; --dur:150ms; --dur-pulse:900ms;
+  --w-pp:10.5rem; --w-seg:3.6rem; --w-track:8rem; --w-t:4.2rem; --w-t-narrow:3.4rem; --w-num:2.25rem; --w-card:40rem;
+  --lh-body:1.5; --lh-line:1.45; --lh-step:1.4; --lh-clock:1.1; --lh-t:2.1; --lh-t-now:2.6;
+  --h-status:2rem; --h-state-narrow:6em; --h-state-wide:3em; --h-state-mid:4.5em; --h-hint:3em; --pad-tail:40vh; --o-pulse:.55; --r-round:50%;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --c-bg:#f7f8fa; --c-surface:#ffffff; --c-surface-2:#eef0f3; --c-border:#d3d8df;
+    --c-fg:#12161c; --c-muted:#4d5663; --c-now-bg:#e3eefc; --c-accent:#1d5fbf;
+    --c-amber:#b7791f; --c-amber-bg:#fff4dc; --c-amber-fg:#6b4300; --c-warn-fg:#a3261a;
+    color-scheme:light;
+  }
+}
+[data-theme="light"]{
+  --c-bg:#f7f8fa; --c-surface:#ffffff; --c-surface-2:#eef0f3; --c-border:#d3d8df;
+  --c-fg:#12161c; --c-muted:#4d5663; --c-now-bg:#e3eefc; --c-accent:#1d5fbf;
+  --c-amber:#b7791f; --c-amber-bg:#fff4dc; --c-amber-fg:#6b4300; --c-warn-fg:#a3261a;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--c-bg);color:var(--c-fg);font:var(--w-reg) var(--t-md)/var(--lh-body) var(--f-sans);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:var(--b-3) solid var(--c-accent);outline-offset:var(--b-2)}
+
+/* Control bar */
+#bar{flex:none;background:var(--c-surface);border-bottom:var(--b-1) solid var(--c-border);padding:var(--s-3) var(--s-5);display:grid;gap:var(--s-3)}
+.row1{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-5)}
+/* Wide status row: the status line has one fixed height (two lines), the key help sits on its own line below, so no message changes the bar height. */
+.row2{display:grid;gap:var(--s-2)}
+#pp{min-width:var(--w-pp);min-height:var(--hit-lg);padding:0 var(--s-5);border:0;border-radius:var(--r-2);font-size:var(--t-lg);font-weight:var(--w-bold);background:var(--c-pause);color:var(--c-on-solid);transition:background-color var(--dur)}
+#pp:hover{background:var(--c-pause-hover)}
+#pp.paused{background:var(--c-play)}
+#pp.paused:hover{background:var(--c-play-hover)}
+.clock{display:grid}
+.clock .k{font-size:var(--t-sm);color:var(--c-muted);font-weight:var(--w-med);white-space:nowrap}
+.clock .v{font:var(--w-bold) var(--t-clock)/var(--lh-clock) var(--f-mono);font-variant-numeric:tabular-nums}
+.clock .v.sub{color:var(--c-muted)}
+.spd{display:inline-flex;border:var(--b-1) solid var(--c-border);border-radius:var(--r-2);overflow:hidden}
+.spd button{min-height:var(--hit);min-width:var(--w-seg);padding:0 var(--s-3);border:0;background:var(--c-surface-2);font:var(--w-med) var(--t-md) var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;transition:background-color var(--dur)}
+.spd button+button{border-left:var(--b-1) solid var(--c-border)}
+.spd button:hover{background:var(--c-border)}
+.spd button.on{background:var(--c-fg);color:var(--c-bg)}
+.spd button.on::before{content:"✓ "}
+.btn{min-height:var(--hit);padding:0 var(--s-4);border:var(--b-1) solid var(--c-border);border-radius:var(--r-2);background:var(--c-surface-2);font-weight:var(--w-med);white-space:nowrap;transition:background-color var(--dur)}
+.btn:hover{background:var(--c-border)}
+.btn.warn{border-color:var(--c-warn-fg);color:var(--c-warn-fg)}
+.btn.primary{background:var(--c-play);border-color:var(--c-play);color:var(--c-on-solid)}
+.btn.primary:hover{background:var(--c-play-hover)}
+.btn[disabled]{cursor:not-allowed;color:var(--c-muted);background:var(--c-surface);border-style:dashed}
+.grp{display:inline-flex;gap:var(--s-2)}
+.ctl{display:contents}
+.scene-wrap{margin-left:auto;display:grid;justify-items:end}
+.scene-wrap .k{font-size:var(--t-sm);color:var(--c-muted)}
+#scene{font-size:var(--t-lg);font-weight:var(--w-bold);display:flex;gap:var(--s-2)}
+#scene .n{font-family:var(--f-mono);color:var(--c-muted);font-variant-numeric:tabular-nums}
+#state{font-weight:var(--w-med);height:var(--h-state-wide)}
+#pp .bars{display:inline-flex;gap:var(--s-1);margin-right:var(--s-2);vertical-align:-0.1em}
+#pp .bars i{display:block;width:var(--s-1);height:var(--t-md);background:currentColor;border-radius:var(--b-1)}
+#state.pause{color:var(--c-amber-fg)}
+#state.warn{color:var(--c-warn-fg)}
+#help{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-4);margin:0;padding:0;list-style:none;color:var(--c-muted);font-size:var(--t-sm)}
+kbd{font-family:var(--f-mono);color:var(--c-fg);border:var(--b-1) solid var(--c-border);border-radius:var(--r-1);padding:0 var(--s-1);margin-right:var(--s-1)}
+
+/* Progress (opening the video window) */
+.prog{display:flex;align-items:center;gap:var(--s-2);font:var(--w-med) var(--t-sm) var(--f-mono);font-variant-numeric:tabular-nums}
+.prog[hidden]{visibility:hidden}
+#bprog[hidden]{display:none}
+.track{width:var(--w-track);height:var(--s-2);border-radius:var(--r-1);background:var(--c-surface-2);border:var(--b-1) solid var(--c-border);overflow:hidden}
+.fill{height:100%;width:var(--pct,0%);background:var(--c-accent);animation:pulse var(--dur-pulse) ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:var(--o-pulse)}}
+
+/* Script */
+#scroll{flex:1;position:relative;overflow-y:auto;scroll-behavior:smooth;padding:var(--s-6) var(--s-5) var(--pad-tail)}
+.col{max-width:var(--col);margin:0 auto}
+#toc{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-bottom:var(--s-6);padding-bottom:var(--s-4);border-bottom:var(--b-1) solid var(--c-border)}
+#toc a,.totop{color:var(--c-accent);font-size:var(--t-sm);font-weight:var(--w-med);min-height:var(--hit-sm);display:inline-flex;align-items:center;padding:0 var(--s-2);border:var(--b-1) solid var(--c-border);border-radius:var(--r-1);text-decoration:none;font-variant-numeric:tabular-nums}
+#toc a:hover,.totop:hover{background:var(--c-surface-2)}
+#list h2{font-size:var(--t-xl);font-weight:var(--w-bold);margin:var(--s-8) 0 var(--s-4);scroll-margin-top:var(--s-5);display:flex;gap:var(--s-4);font-variant-numeric:tabular-nums}
+#list h2:first-child{margin-top:0}
+#list h2 .n{color:var(--c-muted);font-family:var(--f-mono)}
+#list h2 .t{margin-left:auto}
+.sr{position:absolute;width:var(--b-1);height:var(--b-1);overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.l{display:grid;grid-template-columns:var(--w-t) 1fr;gap:var(--s-4);width:100%;padding:var(--s-2) var(--s-3);border:0;border-radius:var(--r-2);background:none;text-align:start;font-size:var(--t-lg);line-height:var(--lh-line);cursor:pointer;transition:background-color var(--dur),color var(--dur)}
+.l:hover{background:var(--c-surface)}
+.t{font:var(--w-reg) var(--t-sm)/var(--lh-t) var(--f-mono);color:var(--c-muted);font-variant-numeric:tabular-nums}
+.l.sc{font-size:var(--t-md);font-style:italic;color:var(--c-muted)}
+.l.sc .x::before{content:"screen: ";font-weight:var(--w-med)}
+.l.past{color:var(--c-muted)}
+.l.now{background:var(--c-now-bg);color:var(--c-fg);font-size:var(--t-now);font-weight:var(--w-med);padding:var(--s-4) var(--s-3);margin:var(--s-2) 0;outline:var(--b-2) solid var(--c-accent)}
+.l.now .t{color:var(--c-fg);font-weight:var(--w-bold);line-height:var(--lh-t-now)}
+.l.now .x::after{content:"  ◀"}
+.l.now:focus-visible{outline:var(--b-3) solid var(--c-fg);outline-offset:var(--s-1)}
+.pz{display:block;width:100%;margin:var(--s-5) 0;padding:var(--s-4) var(--s-5);border:var(--b-2) solid var(--c-amber);border-radius:var(--r-2);background:var(--c-amber-bg);color:var(--c-amber-fg);text-align:start;font-size:var(--t-lg);line-height:var(--lh-line);cursor:pointer}
+.pz b{font-weight:var(--w-bold)}
+.pz .t{display:inline;margin-right:var(--s-3);color:var(--c-amber-fg)}
+.pz.now{outline:var(--b-3) solid var(--c-amber);outline-offset:var(--s-1);font-size:var(--t-xl)}
+.pz.now::after{content:" ◀ now";font-weight:var(--w-bold)}
+.pz.now:focus-visible{outline:var(--b-3) solid var(--c-fg);outline-offset:var(--s-2)}
+.end{margin-top:var(--s-8);display:flex;justify-content:center}
+
+/* Intro overlay */
+#start{position:fixed;inset:0;background:var(--c-bg);display:grid;place-items:center;padding:var(--s-5);z-index:10;overflow:auto}
+#start[hidden]{display:none}
+.card{max-width:var(--w-card);width:100%;background:var(--c-surface);border:var(--b-1) solid var(--c-border);border-radius:var(--r-2);padding:var(--s-6)}
+.card h1{font-size:var(--t-xl);margin:0 0 var(--s-5)}
+.card ol{margin:0 0 var(--s-6);padding:0;list-style:none;display:grid;gap:var(--s-4)}
+.card li{display:grid;grid-template-columns:var(--w-num) 1fr;gap:var(--s-3);font-size:var(--t-lg);line-height:var(--lh-step)}
+.card li .num{width:var(--w-num);height:var(--w-num);border-radius:var(--r-round);border:var(--b-2) solid var(--c-fg);display:grid;place-items:center;font-weight:var(--w-bold);font-family:var(--f-mono)}
+.acts{display:grid;gap:var(--s-4)}
+.acts .r{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-4)}
+#vstate{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-weight:var(--w-med)}
+#vstate.ok::before{content:"✓ "}
+#vstate.warn{color:var(--c-warn-fg)}
+#vstate.warn::before{content:"! "}
+.hint{color:var(--c-muted);font-size:var(--t-sm);margin:0;min-height:var(--h-hint)}
+
+/* Narrow bar: row 1 Play + clocks, row 2 speed + seek, status row scene + window button, then the status line. */
+@media (max-width:720px){
+  #bar{display:flex;flex-wrap:wrap;align-items:center;padding:var(--s-3) var(--s-4);gap:var(--s-2) var(--s-3)}
+  .row1,.row2{display:contents}
+  #pp{order:1;flex:none;min-width:0;min-height:var(--hit);padding:0 var(--s-4);font-size:var(--t-md)}
+  .cv{order:2;flex:1 1 0;min-width:0}
+  .ct{order:3;flex:1 1 0;min-width:0}
+  .cv,.ct{align-self:stretch;align-content:end}
+  .clock .k{white-space:normal}
+  .clock .v{font-size:var(--t-lg)}
+  .ctl{order:4;flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s-2)}
+  .spd button{min-width:var(--hit);padding:0 var(--s-2)}
+  .grp .btn{padding:0 var(--s-3)}
+  .scene-wrap{order:5;flex:1 1 0;min-width:0;margin-left:0;justify-items:start}
+  .scene-wrap .k{display:none}
+  #scene{font-size:var(--t-md)}
+  #reopen,#bprog{order:6;flex:none}
+  #state{order:7;flex:1 1 100%;height:var(--h-state-narrow);font-size:var(--t-sm)}
+  #help{display:none}
+  #scroll{padding:var(--s-5) var(--s-4) var(--pad-tail)}
+  .l{grid-template-columns:var(--w-t-narrow) 1fr;gap:var(--s-2)}
+  .l.now{font-size:var(--t-xl)}
+  .card{padding:var(--s-5)}
+}
+@media (min-width:721px) and (max-width:959px){
+  #state{height:var(--h-state-mid)}
+}
+@media (prefers-reduced-motion:reduce){
+  #scroll{scroll-behavior:auto}
+  .fill{animation:none}
+  .l,.btn,#pp,.spd button{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="bar" data-od-id="control-bar">
+  <div class="row1">
+    <button id="pp" class="paused" type="button" aria-pressed="false" aria-describedby="state" data-od-id="play-pause">▶ Play</button>
+    <div class="clock cv" data-od-id="video-clock"><span class="k" data-s="video">VIDEO</span><span id="vt" class="v">00:00</span></div>
+    <div class="clock ct" data-od-id="talk-clock"><span class="k" data-s="talk">TALK (PLANNED 27:45)</span><span id="tt" class="v sub">00:00</span></div>
+    <div class="ctl">
+    <div id="spd" class="spd" role="group" aria-label="Speed" data-od-id="speed">
+      <button type="button" data-r="1" class="on" aria-pressed="true">1×</button><button type="button" data-r="0.75" aria-pressed="false">0.75×</button><button type="button" data-r="0.5" aria-pressed="false">0.5×</button>
+    </div>
+    <div class="grp">
+      <button id="back" class="btn" type="button" data-od-id="back-5s">−5 s</button>
+      <button id="fwd" class="btn" type="button" data-od-id="fwd-5s">+5 s</button>
+    </div>
+    </div>
+    <button id="reopen" class="btn" type="button" aria-controls="bprog" aria-describedby="state" data-od-id="video-window">video window ✓</button>
+    <div class="prog" id="bprog" hidden><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Opening video window"><div class="fill"></div></div><span class="pct">0%</span></div>
+    <div class="scene-wrap"><span class="k" data-s="sceneK">Scene</span><span id="scene" data-od-id="scene-name"><span class="n">05</span><span>The hidden failure</span></span></div>
+  </div>
+  <div class="row2">
+    <span id="state" role="status" aria-live="polite" aria-controls="reopen" data-od-id="status">paused — press Play to start</span>
+    <ul id="help" data-od-id="key-help"></ul>
+  </div>
+</header>
+
+<main id="scroll" tabindex="-1" data-od-id="script">
+  <div class="col">
+    <nav id="toc" aria-label="Scenes" data-od-id="scene-index"></nav>
+    <div id="list"></div>
+    <div class="end"><a class="totop" href="#toc" data-s="top" data-od-id="back-to-scenes">Back to scene list</a></div>
+  </div>
+</main>
+
+<div id="start" role="dialog" aria-modal="true" aria-labelledby="intro-title" data-od-id="intro">
+  <div class="card">
+    <h1 id="intro-title" data-od-id="intro-title" data-s="introTitle">Beyond Coding Agents — talk control</h1>
+    <ol data-od-id="intro-steps">
+      <li><span class="num">1</span><span data-s="step1">Click Open video window. A second window opens with the video, paused on the first frame.</span></li>
+      <li><span class="num">2</span><span data-s="step2">In Teams: Share → Window → pick 'Beyond Coding Agents — video'.</span></li>
+      <li><span class="num">3</span><span data-s="step3">Keep this window on your own screen. Press Play (or Space): video and script move together.</span></li>
+    </ol>
+    <div class="acts">
+      <div class="r">
+        <button id="open" class="btn primary" type="button" aria-describedby="vstate ihint" data-od-id="open-video" data-s="open">Open video window</button>
+        <span id="vstate" role="status" aria-live="polite" aria-controls="open" data-od-id="video-state">video window: not open</span>
+      </div>
+      <div class="prog" id="iprog" hidden><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Opening video window"><div class="fill"></div></div><span class="pct">0%</span></div>
+      <p class="hint" id="ihint"></p>
+      <div class="r"><button id="close-intro" class="btn" type="button" disabled aria-describedby="ihint" data-od-id="continue" data-s="cont">Continue to the script</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+var VLEN=21*60+45;
+var DATA=[
+ /* Excerpt of the real script at real video times; the product page loads the full script at run time. */
+ ["h","05","The hidden failure",425],
+ ["sp",427,"Now we see the problem."],
+ ["sc",441,"make verify (live)"],
+ ["sp",452,"The architectural test fails."],
+ ["sp",461,"The functional tests are still green."],
+ ["pz",542,"02",50,"Behavior versus structure: \"clean it later\""],
+ ["h","06","Make architecture executable",550],
+ ["sp",552,"The answer is not to write a thousand-page instruction manual for our coding agent."],
+ ["pz",1305,"05",180,"Recap and questions"]
+];
+var STR={
+ en:{video:"VIDEO",talk:"TALK (PLANNED 27:45)",sceneK:"Scene",top:"Back to scene list",introTitle:"Beyond Coding Agents — talk control",
+  step1:"Click Open video window. A second window opens with the video, paused on the first frame.",
+  step2:"In Teams: Share → Window → pick 'Beyond Coding Agents — video'.",
+  step3:"Keep this window on your own screen. Press Play (or Space): video and script move together.",
+  open:"Open video window",cont:"Continue to the script",play:"▶ Play",pause:"Pause",
+  keys:[["Space","play/pause both"],["1 / 2 / 3","speed"],["← →","5 s"],["click","a line to jump"],["T","light/dark"]],
+  wOk:"video window ✓",wOpen:"Open video window",jump:"Jump to",
+  vReady:"video window: ready (21:45)",vNot:"video window: not open",vBlocked:"video window: blocked — allow pop-ups",vOpening:"video window: opening",
+  hNot:"Continue unlocks when the video window is ready.",hBlocked:"Edge blocked the pop-up. Click the pop-up icon at the right end of the address bar, choose Always allow, then press Open video window again.",hReady:"Share the video window in Teams, then continue.",
+  sStart:"paused — press Play to start",sPlay:"playing",sPaused:"paused at {t} — press Play to continue",sSpeed:"speed {r}×",
+  sPause:"PAUSE {n} (~{d}) — press Play to continue",sEnded:"Video ended at 21:45. PAUSE 05: recap, then take questions.",sJump:"jumped to {t}",sSeek:"{d}5 s → {t}",
+  sMissing:"Video window is closed — press Open video window, then share it again in Teams.",sOpening:"opening video window …",sReady:"video window open — share it again in Teams if it was closed",
+  sNoFile:"The video window found no video file. Put 1-VIDEO-share-this.mp4 next to video.html, then press Open video window.",
+  pzA:"the video stops here. Speak about",pzB:"Then press Play.",scenes:"Scenes",speed:"Speed",light:"light theme",dark:"dark theme"},
+ de:{video:"VIDEO",talk:"VORTRAG (GEPLANT 27:45)",sceneK:"Szene",top:"Zurück zur Szenenliste",introTitle:"Beyond Coding Agents — Vortragssteuerung",
+  step1:"Klicken Sie auf Videofenster öffnen. Ein zweites Fenster öffnet sich mit dem Video, angehalten auf dem ersten Bild.",
+  step2:"In Teams: Teilen → Fenster → 'Beyond Coding Agents — video' wählen.",
+  step3:"Lassen Sie dieses Fenster auf Ihrem eigenen Bildschirm. Drücken Sie Abspielen (oder Leertaste): Video und Skript laufen gemeinsam.",
+  open:"Videofenster öffnen",cont:"Weiter zum Skript",play:"▶ Abspielen",pause:"Pause",
+  keys:[["Leertaste","Abspielen/Pause für beide"],["1 / 2 / 3","Tempo"],["← →","5 s"],["Klick","auf eine Zeile springt dorthin"],["T","hell/dunkel"]],
+  wOk:"Videofenster ✓",wOpen:"Videofenster öffnen",jump:"Springe zu",
+  vReady:"Videofenster: bereit (21:45)",vNot:"Videofenster: nicht geöffnet",vBlocked:"Videofenster: blockiert — Pop-ups erlauben",vOpening:"Videofenster: wird geöffnet",
+  hNot:"Weiter ist möglich, sobald das Videofenster bereit ist.",hBlocked:"Edge hat das Pop-up blockiert. Klicken Sie rechts in der Adressleiste auf das Pop-up-Symbol, wählen Sie Immer zulassen und drücken Sie erneut Videofenster öffnen.",hReady:"Teilen Sie das Videofenster in Teams und fahren Sie dann fort.",
+  sStart:"angehalten — Abspielen drücken zum Starten",sPlay:"läuft",sPaused:"angehalten bei {t} — Abspielen drücken zum Fortsetzen",sSpeed:"Tempo {r}×",
+  sPause:"PAUSE {n} (~{d}) — Abspielen drücken zum Fortsetzen",sEnded:"Video beendet bei 21:45. PAUSE 05: Zusammenfassung, dann Fragen beantworten.",sJump:"gesprungen zu {t}",sSeek:"{d}5 s → {t}",
+  sMissing:"Videofenster ist geschlossen — Videofenster öffnen drücken und es in Teams erneut teilen.",sOpening:"Videofenster wird geöffnet …",sReady:"Videofenster offen — teilen Sie es in Teams erneut, falls es geschlossen war",
+  sNoFile:"Das Videofenster hat keine Videodatei gefunden. Legen Sie 1-VIDEO-share-this.mp4 neben video.html und drücken Sie dann Videofenster öffnen.",
+  pzA:"das Video hält hier an. Sprechen Sie etwa",pzB:"Dann Abspielen drücken.",scenes:"Szenen",speed:"Tempo",light:"helles Design",dark:"dunkles Design"}
+};
+var q=new URLSearchParams(location.search), lang=q.get("lang")==="de"?"de":"en", S=STR[lang];
+document.documentElement.lang=lang;
+document.title=S.introTitle;
+function $(i){return document.getElementById(i)}
+function f(s,o){return s.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mm(x){x=Math.max(0,Math.round(x));return String(Math.floor(x/60)).padStart(2,"0")+":"+String(x%60).padStart(2,"0")}
+document.querySelectorAll("[data-s]").forEach(function(e){e.textContent=S[e.getAttribute("data-s")]});
+$("spd").setAttribute("aria-label",S.speed); $("toc").setAttribute("aria-label",S.scenes);
+$("help").innerHTML=S.keys.map(function(k){return "<li><kbd>"+esc(k[0])+"</kbd>"+esc(k[1])+"</li>"}).join("");
+
+// render script
+var list=$("list"), toc=$("toc"), items=[], pauses=[];
+DATA.forEach(function(d){
+  if(d[0]==="h"){var h=document.createElement("h2");h.id="s"+d[1];h.dataset.n=d[1];h.dataset.name=d[2];h.dataset.odId="scene-"+d[1];
+    h.innerHTML='<span class="n">'+d[1]+'</span><span>'+esc(d[2])+'</span><span class="t">'+mm(d[3])+'</span>';list.appendChild(h);
+    var a=document.createElement("a");a.href="#s"+d[1];a.textContent=d[1]+" "+d[2];a.dataset.odId="toc-"+d[1];toc.appendChild(a);return}
+  var e=document.createElement("button");e.type="button";
+  var jump='<span class="sr">'+S.jump+' </span>';
+  if(d[0]==="pz"){e.className="pz";e.dataset.t=d[1];e.dataset.n=d[2];e.dataset.d=d[3];e.dataset.odId="pause-"+d[2];
+    e.innerHTML=jump+'<span class="t">'+mm(d[1])+'</span><b>PAUSE '+d[2]+'</b> — '+S.pzA+' '+mm(d[3])+': '+esc(d[4])+'. '+S.pzB;pauses.push(e)}
+  else{e.className="l "+d[0];e.dataset.t=d[1];e.dataset.odId="line-"+d[1];e.innerHTML='<span class="t">'+jump+mm(d[1])+'</span><span class="x">'+esc(d[2])+'</span>'}
+  list.appendChild(e); items.push(e);
+});
+
+// state
+var st={t:0,play:false,rate:1,win:"missing",atPause:null,done:{}};
+function talkAt(t){var a=t;pauses.forEach(function(p){if(+p.dataset.t<t)a+=+p.dataset.d});return a}
+function setState(msg,cls){var s=$("state");s.textContent=msg;s.className=cls||""}
+function headOf(el){var n=el;while(n&&n.tagName!=="H2")n=n.previousElementSibling;return n}
+function render(scroll){
+  var cur=null;items.forEach(function(e){if(+e.dataset.t<=st.t)cur=e});
+  items.forEach(function(e){e.classList.remove("now","past");
+    var isPz=e.classList.contains("pz");
+    if(e===cur){ if(!isPz)e.classList.add("now"); else if(st.atPause===e)e.classList.add("now"); }
+    else if(+e.dataset.t<st.t&&!isPz)e.classList.add("past")});
+  if(st.atPause)st.atPause.classList.add("now");
+  var pp=$("pp");pp.classList.toggle("paused",!st.play);if(st.play)pp.innerHTML='<span class="bars" aria-hidden="true"><i></i><i></i></span>'+S.pause;else pp.textContent=S.play;pp.setAttribute("aria-pressed",String(st.play));
+  $("vt").textContent=mm(st.t);$("tt").textContent=mm(talkAt(st.t));
+  var h=cur&&headOf(cur);if(h)$("scene").innerHTML='<span class="n">'+h.dataset.n+'</span><span>'+esc(h.dataset.name)+'</span>';
+  var r=$("reopen");r.textContent=st.win==="ready"?S.wOk:S.wOpen;r.classList.toggle("warn",st.win!=="ready");
+  var tgt=st.atPause||cur;
+  if(scroll&&tgt){var sc=$("scroll");sc.scrollTo({top:tgt.offsetTop-sc.clientHeight*0.35})}
+}
+function setRate(r){st.rate=r;document.querySelectorAll("#spd button").forEach(function(b){var on=+b.dataset.r===r;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))});
+  setState(f(S.sSpeed,{r:String(r)}))}
+function toggle(){
+  if(st.win!=="ready"){setState(st.win==="nofile"?S.sNoFile:S.sMissing,"warn");render(false);return}
+  if(!st.play&&st.atPause){st.done[st.atPause.dataset.n]=1;st.atPause=null;if(st.t>=VLEN){render(false);return}}
+  st.play=!st.play;setState(st.play?(st.rate===1?S.sPlay:f(S.sSpeed,{r:String(st.rate)})):f(S.sPaused,{t:mm(st.t)}));render(true)}
+function seek(t,msg){st.t=Math.min(VLEN,Math.max(0,t));st.atPause=null;pauses.forEach(function(p){if(+p.dataset.t>=st.t)delete st.done[p.dataset.n]});setState(msg||f(S.sJump,{t:mm(st.t)}));render(true)}
+function hitPause(p){st.play=false;st.t=+p.dataset.t;st.atPause=p;setState(f(S.sPause,{n:p.dataset.n,d:mm(+p.dataset.d)}),"pause");render(true)}
+setInterval(function(){if(!st.play)return;var nt=st.t+0.25*st.rate;
+  for(var i=0;i<pauses.length;i++){var p=pauses[i],pt=+p.dataset.t;if(!st.done[p.dataset.n]&&pt>st.t&&pt<=nt){hitPause(p);return}}
+  var before=document.querySelector(".l.now");st.t=nt;render(false);if(document.querySelector(".l.now")!==before)render(true)},250);
+
+// opening the video window: progress bar with percentage until the window reports ready
+function blocked(){st.win="blocked";$("vstate").textContent=S.vBlocked;$("vstate").className="warn";$("ihint").textContent=S.hBlocked;$("close-intro").disabled=true;setState(S.vBlocked,"warn");render(false)}
+function openWin(progId,hold){
+  if(q.get("scene")==="popup-blocked"){blocked();return}
+  if(!hold){try{window.open("video.dc.html","bca-video","popup,width=1280,height=720")}catch(e){}}
+  st.win="opening";$("vstate").textContent=S.vOpening;$("vstate").className="";setState(S.sOpening);
+  var box=$(progId),fill=box.querySelector(".fill"),bar=box.querySelector("[role=progressbar]"),pct=box.querySelector(".pct"),n=0;box.hidden=false;
+  var iv=setInterval(function(){if(hold&&n>=hold)return;n=Math.min(100,n+10);fill.style.setProperty("--pct",n+"%");bar.setAttribute("aria-valuenow",n);pct.textContent=n+"%";
+    if(n>=100){clearInterval(iv);box.hidden=true;st.win="ready";$("vstate").textContent=S.vReady;$("vstate").className="ok";$("ihint").textContent=S.hReady;$("close-intro").disabled=false;setState(S.sReady);render(false)}},120)}
+$("open").onclick=function(){openWin("iprog")};
+$("reopen").onclick=function(){if(st.win==="ready"){setState(S.sReady);return}openWin("bprog")};
+// While the intro is shown, the bar and the script behind it are inert; Continue (or a scene that skips the intro) removes it.
+function hideIntro(){$("start").hidden=true;$("bar").inert=false;$("scroll").inert=false}
+$("bar").inert=true;$("scroll").inert=true;
+$("close-intro").onclick=function(){hideIntro();$("pp").focus();setState(S.sStart)};
+$("pp").onclick=toggle;
+$("back").onclick=function(){seek(st.t-5,f(S.sSeek,{d:"−",t:mm(Math.max(0,st.t-5))}))};
+$("fwd").onclick=function(){seek(st.t+5,f(S.sSeek,{d:"+",t:mm(Math.min(VLEN,st.t+5))}))};
+document.querySelectorAll("#spd button").forEach(function(b){b.onclick=function(){setRate(+b.dataset.r)}});
+list.addEventListener("click",function(e){var el=e.target.closest(".l,.pz");if(el)seek(+el.dataset.t)});
+document.addEventListener("keydown",function(e){
+  if(!$("start").hidden||e.altKey||e.ctrlKey||e.metaKey)return;
+  // Space always means play/pause both, also when a script line or another button has focus (Enter still jumps).
+  if(e.key===" "&&e.target!==$("pp")){e.preventDefault();toggle()}
+  else if(e.key==="1")setRate(1);else if(e.key==="2")setRate(0.75);else if(e.key==="3")setRate(0.5);
+  else if(e.key==="ArrowLeft"){e.preventDefault();$("back").click()}else if(e.key==="ArrowRight"){e.preventDefault();$("fwd").click()}
+  else if(e.key==="t"||e.key==="T"){var cur=document.documentElement.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");
+    var nx=cur==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",nx);setState(S[nx])}
+});
+
+// Scenes by URL (?scene=); list kept in control.states.md
+var SCENES=["intro","opening","playing","paused-at-pause-card","slow-speed","video-window-missing","missing","ended","dark","light","popup-blocked"];
+var sc=q.get("scene");if(SCENES.indexOf(sc)<0)sc="intro";
+function ready(){st.win="ready";hideIntro()}
+if(sc==="dark")document.documentElement.setAttribute("data-theme","dark");
+if(sc==="light")document.documentElement.setAttribute("data-theme","light");
+if(sc==="intro"){$("vstate").textContent=S.vNot;$("ihint").textContent=S.hNot;render(false);$("open").focus()}
+else if(sc==="opening"){$("ihint").textContent=S.hNot;openWin("iprog",60);render(false)}
+else if(sc==="popup-blocked"){blocked()}
+else if(sc==="playing"||sc==="light"||sc==="dark"){ready();st.t=452;st.play=true;setState(S.sPlay);render(true)}
+else if(sc==="slow-speed"){ready();st.t=452;st.play=true;setRate(0.75);render(true)}
+else if(sc==="paused-at-pause-card"){ready();hitPause(pauses[0])}
+else if(sc==="video-window-missing"){hideIntro();st.t=461;setState(S.sMissing,"warn");render(true)}
+else if(sc==="missing"){hideIntro();st.win="nofile";st.t=0;setState(S.sNoFile,"warn");render(true)}
+else if(sc==="ended"){ready();hitPause(pauses[pauses.length-1]);setState(S.sEnded,"pause")}
+if(!$("start").hidden&&sc!=="intro")$("open").focus();
+})();
+</script>
+</body>
+</html>
