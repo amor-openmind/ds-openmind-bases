@@ -1,0 +1,2 @@
+body{padding:24px 16px}.card{margin:0 auto;display:grid;gap:14px}.card-t{margin:0;font:600 11px/1 var(--ha-font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ha-dim)}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.sw{display:flex;align-items:center;gap:10px;font-size:12px}.sw-chip{width:32px;height:32px;border-radius:4px;border:1px solid var(--ha-line-strong);flex:none}

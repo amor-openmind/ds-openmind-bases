@@ -1,0 +1,70 @@
+/* Herdr Agents — design tokens v1
+   Sibling of the Pi Fleet TUI palette (a88ff5fe tokens.json): warm-neutral ink, one cool accent,
+   terminal status glyphs. Dark is the default; light via prefers-color-scheme or [data-theme]. */
+:root {
+  --ha-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ha-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ha-bg: #0e100f;
+  --ha-panel: #141715;
+  --ha-panel-2: #191d1a;
+  --ha-sel: #173030;
+  --ha-line: #2a302c;
+  --ha-line-strong: #3a423c;
+  --ha-fg: #d6d3c7;
+  --ha-mut: #a3a69b;
+  --ha-dim: #767b71;
+  --ha-acc: #7fc4c9;
+  --ha-ok: #8cc06a;
+  --ha-warn: #e3a548;
+  --ha-err: #e5735f;
+  --ha-orph: #b892c9;
+  --ha-on-acc: #0e100f;
+
+  /* semantic */
+  --ha-st-working: var(--ha-ok);
+  --ha-st-idle: var(--ha-mut);
+  --ha-st-done: var(--ha-ok);
+  --ha-st-blocked: var(--ha-err);
+  --ha-st-unknown: var(--ha-dim);
+  --ha-jev-decided: var(--ha-ok);
+  --ha-jev-unresolved: var(--ha-warn);
+  --ha-jev-reject: var(--ha-err);
+  --ha-needs-user: var(--ha-warn);
+  --ha-delivered: var(--ha-ok);
+  --ha-blocked: var(--ha-err);
+  --ha-monitor: var(--ha-acc);
+  --ha-human: var(--ha-orph);
+
+  /* type scale */
+  --ha-fs-xs: 11px;
+  --ha-fs-sm: 12px;
+  --ha-fs-md: 13.5px;
+  --ha-fs-lg: 16px;
+  --ha-fs-xl: 22px;
+  --ha-fs-hero: 40px;
+  --ha-lh: 1.5;
+
+  /* space + shape */
+  --ha-s1: 4px; --ha-s2: 8px; --ha-s3: 12px; --ha-s4: 16px; --ha-s5: 24px; --ha-s6: 32px; --ha-s7: 48px;
+  --ha-r1: 3px; --ha-r2: 6px;
+  --ha-gutter: 16px;
+  --ha-maxw: 1680px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --ha-bg: #f4f3ee; --ha-panel: #fbfaf6; --ha-panel-2: #efede6; --ha-sel: #dcecec;
+    --ha-line: #dcd9cf; --ha-line-strong: #c4c0b4;
+    --ha-fg: #1d201e; --ha-mut: #4f544c; --ha-dim: #6f746b;
+    --ha-acc: #2b7178; --ha-ok: #3f7326; --ha-warn: #8f5a0b; --ha-err: #ad3b28; --ha-orph: #74478b;
+    --ha-on-acc: #fbfaf6;
+  }
+}
+:root[data-theme="light"] {
+  --ha-bg: #f4f3ee; --ha-panel: #fbfaf6; --ha-panel-2: #efede6; --ha-sel: #dcecec;
+  --ha-line: #dcd9cf; --ha-line-strong: #c4c0b4;
+  --ha-fg: #1d201e; --ha-mut: #4f544c; --ha-dim: #6f746b;
+  --ha-acc: #2b7178; --ha-ok: #3f7326; --ha-warn: #8f5a0b; --ha-err: #ad3b28; --ha-orph: #74478b;
+  --ha-on-acc: #fbfaf6;
+}

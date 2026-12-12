@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "strategy": [
+    "css-vars"
+  ],
+  "tokenCount": 78,
+  "confidence": {
+    "color": "high",
+    "type": "low",
+    "spacing": "low"
+  },
+  "tokens": [
+    {
+      "name": "--ha-font-mono",
+      "value": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+      "source": "tokens.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--ha-font-sans",
+      "value": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "source": "tokens.css",
+      "normalizedRole": "font"
+    },
+    {
+      "name": "--ha-bg",
+      "value": "#0e100f",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--ha-panel",
+      "value": "#141715",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-panel-2",
+      "value": "#191d1a",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-sel",
+      "value": "#173030",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line",
+      "value": "#2a302c",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line-strong",
+      "value": "#3a423c",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fg",
+      "value": "#d6d3c7",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--ha-mut",
+      "value": "#a3a69b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-dim",
+      "value": "#767b71",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-acc",
+      "value": "#7fc4c9",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-ok",
+      "value": "#8cc06a",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-warn",
+      "value": "#e3a548",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-err",
+      "value": "#e5735f",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-orph",
+      "value": "#b892c9",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-on-acc",
+      "value": "#0e100f",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-st-working",
+      "value": "var(--ha-ok)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-st-idle",
+      "value": "var(--ha-mut)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-st-done",
+      "value": "var(--ha-ok)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-st-blocked",
+      "value": "var(--ha-err)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-st-unknown",
+      "value": "var(--ha-dim)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-jev-decided",
+      "value": "var(--ha-ok)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-jev-unresolved",
+      "value": "var(--ha-warn)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-jev-reject",
+      "value": "var(--ha-err)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-needs-user",
+      "value": "var(--ha-warn)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-delivered",
+      "value": "var(--ha-ok)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-blocked",
+      "value": "var(--ha-err)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-monitor",
+      "value": "var(--ha-acc)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-human",
+      "value": "var(--ha-orph)",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-xs",
+      "value": "11px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-sm",
+      "value": "12px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-md",
+      "value": "13.5px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-lg",
+      "value": "16px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-xl",
+      "value": "22px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fs-hero",
+      "value": "40px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-lh",
+      "value": "1.5",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s1",
+      "value": "4px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s2",
+      "value": "8px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s3",
+      "value": "12px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s4",
+      "value": "16px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s5",
+      "value": "24px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s6",
+      "value": "32px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-s7",
+      "value": "48px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-r1",
+      "value": "3px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-r2",
+      "value": "6px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-gutter",
+      "value": "16px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-maxw",
+      "value": "1680px",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-bg",
+      "value": "#f4f3ee",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--ha-panel",
+      "value": "#fbfaf6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-panel-2",
+      "value": "#efede6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-sel",
+      "value": "#dcecec",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line",
+      "value": "#dcd9cf",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line-strong",
+      "value": "#c4c0b4",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fg",
+      "value": "#1d201e",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--ha-mut",
+      "value": "#4f544c",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-dim",
+      "value": "#6f746b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-acc",
+      "value": "#2b7178",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-ok",
+      "value": "#3f7326",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-warn",
+      "value": "#8f5a0b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-err",
+      "value": "#ad3b28",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-orph",
+      "value": "#74478b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-on-acc",
+      "value": "#fbfaf6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-bg",
+      "value": "#f4f3ee",
+      "source": "tokens.css",
+      "normalizedRole": "background"
+    },
+    {
+      "name": "--ha-panel",
+      "value": "#fbfaf6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-panel-2",
+      "value": "#efede6",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-sel",
+      "value": "#dcecec",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line",
+      "value": "#dcd9cf",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-line-strong",
+      "value": "#c4c0b4",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-fg",
+      "value": "#1d201e",
+      "source": "tokens.css",
+      "normalizedRole": "foreground"
+    },
+    {
+      "name": "--ha-mut",
+      "value": "#4f544c",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-dim",
+      "value": "#6f746b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-acc",
+      "value": "#2b7178",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-ok",
+      "value": "#3f7326",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-warn",
+      "value": "#8f5a0b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-err",
+      "value": "#ad3b28",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-orph",
+      "value": "#74478b",
+      "source": "tokens.css"
+    },
+    {
+      "name": "--ha-on-acc",
+      "value": "#fbfaf6",
+      "source": "tokens.css"
+    }
+  ]
+}

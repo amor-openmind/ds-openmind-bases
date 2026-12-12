@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "contract": "TOKEN_SCHEMA",
+  "generatedAt": "2026-11-06T11:34:20.891Z",
+  "summary": {
+    "totalTokens": 56,
+    "declaredTokens": 56,
+    "sourceBackedTokens": 7,
+    "sourceBackedA1": 5,
+    "requiredA1": 26,
+    "fallbackTokens": 45,
+    "aliasTokens": 4,
+    "score": 27,
+    "grade": "needs-rebuild",
+    "recommendRebuild": true
+  },
+  "layers": {
+    "A1-identity": {
+      "total": 8,
+      "sourceBacked": 5,
+      "fallback": 3,
+      "alias": 0
+    },
+    "A1-structure": {
+      "total": 18,
+      "sourceBacked": 0,
+      "fallback": 18,
+      "alias": 0
+    },
+    "A2": {
+      "total": 26,
+      "sourceBacked": 2,
+      "fallback": 24,
+      "alias": 0
+    },
+    "B-slot": {
+      "total": 4,
+      "sourceBacked": 0,
+      "fallback": 0,
+      "alias": 4
+    }
+  },
+  "selfCheck": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "tokens": [
+    {
+      "name": "--bg",
+      "layer": "A1-identity",
+      "value": "#0e100f",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-bg to --bg by role/name heuristic.",
+      "sources": [
+        "tokens.css:8"
+      ],
+      "sourceName": "--ha-bg"
+    },
+    {
+      "name": "--surface",
+      "layer": "A1-identity",
+      "value": "#141715",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-panel to --surface by role/name heuristic.",
+      "sources": [
+        "tokens.css:9"
+      ],
+      "sourceName": "--ha-panel"
+    },
+    {
+      "name": "--surface-warm",
+      "layer": "B-slot",
+      "value": "var(--surface)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--surface).",
+      "sources": []
+    },
+    {
+      "name": "--fg",
+      "layer": "A1-identity",
+      "value": "#d6d3c7",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-fg to --fg by role/name heuristic.",
+      "sources": [
+        "tokens.css:14"
+      ],
+      "sourceName": "--ha-fg"
+    },
+    {
+      "name": "--fg-2",
+      "layer": "B-slot",
+      "value": "var(--fg)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--fg).",
+      "sources": []
+    },
+    {
+      "name": "--muted",
+      "layer": "A1-identity",
+      "value": "#6b7280",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--meta",
+      "layer": "B-slot",
+      "value": "var(--muted)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--muted).",
+      "sources": []
+    },
+    {
+      "name": "--border",
+      "layer": "A1-identity",
+      "value": "#d1d5db",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--border-soft",
+      "layer": "B-slot",
+      "value": "var(--border)",
+      "confidence": "alias",
+      "reason": "No richer source tier found; using schema alias var(--border).",
+      "sources": []
+    },
+    {
+      "name": "--accent",
+      "layer": "A1-identity",
+      "value": "#2563eb",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--accent-on",
+      "layer": "A2",
+      "value": "#ffffff",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-hover",
+      "layer": "A2",
+      "value": "color-mix(in oklab, var(--accent), black 8%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--accent-active",
+      "layer": "A2",
+      "value": "color-mix(in oklab, var(--accent), black 14%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--success",
+      "layer": "A2",
+      "value": "#16a34a",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--warn",
+      "layer": "A2",
+      "value": "#e3a548",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-warn to --warn by role/name heuristic.",
+      "sources": [
+        "tokens.css:19"
+      ],
+      "sourceName": "--ha-warn"
+    },
+    {
+      "name": "--danger",
+      "layer": "A2",
+      "value": "#dc2626",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--font-display",
+      "layer": "A1-identity",
+      "value": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-font-sans to --font-display by role/name heuristic.",
+      "sources": [
+        "tokens.css:6"
+      ],
+      "sourceName": "--ha-font-sans"
+    },
+    {
+      "name": "--font-body",
+      "layer": "A1-identity",
+      "value": "\"IBM Plex Sans\", ui-sans-serif, system-ui, sans-serif",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-font-sans to --font-body by role/name heuristic.",
+      "sources": [
+        "tokens.css:6"
+      ],
+      "sourceName": "--ha-font-sans"
+    },
+    {
+      "name": "--font-mono",
+      "layer": "A2",
+      "value": "\"JetBrains Mono\", ui-monospace, \"SF Mono\", Menlo, monospace",
+      "confidence": "medium",
+      "reason": "Mapped source token --ha-font-mono to --font-mono by role/name heuristic.",
+      "sources": [
+        "tokens.css:5"
+      ],
+      "sourceName": "--ha-font-mono"
+    },
+    {
+      "name": "--text-xs",
+      "layer": "A1-structure",
+      "value": "0.75rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-sm",
+      "layer": "A1-structure",
+      "value": "0.875rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-base",
+      "layer": "A1-structure",
+      "value": "1rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-lg",
+      "layer": "A1-structure",
+      "value": "1.125rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-xl",
+      "layer": "A1-structure",
+      "value": "1.375rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-2xl",
+      "layer": "A1-structure",
+      "value": "1.75rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-3xl",
+      "layer": "A1-structure",
+      "value": "2.25rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--text-4xl",
+      "layer": "A1-structure",
+      "value": "3rem",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-body",
+      "layer": "A1-structure",
+      "value": "1.55",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--leading-tight",
+      "layer": "A1-structure",
+      "value": "1.15",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--tracking-display",
+      "layer": "A1-structure",
+      "value": "0",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--space-1",
+      "layer": "A2",
+      "value": "4px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-2",
+      "layer": "A2",
+      "value": "8px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-3",
+      "layer": "A2",
+      "value": "12px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-4",
+      "layer": "A2",
+      "value": "16px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-5",
+      "layer": "A2",
+      "value": "20px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-6",
+      "layer": "A2",
+      "value": "24px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-8",
+      "layer": "A2",
+      "value": "32px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--space-12",
+      "layer": "A2",
+      "value": "48px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-desktop",
+      "layer": "A1-structure",
+      "value": "96px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-tablet",
+      "layer": "A1-structure",
+      "value": "68px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--section-y-phone",
+      "layer": "A1-structure",
+      "value": "48px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--radius-sm",
+      "layer": "A2",
+      "value": "8px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-md",
+      "layer": "A2",
+      "value": "12px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-lg",
+      "layer": "A2",
+      "value": "16px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--radius-pill",
+      "layer": "A2",
+      "value": "9999px",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-flat",
+      "layer": "A2",
+      "value": "none",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-ring",
+      "layer": "A2",
+      "value": "0 0 0 1px var(--border)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--elev-raised",
+      "layer": "A2",
+      "value": "0 2px 8px color-mix(in oklab, var(--fg), transparent 92%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--focus-ring",
+      "layer": "A2",
+      "value": "0 0 0 3px color-mix(in oklab, var(--accent), transparent 70%)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-fast",
+      "layer": "A2",
+      "value": "150ms",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--motion-base",
+      "layer": "A2",
+      "value": "200ms",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--ease-standard",
+      "layer": "A2",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "confidence": "fallback",
+      "reason": "No source-backed value found; using TOKEN_SCHEMA A2 fallback.",
+      "sources": []
+    },
+    {
+      "name": "--container-max",
+      "layer": "A1-structure",
+      "value": "1120px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-desktop",
+      "layer": "A1-structure",
+      "value": "32px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-tablet",
+      "layer": "A1-structure",
+      "value": "24px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    },
+    {
+      "name": "--container-gutter-phone",
+      "layer": "A1-structure",
+      "value": "16px",
+      "confidence": "low",
+      "reason": "No source-backed A1 value found; using conservative importer default.",
+      "sources": []
+    }
+  ]
+}

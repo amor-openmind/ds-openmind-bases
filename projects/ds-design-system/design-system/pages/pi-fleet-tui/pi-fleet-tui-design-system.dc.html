@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pi Fleet TUI — Design System</title>
+    <script src="../../pi-fleet-tui/support.js"></script>
+  </head>
+  <body>
+    <x-dc>
+      <helmet data-dc-atomics>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" />
+        <script src="../../pi-fleet-tui/tui.js"></script>
+        <style>
+          html,body{margin:0;background:#0a0c0b;color:#d6d3c7}
+          a{color:#7fc4c9}
+          a:hover{color:#d6d3c7}
+          .ds{max-width:1180px;padding:32px 24px 64px;display:flex;flex-direction:column;gap:36px;font:14px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace}
+          .h1{font-size:20px;font-weight:700;margin:0}
+          .lead{margin:6px 0 0;color:#a3a69b;max-width:78ch;text-wrap:pretty}
+          .h2{font-size:13px;font-weight:700;color:#7fc4c9;letter-spacing:.08em;margin:0 0 12px;text-transform:uppercase}
+          .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:#2f3631;border:1px solid #2f3631}
+          .cell{background:#0e100f;padding:12px;display:flex;gap:12px;align-items:center;min-width:0}
+          .sw{width:36px;height:36px;flex:none;border:1px solid #2f3631}
+          .nm{font-weight:700}
+          .meta{color:#6e736a;font-size:12px}
+          .gl{width:2ch;font-size:18px;font-weight:700;text-align:center;flex:none}
+          .rules{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+          .rules li{display:flex;gap:10px}
+          .bul{color:#7fc4c9}
+          .term{border:1px solid #2f3631;background:#0e100f;align-self:flex-start;max-width:100%;overflow-x:auto}
+          .term .pft-term{font-size:15px;line-height:18px}
+          .g1{display:inline-block;width:1ch;overflow:hidden;text-align:center;vertical-align:top}
+        </style>
+      </helmet>
+      <div class="ds" data-screen-label="Design System">
+        <header>
+          <h1 class="h1">Pi Fleet TUI — Design System</h1>
+          <p class="lead">A terminal-native system for the Ratatui fleet console: one monospace cell grid, box-drawing borders, a cool near-black ground, cyan for focus and selection, warm amber reserved for warnings. tokens.json is the machine-readable source; tui.js draws every screen into a Ratatui-equivalent cell buffer.</p>
+        </header>
+        <section>
+          <h2 class="h2">Color tokens · truecolor → ansi256 → ansi16</h2>
+          <div class="grid">
+            <sc-for list="{{ colors }}" as="c" hint-placeholder-count="13">
+              <div class="cell"><div class="sw" style="{{ c.sw }}"></div><div><div class="nm">{{ c.name }}</div><div class="meta">{{ c.meta }}</div></div></div>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 class="h2">Session status · ST column</h2>
+          <div class="grid">
+            <sc-for list="{{ status }}" as="s" hint-placeholder-count="8">
+              <div class="cell"><div class="gl" style="{{ s.st }}">{{ s.glyph }}</div><div><div class="nm">{{ s.name }}</div><div class="meta">{{ s.meta }}</div></div></div>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 class="h2">Freshness · FR column (never mapped to IDLE)</h2>
+          <div class="grid">
+            <sc-for list="{{ fresh }}" as="s" hint-placeholder-count="4">
+              <div class="cell"><div class="gl" style="{{ s.st }}">{{ s.glyph }}</div><div><div class="nm">{{ s.name }}</div><div class="meta">{{ s.meta }}</div></div></div>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 class="h2">Action authorization labels</h2>
+          <div class="grid">
+            <sc-for list="{{ auth }}" as="s" hint-placeholder-count="4">
+              <div class="cell"><div><div class="nm" style="{{ s.st }}">{{ s.label }}</div><div class="meta">{{ s.meta }}</div></div></div>
+            </sc-for>
+          </div>
+        </section>
+        <section>
+          <h2 class="h2">Composition · 80×24 minimum terminal</h2>
+          <div class="term"><pre class="pft-term" ref="{{ termRef }}"></pre></div>
+        </section>
+        <section>
+          <h2 class="h2">Rules</h2>
+          <ul class="rules">
+            <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+              <li><span class="bul">▸</span><span>{{ r }}</span></li>
+            </sc-for>
+          </ul>
+        </section>
+      </div>
+    </x-dc>
+    <script type="text/x-dc" data-dc-script data-props='{}'>
+      var PFT_ROLES = { bg: "screen ground", panel: "modal / banner ground", line: "unfocused borders, gauge track", fg: "primary text", mut: "secondary text", dim: "labels, archived, stale rows", acc: "focus border, selection, keys", selbg: "selected row background", ok: "active, healthy, read-only", warn: "quota/cost pressure, lagging", err: "blocked, offline, emergency", fail: "aborted / terminal failure", orph: "orphaned sessions" };
+      function pftCells(html) { return html.replace(/[^\x00-\x7F]/g, function (g) { return '<span class="g1">' + g + "</span>"; }); }
+      class Component extends DCLogic {
+        componentDidMount() { this.wait(); }
+        componentDidUpdate() { this.paint(); }
+        componentWillUnmount() { clearTimeout(this._t); }
+        wait() { if (!window.PFT) { this._t = setTimeout(() => this.wait(), 60); return; } this.setState({ ready: true }); }
+        paint() {
+          var el = this.termRef && this.termRef.current;
+          if (!el || !window.PFT || el.getAttribute("data-s")) return;
+          el.innerHTML = pftCells(window.PFT.render("narrow").toHTML()); el.setAttribute("data-s", "narrow");
+        }
+        renderVals() {
+          this.termRef = this.termRef || React.createRef();
+          var T = window.PFT && this.state && this.state.ready ? window.PFT.TOKENS : null;
+          if (!T) return { termRef: this.termRef, colors: [], status: [], fresh: [], auth: [], rules: [] };
+          var C = T.color, hex = function (k) { return C[k] ? C[k].hex : C.fg.hex; };
+          var colors = Object.keys(C).map(function (k) { return { name: k, sw: { background: C[k].hex }, meta: C[k].hex + " · " + C[k].ansi256 + " · " + C[k].ansi16 + " — " + (PFT_ROLES[k] || "") }; });
+          var status = Object.keys(T.status).map(function (k) { var s = T.status[k]; return { name: k, glyph: s.glyph, st: { color: hex(s.fg) }, meta: "fg " + s.fg + (s.mod ? " · " + s.mod : "") }; });
+          var fresh = Object.keys(T.freshness).map(function (k) { var s = T.freshness[k]; return { name: k, glyph: s.glyph === " " ? "·" : s.glyph, st: { color: hex(s.fg) }, meta: s.rule }; });
+          var auth = Object.keys(T.authorization).map(function (k) { var s = T.authorization[k]; return { label: s.label, st: { color: hex(s.fg) }, meta: k }; });
+          return { termRef: this.termRef, colors: colors, status: status, fresh: fresh, auth: auth, rules: T.rules };
+        }
+      }
+    </script>
+  </body>
+</html>

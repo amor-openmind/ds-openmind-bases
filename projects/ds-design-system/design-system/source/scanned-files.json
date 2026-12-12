@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "sourceRoot": "/Users/a.mor/claude-design-depot/design-systems/Design System",
+  "files": [
+    {
+      "path": "Herdr Agents Design System.html",
+      "bytes": 3584,
+      "kind": "other"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5189,
+      "kind": "readme"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 889,
+      "kind": "other"
+    },
+    {
+      "path": "components.css",
+      "bytes": 16922,
+      "kind": "style"
+    },
+    {
+      "path": "tokens.css",
+      "bytes": 2280,
+      "kind": "style"
+    },
+    {
+      "path": "pi-fleet-tui/Pi Fleet TUI Design System.dc.html",
+      "bytes": 7173,
+      "kind": "other"
+    },
+    {
+      "path": "pi-fleet-tui/support.js",
+      "bytes": 66404,
+      "kind": "other"
+    },
+    {
+      "path": "pi-fleet-tui/tokens.json",
+      "bytes": 11816,
+      "kind": "other"
+    },
+    {
+      "path": "pi-fleet-tui/tui.js",
+      "bytes": 89435,
+      "kind": "other"
+    },
+    {
+      "path": "preview/_card.css",
+      "bytes": 432,
+      "kind": "style"
+    },
+    {
+      "path": "preview/ask-needs.html",
+      "bytes": 1370,
+      "kind": "other"
+    },
+    {
+      "path": "preview/chain-card.html",
+      "bytes": 1698,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-core.html",
+      "bytes": 2099,
+      "kind": "other"
+    },
+    {
+      "path": "preview/colors-semantic.html",
+      "bytes": 2130,
+      "kind": "other"
+    },
+    {
+      "path": "preview/events-stats.html",
+      "bytes": 2465,
+      "kind": "other"
+    },
+    {
+      "path": "preview/fleet-lanes.html",
+      "bytes": 1541,
+      "kind": "other"
+    },
+    {
+      "path": "preview/jev-verdict.html",
+      "bytes": 1985,
+      "kind": "other"
+    },
+    {
+      "path": "preview/monitors-health.html",
+      "bytes": 1530,
+      "kind": "other"
+    },
+    {
+      "path": "preview/report-card.html",
+      "bytes": 1527,
+      "kind": "other"
+    },
+    {
+      "path": "preview/states-empty.html",
+      "bytes": 932,
+      "kind": "other"
+    },
+    {
+      "path": "preview/status-glyphs.html",
+      "bytes": 1174,
+      "kind": "other"
+    },
+    {
+      "path": "preview/type.html",
+      "bytes": 965,
+      "kind": "other"
+    }
+  ]
+}
