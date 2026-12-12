@@ -1,0 +1,77 @@
+<!-- @dsCard group="Shell" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Shell · Sidebar</div>
+<p class="sp-h">The session column: mark, product, machine, the two doors — then one merged list.</p>
+<p class="sp-note">Direction A (popup.dc.html, 2026-09-16): the start block lives in the <b>Popover</b>
+anchored to the head, and the <b>Filter</b> block is drawn only while it holds something — so at rest
+the column is head + list, and the list starts at the <b>50th pixel</b>. The head carries the
+<b>mark</b>, the product name, the machine pill — the one fact the chrome must never hide — and the two
+doors: <b>New</b> (the start popover) and <b>filter</b> (the filter block). The list is <b>merged</b>:
+Claude and Codex sessions together, ordered by last change, the harness on the chips.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">At rest — head + list, nothing between</span>
+  <div class="sp-frame" style="width:312px">
+    <aside class="tui-side" style="height:340px">
+      <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 3</button><span class="tui-host">om-23</span></header>
+      <div class="tui-list">
+        <div class="tui-sect"><span>All sessions</span><span>4</span></div>
+        <div class="tui-item tui-item--active">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/CoreDaemon · 2h · live elsewhere</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The door reads <b>filter · 3</b> while three archived rows
+  are hidden — a short list stays explained at rest — and bare <b>filter</b> when none are. The brand
+  yields first when the column is dragged narrow; the doors and the machine pill never move.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The filter unfolded — it holds a query, so it is drawn</span>
+  <div class="sp-frame" style="width:312px">
+    <aside class="tui-side" style="height:340px">
+      <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="true">filter</button><span class="tui-host">om-23</span></header>
+      <div class="tui-filter tui-filter--row">
+        <div class="tui-find">
+          <input class="tui-field" value="3056 #hdev-3056" spellcheck="false">
+          <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+        </div>
+        <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+      </div>
+      <div class="tui-list">
+        <div class="tui-sect"><span>All sessions</span><span>1</span></div>
+        <div class="tui-item tui-item--src-4">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hdev-3056</span> · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The block's presence <b>is</b> its state: it is drawn
+  exactly while it holds a word, a <span class="tui-code">#tag</span> predicate or the archived toggle —
+  or while its door was just pressed (focus is in it). Clear it and the block leaves by itself; every
+  undo (the field's ×, a lit token's ×, the toggle) is on screen exactly while it acts.</p>
+</div>
+
+</body></html>

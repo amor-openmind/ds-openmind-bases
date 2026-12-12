@@ -1,0 +1,88 @@
+<!-- @dsCard group="Data Display" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextPanel</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Data Display · ContextPanel</div>
+<p class="sp-h">What the System-One context proxy holds for the focused lane — read-only.</p>
+<p class="sp-note">One head that always says something true, then one section per disposition:
+<b>Mandatory · Selected by Jev · Summarized · Deferred · Rejected</b>, each caption carrying its exact
+count. Rows are bounded, counts are not: a panel is a summary. The budget line sits on the hairline
+below. <b>There is no control that admits, evicts or changes context</b> — the panel only ever reads.
+Off until the door is clicked, and a failure is drawn as the state that is the case, never as a figure.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Populated — a manifest for this lane</span>
+  <div class="sp-frame" style="width:420px">
+    <div class="tui-ctx">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">Current context: 12.4k / 32.0k</span></div>
+      <div class="tui-ctx-sec">
+        <span class="tui-cap">Mandatory <span class="tui-ctx-n">2</span></span>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">urn:skill:session-babysitter</span><span class="tui-ctx-why">skill · MANDATORY · loaded</span><span class="tui-ctx-tok">3.1k</span></div>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">urn:rule:harness-governance</span><span class="tui-ctx-why">rule · MANDATORY · loaded</span><span class="tui-ctx-tok">2.4k</span></div>
+      </div>
+      <div class="tui-ctx-sec">
+        <span class="tui-cap">Selected by Jev <span class="tui-ctx-n">2</span></span>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">file:claude-cli-web-repo/server.cjs</span><span class="tui-ctx-why">file · RELEVANT · loaded</span><span class="tui-ctx-tok">6.2k</span></div>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">file:design/styles.css</span><span class="tui-ctx-why">file · RELEVANT · loaded</span><span class="tui-ctx-tok">700</span></div>
+      </div>
+      <div class="tui-ctx-sec">
+        <span class="tui-cap">Summarized <span class="tui-ctx-n">1</span></span>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">sum_09f2c1</span><span class="tui-ctx-why">7 source(s), verified</span><span class="tui-ctx-tok">1.1k</span></div>
+      </div>
+      <div class="tui-ctx-sec">
+        <span class="tui-cap">Deferred <span class="tui-ctx-n">3</span></span>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">file:deploy/codex-mac/index.html</span><span class="tui-ctx-why">budget window closed</span></div>
+        <div class="tui-ctx-row tui-ctx-why">+ 2 more</div>
+      </div>
+      <div class="tui-ctx-sec">
+        <span class="tui-cap">Rejected <span class="tui-ctx-n">1</span></span>
+        <div class="tui-ctx-row"><span class="tui-ctx-id">file:node_modules/xterm/lib/xterm.js</span><span class="tui-ctx-why">exceeds the per-item ceiling</span></div>
+      </div>
+      <div class="tui-ctx-saved">Context saved: <b>19.6k</b> of the budget unused · 41 recorded load(s) through the proxy, bypass 5%</div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The states — three different sentences, none of them "0"</span>
+  <div class="sp-frame" style="width:420px">
+    <div class="tui-ctx">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">no manifest for this lane yet</span></div>
+    </div>
+    <div class="tui-ctx" style="margin-top:12px">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">no durable session id for this lane yet</span></div>
+      <div class="tui-ctx-row tui-ctx-why">this lane has not learned its durable session id yet (a fork, before its host record lands)</div>
+    </div>
+    <div class="tui-ctx" style="margin-top:12px">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">reading…</span></div>
+    </div>
+    <div class="tui-ctx" style="margin-top:12px">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">not read yet</span></div>
+      <div class="tui-ctx-row tui-ctx-bad">unavailable — the server did not answer</div>
+    </div>
+    <div class="tui-ctx" style="margin-top:12px">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">Current context: 12.4k / 32.0k</span></div>
+      <div class="tui-ctx-row">no session attached</div>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">A lane with no manifest, a lane that has not learned its
+  durable id, a read in flight, an unreachable server and no lane at all are five different facts. The
+  head names the one that is the case; <span class="tui-code">0</span> is never drawn for any of them.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">An unmeasured window says so</span>
+  <div class="sp-frame" style="width:420px">
+    <div class="tui-ctx">
+      <div class="tui-ctx-head"><span class="tui-cap">Context</span><span class="tui-ctx-now">Current context: 12.4k / 32.0k</span></div>
+      <div class="tui-ctx-saved">Context saved: <b>19.6k</b> of the budget unused · <span class="tui-ctx-bad">coverage NOT MEASURED in this window</span></div>
+    </div>
+  </div>
+</div>
+
+</body></html>

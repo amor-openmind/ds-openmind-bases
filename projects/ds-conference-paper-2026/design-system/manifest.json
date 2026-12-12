@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "product": "AI Conference 2026 — Paper",
+ "odProjectId": "da3b42a9-bef4-46c1-a8b8-7ebdb79ba34e",
+ "odDesignSystemId": null,
+ "sourcePath": "store project filesystem snapshot",
+ "migratedAt": "2026-12-12T21:01:18.617Z",
+ "basedOn": "design-system",
+ "files": [
+  {
+   "path": "design-system/assets/assets/diagrams/architecture-feedback.png",
+   "sha256": "dea52ef9d839ae2606336b1c4fdb29ba2b3f9b5e05a74774de99e37b518329d3",
+   "bytes": 88524,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/diagrams/architecture-feedback.svg",
+   "sha256": "0aad96f8421d9878ce8824e6540c4c088ad0b9fd5da60377997743c97d548528",
+   "bytes": 17400,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/diagrams/delivery-loop.png",
+   "sha256": "bb92b886a0a528b15b3b9f266f63c4f076ee9a5aff9add55d66606c8573f9755",
+   "bytes": 122364,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/diagrams/delivery-loop.svg",
+   "sha256": "0325e41bb9338d6ec55ca0da0b57679b8f88428c44b3798a93686c3734cb1009",
+   "bytes": 19570,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/diagrams/work-order-architecture.png",
+   "sha256": "234867b48c9e61e494d2888c134762fcfd178e91c47565a46cc3b3bcc223c201",
+   "bytes": 97836,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/diagrams/work-order-architecture.svg",
+   "sha256": "c72b3dc88ed6f972cdbe87d82b6dfe0857e445bacabc21e1f3224bf5664478f2",
+   "bytes": 17499,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/assets/openmind-logo.svg",
+   "sha256": "7c42f8d13bb6d592b286ea8a2ceb8350e6bc8711c44820daaa43332ae1c8c50c",
+   "bytes": 7267,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/colors-and-type.css",
+   "sha256": "c0709d9b2194e400cb14b0e34f73dde34fff4aea54393d77fa2c3a6ec4d7952c",
+   "bytes": 16363,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/source/diagrams.md",
+   "sha256": "e43bdfc25418dd288b79545a2dadeb0a9184fd162deb2591ba1b141af6b42b69",
+   "bytes": 3307,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/source/editorial-changes.md",
+   "sha256": "d2bf3251fbdd3daac581ed7a668d4ba71871124f29b2178256e01b96c9f167bd",
+   "bytes": 857,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/source/paper.md",
+   "sha256": "1673d4d2e4f9964662efc17679cd98620f533cbde2db5615df8c7e760b61945c",
+   "bytes": 31192,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/assets/support.js",
+   "sha256": "c60c49083997f51a592df118c0068475337afd20b8cfd8e1cd9d5eb0c7e254f6",
+   "bytes": 66404,
+   "kind": "material"
+  },
+  {
+   "path": "design-system/pages/beyond-coding-agents.dc.html",
+   "sha256": "9d9ea859359ec69349990a2563422973218c89e2dc469d61e1393595027284cc",
+   "bytes": 51966,
+   "kind": "page"
+  }
+ ]
+}

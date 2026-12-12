@@ -1,0 +1,40 @@
+<!-- @dsCard group="Notices" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Notices · Banner</div>
+<p class="sp-h">A session-level notice between the bar and the terminal.</p>
+<p class="sp-note">Amber for state the user must know (<b>exited</b> — typing goes nowhere); danger for
+refusals and errors. The action that resolves it is pinned right and acts in place — the exit banner's
+button starts a new session in the dead one's cwd. When a banner would say nothing actionable, it is not drawn.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Exited — with the way out</span>
+  <div class="sp-frame sp-frame--wide">
+    <div class="tui-banner tui-banner--shown">This session has <b>exited</b>. Typing goes nowhere.
+      <button class="tui-btn tui-btn--primary tui-btn--sm" type="button">Start a new session in C:/om/Codes</button></div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Error — token required</span>
+  <div class="sp-frame sp-frame--wide">
+    <div class="tui-banner tui-banner--shown tui-banner--error">This server needs its token. The browser asks
+      for it — the token is in <code>~/cli-web/token</code> on the machine. Reload the page and type it
+      when the browser asks.</div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Attach too early</span>
+  <div class="sp-frame sp-frame--wide">
+    <div class="tui-banner tui-banner--shown">Attach a file <b>after a session is running</b> — start one first.</div>
+  </div>
+</div>
+
+</body></html>

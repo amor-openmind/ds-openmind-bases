@@ -1,0 +1,79 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex CLI — browser sessions (design)</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<aside class="tui-side">
+  <header class="tui-side-head"><span class="tui-brand">Codex CLI</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 3</button><span class="tui-chip tui-chip--host">macmini</span></header>
+
+  <!-- popup.dc.html, direction A (2026-09-16): the start block and the filter are not in the column.
+       New opens the start form as the Popover #newpop anchored under the head; the filter block is
+       drawn only while it holds something. The door wears the hidden-archived count at rest. -->
+
+  <div class="tui-list">
+    <div class="tui-sect">Pinned · 1</div>
+
+    <div class="tui-item tui-item--src-11 tui-item--active">
+      <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">mac codex TUI ignores requested cwd</span>
+        <button class="tui-item-btn" type="button">unpin</button></div>
+      <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+      <div class="tui-meta">/Volumes/ExternalSSD/Development/Codes · 12m · 256KB · pinned · attached</div>
+    </div>
+
+    <div class="tui-sect">Codex sessions · 2</div>
+
+    <div class="tui-item tui-item--src-11">
+      <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">codex 0.154 writes no rollout files</span></div>
+      <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+      <div class="tui-meta">/Volumes/ExternalSSD/Development/Codes · 4h · 98KB</div>
+    </div>
+
+    <div class="tui-item tui-item--src-11">
+      <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">thread list from state_0.sqlite</span></div>
+      <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+      <div class="tui-meta">/Volumes/ExternalSSD/Development/Codes · 1d · 64KB</div>
+    </div>
+  </div>
+</aside>
+
+<div id="split" class="tui-split" title="drag to widen the list — double-click to reset"></div>
+
+<main class="tui-main">
+  <div class="tui-bar">
+    <span class="tui-status">/Volumes/ExternalSSD/Development/Codes · running</span>
+    <span class="tui-bar-sp"></span>
+    <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+    <button class="tui-btn tui-btn--sm" type="button" title="copies this session's link — the address bar is the link">Copy link</button>
+    <button class="tui-btn tui-btn--sm" type="button">End session</button>
+  </div>
+
+  <div class="tui-banner"></div>
+
+  <div class="tui-term" style="font:13px/1.45 var(--tui-mono);white-space:pre;overflow:auto">
+    <span style="color:var(--tui-ansi-bright-black)">╭───────────────────────────────────────────────────────────╮</span>
+    <span style="color:var(--tui-ansi-bright-black)">│</span> <span style="color:var(--tui-ansi-white);font-weight:600">OpenAI Codex</span> <span style="color:var(--tui-ansi-bright-black)">(v0.151.0-alpha.7.2)</span>                                <span style="color:var(--tui-ansi-bright-black)">│</span>
+    <span style="color:var(--tui-ansi-bright-black)">│</span> <span style="color:var(--tui-ansi-bright-black)">model: gpt-5.3-codex · workspace: /Volumes/ExternalSSD/…</span>  <span style="color:var(--tui-ansi-bright-black)">│</span>
+    <span style="color:var(--tui-ansi-bright-black)">╰───────────────────────────────────────────────────────────╯</span>
+
+    <span style="color:var(--tui-ansi-blue)">›</span> resume the thread list work
+    <span style="color:var(--tui-ansi-bright-black)">  working…</span>
+    <span style="color:var(--tui-ansi-green)">✔</span> thread list now reads <span style="color:var(--tui-ansi-white)">state_0.sqlite</span> threads where archived=0
+    <span style="color:var(--tui-ansi-blue)">›</span> <span style="background:var(--tui-text);color:var(--tui-bg)"> </span>
+  </div>
+
+  <div class="tui-empty" hidden></div>
+</main>
+
+<div class="tui-drop"><div class="tui-drop-in">
+  <div class="tui-drop-t">drop to attach</div>
+  <div class="tui-drop-d">the file's path is typed into the prompt — press Enter yourself</div>
+</div></div>
+
+</body>
+</html>

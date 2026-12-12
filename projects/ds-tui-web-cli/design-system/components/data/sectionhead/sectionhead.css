@@ -1,0 +1,7 @@
+/* SectionHead — the list's group label; the merged list uses the single head "All sessions · N",
+   and the Pinned group head when anything is pinned. Sticks to the top of the list while it scrolls. */
+
+.tui-sect { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between;
+            padding: 8px var(--tui-s-3); background: var(--tui-head); border-bottom: var(--tui-hair);
+            font: var(--tui-w-strong) var(--tui-t-micro) var(--tui-mono);
+            letter-spacing: var(--tui-track-caps); text-transform: uppercase; color: var(--tui-dim); }

@@ -1,0 +1,87 @@
+/* Terminal frame — the instrument, as one pane or up to four. Direction B draws each session as a
+   framed panel: a 12px-radius card whose top strip names the session and its state, whose body is
+   the terminal's own ground at all times. The frame adds chrome AROUND the terminal and never styles
+   the terminal itself: its colours come from the generated theme, its size from --tui-term-size. */
+
+.tui-term-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column;
+                 background: var(--tui-term-bg); border: var(--tui-hair-strong);
+                 border-radius: var(--tui-r-3); box-shadow: var(--tui-shadow);
+                 overflow: hidden; }
+
+.tui-term-strip { display: flex; align-items: center; gap: 7px; flex: none;
+                  padding: 8px var(--tui-s-3) 8px 13px; background: var(--tui-head);
+                  border-bottom: 1px solid var(--tui-term-bg); }
+.tui-term-strip i { width: 9px; height: 9px; border-radius: 50%; background: var(--tui-line-strong); }
+.tui-term-strip .t { flex: 1; min-width: 0; margin-left: 5px;
+                     font: var(--tui-w) var(--tui-t-meta) var(--tui-mono);
+                     color: var(--tui-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* the pane's own state — the same triple encoding the bar uses (dot + word + weight), spoken by the
+   pane so a pane that is not the focused one still says what it is. The word is a label: sans. */
+.tui-term-strip .tui-status { flex: none; font: var(--tui-w-strong) var(--tui-t-meta) var(--tui-sans); }
+
+/* the pane's close — a detach, never an end: the session keeps running server-side. One bare × in a
+   20px box, one step under the ink at rest (the Filter's own clear, sized for the strip). */
+.tui-term-x { flex: none; display: inline-flex; align-items: center; justify-content: center;
+              width: 20px; height: 20px; padding: 0; cursor: pointer; background: none; border: 0;
+              border-radius: var(--tui-r-1);
+              font: var(--tui-w) var(--tui-t-body) / 1 var(--tui-mono); color: var(--tui-faint); }
+.tui-term-x:hover { color: var(--tui-text); }
+.tui-term-x:focus-visible { outline: var(--tui-focus-ring); outline-offset: 1px; }
+
+/* the pane's maximize/restore (2026-09-19) — the ×s own form, one step ahead of it in the trailing
+   edge: a bare ⤢ while the split is shown, ⧉ while this pane fills the grid. It shows and hides
+   frames and never opens, closes or restarts a session, so the hidden panes keep their sockets and
+   their scrollback. Not drawn while only one pane is open — there is nothing to maximize to. */
+.tui-term-max { flex: none; display: inline-flex; align-items: center; justify-content: center;
+                width: 20px; height: 20px; padding: 0; cursor: pointer; background: none; border: 0;
+                border-radius: var(--tui-r-1);
+                font: var(--tui-w) var(--tui-t-body) / 1 var(--tui-mono); color: var(--tui-faint); }
+.tui-term-max:hover { color: var(--tui-text); }
+.tui-term-max:focus-visible { outline: var(--tui-focus-ring); outline-offset: 1px; }
+.tui-term-max[hidden] { display: none; }
+
+.tui-term { flex: 1; min-height: 0; padding: var(--tui-s-3) 14px; background: var(--tui-term-bg); }
+.tui-term .xterm { height: 100%; }
+
+/* ---- Panes: the same frame, held up to four at once (2026-09-18) ----
+   The main column holds the frames in a grid of equal cells on the column's own gutter. One pane is
+   the form the page always had; two split into columns; three keep the two columns and the third
+   takes the whole second row; four make the 2x2. The arrangement never depends on the mode. */
+.tui-panes { flex: 1; min-height: 0; display: grid; gap: var(--tui-s-3);
+             grid-template-columns: minmax(0, 1fr); }
+.tui-panes--2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tui-panes--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+.tui-panes--3 > .tui-term-wrap:nth-child(3) { grid-column: 1 / -1; }
+.tui-panes--4 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+.tui-panes > .tui-term-wrap { min-width: 0; }
+/* ---- Maximized: one frame fills the grid (2026-09-19) ----
+   `tui-panes--max` is added on top of whatever arrangement the grid already carries, and the frame
+   marked `tui-term-wrap--max` keeps its own cell while every other frame is hidden — hidden, never
+   closed: each keeps its socket, its scrollback and its own state word, and is repainted where it
+   was left when the split comes back. The arrangement underneath is untouched, so restoring is the
+   removal of two classes. Declared after --2/--3/--4 so it wins the grid-template. */
+.tui-panes--max { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.tui-panes--max > .tui-term-wrap { display: none; }
+.tui-panes--max > .tui-term-wrap--max { display: flex; }
+/* a fork or refuse panel standing in a pane's own cell: the empty state's padding, sized for a cell,
+   and it scrolls rather than clipping its own buttons behind the frame's overflow — a cell can be
+   smaller than the panel's content (measured 2026-09-18: a 16px overhang, the Fork button past the
+   frame's bottom edge). `safe` alignment is what keeps a centred overflow's top reachable. */
+.tui-panes > .tui-empty { padding: var(--tui-s-4); }
+.tui-term-wrap > .tui-empty { overflow: auto; justify-content: safe center; align-items: safe center; }
+
+/* the focused pane wears the accent edge — the same signal the active row wears, and the only
+   difference between the pane that takes the keyboard and the ones that do not. */
+.tui-term-wrap--focus { border-color: var(--tui-accent-line); }
+.tui-term-wrap--focus .tui-term-strip .t { color: var(--tui-text); }
+
+.xterm .xterm-viewport { scrollbar-width: thin; scrollbar-color: var(--tui-line-strong) transparent; }
+.xterm .xterm-viewport::-webkit-scrollbar { width: 10px; }
+.xterm .xterm-viewport::-webkit-scrollbar-track { background: transparent; }
+.xterm .xterm-viewport::-webkit-scrollbar-thumb {
+  background: var(--tui-line-strong); border: 3px solid var(--tui-term-bg); border-radius: 5px;
+}
+.xterm .xterm-viewport::-webkit-scrollbar-thumb:hover { background: var(--tui-faint); }

@@ -1,0 +1,293 @@
+<!-- @dsCard group="Tags" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tags — the operator's own words on a session</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .tg-wrap{max-width:1000px;margin:0 auto}
+  .tg-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .tg-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0 0 30px}
+  .tg-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .tg-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .tg-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0 0 16px}
+  .tg-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .tg-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel)}
+  .tg-note{font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:360px}
+  ul.tg-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0;padding-left:18px}
+  ul.tg-rules b{color:var(--tui-text);font-weight:600}
+  .tg-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .tg-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:90ch;margin:0}
+  .tg-spec b{color:var(--tui-text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="tg-wrap">
+
+  <div class="tg-eyebrow">TUI Web CLI · Tags</div>
+  <h1>Tags — the operator's own words on a session</h1>
+  <p class="tg-lede">The list runs to thousands of rows across two harnesses and three machines, and the
+  CLI's own titles are the only handle on it. Tags let the operator put <b>their</b> words on a session —
+  a ticket key, a workstream, a pile to come back to — and then narrow the list by them. It changes
+  <b>what the list shows</b>, never what the CLI stores: this service's own view state, per machine, and it
+  works for Claude and Codex rows alike. The design adds one line, one word and one field; it adds no chip,
+  no colour, no glyph and no count on the row.</p>
+
+  <span class="tg-cap">01 · Where a tag lives — the meta line, right after the cwd</span>
+  <p class="tg-p">A tag is <b>text, not a badge</b>: an ASCII <span class="tg-k">#</span> sigil followed by
+  the operator's word, placed in the row's meta line immediately after the cwd. The origin chips
+  (harness · profile · machine) keep their own line and their tint; the meta line's plain mono carries
+  everything the operator reads as data. The tags ride <b>that</b> line — one step brighter than its cwd
+  and sizes, because these are the words the operator chose.</p>
+
+  <div class="tg-cols">
+    <div>
+      <div class="tg-frame" style="width:352px">
+        <div class="tui-list" style="max-height:420px;overflow:auto">
+          <div class="tui-sect">Claude sessions · 3</div>
+          <div class="tui-item">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> <span class="tui-tag tui-tag--over" title="also tagged: lockrace">+1</span> · 2h · 1.1MB</div>
+          </div>
+          <div class="tui-item">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> <span class="tui-tag">#report</span> · 1d · 214KB · attached</div>
+          </div>
+          <div class="tui-item">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/IdeaProjects/BigDataConnector · 3d · 96KB</div>
+          </div>
+        </div>
+      </div>
+      <p class="tg-note">Three rows: two tagged, one not. An untagged row is <b>unchanged from today</b> —
+      no placeholder, no empty cluster.</p>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <p class="tg-h">The rules the row keeps</p>
+      <ul class="tg-rules">
+        <li><b>After the cwd, before recency</b> — the meta line already starts with the cwd and ends with
+        the state word; tags slot in behind the cwd and displace nothing.</li>
+        <li><b>At most two, then <span class="tg-k">+n</span></b> in a quieter ink, its hover listing the
+        rest. A row that is cut by a long path loses tags before it loses the state word.</li>
+        <li><b>The filter's own tags come first, then ticket keys</b>, then the rest alphabetical — a
+        key-shaped word (<span class="tg-k">hbdev-3038</span>) is how the operator addresses a row
+        across tools, so it never hides behind workstream words in the overflow; a row filtered by
+        <span class="tg-k">#hbdev-2910</span> keeps that tag visible even when it is not first
+        alphabetically. Deterministic order, so rows never re-flow for a reason nobody can see.</li>
+        <li><b>Lowercase, <span class="tg-k">[a-z0-9._-]</span></b> — normalized once on write, so one
+        vocabulary exists, never <span class="tg-k">Gate15</span> beside <span class="tg-k">gate15</span>.</li>
+        <li><b>A tag never moves a row.</b> Sections stay harness-based and the Pinned group stays the only
+        relocation gesture: one session renders in exactly one place.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="tg-cap">02 · The row, up close</span>
+  <div class="tg-cols">
+    <div class="tg-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">C:/om/Codes/IdeaProjects/GenericStructureImport · <span class="tui-tag">#gsi</span> · 5h · 388KB</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span>
+            <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+            <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+            <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">C:/om/Codes/IdeaProjects/GenericStructureImport · <span class="tui-tag">#gsi</span> · 5h · 388KB</div>
+        </div>
+        <div class="tui-item tui-item--archived">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span>
+            <button class="tui-item-btn" type="button">tag</button>
+            <button class="tui-item-btn" type="button">unarchive</button></div>
+          <div class="tui-meta">C:/om/Codes/scratch · <span class="tui-tag">#spike</span> · 6d · 48KB · archived</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · <span class="tui-tag">#gate15</span> · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="tg-rules">
+        <li><b>At rest</b> — the tokens do the talking; the state word still ends the line.</li>
+        <li><b>On hover</b> — <span class="tg-k">tag</span> then <span class="tg-k">pin</span> then
+        <span class="tg-k">archive</span>. <span class="tg-k">tag</span> is the one action that is
+        <b>always present, archived rows included</b>: editing a word is not a placement change, and the
+        archived row keeps its tags (like a pin survives).</li>
+        <li><b>Pinned + tagged</b> — <span class="tg-k">· #gate15 · 2h · 1.1MB · pinned · live elsewhere</span>:
+        tags, then the usual suffixes, state last. One meta-line grammar, no exceptions.</li>
+        <li><b>Cut by a long path</b> — the line ellipsises from the right, as it always has; the dot and
+        the row weight keep telling the state when the word is gone. The index and the filter carry the
+        tags' full picture, which is why a cut tag is tolerable here and a chip would not be.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="tg-cap">03 · The index — the one surface that acts</span>
+  <p class="tg-p">Tags nobody can see are tags nobody uses, and typing <span class="tg-k">#</span> into
+  the filter is a gesture you must already know the word for. So one line sits under the filter field:
+  every tag in use with its count, count-descending then alphabetical. Clicking a token <b>types its
+  <span class="tg-k">#tag</span> into the filter field</b> — there is one filter state and one place it
+  lives — and the token brightens (ink + weight, the toggle pattern) while it is on.</p>
+
+  <div class="tg-cols">
+    <div class="tg-frame" style="width:352px">
+      <div class="tui-filter">
+        <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+        <div class="tui-tagbar">
+          <button class="tui-tagbar-t" type="button"><span>#gate15</span><span class="tui-tagbar-n">12</span></button>
+          <button class="tui-tagbar-t on" type="button"><span>#design</span><span class="tui-tagbar-n">4</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#hbdev-2990</span><span class="tui-tagbar-n">2</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#watch</span><span class="tui-tagbar-n">1</span></button>
+        </div>
+        <label class="tui-check on"><input type="checkbox" checked><span>archived · 3</span></label>
+      </div>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="tg-rules">
+        <li><b>The count is what the list would hold if this tag were added</b> to the current filter:
+        the filter's own tag words set aside, the archived toggle applied. Useful numbers, not vanity
+        numbers — and a tag at count 0 is not drawn.</li>
+        <li><b>Absent while no tag exists</b> — no empty line, no suggestion chip, no onboarding:
+        nothing is interactive until it can act.</li>
+        <li><b>One scrolling line, never wrapped</b> — a wrapped index re-flows the list beneath it,
+        and the list is the thing being read.</li>
+        <li><b>No management surface.</b> There is no tag entity to create, rename or delete; a tag is
+        the set of rows that carry it. Remove the last one and the entry leaves the index.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="tg-cap">04 · The editor — the row action swaps the meta line for a field</span>
+  <p class="tg-p">Clicking <span class="tg-k">tag</span> replaces the row's meta line with a
+  <span class="tg-k">tui-field</span> holding the tags space-separated, spelled as stored, focused.
+  Enter or blur commits — each commit persists on its own, no dialog, no save button — and Esc cancels.
+  When the title carries something tag-shaped (a Jira key, most often), it is offered beside the field
+  as one click: <b>offered, never written</b>, because the vocabulary is the operator's and a
+  machine-written tag cannot be curated.</p>
+
+  <div class="tg-cols">
+    <div class="tg-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-item tui-item--active">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">HBDEV-2990 array union state</span>
+            <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+            <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+            <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+          <div class="tui-tagedit">
+            <input class="tui-field" value="gate15 design" spellcheck="false" placeholder="tags — space separated">
+            <span class="tui-tag tui-tag--sug" title="found in the title — click to add">#hbdev-2990</span>
+          </div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Hummingbird isolated install recipe</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">C:/om/Codes/IdeaProjects/hummingbird · 2d · 120KB</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="tg-rules">
+        <li><b>In place, in the row</b> — the editor is the meta line's own seat, so the thing being
+        edited never leaves the eye. No dialog, no popover, no floating layer: the system has none and
+        invents none for this.</li>
+        <li><b>An open editor survives a list re-render</b> — the store refreshes on its own schedule, so
+        the editing row's id lives in page state and the editor is re-opened after each render, never
+        torn down mid-word.</li>
+        <li><b>The suggestion is a pick, not a write</b> — dashed underline says "not yours yet"; the
+        stored spelling (lowercase) appears the moment it is added.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="tg-cap">05 · Direction B — “tags as a third chip family” (considered, refused)</span>
+  <p class="tg-p">The obvious alternative: render tags as chips beside the origin chips, the way every
+  other tool does. It is shown here so the decision is on record, and refused for three reasons. The
+  origin line is a <b>fixed three-position vocabulary</b> (harness · profile · machine) and a column of
+  rows scans vertically because of it; a variable-length tag list in that line breaks the column. A chip
+  is <b>ink + hairline + tint</b> — the harness pair is the system's only tint outside the accent, and a
+  third family makes the tint stop meaning "who and where". And a chip is a <b>pill</b>: a family of
+  pills above every title reads as the loudest thing on the row, in an interface whose first rule is
+  that the chrome is quieter than the terminal. The <span class="tg-k">#token</span> says the same word
+  at a fraction of the weight.</p>
+  <div class="tg-frame" style="width:352px">
+    <div class="tui-list">
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span><span class="tui-chip">#gate15</span><span class="tui-chip">#lockrace</span></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · 1.1MB</div>
+      </div>
+    </div>
+  </div>
+  <p class="tg-note">Four pills, no hierarchy: origin and operator-vocabulary wear the same shape. This is
+  the road not taken.</p>
+
+  <span class="tg-cap">06 · The smaller calls, refused and recorded</span>
+  <ul class="tg-rules">
+    <li>A <b>tag glyph or icon</b> per tag — glyph coverage is a rendering gamble across three OSes; the
+    ASCII <span class="tg-k">#</span> is guaranteed. Refused.</li>
+    <li><b>Tag colours</b> — one accent, and a colour taxonomy is a second signal system the operator
+    must maintain and remember. Refused.</li>
+    <li><b>A tags line of its own</b> (a fourth row line) — the row's rhythm is title · chips · meta; a
+    line that is empty on most rows costs more than it says. Refused in favour of meta-line tokens.</li>
+    <li><b>Counts on the row</b> — a count describes the list, not the row. Counts live in the index.
+    Refused.</li>
+    <li><b>Auto-tagging</b> from the title, the cwd or the Jira key — a machine-written tag cannot be
+    trusted or curated, and the vocabulary is the operator's. A suggestion in the open editor is a pick,
+    not a write. Refused.</li>
+    <li><b>Sections per tag</b>, or rows leaving their harness group — a session appears exactly once;
+    pinning owns the only relocation gesture. Refused.</li>
+    <li><b>Clicking a row's own token to filter</b> — the row's click is the row's (resume); the token is
+    text, not a control. The index is the one-click filter surface. Refused.</li>
+    <li><b>A tag rename / management screen</b> — there is no tag entity, only words on rows; rename is
+    remove + add. Refused for v1, recorded as the honest simplification.</li>
+  </ul>
+
+  <span class="tg-cap">07 · Behaviour, for the implementer</span>
+  <p class="tg-spec">
+  <b>Server</b> — tags are this service's own view state, per machine: <span class="tg-k">tags.json</span>
+  beside <span class="tg-k">archived.json</span> and <span class="tg-k">pinned.json</span>, keyed
+  <span class="tg-k">&lt;kind&gt;:&lt;id&gt;</span>, never written to the CLI's stores or the desktop
+  rosters. <span class="tg-k">POST /api/tag { kind, id, root, tags: [...] }</span> sets the row's tags
+  (normalized server-side: trim, lowercase, spaces → <span class="tg-k">-</span>, keep
+  <span class="tg-k">[a-z0-9._-]</span>, drop empties, dedupe) and answers with the stored array — the page
+  renders the answer, never its own optimistic guess. <span class="tg-k">/api/config → storeTags</span> ·
+  every <span class="tg-k">/api/store</span> row carries <span class="tg-k">tags</span>.<br>
+  <b>Page</b> — the filter whitespace-splits its query: words beginning <span class="tg-k">#</span> are tag
+  predicates, all of which must match (a lone <span class="tg-k">#</span> matches every tagged row); other
+  words match title / path / id as today. The index renders only when a tag has count &gt; 0; a token
+  toggles its <span class="tg-k">#tag</span> in the field. The <span class="tg-k">tag</span> action opens
+  the editor; Enter/blur commit, Esc cancels; the editing row's id is page state, re-applied after every
+  render. The pinned group, the archived toggle and the harness sections apply to tagged rows exactly as
+  to any other — one rule, no special case.<br>
+  <b>The Codex page</b> carries tagging identically; it has no archive controls, so its rows read
+  <span class="tg-k">tag</span> · <span class="tg-k">pin</span>.
+  </p>
+
+  <span class="tg-cap">08 · What was already in the system, reused</span>
+  <ul class="tg-rules">
+    <li><span class="tg-k">.tui-meta</span> — the meta line itself; tags are children of it, not a new line.</li>
+    <li><span class="tg-k">.tui-item-btn</span> — the <span class="tg-k">tag</span> action is the existing
+    row action, same micro caps, same hairline; tagging adds no new control.</li>
+    <li><span class="tg-k">.tui-field</span> — the editor is the existing field, smaller padding only.</li>
+    <li><span class="tg-k">.tui-check.on</span> — the on-state pattern (ink + weight) the index tokens reuse.</li>
+  </ul>
+
+</div>
+</body>
+</html>

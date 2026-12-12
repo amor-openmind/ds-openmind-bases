@@ -1,0 +1,436 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splits — the terminal frame, up to four</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .sp-wrap{max-width:1060px;margin:0 auto}
+  .sp-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .sp-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 30px}
+  .sp-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .sp-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .sp-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 16px}
+  .sp-note{font:400 11.5px/1.65 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:820px}
+  .sp-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-bg)}
+  .sp-main{padding:12px;display:flex;flex-direction:column;gap:12px}
+  .sp-mock{font:var(--tui-term-size)/1.55 var(--tui-mono);white-space:pre;overflow:hidden;color:var(--tui-term-fg)}
+  .sp-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .sp-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:92ch;margin:0}
+  .sp-spec b{color:var(--tui-text);font-weight:600}
+  ul.sp-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0;padding-left:18px}
+  ul.sp-rules b{color:var(--tui-text);font-weight:600}
+  .sp-cols{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start}
+  .sp-panes{height:330px}
+  .sp-panes--grid{height:430px}
+  .sp-panes--one{height:260px}
+</style>
+</head>
+<body>
+<div class="sp-wrap">
+
+  <div class="sp-eyebrow">TUI Web CLI · Splits</div>
+  <h1>Splits — the terminal frame, up to four</h1>
+  <p class="sp-lede">One browser tab can hold <b>up to four sessions at once</b>, each a real terminal of
+  its own: its own PTY on the server, its own socket, its own scrollback. A pane is the TerminalFrame the
+  page always had — the strip now speaks that pane's state, the focused pane wears the accent edge, and the
+  × closes the pane without ending its session, and the <b>⤢</b> beside it fills the grid with that pane
+  while the others stay open behind it. The plain row click still opens <i>into</i> the focused
+  pane; the row action <b>split</b> opens <i>beside</i> it. Four is the maximum and the design has no
+  layout for a fifth.</p>
+
+  <span class="sp-cap">01 · The four arrangements — 1, 2, 3, 4</span>
+  <div class="sp-cols">
+    <div>
+      <p class="sp-h">One pane — the form the page always had</p>
+      <div class="sp-frame sp-panes--one" style="width:520px">
+        <div class="sp-main" style="height:100%">
+          <div class="tui-panes">
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-blue)">❯</span> run the smoke test
+<span style="color:var(--tui-ansi-green)">●</span> Bash(node smoke.mjs)
+<span style="color:var(--tui-ansi-cyan)">✻</span> SMOKE-OK arrived twice<span style="color:var(--tui-ansi-bright-black)"> (1.2s)</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <p class="sp-h">Two — columns; the right pane is focused</p>
+      <div class="sp-frame sp-panes" style="width:620px">
+        <div class="sp-main" style="height:100%">
+          <div class="tui-panes tui-panes--2">
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-cyan)">✻</span> unit suite running<span style="color:var(--tui-ansi-bright-black)"> (3m)</span>
+<span style="color:var(--tui-ansi-bright-black)">▶ 214 passed</span></div>
+            </div>
+            <div class="tui-term-wrap tui-term-wrap--focus">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — …/camdepot</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">> </span>wire the D5 gate
+<span style="color:var(--tui-ansi-green)">✓</span> Edited gate-d5.yml
+<span style="color:var(--tui-ansi-bright-black)">> </span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span class="sp-cap">02 · Three and four</span>
+  <div class="sp-cols">
+    <div>
+      <p class="sp-h">Three — the third spans the whole second row</p>
+      <div class="sp-frame sp-panes" style="width:620px">
+        <div class="sp-main" style="height:100%">
+          <div class="tui-panes tui-panes--3">
+            <div class="tui-term-wrap tui-term-wrap--focus">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-blue)">❯</span> status of the mirror
+<span style="color:var(--tui-ansi-cyan)">✻</span> Reading the verifier log</div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-green)">●</span> Bash(git push)
+<span style="color:var(--tui-ansi-bright-black)">  b9758eb..be0e579  master</span></div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — …/camdepot</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">> </span>run the e2e pack against staging
+<span style="color:var(--tui-ansi-cyan)">•</span> 12 scenarios, 0 failed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sp-note">The two columns keep their widths; the third frame takes the full second row. Three
+      panes never become three skinny columns — a terminal needs its 80 columns more than the grid needs
+      symmetry.</p>
+    </div>
+
+    <div>
+      <p class="sp-h">Four — the 2×2, and the maximum</p>
+      <div class="sp-frame sp-panes--grid" style="width:620px">
+        <div class="sp-main" style="height:100%">
+          <div class="tui-panes tui-panes--4">
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-blue)">❯</span> status of the mirror</div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-green)">●</span> Bash(git push)</div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/BigDataConnector</span>
+                <span class="tui-status tui-status--dead"><span class="tui-dot"></span>exited (1)</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">[process exited with code 1]</span></div>
+            </div>
+            <div class="tui-term-wrap tui-term-wrap--focus">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — …/camdepot</span>
+                <span class="tui-status tui-status--warn"><span class="tui-dot"></span>disconnected — retrying in 4s</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">… reconnecting</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sp-note">At four the row action <b>split</b> is not drawn anywhere — nothing is interactive
+      until it can act, so the page does not offer a fifth pane and this canvas has no fifth cell to draw.</p>
+    </div>
+  </div>
+
+  <span class="sp-cap">03 · Focus — the accent edge, and the keyboard with it</span>
+  <div class="sp-cols">
+    <div>
+      <div class="sp-frame" style="width:620px">
+        <div class="sp-main">
+          <div class="tui-panes tui-panes--2" style="height:190px">
+            <div class="tui-term-wrap tui-term-wrap--focus">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-blue)">❯</span> focused — typing lands here
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">… its own scrollback, its own cursor</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sp-note">Focused: the accent hairline on the frame and the strip label at full ink. Unfocused:
+      the quiet hairline, the label one step under. A click inside a pane — terminal or strip — moves focus
+      there, and a pane that opens (a split, a row opened into it) is the pane that gets the keyboard.
+      Exactly one pane is focused, always.</p>
+    </div>
+    <div>
+      <p class="sp-h">The strip, close and the four state words</p>
+      <div class="sp-frame" style="width:560px">
+        <div class="sp-main" style="background:var(--tui-bg)">
+          <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+            <i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span>
+            <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+          <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+            <i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+            <span class="tui-status"><span class="tui-dot"></span>attaching…</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+          <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+            <i></i><i></i><i></i><span class="t">claude — …/BigDataConnector</span>
+            <span class="tui-status tui-status--warn"><span class="tui-dot"></span>disconnected — retrying in 4s</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+          <div class="tui-term-strip" style="border-radius:var(--tui-r-1);border-bottom:0">
+            <i></i><i></i><i></i><span class="t">claude — C:/om/Codes/scratch</span>
+            <span class="tui-status tui-status--dead"><span class="tui-dot"></span>exited (1)</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+        </div>
+      </div>
+      <p class="sp-note">The strip's left stays what it always was — harness, cwd, profile, in mono. Its
+      right edge is new: the state (the bar's own dot + word + weight, in sans, so an unfocused pane that
+      dies says so without being clicked), the pane's two controls — <b>⤢</b> maximize (<b>⧉</b> while
+      maximized) — and the <b>×</b>, whose title carries its whole meaning — <i>close this pane — the
+      session keeps running</i>. Closing is a detach, never an end; ending a session stays the bar's own
+      <b>End session</b> on the focused pane. The label ellipsizes; the state and the controls never do.</p>
+    </div>
+  </div>
+
+  <span class="sp-cap">04 · Maximize — one frame fills the grid, the others stay open behind it</span>
+  <div class="sp-cols">
+    <div>
+      <p class="sp-h">The ⤢ fills the grid with this pane</p>
+      <div class="sp-frame sp-panes" style="width:620px">
+        <div class="sp-main" style="height:100%">
+          <div class="tui-panes tui-panes--2 tui-panes--max">
+            <div class="tui-term-wrap tui-term-wrap--focus tui-term-wrap--max">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="restore — back to the split">⧉</button>
+                <button class="tui-term-x" type="button" title="close this pane — the session keeps running">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-cyan)">✻</span> fills the grid — the other frame is hidden, never closed
+<span style="color:var(--tui-ansi-bright-black)">… its socket, its scrollback and its state word are untouched</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span style="background:var(--tui-term-cursor);color:var(--tui-term-bg)"> </span></div>
+            </div>
+            <div class="tui-term-wrap">
+              <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — …/camdepot</span>
+                <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+                <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+                <button class="tui-term-x" type="button">&times;</button></div>
+              <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-bright-black)">hidden by tui-panes--max — still running</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="sp-note">The control is the ×'s own form, one step ahead of it in the trailing edge: a bare
+      <b>⤢</b> while the split is shown, <b>⧉</b> while its pane fills the grid. It is a window action over
+      the frames, never over the sessions — a hidden pane's PTY keeps running and its buffer keeps
+      filling, and the split comes back repainted where it was left.</p>
+    </div>
+    <div>
+      <p class="sp-h">What maximize is not</p>
+      <ul class="sp-rules" style="margin-top:0">
+        <li><b>Not a close.</b> The other panes are hidden, never detached; nothing re-attaches, restarts
+          or re-forks a session because of it.</li>
+        <li><b>Not a layout.</b> The arrangement underneath (<span class="sp-k">--2/--3/--4</span>) is
+          untouched — restore is the removal of two classes, not a rebuild of the grid.</li>
+        <li><b>Not drawn while one pane is open.</b> There is nothing to maximize to, so the control is
+          absent — the same rule that keeps <b>split</b> undrawn at four panes.</li>
+        <li><b>Maximizing focuses its pane.</b> The pane that fills the grid takes the keyboard; a hidden
+          pane never holds it while hidden.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="sp-cap">05 · The row action — split, and what the bar says while panes are open</span>
+  <div class="sp-cols">
+    <div>
+      <div class="sp-frame" style="width:360px">
+        <div class="tui-list">
+          <div class="tui-item tui-item--src-2" style="background:var(--tui-raised)">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span>
+              <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">archive</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">split</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-6">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">pin</button>
+              <button class="tui-item-btn" type="button">archive</button>
+              <button class="tui-item-btn" type="button">split</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · attached</div>
+          </div>
+        </div>
+      </div>
+      <p class="sp-note">The action rides the row's own action group, last, in the one
+      <span class="sp-k">.tui-item-btn</span> style. A session already shown in a pane is <b>focused</b>
+      by this click, never opened twice; the new pane takes the keyboard.</p>
+    </div>
+
+    <div>
+      <p class="sp-h">The bar speaks for the focused pane</p>
+      <div class="sp-frame" style="width:620px">
+        <div class="sp-main">
+          <div class="tui-bar">
+            <span class="tui-status"><span class="tui-dot tui-dot--alive"></span> C:/om/Codes · running</span>
+            <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+            <span class="tui-bar-sp"></span>
+            <span class="tui-appear" role="group" aria-label="Appearance">
+              <button type="button" data-set="system">System</button>
+              <button type="button" data-set="light" class="on">Light</button>
+              <button type="button" data-set="dark">Dark</button>
+            </span>
+            <button class="tui-btn tui-btn--sm" type="button">Copy link</button>
+            <button class="tui-btn tui-btn--sm" type="button">End session</button>
+          </div>
+          <p class="sp-note" style="margin:0">Unchanged in shape and words — it simply describes the pane
+          that has the keyboard, exactly as it described the only pane before. Copy link, Reconnect and
+          End session act on that pane; the address bar keeps naming its session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <span class="sp-cap">06 · A pane that cannot be opened — the panel in that pane's own cell</span>
+  <div class="sp-frame" style="width:620px">
+    <div class="sp-main">
+      <div class="tui-panes tui-panes--2" style="height:230px">
+        <div class="tui-term-wrap tui-term-wrap--focus">
+          <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — …/CoreDaemon</span>
+            <span class="tui-status"><span class="tui-dot tui-dot--live"></span>live elsewhere</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+          <div class="tui-empty" style="gap:6px">
+            <div class="tui-empty-rule"></div>
+            <p class="tui-empty-t">live elsewhere — pid 41808</p>
+            <p>This session is running in another process. Continue it here — that joins the running
+            process — or fork a new session from it.</p>
+            <div class="tui-new" style="margin-top:6px">
+              <button class="tui-btn tui-btn--primary" type="button">Continue the running session</button>
+              <div class="tui-note">continues where it lives — a turn mid-flight is waited out, never copied</div>
+            </div>
+          </div>
+        </div>
+        <div class="tui-term-wrap">
+          <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">codex — …/camdepot</span>
+            <span class="tui-status"><span class="tui-dot tui-dot--alive"></span>running</span>
+            <button class="tui-term-max" type="button" title="maximize — this pane fills the grid">⤢</button>
+            <button class="tui-term-x" type="button">&times;</button></div>
+          <div class="tui-term sp-mock"><span style="color:var(--tui-ansi-green)">✓</span> still streaming — a refused open never stops the other panes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note">The continue/fork panel keeps its words and its buttons; it simply stands in the
+  <b>focused pane's cell</b> instead of the whole column, so the other panes keep running while the refusal
+  is read. The page-level empty state is unchanged: it stands in the grid's place only while no pane exists.</p>
+
+  <span class="sp-cap">07 · Both modes — no separate arrangement to draw</span>
+  <p class="sp-p">Gutters, radii, the accent edge, the strip's state and the × are identical in System,
+  Light and Dark: the arrangement is structural, and only the ground and the ink change with the mode
+  (the tokens are scoped to the page's own <span class="sp-k">data-tui-appearance</span>, so a figure
+  "in dark" inside a light canvas would be a drawing of nothing). The page's Appearance switch is the
+  place both modes are seen, with the same panes in them.</p>
+
+  <span class="sp-cap">08 · Spec for the implementer</span>
+  <p class="sp-spec">
+    <b>Grid</b> — <span class="sp-k">.tui-panes</span> holds the frames; <span class="sp-k">.tui-panes--2</span> /
+    <span class="sp-k">--3</span> / <span class="sp-k">--4</span> name the arrangement (one pane: no modifier).
+    The container is a flex-column sibling of the bar and the banner, exactly where the single frame was
+    (<span class="sp-k">flex:1; min-height:0</span>).<br>
+    <b>Pane</b> — one <span class="sp-k">.tui-term-wrap</span> per session, carrying
+    <span class="sp-k">data-pane</span> (0…3). Inside, by class and never by id (a pane repeats up to four
+    times): <span class="sp-k">.tui-term-strip .t</span> (identity) ·
+    <span class="sp-k">.tui-status</span> + <span class="sp-k">.tui-dot</span> (state, the bar's own words
+    and classes) · <span class="sp-k">.tui-term-max</span> (maximize ⇄ restore) ·
+    <span class="sp-k">.tui-term-x</span> (close) · <span class="sp-k">.tui-term</span>
+    (xterm mounts here) · the fork panel's own notes.<br>
+    <b>Focus</b> — <span class="sp-k">.tui-term-wrap--focus</span> on exactly one pane; a click anywhere in
+    a pane focuses it; the bar mirrors the focused pane.<br>
+    <b>Opening</b> — the plain row click opens into the focused pane (replacing its session; the others
+    are untouched, their sockets never rebuilt). The row action <b>split</b> opens a new pane, or focuses
+    the pane that already shows that session. At four panes the action is not drawn.<br>
+    <b>Closing</b> — the × removes the pane and closes only its socket; the session keeps running
+    server-side. Removing the focused pane moves focus to the last remaining pane; removing the last pane
+    shows the empty state.<br>
+    <b>Maximize</b> — <span class="sp-k">.tui-term-max</span> adds
+    <span class="sp-k">.tui-panes--max</span> to the grid and
+    <span class="sp-k">.tui-term-wrap--max</span> to its own frame; every other frame is hidden, never
+    closed, and keeps its socket and its scrollback. Removing the two classes restores the exact split;
+    a hidden pane must never be refit while hidden (a 0×0 fit crushes its PTY) and is repainted when it
+    returns. The control is not drawn while one pane is open, its glyph is ⤢ (⧉ maximized), and its
+    title says the act.<br>
+    <b>Restore</b> — a reload rebuilds the same panes, in the same order, with the same focused one, by
+    re-attaching the PTY ids the service still holds; a pane whose session is gone is dropped silently.
+    The maximized pane is part of that saved set: a reload comes back maximized.
+  </p>
+
+  <span class="sp-cap">09 · Refusals — recorded so they are not re-opened</span>
+  <ul class="sp-rules">
+    <li><b>A fifth pane does not exist.</b> No layout, no scroll of panes, no "replace the oldest". The
+      action is not drawn at four; that is the whole refusal.</li>
+    <li><b>No duplicated session.</b> Two panes showing one session would be two writers to one
+      transcript — the split of an open session focuses its pane instead.</li>
+    <li><b>The × never ends a session</b>, and closing is never confirmed — the session is not at risk,
+      so there is nothing to confirm. <b>End session</b> (the bar) stays the only way to end one.</li>
+    <li><b>The three dots are not controls.</b> The strip's ornament stays ornament — no window-button
+      metaphor on pixels that carry no act. The strip's controls are the glyphs in its trailing edge:
+      <b>⤢</b> (maximize ⇄ restore) and <b>×</b> (close).</li>
+    <li><b>Maximize hides frames, never sessions.</b> No pane is closed, moved, restarted or rebuilt by
+      it; a hidden frame keeps running and comes back where it was left.</li>
+    <li><b>No draggable pane gutters, yet.</b> Equal cells and the sidebar's own resizer are what shipped;
+      a per-pane drag is a separate decision, not an omission to "improve" in passing.</li>
+    <li><b>The terminal is never styled per pane</b> — same generated theme in every pane, whatever its
+      size; the pane sizes to its cell and refits its grid, it never keeps a stale one.</li>
+  </ul>
+
+</div>
+</body>
+</html>

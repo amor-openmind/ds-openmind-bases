@@ -1,0 +1,25 @@
+<!-- @dsCard group="Controls" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Controls · Field</div>
+<p class="sp-h">The mono input — a recess, not a raised chip.</p>
+<p class="sp-note">Ground is <code>--tui-field</code>, darker than the panel it sits on, so a field reads as an
+opening in the surface. Placeholder is <code>--tui-faint</code>; focus draws the accent line plus a soft glow.
+Every input on the page is this one component: cwd, filter.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">States</span>
+  <div class="sp-col" style="max-width:300px">
+    <input class="tui-field" placeholder="working directory (default C:/om/Codes)" spellcheck="false">
+    <input class="tui-field" value="C:/om/Codes/IdeaProjects/CoreDaemon" spellcheck="false">
+    <input class="tui-field" placeholder="filter — title / path / id" spellcheck="false" style="border-color:var(--tui-accent-line);box-shadow:0 0 0 3px var(--tui-accent-glow)">
+  </div>
+</div>
+
+</body></html>

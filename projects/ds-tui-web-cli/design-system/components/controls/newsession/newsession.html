@@ -1,0 +1,43 @@
+<!-- @dsCard group="Controls" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New session</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Controls · New session</div>
+<p class="sp-h">The start block: the target, a working directory, one primary button, a note line.</p>
+<p class="sp-note"><b>The target is the only harness difference in the whole UI.</b> One select with the four
+fixed entries; the page builds it from what the server advertises at <code>/api/config</code>, so a target
+that cannot act is not offered. The note line is always present (empty when quiet) and reports
+"resuming …", "cannot start: …", "attached: name → path" in place.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Quiet</span>
+  <div class="sp-frame" style="width:312px">
+    <div class="tui-new">
+      <span class="tui-cap">Start a session on</span>
+      <select class="tui-select"><option>Claude · gateway</option><option>Claude · ali.m</option><option selected>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option></select>
+      <input class="tui-field" placeholder="working directory — default C:/om/Codes">
+      <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+      <div class="tui-note tui-new-note"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">Reporting</span>
+  <div class="sp-frame" style="width:312px">
+    <div class="tui-new">
+      <span class="tui-cap">Start a session on</span>
+      <select class="tui-select"><option selected>Claude · gateway</option><option>Claude · ali.m</option><option>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option></select>
+      <input class="tui-field" placeholder="working directory — default C:/om/Codes">
+      <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+      <div class="tui-note tui-new-note">resuming 17cbee…</div>
+    </div>
+  </div>
+</div>
+
+</body></html>

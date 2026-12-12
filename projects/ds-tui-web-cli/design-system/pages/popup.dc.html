@@ -1,0 +1,563 @@
+<!-- @dsCard group="Header" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popup — the two rare blocks leave the column</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .pp-wrap{max-width:1060px;margin:0 auto}
+  .pp-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .pp-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 18px}
+  .pp-lede b{color:var(--tui-text);font-weight:600}
+  .pp-bar{display:flex;align-items:center;gap:14px;margin:0 0 30px}
+  .pp-bar .pp-note{margin:0}
+  .pp-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .pp-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .pp-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 16px}
+  .pp-p b{color:var(--tui-text);font-weight:600}
+  .pp-cols{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .pp-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel);flex:none}
+  .pp-frame .tui-side{height:100%}
+  .pp-frame .tui-list{overflow:hidden}
+  .pp-note{font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:420px}
+  .pp-note b{color:var(--tui-dim);font-weight:600}
+  ul.pp-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0;padding-left:18px}
+  ul.pp-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .pp-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .pp-pre{font:400 12px/1.8 var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+          border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:12px 14px;margin:0 0 14px;
+          max-width:820px;overflow:auto;white-space:pre-wrap}
+  .pp-pre i{color:var(--tui-faint);font-style:normal}
+  /* the arithmetic — horizontal bars at 1:1 against a 720px window */
+  .pp-legend{display:flex;gap:14px;align-items:center;margin:0 0 10px;font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  .pp-legend i{display:inline-block;width:22px;height:11px;border-radius:3px;border:1px solid var(--tui-line-strong);margin-right:6px;vertical-align:-1px}
+  .pp-bars{margin:0 0 8px}
+  .pp-brow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .pp-bl{flex:none;width:96px;font:600 11px var(--tui-mono);color:var(--tui-text)}
+  .pp-bar2{display:flex;flex:none;width:720px;border:1px solid var(--tui-line-strong);border-radius:var(--tui-r-1);overflow:hidden}
+  .pp-band{height:20px;display:block}
+  .pp-band--head{background:var(--tui-raised)}
+  .pp-band--start{background:var(--tui-accent-tint)}
+  .pp-band--fil{background:var(--tui-warn-tint)}
+  .pp-band--list{background:var(--tui-card)}
+  .pp-band + .pp-band{border-left:1px solid var(--tui-line-strong)}
+  .pp-bn{flex:none;font:400 11px var(--tui-mono);color:var(--tui-faint)}
+  table.pp-map{border-collapse:collapse;font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-dim);margin:6px 0 0}
+  table.pp-map th{font:600 10px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:4px 16px 4px 0;border-bottom:1px solid var(--tui-line);white-space:nowrap}
+  table.pp-map td{padding:5px 16px 5px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.pp-map b{color:var(--tui-text);font-weight:600}
+
+  /* ── PROPOSAL — canvas-scoped. On approval: the Sidebar rules land in components/shell/Sidebar/
+     Sidebar.css; the Popover becomes a new Shell component (css + html + prompt.md); the filter row
+     lands in components/controls/Filter/Filter.css; NewSession.css is untouched. ── */
+
+  /* Sidebar.css — the head becomes the popover's anchor; the brand yields first, never the doors */
+  .tui-side-head { position: relative; }
+  .tui-brand     { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Popover.css (new, Shell) — the raised frame: hairline + the system's one shadow, anchored to
+     the trigger that opened it. Non-modal: no scrim, no dimming; the desk is not claimed. */
+  .tui-pop        { position: absolute; z-index: 5; background: var(--tui-card);
+                    border: var(--tui-hair); border-radius: var(--tui-r-2);
+                    box-shadow: var(--tui-shadow); padding: var(--tui-s-3); }
+  .tui-pop--head  { top: calc(100% + var(--tui-s-1)); left: var(--tui-s-3); right: var(--tui-s-3); }
+  /* the block drops its own frame — the Popover owns the padding and the edge */
+  .tui-pop .tui-new { padding: 0; border-bottom: 0; }
+
+  /* Filter.css — the block draws only while it holds something: a word, a #tag word, archived on */
+  .tui-filter-row { display: flex; align-items: center; gap: var(--tui-s-2); }
+  .tui-filter-row .tui-find { flex: 1; min-width: 0; }
+  .tui-filter-row .tui-check { flex: none; white-space: nowrap; }
+
+  /* drawn in the frames only — the light-on state of the door when the popover is open */
+  .pp-door-on { border-color: var(--tui-dim); }
+</style>
+</head>
+<body>
+<div class="pp-wrap">
+
+  <div class="pp-eyebrow">TUI Web CLI · Popup</div>
+  <h1>Popup — the two rare blocks leave the column</h1>
+  <p class="pp-lede">The owner's second look, 2026-09-16, after the header canvas: <b>“header section
+  containing start session and filter still bad design and takes space — need it to be popup.”</b> The
+  header canvas (<span class="pp-k">header.dc.html</span>) tightened the stack (A), folded the start to one
+  line (B) and moved it out (C) — but every one of its directions kept the filter row in the column, and
+  two of them kept the start there too. This canvas takes the ask literally: <b>the start block and the
+  filter both leave the permanent chrome and open on demand.</b> That forces two questions the header
+  canvas never had to answer: <b>where each popup anchors</b>, and <b>what keeps explaining the list while
+  the block is not drawn</b> — a narrowing you cannot see is a list you cannot read. Directions A
+  (recommended), B — both as popovers, the literal ask — and C, the start leaving for the pane; §05 is the
+  one new component all of them need.</p>
+
+  <div class="pp-bar">
+    <span class="tui-appear" role="group" aria-label="Canvas appearance">
+      <button type="button" data-m="system">System</button>
+      <button type="button" data-m="light" class="on">Light</button>
+      <button type="button" data-m="dark">Dark</button>
+    </span>
+    <span class="pp-note" style="margin:0">canvas control — the product's own control is the Appearance
+    component; this one stamps <span class="pp-k">data-tui-appearance</span> so both modes are judged here.</span>
+  </div>
+
+  <span class="pp-cap">01 · The arithmetic, and what must survive the move</span>
+  <p class="pp-p">Measured on the live page and carried from the header canvas: the stack before the first
+  row is <b>head 49 + start 192 + filter 79 = 320px</b>; at a 720px window the list keeps 400px — about
+  <b>4.8 rows</b> at the measured 78px row and one 28px section head. Everything below is that same
+  arithmetic: only the head stays, and <b>each block costs pixels only while it is doing its job</b>.</p>
+  <div class="pp-legend">
+    <span><i style="background:var(--tui-raised)"></i>head 49</span>
+    <span><i style="background:var(--tui-accent-tint)"></i>start block</span>
+    <span><i style="background:var(--tui-warn-tint)"></i>filter</span>
+    <span><i style="background:var(--tui-card)"></i>list window</span>
+  </div>
+  <div class="pp-bars">
+    <div class="pp-brow"><span class="pp-bl">Today</span>
+      <div class="pp-bar2"><i class="pp-band pp-band--head" style="width:49px"></i><i class="pp-band pp-band--start" style="width:192px"></i><i class="pp-band pp-band--fil" style="width:79px"></i><i class="pp-band pp-band--list" style="width:400px"></i></div>
+      <span class="pp-bn">chrome 320 · list 400 ≈ 4.8 rows</span></div>
+    <div class="pp-brow"><span class="pp-bl">A · at rest</span>
+      <div class="pp-bar2"><i class="pp-band pp-band--head" style="width:49px"></i><i class="pp-band pp-band--list" style="width:671px"></i></div>
+      <span class="pp-bn">chrome 49 · list 671 ≈ 8.2 rows</span></div>
+    <div class="pp-brow"><span class="pp-bl">A · narrowing</span>
+      <div class="pp-bar2"><i class="pp-band pp-band--head" style="width:49px"></i><i class="pp-band pp-band--fil" style="width:55px"></i><i class="pp-band pp-band--list" style="width:616px"></i></div>
+      <span class="pp-bn">chrome 104 · list 616 ≈ 7.5 rows</span></div>
+    <div class="pp-brow"><span class="pp-bl">A · narrowing + index</span>
+      <div class="pp-bar2"><i class="pp-band pp-band--head" style="width:49px"></i><i class="pp-band pp-band--fil" style="width:76px"></i><i class="pp-band pp-band--list" style="width:595px"></i></div>
+      <span class="pp-bn">chrome 125 · list 595 ≈ 7.3 rows</span></div>
+  </div>
+  <p class="pp-note" style="max-width:760px">The popover itself never takes column space — it floats. The
+  start block's 192px are gone in every direction; the filter's 79 become <b>0 at rest, 55 while it holds
+  a narrowing</b> (76 with the tag index under it) — all measured from the drawn frames, field row 34px.</p>
+
+  <table class="pp-map" style="margin-top:22px">
+    <tr><th>the law</th><th>where it goes when the blocks leave</th></tr>
+    <tr><td><b>A note is never hidden</b></td>
+        <td class="m">the popover <b>is</b> the start's reporting seat: a start in flight holds it (the
+        unmade button and the note line are already the in-flight picture); success closes it by itself —
+        the row appears; a failure keeps it until it is read</td></tr>
+    <tr><td><b>A short list stays explainable</b></td>
+        <td class="m">the door wears the fact at rest — <b>filter · 3</b> while 3 archived rows are hidden,
+        bare <b>filter</b> when none; the words live in its title. Measured: the full head needs 277.8px
+        of the 312 default's 287 — the count fits; the brand ellipsizes first only below ≈304px</td></tr>
+    <tr><td><b>Every narrowing shows its own undo</b></td>
+        <td class="m">a block that <b>holds</b> a narrowing stays unfolded: the field's ×, the lit token's
+        ×, the toggle — all on screen exactly while they act</td></tr>
+    <tr><td><b>The filter state lives in one place</b></td>
+        <td class="m">unchanged — the index still types into the field; the popover adds no second state</td></tr>
+    <tr><td><b>One primary per view</b></td>
+        <td class="m">the primary travels with the form into the popover; the head's doors are secondary
+        <span class="pp-k">--sm</span>, so the accent never sits in the chrome</td></tr>
+    <tr><td><b>Nothing is drawn until it can act</b></td>
+        <td class="m">the filter block is drawn only while it holds something; the popover only while open;
+        the doors themselves are always drawn — a door is never hover-only</td></tr>
+  </table>
+
+  <span class="pp-cap">02 · Direction A — the New popover; the filter unfolds in place (recommended)</span>
+  <p class="pp-p">The column does one job — sessions — and the two doors to its rare work sit in the head:
+  <b>New</b> and <b>filter</b>. <b>New opens the start form as an anchored popover</b> over the list; the
+  form is not tightened — caption, target, cwd, primary, note, exactly the block that exists, moved into a
+  raised frame (the popover has the room the column never did). <b>The filter does not become an overlay:
+  it unfolds in place.</b> Clicking the door draws today's filter block where it has always sat — field
+  (focused), tag index, archived toggle — and it <b>folds away again the moment it holds nothing</b>.
+  While it holds something (a word, a <span class="pp-k">#tag</span> word, archived on) it stays unfolded,
+  because that is exactly when it is explaining the list. A filter popover would float over the top rows
+  <i>while you type and watch them narrow</i> — the one moment the list must not be covered; the unfolding
+  row covers nothing. The two doors are exclusive: opening one closes the other.</p>
+  <div class="pp-cols">
+    <div>
+      <div class="pp-frame" style="width:312px;height:620px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false" title="start a session">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false" title="3 archived rows hidden — narrow the list or show them">filter · 3</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list">
+            <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+            <div class="tui-item tui-item--src-4">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+                <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+            </div>
+            <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+            <div class="tui-item tui-item--src-2 tui-item--active">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+            </div>
+            <div class="tui-item tui-item--src-11">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+              <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+            </div>
+            <div class="tui-item tui-item--src-0">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span>
+                <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+              <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+            </div>
+            <div class="tui-item tui-item--src-2">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+                <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+            </div>
+            <div class="tui-item tui-item--src-7">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+              <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+            </div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Wheel scrollback probe on om-26</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · 2d · 128KB</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="pp-note">A at rest — the door reads <b>filter · 3</b>: three archived rows are hidden, and
+      the list is short by exactly those. No start block, no filter row: the list begins at the <b>50th
+      pixel</b>. Window 569px ≈ <b>6.9 rows</b> here; 671px ≈ 8.2 at a 720px window.</p>
+    </div>
+    <div>
+      <div class="pp-frame" style="width:312px;height:620px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false" title="start a session">New</button><button class="tui-btn tui-btn--sm pp-door-on" type="button" aria-expanded="true" title="the filter is unfolded — it holds a query">filter</button><span class="tui-host">om-23</span></header>
+          <div class="tui-filter">
+            <div class="tui-filter-row">
+              <div class="tui-find">
+                <input class="tui-field" value="3056 #hdev-3056" spellcheck="false">
+                <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+              </div>
+              <label class="tui-check"><input type="checkbox"><span>archived · 3</span></label>
+            </div>
+            <div class="tui-tagbar">
+              <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+              <button class="tui-tagbar-t on" type="button" title="remove #hdev-3056 from the filter"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span><span class="tui-tagbar-x">×</span></button>
+              <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+            </div>
+          </div>
+          <div class="tui-list">
+            <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+            <div class="tui-item tui-item--src-4">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+                <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hdev-3056</span> · 2h · 1.1MB · pinned · live elsewhere</div>
+            </div>
+            <div class="tui-sect"><span>All sessions</span><span>1</span></div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Wheel scrollback probe on om-26</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hdev-3056</span> · 2d · 128KB</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="pp-note">A, the filter unfolded because it holds something — a word, a lit
+      <span class="pp-k">#tag</span> and its ×, the archived toggle. Chrome 49 + 76 = <b>125px</b>
+      (55 without the index row); every undo is on screen exactly while it acts. Clear the field (× or
+      Esc) and uncheck the toggle — the block folds back to zero by itself.</p>
+    </div>
+    <div>
+      <div class="pp-frame" style="width:312px;height:620px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm pp-door-on" type="button" aria-expanded="true" title="close the start form">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false" title="3 archived rows hidden — narrow the list or show them">filter · 3</button><span class="tui-host">om-23</span>
+            <div class="tui-pop tui-pop--head">
+              <div class="tui-new">
+                <span class="tui-cap">Start a session on</span>
+                <select class="tui-select" aria-label="Start a session on">
+                  <option>Claude · gateway</option>
+                  <option>Claude · ali.m</option>
+                  <option selected>Claude · alireza.morabbi</option>
+                  <option>Codex · alireza.morabbi</option>
+                </select>
+                <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+                <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+                <div class="tui-note tui-new-note"></div>
+              </div>
+            </div>
+          </header>
+          <div class="tui-list">
+            <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+            <div class="tui-item tui-item--src-4">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+                <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+            </div>
+            <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+            <div class="tui-item tui-item--src-2 tui-item--active">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+            </div>
+            <div class="tui-item tui-item--src-11">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+              <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="pp-note">A, New open — the form is the same block, whole: caption, target, cwd, the page's
+      one primary, the note line with its reserved height (popover 287 × 189 here, anchored
+      <span class="pp-k">top: head + 4</span>, insets <span class="pp-k">s-3</span>). It floats over the
+      list and takes no column pixels. Esc or a click outside dismisses it; focus returns to the door.
+      While a start runs it <b>holds</b> — the note is the act's reporting seat.</p>
+    </div>
+  </div>
+
+  <pre class="pp-pre"><i>/* Sidebar.css + Popover.css + Filter.css, as they would land */</i>
+.tui-side-head  { position: relative; }                     <i>/* the popover's anchor */</i>
+.tui-brand      { min-width: 0; overflow: hidden; text-overflow: ellipsis; }  <i>/* the brand yields first */</i>
+
+.tui-pop        { position: absolute; z-index: 5; background: var(--tui-card);
+                  border: var(--tui-hair); border-radius: var(--tui-r-2);
+                  box-shadow: var(--tui-shadow); padding: var(--tui-s-3); }
+.tui-pop--head  { top: calc(100% + var(--tui-s-1)); left: var(--tui-s-3); right: var(--tui-s-3); }
+.tui-pop .tui-new { padding: 0; border-bottom: 0; }         <i>/* the block drops its own frame */</i>
+
+.tui-filter-row { display: flex; align-items: center; gap: var(--tui-s-2); }
+.tui-filter-row .tui-find { flex: 1; min-width: 0; }
+.tui-filter-row .tui-check { flex: none; white-space: nowrap; }</pre>
+  <p class="pp-note" style="max-width:820px">The filter block keeps today's markup under a new
+  <span class="pp-k">.tui-filter-row</span> wrapper (field + toggle on one line, the index in its own row
+  below) — this supersedes the header canvas's <span class="pp-k">--row</span>, which drew the row without
+  the index. The fold is <b>derived, never stored</b>: the block is drawn iff the field is non-empty, a
+  <span class="pp-k">#tag</span> word is on, archived is on, or the door was just pressed (transient).
+  The door is a toggle only while the block is empty; holding content, it is a focus door — the field's ×
+  is the fold path, exactly as it is the query's clear path today.</p>
+
+  <span class="pp-cap">03 · Direction B — both as popovers (the literal ask)</span>
+  <p class="pp-p">Take “popup” without exception: <b>the filter opens as an anchored popover too</b>. The
+  column is head + list, full stop, and neither block is ever drawn in the flow. The door wears what
+  narrows — <b>filter · 2</b> — so a narrowed list is at least not anonymous while the popover is closed.
+  The costs are real and drawn: the popover floats over the list's first rows <b>precisely while you type
+  and watch them narrow</b>, and with the popover closed the undos (field's ×, lit tokens) are behind one
+  click rather than on the surface. If B is chosen, its resting state needs a decision — the door count
+  alone, or a strip of lit tokens under the head (sub-question 03).</p>
+  <div class="pp-cols">
+    <div>
+      <div class="pp-frame" style="width:312px;height:620px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false" title="start a session">New</button><button class="tui-btn tui-btn--sm pp-door-on" type="button" aria-expanded="true" title="close the filter">filter · 2</button><span class="tui-host">om-23</span>
+            <div class="tui-pop tui-pop--head">
+              <div class="tui-filter" style="padding:0;border-bottom:0">
+                <div class="tui-filter-row">
+                  <div class="tui-find">
+                    <input class="tui-field" value="3056 #hdev-3056" spellcheck="false">
+                    <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+                  </div>
+                  <label class="tui-check"><input type="checkbox"><span>archived · 3</span></label>
+                </div>
+                <div class="tui-tagbar">
+                  <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+                  <button class="tui-tagbar-t on" type="button" title="remove #hdev-3056 from the filter"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span><span class="tui-tagbar-x">×</span></button>
+                  <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+                </div>
+              </div>
+            </div>
+          </header>
+          <div class="tui-list">
+            <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+            <div class="tui-item tui-item--src-4">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+                <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hdev-3056</span> · 2h · 1.1MB · pinned · live elsewhere</div>
+            </div>
+            <div class="tui-sect"><span>All sessions</span><span>1</span></div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Wheel scrollback probe on om-26</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hdev-3056</span> · 2d · 128KB</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="pp-note">B, the filter popover open — same frame, same form, floating. The rows under it
+      are the rows you are narrowing; at rest the column is head + list (chrome 49, list 671px ≈ 8.2 rows
+      at 720px) and the door wears <b>filter · 2</b>. Dismissal and focus laws are the Popover's (§05).</p>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="pp-rules">
+        <li><b>The literal ask, honored.</b> Nothing between the head and the list, ever; both blocks
+        are popovers with one shared dismissal law.</li>
+        <li><b>What it costs.</b> The popover covers the list's top rows while typing — the same rows the
+        query is filtering. The unfolding row (A) covers nothing.</li>
+        <li><b>The undo moves behind a door.</b> Closed popover + active narrowing = <span class="pp-k">filter · 2</span>
+        and nothing else; the lit tokens' × and the field's × are one click away.</li>
+        <li><b>One more surface if the strip is wanted.</b> A lit-token strip under the head would restore
+        visible undos — at the price of a second home for state the field owns (see §06).</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="pp-cap">04 · Direction C — the start leaves for the pane (header canvas C, completed)</span>
+  <p class="pp-p">The header canvas's C, now with the filter folded too: <b>the start form lives over the
+  main pane</b> — when a terminal is attached, New (in the sidebar head) opens the sheet anchored under the
+  bar; when nothing is attached, the empty state hosts the form inline, and its sentence “start one” finally
+  has the controls beside it. The filter unfolds as in A. This is the form's roomiest home — the cwd field
+  gets the pane's width — at two costs: the form has two homes, and starting while a session is attached
+  becomes a pane-anchored act away from the column. Kept complete for the owner to weigh; the
+  recommendation stays A, whose popover needs no second home.</p>
+  <div class="pp-cols">
+    <div style="flex:none;width:480px">
+      <div class="pp-frame" style="width:480px;position:relative;overflow:hidden">
+        <div class="tui-main" style="padding:12px;gap:12px;height:262px">
+          <div class="tui-bar">
+            <span class="tui-status"><span class="tui-dot tui-dot--alive"></span> Running</span>
+            <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+            <span class="tui-bar-sp"></span>
+            <button class="tui-btn tui-btn--sm" type="button">End session</button>
+          </div>
+          <div class="tui-term-wrap" style="flex:1">
+            <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+            <div class="tui-term" style="font:var(--tui-term-size)/1.6 var(--tui-mono);white-space:pre;overflow:hidden">
+<span style="color:var(--tui-ansi-bright-black)">❯</span> run the smoke suite
+<span style="color:var(--tui-ansi-green)">●</span> Bash(node smoke.mjs)
+<span style="color:var(--tui-ansi-bright-black)">  passing 7, failing 0</span></div>
+          </div>
+          <div class="tui-pop" style="top:58px;right:14px;width:296px">
+            <div class="tui-new">
+              <span class="tui-cap">Start a session on</span>
+              <select class="tui-select" aria-label="Start a session on">
+                <option selected>Claude · alireza.morabbi</option>
+              </select>
+              <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+              <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+              <div class="tui-note tui-new-note"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="pp-note">C — the same Popover component, anchored to the pane's bar instead of the head.
+      The bar's Running line stays visible beside it: the terminal is never fully hidden by the form
+      that starts the next one. The empty-state home and the sidebar's two doors follow A.</p>
+    </div>
+  </div>
+
+  <span class="pp-cap">05 · The Popover — the one new component (Shell group, sketched)</span>
+  <p class="pp-p">A, B and C all need the same raised frame the header canvas sketched for C. Written as
+  it would land — the rules, not just the drawing:</p>
+  <ul class="pp-rules">
+    <li><b>Raised frame, the system's one shadow.</b> <span class="pp-k">--tui-card</span> ground, one
+    hairline, <span class="pp-k">--tui-shadow</span>, radius <span class="pp-k">--tui-r-2</span>. Rule 2
+    already permits exactly this, on raised frames only — no new colour, no new token.</li>
+    <li><b>Anchored to the door that opened it</b>, never centered, never draggable, never resizable.
+    One anchor rule for the head (<span class="pp-k">--head</span>: below the head, inset s-3) and one for
+    the pane bar (<span class="pp-k">--bar</span>: below the bar, inset s-3); the sidebar's own
+    <span class="pp-k">overflow: hidden</span> clips it inside the column, which is the intent.</li>
+    <li><b>Non-modal: no scrim.</b> The desk is not dimmed and the terminal is never covered by a veil —
+    the page's one claimed-window surface stays the drop overlay (z 10, drawn above every popover).</li>
+    <li><b>Escape and click-out dismiss</b> — <span class="pp-k">pointerdown</span> outside the popover and
+    its door. Focus moves into the popover on open (the form's target; the filter's field) and
+    <b>returns to the door on close</b>, so tabbing never falls to the document.</li>
+    <li><b>One at a time.</b> Opening a door closes the other popover; pressing an open door's own trigger
+    closes it. No entrance motion — the chrome stays quieter than the terminal.</li>
+    <li><b>One exception, stated:</b> a start in flight holds its popover — dismissal is deferred while
+    <span class="pp-k">#create</span> is busy, because the note line inside is the act's reporting seat
+    (the in-flight canvas's law). Success closes the popover; failure keeps it open until read.</li>
+    <li><b>Accessibility:</b> doors are real buttons with <span class="pp-k">aria-expanded</span> and
+    <span class="pp-k">aria-controls</span>; the popover takes no dialog role — it is a non-modal
+    disclosure, entered by pointer or keyboard alike.</li>
+  </ul>
+
+  <span class="pp-cap">06 · Considered and refused</span>
+  <ul class="pp-rules">
+    <li><b>A scrim, or a dimmed desk.</b> Refused — modal vocabulary for a non-modal act; the page's dark
+    surfaces belong to the terminal and the drop. A start form is not a decision you must finish.</li>
+    <li><b>An icon for the doors</b> (<span class="pp-k">+</span>, <span class="pp-k">⌕</span>, a gear).
+    Refused — the system's vocabulary is words and counts; the doors read <b>New</b> and <b>filter</b> the
+    way row actions read <b>pin</b> and <b>archive</b>.</li>
+    <li><b>One popover with both blocks.</b> Refused — it would need a name that lies about half of what
+    it holds, and the two blocks' resting states differ: the start has none, the filter must explain the
+    list. Two doors, two rooms.</li>
+    <li><b>A hover-only door.</b> Refused — touch has no hover, and a control that cannot be seen cannot
+    be learned. The doors are always drawn; only the popovers come and go.</li>
+    <li><b>The filter as a popover inside A.</b> Refused there for a measured reason: it would cover the
+    first rows exactly while they are being filtered. Kept in B, where the owner's ask is taken literally.</li>
+    <li><b>A stored fold state for the filter.</b> Refused — the block's drawer state is derived from what
+    it holds; a preference beside the archived toggle would let the block hide its own content.</li>
+  </ul>
+
+  <span class="pp-cap">07 · Where it lands when built — and the open sub-questions</span>
+  <ul class="pp-rules">
+    <li><b>Sidebar.css</b>: head <span class="pp-k">position: relative</span>; brand ellipsis; the two
+    doors in the head markup before the machine pill (both pages, Claude and Codex — the Codex page has
+    the same doors, no archive row actions).</li>
+    <li><b>Popover</b>: new Shell component — <span class="pp-k">components/shell/Popover/</span> (css,
+    html, prompt.md), with the anchor and dismissal laws above.</li>
+    <li><b>Filter.css</b>: the <span class="pp-k">.tui-filter-row</span> wrapper; the block's markup and
+    every existing hook (<span class="pp-k">#filter</span>, <span class="pp-k">#clear</span>,
+    <span class="pp-k">#tagbar</span>, <span class="pp-k">#arch</span>) unchanged.</li>
+    <li><b>NewSession</b>: untouched — the block and its law travel whole into the popover.</li>
+    <li><b>Page script</b>: doors + open/close + Esc/click-out + focus return; the filter's fold derived
+    (repo reload path included: archived persists, so the block shows on load when it is on); the
+    empty-state copy loses “on the target chosen above” — both pages.</li>
+    <li><b>states.dc.html</b> gains the new rows in the same pass (its own law): door idle · door wearing
+    a count · popover open · filter unfolded · a start in flight holding the popover.</li>
+    <li><b>After a direction is chosen</b>: the system change lands first, then
+    <span class="pp-k">node scripts/inject-design.cjs</span> stamps both served pages, the pages
+    project's <span class="pp-k">_ds/</span> copy is re-copied in the same step, and this canvas is
+    re-cut to show the built result — as the sources canvas was after its direction landed.</li>
+  </ul>
+  <p class="pp-p" style="margin-top:16px"><b>Recommendation: A.</b> It honors the ask — both blocks leave
+  the permanent chrome, chrome drops 320 → 49px and the list more than doubles at 720px (400 → 671px,
+  4.8 → 8.2 rows) — and it is the only direction that keeps a live narrowing's explanations and undos on
+  screen while they act, and the list uncovered while it is being filtered. It also needs the least: one
+  new component (which B and C need too), no second home for the form, and
+  <b>the filter's own laws intact</b> rather than restated.</p>
+  <p class="pp-p"><b>Open sub-questions for the owner</b> — (1) direction: A, B or C. (2) A's resting
+  archived count: the door wears <b>· 3</b> as drawn (measured to fit — the head needs 277.8px of 287 at
+  the 312 default), or the count rides the All-sessions head as <b>3 archived</b> words (amends
+  SectionHead), or reachable-only (bare door, the count waits inside). (3) If B: is the lit door
+  (<b>filter · 2</b>) enough, or does B need a lit-token strip under the head? (4) Door words:
+  <b>New</b> + <b>filter</b> as drawn, or another pair (the form's own word is “Start session”).</p>
+
+  <span class="pp-cap">08 · As built — 2026-09-16 (direction A, answered in conversation)</span>
+  <p class="pp-p">Landed in this order: the system first, then both served pages, then the injector,
+  then the two design-project mirrors — verified against a scratch service on this machine. <b>The
+  system:</b> Sidebar gains the anchor (<span class="pp-k">position: relative</span>) and the yielding
+  brand; a new <b>Popover</b> component ships in the Shell group (raised frame, the one shadow,
+  <span class="pp-k">--head</span> anchor, dismissal and focus laws in §05); Filter keeps the row form —
+  its fold is the page's law, documented in its prompt. NewSession is untouched: the popover frames the
+  block whole.</p>
+  <p class="pp-p"><b>The pages (both):</b> the two doors in the head, aria'd; the start block nested in
+  <span class="pp-k">#newpop</span>; <span class="pp-k">#find</span> drawn only while it holds something
+  or holds focus; one door open at a time; Esc and click-out dismiss with focus returned; a start in
+  flight holds the popover and closes it on success; a note raised while the popover is closed (a resume
+  or an attach) routes to the banner — <b>a note is never hidden</b>. Evidence: a real start ran the
+  whole loop on screen (unmade button + <span class="pp-k">starting claude · gateway…</span> → Esc refused
+  mid-flight → closed itself on success → attached); fold/unfold/clear/Esc/toggle/click-out all verified
+  live; the popover measured <b>287 × 189</b> at inset 12 — exactly §02's drawing; light and dark
+  rendered; both inline scripts pass <span class="pp-k">node --check</span>; the two mirrors pushed
+  byte-identical.</p>
+  <p class="pp-p"><b>Divergences from the drawing, all measured:</b> (1) <b>the drawn count caps at
+  99+</b> — this machine's store holds 582 archived rows, and the three-digit door clipped the brand at
+  the 312 default; the title keeps the exact number. (2) <b>The doors are compact</b>
+  (<span class="pp-k">--sm</span> with s-1/s-2 padding, a Sidebar rule): the standard padding left zero
+  spare at 312 with a 99+ count. (3) The clear × keeps the caret in the field (the Filter's own law), so
+  an emptied block folds on the next focus-out or Esc rather than at the click. (4) Resume/attach notes
+  land on the banner while the popover is closed. The header canvas's fold bar (built in flight, commits
+  <span class="pp-k">b8f48bc</span>) is superseded — its filter row survives as §02's unfolded state, its
+  start bar is removed with this build.</p>
+
+</div>
+<script>
+  const btns = document.querySelectorAll('.tui-appear[aria-label="Canvas appearance"] button');
+  function setMode(m) {
+    if (m === 'system') document.documentElement.removeAttribute('data-tui-appearance');
+    else document.documentElement.setAttribute('data-tui-appearance', m);
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+</script>
+</body>
+</html>

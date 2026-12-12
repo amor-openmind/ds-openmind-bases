@@ -1,0 +1,722 @@
+<!-- @dsCard group="Header" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header — reclaiming the sidebar for the list</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .hd-wrap{max-width:1060px;margin:0 auto}
+  .hd-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .hd-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 18px}
+  .hd-lede b{color:var(--tui-text);font-weight:600}
+  .hd-bar{display:flex;align-items:center;gap:14px;margin:0 0 30px}
+  .hd-bar .hd-note{margin:0}
+  .hd-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .hd-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .hd-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 16px}
+  .hd-p b{color:var(--tui-text);font-weight:600}
+  .hd-cols{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .hd-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel);flex:none}
+  .hd-frame .tui-side{height:100%}
+  .hd-frame .tui-list{overflow:hidden}
+  .hd-note{font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:420px}
+  .hd-note b{color:var(--tui-dim);font-weight:600}
+  ul.hd-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0;padding-left:18px}
+  ul.hd-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .hd-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .hd-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:96ch;margin:0}
+  .hd-spec b{color:var(--tui-text);font-weight:600}
+  .hd-pre{font:400 12px/1.8 var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+          border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:12px 14px;margin:0 0 14px;
+          max-width:760px;overflow:auto;white-space:pre-wrap}
+  .hd-pre i{color:var(--tui-faint);font-style:normal}
+  /* the arithmetic — horizontal bars at 1:1 against a 720px window */
+  .hd-legend{display:flex;gap:14px;align-items:center;margin:0 0 10px;font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  .hd-legend i{display:inline-block;width:22px;height:11px;border-radius:3px;border:1px solid var(--tui-line-strong);margin-right:6px;vertical-align:-1px}
+  .hd-bars{margin:0 0 8px}
+  .hd-brow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+  .hd-bl{flex:none;width:64px;font:600 11px var(--tui-mono);color:var(--tui-text)}
+  .hd-bar{display:flex;flex:none;width:720px;border:1px solid var(--tui-line-strong);border-radius:var(--tui-r-1);overflow:hidden}
+  .hd-band{height:20px;display:block}
+  .hd-band--head{background:var(--tui-raised)}
+  .hd-band--start{background:var(--tui-accent-tint)}
+  .hd-band--fil{background:var(--tui-warn-tint)}
+  .hd-band--list{background:var(--tui-card)}
+  .hd-band + .hd-band{border-left:1px solid var(--tui-line-strong)}
+  .hd-bn{flex:none;font:400 11px var(--tui-mono);color:var(--tui-faint)}
+  table.hd-map{border-collapse:collapse;font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-dim);margin:6px 0 0}
+  table.hd-map th{font:600 10px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:4px 16px 4px 0;border-bottom:1px solid var(--tui-line);white-space:nowrap}
+  table.hd-map td{padding:5px 16px 5px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top;white-space:nowrap}
+  table.hd-map b{color:var(--tui-text);font-weight:600}
+
+  /* ── The proposal LANDED 2026-09-16: every rule this block used to carry now lives in the system —
+     components/controls/NewSession/NewSession.css and Filter/Filter.css — and the frames below render
+     from it through _ds/. Two rules stay canvas-only. ── */
+
+  /* §01's baseline frame is frozen at the pre-landing component CSS: the real page moved under it the
+     day B landed, and a baseline that re-renders with the new rules is no longer a baseline. */
+  .tui-new.tui-new--pre{padding:var(--tui-s-3) var(--tui-s-3) var(--tui-s-4)}
+  .tui-new.tui-new--pre .tui-btn{width:100%;padding:9px 0}
+
+  /* Frozen canvas-scoped 2026-09-16 (later the same day): the fold's rules exactly as they were built
+     (commit b8f48bc), kept so the decision record below still renders after the system removed them —
+     the owner chose popup.dc.html's direction A, which supersedes this direction. */
+  .hd-wrap .tui-new{padding:var(--tui-s-2) var(--tui-s-3)}
+  .hd-wrap .tui-new--folded{gap:0}
+  .hd-wrap .tui-new--folded .tui-new-form{display:none}
+  .hd-wrap .tui-new--row .tui-new-bar{display:none}
+  .hd-wrap .tui-new-form{display:flex;flex-direction:column;gap:var(--tui-s-2);min-width:0}
+  .hd-wrap .tui-new-fold{display:flex;width:100%;align-items:center;gap:var(--tui-s-2);
+                         background:none;border:0;padding:0;cursor:pointer}
+  .hd-wrap .tui-new-fold .tui-chev{flex:none;width:6px;height:6px;
+    border-right:1.5px solid var(--tui-dim);border-bottom:1.5px solid var(--tui-dim);transform:rotate(45deg) translateY(-2px)}
+  .hd-wrap .tui-new-fold:hover .tui-cap{color:var(--tui-text)}
+  .hd-wrap .tui-new .tui-new-target{display:grid;grid-template-columns:1fr auto;gap:var(--tui-s-2)}
+  .hd-wrap .tui-new .tui-btn{width:auto;padding:9px 14px}
+  .hd-wrap .tui-new-bar{display:flex;align-items:center;gap:var(--tui-s-2);width:100%;padding:9px 11px;
+    text-align:left;cursor:pointer;background:var(--tui-field);border:var(--tui-hair-strong);
+    border-radius:var(--tui-r-1);transition:border-color var(--tui-ease)}
+  .hd-wrap .tui-new-bar:hover{border-color:var(--tui-dim)}
+  .hd-wrap .tui-new-bar .tui-plus{flex:none;font:var(--tui-w-strong) var(--tui-t-ui) var(--tui-mono);color:var(--tui-dim)}
+  .hd-wrap .tui-new-bar .tui-bar-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font:var(--tui-w) var(--tui-t-ui) var(--tui-sans);color:var(--tui-text)}
+  .hd-wrap .tui-new-bar .tui-bar-v{flex:none;font:var(--tui-w) var(--tui-t-ui) var(--tui-mono);color:var(--tui-dim)}
+  .hd-wrap .tui-new-bar .tui-bar-c{flex:none;width:6px;height:6px;margin-left:-2px;
+    border-right:1.5px solid var(--tui-dim);border-bottom:1.5px solid var(--tui-dim);transform:rotate(45deg) translateY(-2px)}
+  .hd-wrap .tui-new-bar--note .tui-bar-t{font:var(--tui-w) var(--tui-t-meta) var(--tui-mono);color:var(--tui-warn)}
+
+  /* Direction C — the Sheet, sketched: the component the system does NOT yet have. Drawn only to
+     show the shape (raised frame, hairline, the one shadow); it is the cost of this direction. */
+  .hd-sheet{position:absolute;top:58px;right:14px;width:296px;background:var(--tui-card);
+            border:var(--tui-hair);border-radius:var(--tui-r-2);box-shadow:var(--tui-shadow);padding:var(--tui-s-3)}
+</style>
+</head>
+<body>
+<div class="hd-wrap">
+
+  <div class="hd-eyebrow">TUI Web CLI · Header</div>
+  <h1>Header — reclaiming the sidebar for the list</h1>
+  <p class="hd-lede">The owner's ask, 2026-09-16, from the live page: <b>“header part takes a large part
+  of the screen and the list has less place to show the items”</b>. Measured here (Chromium, light
+  appearance, the 312px default sidebar): the header stack before the first row — machine head <b>49</b>,
+  start block <b>192</b>, filter <b>79</b> — costs <b>320px</b>. At a 720px window the list keeps 400px:
+  about <b>4.8 rows</b>, at the measured 78px row and one 28px section head — the same arithmetic sits
+  under every row count below. <b>Chosen 2026-09-16: Direction B — built the same day.</b> The design
+  system's NewSession and Filter carry it, both served pages wear it, and §05's folded row is
+  re-measured from the built page: folded chrome <b>152px</b> (head 48.8 · bar 52.4 · filter 50.8), the
+  list at a 720px window <b>568px ≈ 7.0 rows</b> — 4.8 → 7.0 at a cost of one click, paid only when a
+  session is actually started. §02 records A, whose form is what B opens; §04 keeps C in reserve. §05
+  does the sum, §06 holds what stays true whichever direction is chosen — and what the build had to keep
+  true. The column's width does not matter — the split can be dragged wide, as on the live page, and only
+  widths change; every pixel these directions reclaim is vertical.</p>
+
+  <p class="hd-lede" style="border-left:3px solid var(--tui-warn);padding-left:12px"><b>Superseded —
+  2026-09-16, later the same day.</b> The owner chose <b>direction A of the popup canvas</b>
+  (<span class="hd-k">popup.dc.html</span>, its §08 “as built”): the start block leaves the column as a
+  <b>Popover</b> behind a <b>New</b> door, and the filter block is drawn only while it holds something —
+  at rest the chrome is the head alone (<b>49px</b>, the list starts at the 50th pixel). <b>B was built
+  and deployed the same day (commit b8f48bc) and is now superseded: its filter row survives as A's
+  unfolded state, its start bar and fold were removed from the system and both served pages.</b>
+  Everything below is kept as the decision record it was — the frames render from frozen copies of B's
+  own rules, so the drawing still matches the day it was built.</p>
+
+  <div class="hd-bar">
+    <span class="tui-appear" role="group" aria-label="Canvas appearance">
+      <button type="button" data-m="system">System</button>
+      <button type="button" data-m="light" class="on">Light</button>
+      <button type="button" data-m="dark">Dark</button>
+    </span>
+    <span class="hd-note" style="margin:0">canvas control — the product's own control is the Appearance
+    component; this one stamps <span class="hd-k">data-tui-appearance</span> so both modes are judged here.</span>
+  </div>
+
+  <span class="hd-cap">01 · Today — the stack at its full height (the baseline B replaced)</span>
+  <p class="hd-p">Everything visible is doing a job: the caption names the action, the select names the
+  target, the field takes a cwd, the primary commits, the note line reports (and holds its 16px even when
+  quiet, so nothing jumps), then the filter and its archived toggle. It is six stacked rows before the
+  list's first section head. <b>The list is the product's daily surface; the start block is used a few
+  times a day.</b> Today the rare controls hold the permanent space. <b>Replaced 2026-09-16 by B</b> —
+  kept as the measurement of what was there: head 48.8 + start 192 + filter 79 = chrome 320, list 400px
+  ≈ 4.8 rows at a 720px window.</p>
+  <div class="hd-cols">
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-26</span></header>
+        <div class="tui-new tui-new--pre">
+          <span class="tui-cap">Start a session on</span>
+          <select class="tui-select" aria-label="Start a session on">
+            <option>Claude · gateway</option>
+            <option>Claude · ali.m</option>
+            <option>Claude · alireza.morabbi</option>
+            <option>Codex · alireza.morabbi</option>
+          </select>
+          <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+          <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+          <div class="tui-note tui-new-note"></div>
+        </div>
+        <div class="tui-filter">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="hd-note">Baseline frame, 312 × 620, the shipped composition (app.dc.html). The list window
+  here is <b>298px ≈ 3.5 rows</b>; at 720px it is 400px ≈ 4.8 rows. Every frame in this canvas is the
+  same 312 × 620 so the windows compare directly — taller windows change the count, never the difference.</p>
+
+  <span class="hd-cap">02 · Direction A — the tight stack (built inside B, as its open state)</span>
+  <p class="hd-p">The same six controls, arranged by who belongs with whom. The caption line is folded
+  into the select it names (<span class="hd-k">aria-label="Start a session on"</span> already carries the
+  words for the screen reader); <b>Start joins the target row</b>, where the commit belongs; the cwd field
+  keeps a full-width row of its own, so its placeholder never truncates; the note line and its reserved
+  height stay exactly as they are. The filter keeps one row: the archived toggle moves beside the field.
+  Nothing hides, nothing becomes a second click — <b>it is the current form, tightened</b>.
+  <b>Built 2026-09-16 as B's open state</b> (drawn in §03 with the caption row that folds it back): A was
+  never shipped bare — one direction had to ship, and B is A plus a resting state. Re-measured from the
+  built page: start block <b>118.4</b>, filter <b>50.8</b>, chrome <b>218</b>, list 502px ≈ 6.1 rows at a
+  720px window (the numbers §05 uses).</p>
+  <div class="hd-cols">
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-26</span></header>
+        <div class="tui-new tui-new--row">
+          <div class="tui-new-target">
+            <select class="tui-select" aria-label="Start a session on">
+              <option>Claude · gateway</option>
+              <option>Claude · ali.m</option>
+              <option>Claude · alireza.morabbi</option>
+              <option>Codex · alireza.morabbi</option>
+            </select>
+            <button class="tui-btn tui-btn--primary" type="button">Start</button>
+          </div>
+          <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+          <div class="tui-note tui-new-note"></div>
+        </div>
+        <div class="tui-filter tui-filter--row">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="hd-note">Direction A, frame 312 × 620. Start block 192 → <b>118.4</b>, filter 79 →
+  <b>50.8</b>, chrome 320 → <b>218</b> — 102px reclaimed, the list window 298 → <b>402px ≈ 4.8 rows</b>
+  here (502px ≈ 6.1 rows at 720px). Re-measured from the built page; A's own frame has no caption row —
+  B's open state (§03) is this form plus that row.</p>
+  <pre class="hd-pre"><i>/* NewSession.css — landed 2026-09-16 as the open state's form (`.tui-new--row`);
+   see design/components/controls/NewSession/NewSession.css */</i>
+.tui-new               { padding: var(--tui-s-2) var(--tui-s-3); }        <i>/* was s-3 s-3 s-4 */</i>
+.tui-new .tui-new-target { display: grid; grid-template-columns: 1fr auto; gap: var(--tui-s-2); }
+.tui-new .tui-btn      { width: auto; padding: 9px 14px; }                <i>/* was width:100%; padding:9px 0 */</i>
+
+<i>/* Filter.css — landed: the archived toggle joins the field's row (`.tui-filter--row`); the
+   tag index, when one exists, keeps its own line under the row (it scrolls, never wraps) */</i>
+.tui-filter--row              { flex-direction: row; flex-wrap: wrap; align-items: center;
+                                padding: var(--tui-s-2) var(--tui-s-3); }
+.tui-filter--row .tui-find    { flex: 1; min-width: 0; }
+.tui-filter--row .tui-field   { flex: 1; min-width: 0; }
+.tui-filter--row .tui-check   { flex: none; white-space: nowrap; }
+.tui-filter--row .tui-tagbar  { order: 1; flex: 1 1 100%; min-width: 0; }</pre>
+
+  <span class="hd-cap">03 · Direction B — one line, expanding (chosen and built 2026-09-16)</span>
+  <p class="hd-p">A and B are not rivals: <b>B is A plus a resting state</b>. Folded, the whole block is
+  one bar — the caption, the current target and the note in a single control, sized like a field. Click
+  anywhere on the bar and the tight form opens in place (that is exactly Direction A's layout). The bar
+  shows the chosen target (<b>Claude · gateway</b>, chevron drawn as the select's is) so the two facts
+  that matter before clicking — that it starts, where it starts — are both visible at rest. The note rule
+  survives folding:
+  <b>a note is never hidden by the fold</b> — when there is one, the bar carries it in the warn colour
+  (second frame below), so a failed start is as visible as it is today. After a successful start the
+  form folds back by itself; the open/closed state otherwise persists like the archived toggle does.
+  Cost: one click before an occasional action. Gain: the list owns the column the rest of the time.
+  <b>As built:</b> the bar is a real button (<span class="hd-k">aria-expanded</span> tracks the state),
+  the caption row and <span class="hd-k">Esc</span> fold it back, the state lives in
+  <span class="hd-k">localStorage</span> beside the archived toggle's own key, and every note written to
+  the note line rides the folded bar too. The bar keeps its chevron in the note state — the note replaces
+  the target, never the affordance.</p>
+  <div class="hd-cols">
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-26</span></header>
+        <div class="tui-new tui-new--folded">
+          <button class="tui-new-bar" type="button">
+            <span class="tui-plus">+</span><span class="tui-bar-t">Start a session</span><span class="tui-bar-v">Claude · gateway</span><i class="tui-bar-c"></i>
+          </button>
+        </div>
+        <div class="tui-filter tui-filter--row">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-26</span></header>
+        <div class="tui-new tui-new--folded">
+          <button class="tui-new-bar tui-new-bar--note" type="button">
+            <span class="tui-plus">+</span><span class="tui-bar-t">resuming 17cbee — port 7682 held, retrying</span><i class="tui-bar-c"></i>
+          </button>
+        </div>
+        <div class="tui-filter tui-filter--row">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="hd-note">Left: folded and quiet — chrome <b>152px</b> (head 48.8 · bar 52.4 · filter 50.8,
+  re-measured from the built page), list window <b>468px ≈ 5.7 rows</b> here (568px ≈ 7.0 rows at a
+  720px window). Right: folded with a note — the same bar, the note in warn, still one row and the same
+  chevron (measured 1.6px shorter: the note is set in the 11px mono). The fold never hides a failure.
+  The bar never shows a note and a target at once: the note outranks it. With the tag index present the
+  filter adds its own 12.8px line under the row — 71.6px — and the list gives those pixels back, in any
+  layout.</p>
+
+  <div class="hd-cols" style="margin-top:24px">
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-26</span></header>
+        <div class="tui-new tui-new--row">
+          <button class="tui-new-fold" type="button"><span class="tui-cap">Start a session on</span><i class="tui-chev"></i></button>
+          <div class="tui-new-target">
+            <select class="tui-select" aria-label="Start a session on">
+              <option>Claude · gateway</option>
+              <option>Claude · ali.m</option>
+              <option>Claude · alireza.morabbi</option>
+              <option>Codex · alireza.morabbi</option>
+            </select>
+            <button class="tui-btn tui-btn--primary" type="button">Start</button>
+          </div>
+          <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+          <div class="tui-note tui-new-note"></div>
+        </div>
+        <div class="tui-filter tui-filter--row">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <p class="hd-note">Open (B with A's form inside — the two compose): the caption row is the fold control
+  (click to close; Escape also closes — both verified on the built page). Chrome <b>238px</b> (A's 218
+  plus the caption row 12 and its gap 8 — measured), the list window 382px ≈ 4.6 rows here (482px ≈ 5.9
+  at a 720px window). By the time the fold shipped the open state's chrome is today's 320 minus 82.</p>
+  <pre class="hd-pre"><i>/* NewSession.css — landed 2026-09-16; see design/components/controls/NewSession/NewSession.css.
+   Both states live in the DOM and the state class decides which paints. */</i>
+.tui-new                   { padding: var(--tui-s-2) var(--tui-s-3); border-bottom: var(--tui-hair); }
+.tui-new--folded .tui-new-form { display: none; }                 <i>/* one state paints at a time */</i>
+.tui-new--row .tui-new-bar { display: none; }
+.tui-new--folded           { gap: 0; }
+.tui-new-form              { display: flex; flex-direction: column; gap: var(--tui-s-2); min-width: 0; }
+.tui-new-bar               { display: flex; align-items: center; gap: var(--tui-s-2); width: 100%;
+                             padding: 9px 11px; text-align: left; cursor: pointer;
+                             background: var(--tui-field); border: var(--tui-hair-strong);
+                             border-radius: var(--tui-r-1); }
+.tui-new-bar:hover         { border-color: var(--tui-dim); }
+.tui-new-bar .tui-plus     { flex: none; font: var(--tui-w-strong) var(--tui-t-ui) var(--tui-mono); color: var(--tui-dim); }
+.tui-new-bar .tui-bar-t    { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+                             white-space: nowrap; font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); }
+.tui-new-bar .tui-bar-v    { flex: none; font: var(--tui-w) var(--tui-t-ui) var(--tui-mono); color: var(--tui-dim); }
+.tui-new-bar .tui-bar-c    { flex: none; width: 6px; height: 6px; margin-left: -2px;              /* drawn chevron */
+                             border-right: 1.5px solid var(--tui-dim); border-bottom: 1.5px solid var(--tui-dim);
+                             transform: rotate(45deg) translateY(-2px); }
+.tui-new-bar--note .tui-bar-t { font: var(--tui-w) var(--tui-t-meta) var(--tui-mono); color: var(--tui-warn); }
+<i>/* the open state keeps A's form; the caption row becomes the fold control (a drawn chevron) */</i>
+.tui-new-fold              { display: flex; width: 100%; align-items: center; gap: var(--tui-s-2);
+                             background: none; border: 0; padding: 0; cursor: pointer; }
+.tui-new-fold .tui-chev    { flex: none; width: 6px; height: 6px; border-right: 1.5px solid var(--tui-dim);
+                             border-bottom: 1.5px solid var(--tui-dim); transform: rotate(45deg) translateY(-2px); }
+.tui-new-fold:hover .tui-cap { color: var(--tui-text); }</pre>
+
+  <span class="hd-cap">04 · Direction C — the start leaves the sidebar (not built; kept in reserve)</span>
+  <p class="hd-p">The column does one job: sessions. The head carries a small <b>New</b> button (secondary —
+  the primary stays on Start, wherever Start lives); the filter keeps its row; everything else is list.
+  The start form's home becomes the main pane, where the room already is: <b>nothing attached → the empty
+  state carries the form</b> (it is empty anyway; the form finally gets a comfortable width for a cwd);
+  <b>a terminal attached → New opens a sheet</b> over the pane. This buys the last pixels, and it is the
+  only direction that needs something the system does not have: <b>a Sheet component</b> (the sketch
+  below is drawn, not specced). It also splits the form across two homes, and starting while a session is
+  attached becomes two steps. Kept in reserve; B gets most of this for no new component.</p>
+  <div class="hd-cols">
+    <div class="hd-frame" style="width:312px;height:620px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><span class="tui-host">om-26</span></header>
+        <div class="tui-filter tui-filter--row">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">unpin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+          </div>
+          <div class="tui-sect"><span>All sessions</span><span>5</span></div>
+          <div class="tui-item tui-item--src-2 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+              <button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Tags on the session list — per-machine index</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">…/claude-cli-web · #design · 1d · 44KB · exited</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div style="flex:none;width:480px">
+      <div class="hd-frame" style="width:480px">
+        <div class="tui-main" style="padding:12px;gap:12px;height:262px">
+          <div class="tui-bar">
+            <span class="tui-status"><span class="tui-dot"></span> no session</span>
+            <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+            <span class="tui-bar-sp"></span>
+            <span class="tui-appear" role="group" aria-label="Appearance"><button type="button">System</button><button type="button" class="on">Light</button><button type="button">Dark</button></span>
+          </div>
+          <div class="tui-empty" style="justify-content:flex-start;padding:12px">
+            <div class="tui-empty-rule"></div>
+            <p class="tui-empty-t">no session attached</p>
+            <div class="tui-new tui-new--row" style="width:340px;border-bottom:0;padding:8px 0;text-align:left">
+              <div class="tui-new-target">
+                <select class="tui-select" aria-label="Start a session on">
+                  <option>Claude · gateway</option>
+                </select>
+                <button class="tui-btn tui-btn--primary" type="button">Start</button>
+              </div>
+              <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+              <div class="tui-note tui-new-note"></div>
+            </div>
+            <p class="tui-empty-hint">or pick a session from the list — files land in the drop zone</p>
+          </div>
+        </div>
+      </div>
+      <p class="hd-note">C, nothing attached — the empty state hosts the form (340px wide, left-aligned);
+      the sentence that says “start one” finally has the start controls beside it.</p>
+    </div>
+    <div style="flex:none;width:480px">
+      <div class="hd-frame" style="width:480px;position:relative;overflow:hidden">
+        <div class="tui-main" style="padding:12px;gap:12px;height:262px">
+          <div class="tui-bar">
+            <span class="tui-status"><span class="tui-dot tui-dot--alive"></span> Running</span>
+            <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+            <span class="tui-bar-sp"></span>
+            <button class="tui-btn tui-btn--sm" type="button">End session</button>
+          </div>
+          <div class="tui-term-wrap" style="flex:1">
+            <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+            <div class="tui-term" style="font:var(--tui-term-size)/1.6 var(--tui-mono);white-space:pre;overflow:hidden">
+<span style="color:var(--tui-ansi-bright-black)">❯</span> run the smoke suite
+<span style="color:var(--tui-ansi-green)">●</span> Bash(node smoke.mjs)
+<span style="color:var(--tui-ansi-bright-black)">  passing 7, failing 0</span></div>
+          </div>
+          <div class="hd-sheet">
+            <span class="tui-cap" style="display:block;margin-bottom:8px">Start a session on</span>
+            <select class="tui-select" aria-label="Start a session on" style="margin-bottom:8px">
+              <option>Claude · gateway</option>
+            </select>
+            <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false" style="margin-bottom:8px">
+            <button class="tui-btn tui-btn--primary" type="button" style="width:100%;padding:9px 0">Start session</button>
+            <div class="tui-note tui-new-note"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hd-note">C, terminal attached — New opens the Sheet (sketch). <b>This component does not
+      exist yet</b>: raised frame, hairline, the one shadow, dismissed by Escape or clicking out.</p>
+    </div>
+  </div>
+  <p class="hd-note" style="max-width:640px">Direction C, sidebar frame: chrome <b>100px</b> (head 49 +
+  filter 51, the New button rides the head), list window <b>518px ≈ 6.3 rows</b> here — 620px ≈ 7.6 rows
+  at 720px. The maximum this column can give.</p>
+
+  <span class="hd-cap">05 · The arithmetic — a 720px window, 1:1, re-measured from the built page</span>
+  <div class="hd-legend">
+    <span><i style="background:var(--tui-raised)"></i>head 49</span>
+    <span><i style="background:var(--tui-accent-tint)"></i>start block</span>
+    <span><i style="background:var(--tui-warn-tint)"></i>filter</span>
+    <span><i style="background:var(--tui-card)"></i>list window</span>
+  </div>
+  <div class="hd-bars">
+    <div class="hd-brow"><span class="hd-bl">Today</span>
+      <div class="hd-bar"><i class="hd-band hd-band--head" style="width:49px"></i><i class="hd-band hd-band--start" style="width:192px"></i><i class="hd-band hd-band--fil" style="width:79px"></i><i class="hd-band hd-band--list" style="width:400px"></i></div>
+      <span class="hd-bn">chrome 320 · list 400 ≈ 4.8 rows</span></div>
+    <div class="hd-brow"><span class="hd-bl">A · tight</span>
+      <div class="hd-bar"><i class="hd-band hd-band--head" style="width:49px"></i><i class="hd-band hd-band--start" style="width:118px"></i><i class="hd-band hd-band--fil" style="width:51px"></i><i class="hd-band hd-band--list" style="width:502px"></i></div>
+      <span class="hd-bn">chrome 218 · list 502 ≈ 6.1 rows · built inside B</span></div>
+    <div class="hd-brow"><span class="hd-bl">B · folded</span>
+      <div class="hd-bar"><i class="hd-band hd-band--head" style="width:49px"></i><i class="hd-band hd-band--start" style="width:52px"></i><i class="hd-band hd-band--fil" style="width:51px"></i><i class="hd-band hd-band--list" style="width:568px"></i></div>
+      <span class="hd-bn"><b>chrome 152 · list 568 ≈ 7.0 rows · built</b></span></div>
+    <div class="hd-brow"><span class="hd-bl">B · open</span>
+      <div class="hd-bar"><i class="hd-band hd-band--head" style="width:49px"></i><i class="hd-band hd-band--start" style="width:138px"></i><i class="hd-band hd-band--fil" style="width:51px"></i><i class="hd-band hd-band--list" style="width:482px"></i></div>
+      <span class="hd-bn">chrome 238 · list 482 ≈ 5.9 rows · built</span></div>
+    <div class="hd-brow"><span class="hd-bl">C · away</span>
+      <div class="hd-bar"><i class="hd-band hd-band--head" style="width:49px"></i><i class="hd-band hd-band--fil" style="width:51px"></i><i class="hd-band hd-band--list" style="width:620px"></i></div>
+      <span class="hd-bn">chrome 100 · list 620 ≈ 7.6 rows · reserve, not built</span></div>
+  </div>
+  <p class="hd-note" style="max-width:760px">Every B band below is measured in Chromium on the built page
+  at the 312px sidebar, 1:1 with a 720px window — not estimated. A's form is measured through B's open
+  state (its caption row and gap are the 20px between the two B rows). C's numbers are its own frames'.
+  Row counts at the measured 77.6px row and one 28px section head. B folded is <b>48% of today's
+  chrome</b> — 168px reclaimed against a predicted 167 — the list growing 4.8 → 7.0 rows at a 720px
+  window. From B, C gives the last 52px and is the only direction that needs a new component.</p>
+  <table class="hd-map">
+    <tr><th>direction</th><th>start block</th><th>filter</th><th>chrome</th><th>reclaimed</th><th>list at 720px</th><th>cost</th></tr>
+    <tr><td><b>Today</b></td><td>192</td><td>79</td><td><b>320</b></td><td>—</td><td>400 · 4.8 rows</td><td>—</td></tr>
+    <tr><td><b>A</b> tight stack</td><td>118.4</td><td>50.8</td><td><b>218</b></td><td>102</td><td>502 · 6.1 rows</td><td>none — same controls, re-arranged · built inside B</td></tr>
+    <tr><td><b>B</b> one line, expanding</td><td>52.4 folded · 138.4 open</td><td>50.8</td><td><b>152</b> · 238 open</td><td>168 folded</td><td>568 · 7.0 rows</td><td>one click before starting; fold state persisted · <b>built 2026-09-16</b></td></tr>
+    <tr><td><b>C</b> start leaves the sidebar</td><td>0</td><td>50.8</td><td><b>100</b></td><td>220</td><td>620 · 7.6 rows</td><td>a new Sheet component; two homes for the form · not built</td></tr>
+  </table>
+
+  <span class="hd-cap">06 · Whatever is chosen — and the recommendation</span>
+  <ul class="hd-rules">
+    <li><b>The target stays the only harness difference.</b> One select, the four fixed entries in the
+    server's order, built from <span class="hd-k">/api/config</span>; a target that cannot spawn is never
+    offered. (B's bar and C's New button change where it sits, never what it is.)
+    <b>Held in the build:</b> the bar renders the select's own chosen entry and re-renders on change —
+    it is not a second list.</li>
+    <li><b>A note is never hidden.</b> Wherever the form rests, a failure or a resuming notice is visible
+    without opening it — B's bar carries it in warn; C's sheet and empty-state form keep the note line
+    with its reserved height. <b>Held and tested:</b> folded with a note the bar drops the target and
+    paints the note in warn (measured 1.6px shorter, 11px mono) — a failed start folded is as visible as
+    a failed start open.</li>
+    <li><b>The filter keeps its contract:</b> placeholder text unchanged ("filter — title / path / id /
+    #tag"), client-side and instant, and the archived toggle keeps its count, its brightened on-state and
+    its persistence — it may share the field's row, it never leaves the filter. <b>Held and tested:</b>
+    the placeholder is byte-identical, a word still narrows 1001 rows to 2 in place, the toggle reads
+    "show archived · 574" / "hide archived · 574" and its ink, weight and checked state survive a reload.
+    The tag index keeps its own line under the row (71.6px filter), as it does in any layout.</li>
+    <li><b>Rows, chips, washes, pinning, tags, section heads, the terminal: untouched.</b> No new colour,
+    no new token — every proposal above composes <span class="hd-k">--tui-field</span>,
+    <span class="hd-k">--tui-hair-strong</span>, <span class="hd-k">--tui-primary-bg</span>,
+    <span class="hd-k">--tui-warn</span> and the existing radii. <b>Held in the build:</b> the bundle's
+    token count is unchanged (106), and the bar, the fold control and the toggle are built from those
+    tokens alone.</li>
+  </ul>
+  <p class="hd-p" style="margin-top:16px"><b>Recommendation: B with A inside it — chosen 2026-09-16.</b>
+  It took 168 of the 220 available pixels with zero new components — the folded column is 48% of today's
+  chrome and the list grows by better than half (400 → 568px at a 720px window, ≈ 4.8 → 7.0 rows as
+  built). The extra click is paid only when a session is actually being started; the rest of the time the
+  list owns the column. C's remaining 52px cost a new Sheet component and split the form's home, and are
+  worth revisiting only if even ~7 rows is not enough. A alone stays the zero-motion option, unbuilt.</p>
+  <p class="hd-p"><b>The sub-questions, answered with the selection</b> — (1) direction: <b>B</b>.
+  (2) the folded bar <b>carries the current target</b>, as drawn; it never shows a note and a target at
+  once (the note outranks). (3) fold control = <b>the caption row as drawn</b>, plus
+  fold-after-successful-start — a started session folds the form back by itself. (4) C, if ever chosen,
+  is a new Shell-group component and gets its own canvas before it is built — that work is on its own
+  page, not this one's.</p>
+  <p class="hd-note" style="max-width:760px"><b>As built, 2026-09-16.</b> The change landed in the system
+  first — <b>design/components/controls/NewSession/NewSession.css + .prompt.md + .html</b> and
+  <b>Filter.css + .prompt.md + .html</b> (the row form) — and the changed files were re-copied
+  byte-identical into the pages project's <span class="hd-k">_ds/</span> copy.
+  <span class="hd-k">node scripts/inject-design.cjs</span> stamped both served pages in the same step as
+  the markup change; no page ever rested with empty marker regions. The page's script carries the fold:
+  open/closed in <span class="hd-k">localStorage</span> beside the archived toggle's own key, the bar as
+  the fold's click target (<span class="hd-k">aria-expanded</span> tracking it), the caption row and
+  <span class="hd-k">Esc</span> to close, fold-after-successful-start. Both pages were verified in light
+  and dark, folded and open, and this canvas is now the record of that build.</p>
+
+</div>
+<script>
+  const btns = document.querySelectorAll('.tui-appear[aria-label="Canvas appearance"] button');
+  function setMode(m) {
+    if (m === 'system') document.documentElement.removeAttribute('data-tui-appearance');
+    else document.documentElement.setAttribute('data-tui-appearance', m);
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+</script>
+</body>
+</html>

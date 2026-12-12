@@ -1,0 +1,32 @@
+<!-- @dsCard group="Shell" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empty state</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Shell · Empty state</div>
+<p class="sp-h">The idle screen: nothing is attached yet.</p>
+<p class="sp-note">It replaces the terminal frame until a session is attached (<code>hidden</code> swap,
+never a stack of both). It answers three questions in order: what is this, where do new sessions run,
+how do files get in. The engine prose is sans at 13px; only the title line is mono caps.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Claude variant</span>
+  <div class="sp-frame sp-frame--wide">
+    <div class="tui-main" style="height:320px">
+      <div class="tui-bar"><span class="tui-status">no session</span><span class="tui-bar-sp"></span></div>
+      <div class="tui-empty">
+        <div class="tui-empty-rule"></div>
+        <p class="tui-empty-t">no session attached</p>
+        <p>Pick a session, or start one. New sessions run in <code class="tui-code">C:/om/Codes</code><br>on the router's DeepSeek model.</p>
+        <p class="tui-empty-hint">Attach a file by <b>dragging it onto this page</b> or <b>pasting an image</b> —
+          its path is typed into the prompt. Type a path (or <code class="tui-code">@</code> to pick one) the same way.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>

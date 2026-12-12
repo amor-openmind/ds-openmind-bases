@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Redesign B — one UI, desk and terminal</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;overflow:hidden}
+  a{color:#2f6bff}a:hover{color:#274b8f}
+  .root{--bg:#eef0f4;--panel:#fff;--border:#e3e6ec;--text:#1c2430;--muted:#8a93a3;--muted2:#6d7686;--muted3:#98a1b0;
+    --in-bg:#f7f8fa;--in-bd:#dfe3ea;--sect:#f7f8fa;--item-bd:#eef0f4;--item-hv:#f7f8fa;--item-on:#eaf1ff;--chk-bd:#cfd5df;--dot-bg:#fff;--gone:#b3bac6;
+    --ink:#16202e;--pill-fg:#274b8f;--pill-bg:#e8f0fe;--pill-bd:#cdddf8;--har-fg:#8a4a17;--har-bg:#fdf0e4;--har-bd:#f2d9c0;
+    --cdx-fg:#0f6d61;--cdx-bg:#e4f6f3;--cdx-bd:#c4e8e2;--prof-fg:#4a5568;--prof-bg:#f2f4f7;--prof-bd:#e0e4ea;
+    --tag-fg:#6b4fbb;--tag-bg:#f1edfc;--tag-bd:#dcd2f5;--term-bd:#d8dce4;--shadow:0 1px 2px rgba(28,36,48,.06),0 8px 24px rgba(28,36,48,.07);color-scheme:light}
+  .root[data-theme="dark"]{--bg:#0f1216;--panel:#141821;--border:#232936;--text:#e6eaf0;--muted:#7b8492;--muted2:#9aa3b1;--muted3:#6a7380;
+    --in-bg:#0c0f14;--in-bd:#2a3242;--sect:#171c26;--item-bd:#1b2029;--item-hv:#1a2029;--item-on:#17233a;--chk-bd:#2a3242;--dot-bg:transparent;--gone:#4a525e;
+    --ink:#4c8dff;--pill-fg:#9cc0ff;--pill-bg:#1a2740;--pill-bd:#2b4368;--har-fg:#f0b489;--har-bg:#2b2119;--har-bd:#4a3526;
+    --cdx-fg:#8fd8ce;--cdx-bg:#152624;--cdx-bd:#274743;--prof-fg:#aab4c4;--prof-bg:#1d222b;--prof-bd:#2a3242;
+    --tag-fg:#c4b3ff;--tag-bg:#221d38;--tag-bd:#3b3160;--term-bd:#232936;--shadow:0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
+  .root{height:100vh;display:flex;background:var(--bg);color:var(--text);font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+  .side{width:316px;flex:none;display:flex;flex-direction:column;background:var(--panel);border-right:1px solid var(--border)}
+  .side-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--border)}
+  .mark{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;
+        display:flex;align-items:center;justify-content:center;font:700 11px ui-monospace,Consolas,monospace}
+  .brand{font:650 14px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;flex:1}
+  .pill{white-space:nowrap;font:600 10.5px ui-monospace,Consolas,monospace;color:var(--pill-fg);background:var(--pill-bg);
+        border:1px solid var(--pill-bd);border-radius:99px;padding:2px 9px}
+  .new{padding:14px 18px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:9px}
+  .lbl{font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .in,.sel{width:100%;background:var(--in-bg);border:1px solid var(--in-bd);border-radius:8px;color:var(--text);
+      font:12.5px ui-monospace,Consolas,monospace;padding:9px 11px;appearance:none}
+  .in::placeholder{color:var(--muted3)}
+  .sel{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+       background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+  .btn{width:100%;background:var(--ink);border:0;border-radius:8px;color:#fff;
+       font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;padding:9px 0;cursor:pointer}
+  .hint{font:11.5px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-align:center}
+  .find{padding:12px 18px 14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:9px}
+  .chk{display:flex;align-items:center;gap:7px;font:12px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);cursor:pointer}
+  .chk i{width:14px;height:14px;border:1px solid var(--chk-bd);border-radius:4px;background:var(--panel)}
+  .tagbar{display:flex;gap:5px;flex-wrap:wrap}
+  .tf{white-space:nowrap;font:11px ui-monospace,Consolas,monospace;border-radius:99px;padding:2px 9px;cursor:pointer;
+      color:var(--muted2);background:var(--prof-bg);border:1px solid var(--prof-bd)}
+  .tf.on{color:var(--tag-fg);background:var(--tag-bg);border-color:var(--tag-bd)}
+  .list{flex:1;overflow:auto}
+  .sect{position:sticky;top:0;display:flex;justify-content:space-between;padding:8px 18px;
+        background:var(--sect);border-bottom:1px solid var(--border);
+        font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .item{display:block;padding:11px 18px 12px;border-bottom:1px solid var(--item-bd);border-left:3px solid transparent;cursor:pointer}
+  .item:hover{background:var(--item-hv)}
+  .item.on{background:var(--item-on);border-left-color:#2f6bff}
+  .r1{display:flex;align-items:center;gap:9px;min-width:0}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.ok{background:#2f9e63;box-shadow:0 0 0 3px rgba(47,158,99,.15)}
+  .dot.live{background:var(--dot-bg);border:1.5px solid #c98f2c}
+  .dot.gone{background:var(--dot-bg);border:1.5px solid var(--gone)}
+  .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+      font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;color:var(--text)}
+  .age{font:11px ui-monospace,Consolas,monospace;color:var(--muted3);flex:none}
+  .chips{margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .c{white-space:nowrap;display:inline-flex;align-items:center;gap:4px;font:10.5px ui-monospace,Consolas,monospace;
+     border-radius:99px;padding:1.5px 8px;border:1px solid}
+  .c.harness{color:var(--har-fg);background:var(--har-bg);border-color:var(--har-bd)}
+  .c.codex{color:var(--cdx-fg);background:var(--cdx-bg);border-color:var(--cdx-bd)}
+  .c.prof{color:var(--prof-fg);background:var(--prof-bg);border-color:var(--prof-bd)}
+  .c.host{color:var(--pill-fg);background:var(--pill-bg);border-color:var(--pill-bd)}
+  .c.tag{color:var(--tag-fg);background:var(--tag-bg);border-color:var(--tag-bd)}
+  .c.tag::before{content:"#";opacity:.6}
+  .c.add{color:var(--muted3);background:transparent;border-style:dashed;border-color:var(--in-bd);padding:1.5px 7px}
+  .meta{margin-top:3px;font:11.5px ui-monospace,Consolas,monospace;color:var(--muted2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  main{flex:1;display:flex;flex-direction:column;min-width:0;padding:14px;gap:12px}
+  .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border:1px solid var(--border);
+       border-radius:10px;font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted2)}
+  .bar .st{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600;white-space:nowrap}
+  .bar .sub{font:11.5px ui-monospace,Consolas,monospace;color:var(--muted3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar .sp{flex:1}
+  .bb{white-space:nowrap;background:var(--panel);border:1px solid var(--in-bd);border-radius:8px;color:var(--text);
+      font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;padding:6px 12px;cursor:pointer}
+  .bb.p{background:var(--ink);border-color:var(--ink);color:#fff}
+  .term-wrap{flex:1;min-height:0;background:#0f1216;border:1px solid var(--term-bd);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+  .term-top{display:flex;align-items:center;gap:8px;padding:9px 14px;background:#151a21;border-bottom:1px solid #232936}
+  .tl{width:10px;height:10px;border-radius:50%;background:#2c333d}
+  .term-top .t{font:11.5px ui-monospace,Consolas,monospace;color:#7b8492;margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .term{flex:1;min-height:0;padding:14px 16px;background:#0f1216;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto;color:#d7dbe2}
+  .g{color:#5d6673}.w{color:#eef1f5}.b{color:#61afef}.cy{color:#56b6c2}.gn{color:#98c379}
+  .cursor{background:#d7dbe2;color:#0f1216}
+</style>
+</helmet>
+<div class="root" data-theme="{{ theme }}">
+<aside class="side">
+  <header class="side-head">
+    <span class="mark">&gt;_</span>
+    <span class="brand">CLI sessions</span>
+    <span class="pill">om-23</span>
+  </header>
+  <div class="new">
+    <span class="lbl">Start a session on</span>
+    <select class="sel" value="{{ target }}" onChange="{{ setTarget }}">
+      <option>Claude · gateway</option>
+      <option>Claude · ali.m</option>
+      <option>Claude · alireza.morabbi</option>
+      <option>Codex · alireza.morabbi</option>
+    </select>
+    <input class="in" placeholder="working directory — default C:/om/Codes">
+    <button class="btn">Start session</button>
+    <span class="hint">the only harness difference — everything else is shared</span>
+  </div>
+  <div class="find">
+    <input class="in" placeholder="Filter — title / path / id">
+    <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}">
+      <div class="tagbar">
+        <span class="tf on">all</span><span class="tf">#om</span><span class="tf">#daemon</span><span class="tf">#reports</span><span class="tf">#signing</span>
+      </div>
+    </sc-if>
+    <label class="chk"><i></i> show archived · 3</label>
+  </div>
+  <div class="list">
+    <div class="sect"><span>All sessions</span><span>9</span></div>
+    <div class="item on">
+      <div class="r1"><span class="dot ok"></span><span class="nm">Real Claude/Codex CLI sessions in TUI</span><span class="age">4m</span></div>
+      <div class="chips"><span class="c harness">claude</span><span class="c prof">alireza.morabbi</span><span class="c host">om-23</span>
+        <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><span class="c tag">om</span><span class="c tag">tui</span><span class="c add">+</span></sc-if></div>
+      <div class="meta">C:/om/Codes · 512KB</div>
+    </div>
+    <div class="item">
+      <div class="r1"><span class="dot live"></span><span class="nm">Gate 15 lock loser kills the winner</span><span class="age">2h</span></div>
+      <div class="chips"><span class="c harness">claude</span><span class="c prof">gateway</span><span class="c host">om-23</span>
+        <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><span class="c tag">daemon</span><span class="c add">+</span></sc-if></div>
+      <div class="meta">…/CoreDaemon · 1.1MB · live elsewhere</div>
+    </div>
+    <div class="item">
+      <div class="r1"><span class="dot gone"></span><span class="nm">GSI import blocked by open exe handle</span><span class="age">5h</span></div>
+      <div class="chips"><span class="c codex">codex</span><span class="c prof">alireza.morabbi</span><span class="c host">macmini</span>
+        <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><span class="c add">+ tag</span></sc-if></div>
+      <div class="meta">…/GenericStructureImport · 388KB</div>
+    </div>
+    <div class="item">
+      <div class="r1"><span class="dot gone"></span><span class="nm">MDS status report HBDEV-2910 — PDF v2</span><span class="age">1d</span></div>
+      <div class="chips"><span class="c harness">claude</span><span class="c prof">ali.m</span><span class="c host">om-26</span>
+        <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><span class="c tag">reports</span><span class="c add">+</span></sc-if></div>
+      <div class="meta">C:/om/Codes · 214KB</div>
+    </div>
+    <div class="item">
+      <div class="r1"><span class="dot gone"></span><span class="nm">BDC offline OEM signing — leaf batching</span><span class="age">3d</span></div>
+      <div class="chips"><span class="c harness">claude</span><span class="c prof">alireza.morabbi</span><span class="c host">om-23</span>
+        <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><span class="c tag">signing</span><span class="c add">+</span></sc-if></div>
+      <div class="meta">…/BigDataConnector · 96KB</div>
+    </div>
+  </div>
+</aside>
+<main>
+  <div class="bar">
+    <span class="st"><span class="dot ok"></span> Running</span>
+    <span class="sub">C:/om/Codes · claude · alireza.morabbi · om-23</span>
+    <span class="sp"></span>
+    <sc-if value="{{ tags }}" hint-placeholder-val="{{ false }}"><button class="bb">Tags</button></sc-if>
+    <button class="bb">Reconnect</button>
+    <button class="bb p">End session</button>
+  </div>
+  <div class="term-wrap">
+    <div class="term-top"><span class="tl"></span><span class="tl"></span><span class="tl"></span>
+      <span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+    <div class="term"><div><span class="g">╭──────────────────────────────────────────────────────────────╮</span></div><div><span class="g">│</span> <span class="w">✻ Welcome to the CLI</span>                                        <span class="g">│</span></div><div><span class="g">│</span>   <span class="g">/help for help · cwd: C:/om/Codes · deepseek-flash[1m]</span>      <span class="g">│</span></div><div><span class="g">╰──────────────────────────────────────────────────────────────╯</span></div><div> </div><div><span class="b">❯</span> one list for both harnesses, the start target the only difference</div><div><span class="cy">✻</span> Thinking… <span class="g">(2s)</span></div><div><span class="gn">●</span> Read(server.cjs)  <span class="g">Read 968 lines</span></div><div><span class="cy">✻</span> Merged: every session in one list, sorted by recency, harness on the chip —</div><div>  <span class="w">claude · gateway · om-23</span> and <span class="w">codex · alireza.morabbi · macmini</span> read the same way.</div><div><span class="b">❯</span> <span class="cursor"> </span></div></div>
+  </div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;appearance&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;system&quot;,&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'system' | 'light' | 'dark'&quot;,&quot;section&quot;:&quot;Appearance&quot;},&quot;sessionTags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Features&quot;}}">
+class Component extends DCLogic {
+  state = { systemDark: false, target: 'Claude · alireza.morabbi' };
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.onMq = e => this.setState({ systemDark: e.matches });
+    this.setState({ systemDark: this.mq.matches });
+    this.mq.addEventListener('change', this.onMq);
+  }
+  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); }
+  renderVals() {
+    const mode = this.props.appearance ?? 'light';
+    const theme = mode === 'system' ? (this.state.systemDark ? 'dark' : 'light') : mode;
+    return { theme, tags: this.props.sessionTags ?? false, target: this.state.target,
+      setTarget: e => this.setState({ target: e.target.value }) };
+  }
+}
+</script>
+</body>
+</html>

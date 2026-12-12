@@ -1,0 +1,361 @@
+<!-- @dsCard group="Filters" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filters — removing what narrows the list</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .ff-wrap{max-width:1000px;margin:0 auto}
+  .ff-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .ff-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0 0 30px}
+  .ff-lede b{color:var(--tui-text);font-weight:600}
+  .ff-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .ff-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .ff-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0 0 16px}
+  .ff-p b{color:var(--tui-text);font-weight:600}
+  .ff-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .ff-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel)}
+  .ff-note{font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:380px}
+  ul.ff-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:76ch;margin:0;padding-left:18px}
+  ul.ff-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .ff-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .ff-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:96ch;margin:0}
+  .ff-spec b{color:var(--tui-text);font-weight:600}
+  table.ff-map{border-collapse:collapse;font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-dim)}
+  table.ff-map th{font:600 10px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid var(--tui-line)}
+  table.ff-map td{padding:5px 14px 5px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.ff-map b{color:var(--tui-text);font-weight:600}
+  .ff-glyph{font:400 15px var(--tui-mono);color:var(--tui-text)}
+  /* hover simulated for the drawing only — the real rules are in the PROPOSAL block below */
+  .ff-hov .tui-tagbar-t{color:var(--tui-text)}
+  .ff-hov .tui-tagbar-x{color:var(--tui-text)}
+  .ff-hov .tui-find-x{color:var(--tui-text)}
+
+  /* ---- PROPOSAL CSS — canvas-scoped, written exactly as it would land in the system. On approval:
+     `.tui-find` + `.tui-find-x` go to components/controls/Filter/Filter.css, `.tui-tagbar-x` to
+     components/controls/Tags/Tags.css, and the rules to their .prompt.md files + README rule 12. ---- */
+  .tui-find { position: relative; display: flex; }
+  .tui-find .tui-field { padding-right: 30px; }
+  .tui-find-x { position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+                display: inline-flex; align-items: center; justify-content: center;
+                width: 20px; height: 20px; padding: 0; cursor: pointer; background: none; border: 0;
+                border-radius: var(--tui-r-1); font: 400 13px/1 var(--tui-mono); color: var(--tui-faint); }
+  .tui-find-x:hover { color: var(--tui-text); }
+  .tui-find-x:focus-visible { outline: var(--tui-focus-ring); outline-offset: 1px; }
+
+  .tui-tagbar-x { color: var(--tui-faint); }
+  .tui-tagbar-t:hover .tui-tagbar-x { color: var(--tui-text); }
+</style>
+</head>
+<body>
+<div class="ff-wrap">
+
+  <div class="ff-eyebrow">TUI Web CLI · Filters</div>
+  <h1>Filters — removing what narrows the list</h1>
+  <p class="ff-lede">One block narrows the list: a field taking words and <span class="ff-k">#tag</span>
+  predicates, an index of the tags in use, the archived toggle. <b>Adding is obvious</b> — type a word, or
+  click a token. <b>Removing is not</b>: the field is free text you must edit by hand, and the index token
+  is a toggle nothing announces — its on-state is ink and weight, and its count sits where a remove would.
+  The design puts the exit on the surface that owns the scope: the field carries its own reset, an active
+  token carries a <span class="ff-k">×</span>, and the keyboard gets the same exit as the pointer. No new
+  region, no chip, no colour — the field stays the one place the filter state lives.</p>
+
+  <span class="ff-cap">01 · Today — the exit you must already know</span>
+  <p class="ff-p">Measured on the served page (<span class="ff-k">public/index.html</span>, 2026-09-16):
+  a query typed, one tag on. The field has <b>no clear</b> and <b>no Esc</b>; the active token keeps the
+  idle token's shape. The only undo is select-and-delete, or a click on a token you must already suspect
+  is a toggle. The archived toggle is the exception — a checkbox states its own state and its own undo.</p>
+  <div class="ff-cols">
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <input class="tui-field" value="3056" spellcheck="false">
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t on" type="button"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">The narrowed block, today: <span class="ff-k">#hdev-3056</span> is on — brighter ink
+      and weight, nothing else. Nothing points at the way out.</p>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="ff-rules">
+        <li><b>The field is text.</b> A word filter leaves no trace but the characters; removing it is a
+        caret edit.</li>
+        <li><b>The token is a toggle.</b> Clicking a lit token removes its word from the field — true in the
+        code, invisible on the surface.</li>
+        <li><b>The count takes the trailing edge</b>, where the eye looks for a remove.</li>
+        <li><b>Esc does nothing here</b> — the only Esc in the block cancels the row editor, and the filter
+        field was never given one.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">02 · Direction A — the × rides the token (one predicate)</span>
+  <p class="ff-p">An <b>active</b> index token gains a trailing <span class="ff-k">×</span>; an idle token
+  carries none. The token stays <b>one button</b> — word, count and × inside the same
+  <span class="ff-k">&lt;button&gt;</span>, so there is no nested control and no second hit target: clicking
+  anywhere on the lit token removes that <span class="ff-k">#tag</span> word from the field. At rest the ×
+  is faint, one step under the count; on the token's hover it steps to full ink — the same <i>the click
+  would do this</i> the row actions use.</p>
+  <div class="ff-cols">
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <input class="tui-field" value="3056" spellcheck="false">
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t on" type="button" title="remove #hdev-3056 from the filter"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span><span class="tui-tagbar-x">×</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">At rest — the lit token is the only one wearing the ×; the idle tokens are
+      unchanged to the pixel.</p>
+    </div>
+    <div>
+      <div class="ff-frame ff-hov" style="width:352px">
+        <div class="tui-filter">
+          <input class="tui-field" value="3056" spellcheck="false">
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t on" type="button" title="remove #hdev-3056 from the filter"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span><span class="tui-tagbar-x">×</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">Hovered (simulated) — the × steps up to full ink: the click is a removal and now
+      says so.</p>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <ul class="ff-rules">
+        <li><b>The × appears only when it can act</b> — an idle token adds; a lit token removes; only the
+        lit one carries the sign.</li>
+        <li><b>Order: word · count · ×.</b> The count belongs to the word; the × takes the trailing edge,
+        where the token ends.</li>
+        <li><b>The toggle survives underneath.</b> Clicking the word, the count or the × does the same one
+        thing — removes that predicate. One target, one outcome.</li>
+        <li><b>Removal re-renders and returns focus</b> to the field if the field had it, so typing
+        continues where it was.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">03 · Direction B — the × rides the field (the whole query)</span>
+  <p class="ff-p">The field's trailing edge carries a <span class="ff-k">×</span>, drawn <b>only while the
+  field is non-empty</b> — it cannot act otherwise. It lives <b>inside the recess</b>, one step faint, full
+  ink on hover: no extra row, no second control beside the field. Its scope is <b>the whole query</b> —
+  every word and every <span class="ff-k">#tag</span> at once — because the field is where that state
+  lives. The keyboard twin is <b>Esc</b>, while the filter field has focus and content: same scope, no
+  pointer.</p>
+  <div class="ff-cols">
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" value="3056" spellcheck="false">
+            <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+          </div>
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t on" type="button"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">A query present: the × sits in the field's own recess, at its trailing edge.</p>
+    </div>
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+          </div>
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">Empty: no ×, no ghost of one — the resting block is exactly today's.</p>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <ul class="ff-rules">
+        <li><b>One query, one reset.</b> The control sits on the box that holds the state it clears.</li>
+        <li><b>Esc is the same exit</b> for the hands on the keyboard — and it is dropped the moment the ×
+        is drawn, so both live or neither does (the machine's copy must not drift).</li>
+        <li><b>Clearing keeps the field focused</b> — <span class="ff-k">mousedown</span> is prevented so the
+        click does not move the caret out of the box being cleared.</li>
+        <li><b>No extra row, no sibling button.</b> The recess is the field's own box; the × lives in it,
+        not beside it (a 352px column counts its pixels).</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">04 · Direction C — both, tiered by scope (chosen 2026-09-16)</span>
+  <p class="ff-p">Two scopes, two surfaces: the <b>token owns its tag</b>, the <b>field owns the query</b>.
+  Neither duplicates the other — a token's × never clears the query, the field's × never guesses which
+  predicate you meant. Drawn together, a tag inside a word query:</p>
+  <div class="ff-cols">
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" value="3056 #hdev-3056" spellcheck="false">
+            <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+          </div>
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t" type="button"><span>#baby</span><span class="tui-tagbar-n">1</span></button>
+            <button class="tui-tagbar-t on" type="button" title="remove #hdev-3056 from the filter"><span>#hdev-3056</span><span class="tui-tagbar-n">1</span><span class="tui-tagbar-x">×</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#in-progress</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">The full block, both exits live: the field's × clears everything; the token's ×
+      drops the one predicate and leaves <span class="ff-k">3056</span> standing.</p>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <table class="ff-map">
+        <tr><th>what you want</th><th>control</th><th>what it removes</th></tr>
+        <tr><td>drop one tag</td><td><b>the token's ×</b></td><td>that one <span class="ff-k">#tag</span> word</td></tr>
+        <tr><td>drop every tag</td><td><b>the field's ×</b></td><td>all tag predicates</td></tr>
+        <tr><td>start over</td><td><b>the field's × · Esc</b></td><td>every word and tag</td></tr>
+      </table>
+      <ul class="ff-rules" style="margin-top:14px">
+        <li><b>Why both.</b> With only the field's ×, dropping one of two tags means retyping the other.
+        With only the token's ×, a typed word has no exit at all.</li>
+        <li><b>Words get no token.</b> Free text is partial and unparsed — <span class="ff-k">3056</span>
+        matches anywhere in title, path or id — so a per-word remove would have to guess where the word
+        ends. The field's × is the words' exit.</li>
+        <li><b>The archived toggle keeps its own</b>: a checkbox is its own state and its own undo; it is
+        not a word and not a tag, and the design leaves it exactly as it is.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">05 · The glyph — which character carries the remove</span>
+  <div class="ff-cols" style="align-items:flex-start">
+    <table class="ff-map" style="min-width:420px">
+      <tr><th>sign</th><th>code point</th><th>verdict</th></tr>
+      <tr><td class="ff-glyph">×</td><td>U+00D7</td><td><b>Recommended.</b> The multiplication sign — Latin-1, in every mono the system names (Cascadia Mono, Consolas, Menlo), and the sign a CLI user already reads as <i>remove</i>.</td></tr>
+      <tr><td class="ff-glyph">x</td><td>U+0078</td><td>ASCII, but a letter: tags are <span class="ff-k">[a-z0-9._-]</span> and <span class="ff-k">x</span> is a legal tag character — beside <span class="ff-k">#hdev-3056</span> it reads as vocabulary, not as a control.</td></tr>
+      <tr><td class="ff-glyph">✕</td><td>U+2715</td><td>Outside Latin-1: coverage is a gamble across three OSes — the same refusal the tag sigil already made.</td></tr>
+      <tr><td class="ff-glyph">−</td><td>U+2212</td><td>The hyphen already lives inside tags (<span class="ff-k">#hdev-3056</span>); one shape doing two jobs.</td></tr>
+    </table>
+    <div style="flex:1;min-width:280px">
+      <ul class="ff-rules">
+        <li><b>The ASCII rule guards the tag sigil, not the chrome.</b> <span class="ff-k">#</span> is
+        vocabulary the operator types and the service stores; the × is an affordance — never stored, never
+        typed, always drawn.</li>
+        <li><b>The precedent is already on screen.</b> Every meta line prints <span class="ff-k">·</span>
+        (U+00B7) in mono; <span class="ff-k">×</span> is its Latin-1 neighbour — no font that covers one
+        drops the other.</li>
+        <li><b>No icon, no SVG.</b> The system draws no images; the sign is a character in the same font
+        as the word beside it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">06 · Considered and refused</span>
+  <p class="ff-p"><b>The active filters as removable pills.</b> The query rendered as chips above the
+  field, each with its own ×, words included — drawn here with the system's real chip, so the refusal is
+  visible. Refused three times over: it <b>duplicates the one filter state</b> into a second surface that
+  can drift from the field; chips are the <b>origin vocabulary</b> (harness · profile · machine) and a
+  second chip family was already refused for tags; and a pill is an <b>entity with commit semantics</b>
+  where the filter is live free text — the list narrows on every keystroke.</p>
+  <div class="ff-cols">
+    <div>
+      <div class="ff-frame" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-chips" style="margin:0">
+            <span class="tui-chip">3056 ×</span>
+            <span class="tui-chip">#hdev-3056 ×</span>
+          </div>
+          <input class="tui-field" placeholder="type to add a filter…" spellcheck="false">
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+      </div>
+      <p class="ff-note">The road not taken: filters as chips. Loud, duplicated, and wearing the origin
+      family's clothes.</p>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <ul class="ff-rules">
+        <li><b>A <span class="ff-k">clear</span> pseudo-token at the end of the index</b> — refused: it
+        reads as a tag, appears and vanishes by state, and duplicates the field's own reset. The index is
+        the tag surface, not the query's.</li>
+        <li><b>Hover-only × on the active token</b> — refused: the token <i>can</i> act, so its affordance
+        is drawn, not hidden; and touch has no hover. (A hover <i>brightening</i> of an always-drawn × is
+        kept.)</li>
+        <li><b>Backspace on an empty field pops the last predicate</b> — refused for v1: the field is text;
+        deleting text deletes text. Esc and the × are the exits; a third, invisible rule earns nothing.</li>
+        <li><b>A summary row of active filters</b> — refused: duplicates state the field already prints,
+        costs a row in a 352px column, and the index already restates the tag side.</li>
+        <li><b>A confirm step on clearing</b> — refused: putting the query back is retyping it or clicking
+        one token; a dialog would cost more than the mistake.</li>
+        <li><b>Right-click / middle-click to remove</b> — refused: invisible, undocumented, and it collides
+        with the browser's own menu.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="ff-cap">07 · Behaviour, for the implementer</span>
+  <p class="ff-spec">
+  <b>Page</b> — an active index token adds a <span class="ff-k">×</span> span inside the existing single
+  <span class="ff-k">&lt;button class="tui-tagbar-t on"&gt;</span>; <span class="ff-k">title</span> and
+  <span class="ff-k">aria-label</span> state the action ("remove #tag from the filter"); clicking removes
+  that word from <span class="ff-k">#filter</span>'s value, re-renders, and returns focus to the field if
+  it had it. The field's clear is one static
+  <span class="ff-k">&lt;button class="tui-find-x"&gt;×&lt;/button&gt;</span> inside
+  <span class="ff-k">.tui-find</span> (new hook <span class="ff-k">#clear</span>), shown while the field is
+  non-empty; it empties the field, re-renders, keeps focus, and its <span class="ff-k">mousedown</span> is
+  prevented. Esc in <span class="ff-k">#filter</span> with content clears it and nothing else.
+  <b>One state</b>: both controls only edit the field's text — nothing new is stored, no request is
+  issued, and the Codex page carries all of it identically.<br>
+  <b>System</b> — <span class="ff-k">.tui-find</span> + <span class="ff-k">.tui-find-x</span> in
+  Filter.css; <span class="ff-k">.tui-tagbar-x</span> in Tags.css; the rules in Filter.prompt.md and
+  Tags.prompt.md; README rule 12 gains the removal sentence (the index acts — it now says how it
+  un-acts).<br>
+  <b>Not touched</b> — filter semantics (whitespace split, all <span class="ff-k">#tag</span>s must match,
+  a lone <span class="ff-k">#</span> = any tag), the counts, the archived toggle, the row tokens and the
+  row editor. Removal edits the query; it never touches a session.
+  </p>
+
+  <span class="ff-cap">08 · What the change touches, on approval</span>
+  <ul class="ff-rules">
+    <li><b>System project</b> <span class="ff-k">e35e318f</span> — Filter.css · Filter.html ·
+    Filter.prompt.md · Tags.css · Tags.html · Tags.prompt.md · README rule 12. <b>Landed 2026-09-16.</b></li>
+    <li><b>Repo mirror</b> <span class="ff-k">design/</span> → <span class="ff-k">node
+    scripts/inject-design.cjs</span> → both served pages restyled in the same step. <b>Done, 106 tokens,
+    37109-byte bundle.</b></li>
+    <li><b>Pages project</b> <span class="ff-k">2c7084db</span> — this canvas is the record; the app,
+    app-codex and states canvases carry the markup (states §08 draws the tag-narrowed state with both
+    removes live).</li>
+    <li><b>Implementation</b> — <span class="ff-k">public/index.html</span> +
+    <span class="ff-k">deploy/codex-mac/index.html</span>: the <span class="ff-k">.tui-find</span> wrapper,
+    the <span class="ff-k">#clear</span> hook, Esc, the token <span class="ff-k">.tui-tagbar-x</span> and
+    the focus return. <b>Done and exercised on the scratch instance (2026-09-16):</b> typing draws the
+    clear and narrows the list; the clear, Esc and the lit token each remove what they own; focus lands
+    back in the field. Not yet deployed to the machines.</li>
+  </ul>
+
+</div>
+</body>
+</html>

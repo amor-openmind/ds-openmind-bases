@@ -1,0 +1,487 @@
+<!-- @dsCard group="Sources" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources — a ground per session source</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .sx-wrap{max-width:1060px;margin:0 auto}
+  .sx-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .sx-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 18px}
+  .sx-lede b{color:var(--tui-text);font-weight:600}
+  .sx-bar{display:flex;align-items:center;gap:14px;margin:0 0 30px}
+  .sx-bar .sx-note{margin:0}
+  .sx-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .sx-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .sx-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 16px}
+  .sx-p b{color:var(--tui-text);font-weight:600}
+  .sx-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .sx-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel)}
+  .sx-note{font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:380px}
+  ul.sx-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0;padding-left:18px}
+  ul.sx-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .sx-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .sx-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:96ch;margin:0}
+  .sx-spec b{color:var(--tui-text);font-weight:600}
+  .sx-pre{font:400 12px/1.8 var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+          border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:12px 14px;margin:0 0 14px;
+          max-width:760px;overflow:auto;white-space:pre-wrap}
+  .sx-pre i{color:var(--tui-faint);font-style:normal}
+  /* the wheel table */
+  .sx-wheel{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+  .sx-sw{width:56px}
+  .sx-sw i{display:block;height:34px;border-radius:var(--tui-r-1);border:1px solid var(--tui-line-strong)}
+  .sx-sw u{display:block;font:400 9.5px var(--tui-mono);color:var(--tui-faint);text-decoration:none;
+           text-align:center;margin-top:3px}
+  .sx-hex{font:400 11.5px/1.9 var(--tui-mono);color:var(--tui-dim);margin:0 0 4px;max-width:96ch}
+  .sx-hex b{color:var(--tui-text);font-weight:600}
+  /* mapping table */
+  table.sx-map{border-collapse:collapse;font:400 11.5px/1.6 var(--tui-mono);color:var(--tui-dim)}
+  table.sx-map th{font:600 10px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:4px 14px 4px 0;border-bottom:1px solid var(--tui-line)}
+  table.sx-map td{padding:5px 14px 5px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.sx-map b{color:var(--tui-text);font-weight:600}
+  .sx-pip{display:inline-block;width:26px;height:14px;border-radius:3px;border:1px solid var(--tui-line-strong);
+          vertical-align:-2px;margin-right:6px}
+  /* ---- PROPOSAL CSS — canvas-scoped. On approval: the washes go into tokens/color.css (each mode block),
+     the classes + the composition into components/data/SessionItem/SessionItem.css, the rule + the hooks
+     into SessionItem.prompt.md. Written here exactly as it would land there, minus the triple mode blocks
+     (the canvas stamps data-tui-appearance explicitly). ---- */
+  :root {
+    --tui-src-0:#281818;  --tui-src-1:#282018; --tui-src-2:#282817;  --tui-src-3:#1f2817;
+    --tui-src-4:#172817;  --tui-src-5:#182820; --tui-src-6:#182929;  --tui-src-7:#182129;
+    --tui-src-8:#181829;  --tui-src-9:#201829; --tui-src-10:#281828; --tui-src-11:#281820;
+    --tui-src-veil-hover: rgba(255,255,255,.055);
+  }
+  :root[data-tui-appearance="light"] {
+    --tui-src-0:#f9eeee;  --tui-src-1:#f9f4ee; --tui-src-2:#f9f9ef;  --tui-src-3:#f4f9ef;
+    --tui-src-4:#eff9ef;  --tui-src-5:#eef9f4; --tui-src-6:#edf9f9;  --tui-src-7:#edf3f9;
+    --tui-src-8:#ededf9;  --tui-src-9:#f3edf9; --tui-src-10:#f9eef9; --tui-src-11:#f9eef3;
+    --tui-src-veil-hover: rgba(28,36,48,.05);
+  }
+  .tui-item--src-0{background-color:var(--tui-src-0)}   .tui-item--src-1{background-color:var(--tui-src-1)}
+  .tui-item--src-2{background-color:var(--tui-src-2)}   .tui-item--src-3{background-color:var(--tui-src-3)}
+  .tui-item--src-4{background-color:var(--tui-src-4)}   .tui-item--src-5{background-color:var(--tui-src-5)}
+  .tui-item--src-6{background-color:var(--tui-src-6)}   .tui-item--src-7{background-color:var(--tui-src-7)}
+  .tui-item--src-8{background-color:var(--tui-src-8)}   .tui-item--src-9{background-color:var(--tui-src-9)}
+  .tui-item--src-10{background-color:var(--tui-src-10)} .tui-item--src-11{background-color:var(--tui-src-11)}
+  /* hover: the row's own ground, one veil step up — the source tint never leaves on hover */
+  .tui-item{transition:background-color var(--tui-ease), box-shadow var(--tui-ease)}
+  .tui-item:hover{box-shadow:inset 0 0 0 9999px var(--tui-src-veil-hover)}
+  /* active: the wash stays, the accent lays over it as its veil, the edge is the accent's */
+  .tui-item--active{box-shadow:inset 0 0 0 9999px var(--tui-accent-tint);border-left-color:var(--tui-accent)}
+  .tui-item--active:hover{box-shadow:inset 0 0 0 9999px var(--tui-accent-tint)}
+  /* canvas-only: a row drawn mid-hover, statically */
+  .tui-item.sx-hover{box-shadow:inset 0 0 0 9999px var(--tui-src-veil-hover)}
+  /* canvas-only: the refused harness-only variant */
+  .sx-floor .tui-item--claude{background-color:var(--tui-harness-claude-bg)}
+  .sx-floor .tui-item--codex{background-color:var(--tui-harness-codex-bg)}
+</style>
+</head>
+<body>
+<div class="sx-wrap">
+
+  <div class="sx-eyebrow">TUI Web CLI · Sources</div>
+  <h1>Sources — a ground per session source</h1>
+  <p class="sx-lede">The owner's ask, 2026-09-16: <b>sessions from different sources should carry different
+  background colours in the list</b> — the sources being <b>machine · harness · seat (profile) · cwd</b>.
+  This canvas answers it inside the system's rules, and brings two directions to choose between.
+  <b>Chosen 2026-09-16: Direction A</b> — landed in the design system as rule 13 (tokens/color.css,
+  SessionItem.css) and built into both served pages the same day; §03 records the road not taken.
+  Read from om-23's live store this morning: <b>harness</b> claude 1 905 · codex 292; <b>seat</b> ali.m
+  1 525 · alireza.morabbi 264 · gateway 79 · desktop 37 · codex none 292; <b>machine</b> one per page
+  — om-23 serves this list, the header pill and every row's host chip carry it; <b>cwd</b> the
+  ~40 working directories the fleet ran in. The ground is the one channel left that repeats on every
+  row, so it is where "same source or not" can live at a glance — the chips keep saying the words.</p>
+
+  <div class="sx-bar">
+    <span class="tui-appear" role="group" aria-label="Canvas appearance">
+      <button type="button" data-m="system">System</button>
+      <button type="button" data-m="light" class="on">Light</button>
+      <button type="button" data-m="dark">Dark</button>
+    </span>
+    <span class="sx-note" style="margin:0">canvas control — the product's own control is the Appearance
+    component; this one stamps <span class="sx-k">data-tui-appearance</span> on the canvas's
+    <span class="sx-k">&lt;html&gt;</span> so both modes can be judged here.</span>
+  </div>
+
+  <span class="sx-cap">01 · Today — the neutral ground (the baseline)</span>
+  <p class="sx-p">Every row sits on the panel; source lives only in the chips. Nice and quiet — and the
+  reason the ask exists: at a thousand rows, "which of these is the gateway one / the codex one / the
+  coredaemon one" costs a chip read on every row.</p>
+  <div class="sx-cols">
+    <div class="sx-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Background colors for session sources</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes/HomeWorkspaces/claude-cli-web · 1m · 96KB · attached</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">WRK @om-23/gateway TKT-10180 — pinning in the TUI web session lists</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · live elsewhere</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">ayxactly</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 22m · 8KB</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Run the first browser-tab babysit pass</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/OM/Codes · 1h · 214KB</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:300px">
+      <ul class="sx-rules">
+        <li><b>The constraint budget</b>, before any colour: the chrome stays quieter than the terminal
+        (rule 2); state is triple-encoded and the dot and its word never move (rule 5); the accent owns
+        the active row's edge, focus and the drop target (rule 4); two appearance modes; and JS talks to
+        appearance through <span class="sx-k">tui-</span> classes — <b>never inline styles</b> — so the
+        washes must be a fixed wheel of classes and the row's key must pick one.</li>
+        <li><b>What the ground is for</b>: matching, not decoding. Two rows with the same ground are one
+        source; different grounds are different sources. The <b>chips keep the words</b> — the wheel is
+        never a legend you must memorise.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="sx-cap">02 · Direction A — every axis in the key (recommended)</span>
+  <p class="sx-p">The full key: <span class="sx-k">machine | harness | seat | cwd</span> hashed to one
+  of <b>twelve washes</b>. Two seats in one directory differ; the same directory on another machine
+  differs; codex beside claude in the same project differs. This is the literal ask.</p>
+
+  <div class="sx-cols">
+    <div class="sx-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+        <div class="tui-item tui-item--src-4">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/IdeaProjects/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+        <div class="tui-sect"><span>All sessions</span><span>8</span></div>
+        <div class="tui-item tui-item--src-1 tui-item--active">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Background colors for session sources</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/claude-cli-web · 1m · 96KB · attached</div>
+        </div>
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">WRK @om-23/gateway TKT-10180 — pinning in the TUI web session lists</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · live elsewhere</div>
+        </div>
+        <div class="tui-item tui-item--src-7">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">ayxactly</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 22m · 8KB</div>
+        </div>
+        <div class="tui-item tui-item--src-9">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Run the first browser-tab babysit pass</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/OM/Codes · 1h · 214KB</div>
+        </div>
+        <div class="tui-item tui-item--src-2">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK automation-tools done — fleet gate on catcher + answerer</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/OM/Codes · 2h · 388KB</div>
+        </div>
+        <div class="tui-item tui-item--src-3">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">HBDEV-3039 gate 15 install ports + upload leak</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/worktrees/epic-kare · 5h · 1.1MB</div>
+        </div>
+        <div class="tui-item tui-item--src-9 sx-hover">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">PROFILE-ROOT-OK</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/IdeaProjects/.tmp/gewo-bdc · 6h · 48KB</div>
+        </div>
+        <div class="tui-item tui-item--src-7 tui-item--archived">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB · archived</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:320px">
+      <p class="sx-h">The rules this ground keeps</p>
+      <ul class="sx-rules">
+        <li><b>Eight real rows, eight keys</b> — taken from om-23's store this morning. The pinned row
+        keeps its wash in the Pinned group; the <span class="sx-k">sx-hover</span> row is drawn mid-hover
+        (veil, not a new colour); the last row is archived — its wash fades with its 0.62 opacity.</li>
+        <li><b>Active = wash + the accent's veil + the accent's edge</b> — the selected row stays the
+        selected row, whatever its source. The wash never competes with the edge.</li>
+        <li><b>Collisions are admitted and harmless</b>: R3 and R7 hash to the same wash —
+        <span class="sx-k">src-9</span> — from different directories. Twelve positions cannot promise
+        uniqueness, and the wheel never had to: the <b>chips still say the exact source</b>, the ground
+        only says same-or-different.</li>
+        <li><b>cwd is normalised</b> (lower-case, <span class="sx-k">\</span> → <span class="sx-k">/</span>)
+        before hashing, so <span class="sx-k">C:\OM\Codes</span> and <span class="sx-k">C:\om\Codes</span>
+        — one directory on Windows — are one source. A worktree is its own directory and reads as its own
+        source; recorded as the honest simplification.</li>
+        <li><b>Machine is in the key</b>, as asked. Because one page serves one machine, its visible
+        effect is that the same project gets a different wash on another machine's page — which reads as
+        "this list is om-26". If cross-page stability is preferred instead, dropping
+        <span class="sx-k">machine</span> from the key is a one-line change and nothing else moves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="sx-cap" style="margin-top:30px">02b · The wheel — twelve washes, both modes</span>
+  <div class="sx-wheel">
+    <span class="sx-sw"><i style="background:var(--tui-src-0)"></i><u>src-0 · 0°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-1)"></i><u>src-1 · 30°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-2)"></i><u>src-2 · 60°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-3)"></i><u>src-3 · 90°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-4)"></i><u>src-4 · 120°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-5)"></i><u>src-5 · 150°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-6)"></i><u>src-6 · 180°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-7)"></i><u>src-7 · 210°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-8)"></i><u>src-8 · 240°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-9)"></i><u>src-9 · 270°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-10)"></i><u>src-10 · 300°</u></span>
+    <span class="sx-sw"><i style="background:var(--tui-src-11)"></i><u>src-11 · 330°</u></span>
+  </div>
+  <p class="sx-hex"><b>Light</b> — on the white panel, <span class="sx-k">s 48% l 95.5%</span> with ±0.3–0.8 l
+  nudges per hue so the wheel reads even: #f9eeee #f9f4ee #f9f9ef #f4f9ef #eff9ef #eef9f4 #edf9f9
+  #edf3f9 #ededf9 #f3edf9 #f9eef9 #f9eef3.</p>
+  <p class="sx-hex"><b>Dark</b> — on the panel #171b22, <span class="sx-k">s 26% l 12.5%</span>, the same
+  nudges: #281818 #282018 #282817 #1f2817 #172817 #182820 #182929 #182129 #181829 #201829 #281828 #281820.</p>
+  <p class="sx-note" style="max-width:96ch">The hues sit 30° apart starting at 0° — four of the twelve
+  neighbours one of the system's signal colours (danger ≈ 0°, warn ≈ 30°, ok ≈ 150°, accent ≈ 210°).
+  They are kept safe by <b>depth, not by distance</b>: the washes hold a fifth of the chroma of a chip
+  and the state dot keeps its full-chroma word right beside them, so a mint ground never reads as
+  "ok" and a cream ground never as "warning". If a hue still feels loud next to its signal at review,
+  that wash moves — the wheel is tuned, not derived.</p>
+
+  <span class="sx-cap" style="margin-top:30px">02c · A row, and the states composing with it</span>
+  <div class="sx-cols">
+    <div class="sx-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway TKT-10180</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB</div>
+        </div>
+        <div class="tui-item tui-item--src-6 sx-hover">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway TKT-10180</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB</div>
+        </div>
+        <div class="tui-item tui-item--src-6 tui-item--active">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">WRK @om-23/gateway TKT-10180</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+        </div>
+        <div class="tui-item tui-item--src-6 tui-item--archived">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway TKT-10180</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · archived</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:320px">
+      <ul class="sx-rules">
+        <li><b>One row, four states</b> — rest, hover, active, archived, same source
+        <span class="sx-k">src-6</span>. The ground never leaves; hover and active are veils over it,
+        archived is the row's own 0.62.</li>
+        <li><b>Hover stops painting the raised tone and starts laying a veil</b>
+        (<span class="sx-k">inset 0 0 0 9999px</span> — a canvas-tested trick):
+        <span class="sx-k">--tui-src-veil-hover</span> is rgba(28,36,48,.05) light /
+        rgba(255,255,255,.055) dark, one step in whatever mode, over whatever ground — washed or not.
+        The transition moves from <span class="sx-k">background</span> to
+        <span class="sx-k">background-color, box-shadow</span>.</li>
+        <li><b>The active veil is the accent tint the system already owns</b>
+        (<span class="sx-k">--tui-accent-tint</span>) laid over the wash, plus the 3px
+        <span class="sx-k">--tui-accent</span> edge. One row at a time, exactly as today.</li>
+        <li><b>Archived rows keep their wash under the 0.62</b> — they dim as a class, not into
+        greyness.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="sx-cap" style="margin-top:30px">02d · The key, on the eight rows above</span>
+  <table class="sx-map">
+    <tr><th>row</th><th>key — machine | harness | seat | cwd</th><th>wash</th></tr>
+    <tr><td>R1 <b>active</b></td><td>om-23 | claude | gateway | c:/om/codes/homeworkspaces/claude-cli-web</td><td><span class="sx-pip" style="background:var(--tui-src-1)"></span><b>src-1</b></td></tr>
+    <tr><td>R2</td><td>om-23 | claude | gateway | c:/om/codes</td><td><span class="sx-pip" style="background:var(--tui-src-6)"></span><b>src-6</b></td></tr>
+    <tr><td>R3</td><td>om-23 | claude | ali.m | c:/om/codes</td><td><span class="sx-pip" style="background:var(--tui-src-9)"></span><b>src-9</b></td></tr>
+    <tr><td>R4</td><td>om-23 | claude | alireza.morabbi | c:/om/codes</td><td><span class="sx-pip" style="background:var(--tui-src-2)"></span><b>src-2</b></td></tr>
+    <tr><td>R5 codex</td><td>om-23 | codex | (none) | c:/om/codes</td><td><span class="sx-pip" style="background:var(--tui-src-7)"></span><b>src-7</b></td></tr>
+    <tr><td>R6</td><td>om-23 | claude | ali.m | c:/om/codes/…/coredaemon (local) worktrees/epic-kare</td><td><span class="sx-pip" style="background:var(--tui-src-3)"></span><b>src-3</b></td></tr>
+    <tr><td>R7 <b>hover</b></td><td>om-23 | claude | gateway | c:/om/codes/ideaprojects/.tmp/gewo-bdc</td><td><span class="sx-pip" style="background:var(--tui-src-9)"></span><b>src-9</b> — collides with R3</td></tr>
+    <tr><td>R8 <b>archived</b></td><td>om-23 | claude | gateway | c:/om/codes/scratch</td><td><span class="sx-pip" style="background:var(--tui-src-7)"></span><b>src-7</b> — collides with R5</td></tr>
+    <tr><td>P1 <b>pinned</b></td><td>om-23 | claude | gateway | c:/om/codes/ideaprojects/coredaemon</td><td><span class="sx-pip" style="background:var(--tui-src-4)"></span><b>src-4</b></td></tr>
+  </table>
+  <p class="sx-note" style="max-width:96ch;margin-top:10px">The same rows, seat-side: R2, R3 and R4 all
+  live in C:/om/Codes and split three ways by seat; R5 is codex, beside them in the same directory —
+  four grounds in one directory. Under Direction B they would be one.</p>
+
+  <span class="sx-cap">03 · Direction B — the project ground (the quieter alternative)</span>
+  <p class="sx-p">The same wheel, keyed on <span class="sx-k">cwd</span> alone. The ground answers
+  "which project?" — the question the list is actually scanned with — and lets harness, seat and
+  machine stay on the chips, which already tint the harness. In this list it paints the C:/OM/Codes
+  block (roughly three quarters of all rows) as one ground.</p>
+  <div class="sx-cols">
+    <div class="sx-frame" style="width:352px">
+      <div class="tui-list">
+        <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/IdeaProjects/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+        <div class="tui-sect"><span>All sessions</span><span>8</span></div>
+        <div class="tui-item tui-item--src-7 tui-item--active">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Background colors for session sources</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/claude-cli-web · 1m · 96KB · attached</div>
+        </div>
+        <div class="tui-item tui-item--src-0">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">WRK @om-23/gateway TKT-10180 — pinning in the TUI web session lists</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · live elsewhere</div>
+        </div>
+        <div class="tui-item tui-item--src-0">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">ayxactly</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 22m · 8KB</div>
+        </div>
+        <div class="tui-item tui-item--src-0">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Run the first browser-tab babysit pass</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/OM/Codes · 1h · 214KB</div>
+        </div>
+        <div class="tui-item tui-item--src-0">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK automation-tools done — fleet gate on catcher + answerer</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/OM/Codes · 2h · 388KB</div>
+        </div>
+        <div class="tui-item tui-item--src-2">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">HBDEV-3039 gate 15 install ports + upload leak</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/worktrees/epic-kare · 5h · 1.1MB</div>
+        </div>
+        <div class="tui-item tui-item--src-7 sx-hover">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">PROFILE-ROOT-OK</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/IdeaProjects/.tmp/gewo-bdc · 6h · 48KB</div>
+        </div>
+        <div class="tui-item tui-item--src-1 tui-item--archived">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB · archived</div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:320px">
+      <ul class="sx-rules">
+        <li><b>What B buys</b>: one idea on the ground — "a project" — no collisions between seats, no
+        cross-page drift: the same directory reads the same on every machine's page, forever.</li>
+        <li><b>What B gives up</b>: the seat and the harness leave the ground. Two rows differing only by
+        seat — the common case in this fleet — share a ground and are told apart by their chips alone.
+        The owner's list named seat and harness explicitly, so A is recommended first.</li>
+        <li><b>Both directions share everything else</b>: the same wheel, the same veils, the same
+        normalisation, the same hooks. Choosing B is choosing a different key — nothing else in this
+        canvas moves.</li>
+      </ul>
+    </div>
+  </div>
+
+  <span class="sx-cap">04 · Considered, recorded</span>
+  <ul class="sx-rules">
+    <li><b>Harness grounds only</b> — claude rows on the claude chip's tint, codex on the codex one
+    (shown right). The quietest possible answer and it reuses identity already in the system, but it
+    distinguishes one axis of four; kept on record as the floor, not chosen.</li>
+    <li><b>A continuous hue</b> — one unique colour per source via an inline
+    <span class="sx-k">--src-h</span> on each row. Refused: inline styles for looks are not how this
+    page talks to the design (classes are), and a thousand hues is a colour picker, not a system.</li>
+    <li><b>Per-axis channels</b> — seat as a left edge bar, machine as a top band, cwd as a text tint.
+    Refused: the left edge is the accent's (rule 4), the row's only badge vocabulary is the chips, and
+    four encodings on one row reads as a dashboard, not a list.</li>
+    <li><b>A legend or filter chips for the wheel</b> — refused: the wheel is not vocabulary, it is
+    matching. The words live in the chips; a legend would invent a second source vocabulary to keep in
+    sync.</li>
+    <li><b>Saturated grounds</b> (the label-app look) — refused: rule 2's desk is quiet; the washes hold
+    panel depth and the terminal stays the loudest thing in the room.</li>
+  </ul>
+  <div class="sx-floor sx-frame" style="width:352px;margin-top:12px">
+    <div class="tui-list">
+      <div class="tui-item tui-item--claude">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">claude row — the chip's own tint as the ground</span></div>
+      </div>
+      <div class="tui-item tui-item--codex">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">codex row — the cool tint as the ground</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="sx-note">The floor, for the record: two grounds, one axis. Drawing it this strong also shows
+  why the washes stay at a fifth of a chip's chroma — a chip-strength fill on every row turns the list
+  into the loudest surface in the product.</p>
+  <p class="sx-note" style="margin-top:10px">Rule 2 is amended for the list rows only: the source washes
+  are the one sanctioned fill family beside the accent, the primary button and the notice tints, and no
+  other surface wears them.</p>
+
+  <span class="sx-cap">05 · Behaviour, for the implementer</span>
+  <p class="sx-p">Direction A, as it would land. <b>Nothing changes on the server</b> — every row of
+  <span class="sx-k">/api/store</span> already carries <span class="sx-k">kind</span>,
+  <span class="sx-k">profile</span> and <span class="sx-k">cwd</span>, and
+  <span class="sx-k">machine</span> comes from <span class="sx-k">/api/config</span>. The class is
+  computed once as the row is built, beside <span class="sx-k">provTags</span>:</p>
+  <pre class="sx-pre"><i>// page script — beside provTags(); the same fields the chips read, no new data</i>
+const normCwd = (c) => String(c || '').toLowerCase().replace(/\\/g, '/');
+function sourceClass(s) {
+  const key = [machine, s.kind, s.profile || '', normCwd(s.cwd)].join('|');   <i>// A: machine · harness · seat · cwd</i>
+  let h = 2166136261;                                                          <i>// FNV-1a, 32-bit</i>
+  for (let i = 0; i < key.length; i++) { h ^= key.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return 'tui-item--src-' + ((h >>> 0) % 12);                                  <i>// B instead: key = normCwd(s.cwd)</i>
+}</pre>
+  <p class="sx-spec">
+  <b>Where it lands</b> — the row builder (<span class="sx-k">renderRow</span>) adds the returned class
+  to every store row and every live "starting…" row, so the class rides the same signature
+  <span class="sx-k">sig</span> the list already re-renders on. <b>tokens/color.css</b> gains
+  <span class="sx-k">--tui-src-0 … --tui-src-11</span> and <span class="sx-k">--tui-src-veil-hover</span>, each in
+  all three mode blocks (dark base, explicit light, the System media query), exactly as every other
+  token. <b>SessionItem.css</b> gains the twelve classes, the veil-based hover, and the active veil over
+  the wash. <b>SessionItem.prompt.md</b> gains the rule and these hooks so they cannot be
+  "improved away". <b>MetadataChip</b> is untouched — harness · seat · machine keep their words, tint
+  and order. <b>The Codex page</b> carries the same wheel identically (its machine is macmini; its rows
+  are codex-only, so its ground keys vary by seat and cwd). The filter, the Pinned group, archive and
+  pin act exactly as today — the ground is appearance, it never moves a row.</p>
+
+  <span class="sx-cap">06 · What was already in the system, reused</span>
+  <ul class="sx-rules">
+    <li><span class="sx-k">.tui-item</span> — the row itself; the wash is one background on the class
+    the row already wears.</li>
+    <li><span class="sx-k">--tui-accent-tint</span> · <span class="sx-k">--tui-accent</span> — the active
+    veil and edge; the selection language is unchanged.</li>
+    <li><span class="sx-k">--tui-raised</span> — the tone the hover veil approximates, kept as the
+    classless fallback.</li>
+    <li><span class="sx-k">MetadataChip</span> — the chips keep saying what, from which harness, as which
+    seat, on which machine: the words behind the ground.</li>
+    <li><span class="sx-k">Appearance</span> — System · Light · Dark; every wash exists twice and the
+    canvas toggle proves it.</li>
+  </ul>
+
+</div>
+<script>
+  const btns = document.querySelectorAll('.tui-appear button');
+  function setMode(m) {
+    if (m === 'system') document.documentElement.removeAttribute('data-tui-appearance');
+    else document.documentElement.setAttribute('data-tui-appearance', m);
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+</script>
+</body>
+</html>

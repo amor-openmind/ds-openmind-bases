@@ -1,0 +1,17 @@
+/* Appearance — the System / Light / Dark switcher.
+   One three-segment control; the active segment is filled with the primary ground. System follows
+   the OS (prefers-color-scheme) and is the default; the choice persists in the browser. */
+
+.tui-appear { display: inline-flex; flex: none; }
+
+.tui-appear button {
+  font: var(--tui-w-strong) var(--tui-t-micro) var(--tui-mono); letter-spacing: .04em;
+  padding: 4px 10px; border: 1px solid var(--tui-line-strong); border-left-width: 0;
+  background: var(--tui-panel); color: var(--tui-dim); cursor: pointer;
+  transition: background var(--tui-ease), color var(--tui-ease), border-color var(--tui-ease);
+}
+.tui-appear button:first-child { border-left-width: 1px; border-radius: var(--tui-r-1) 0 0 var(--tui-r-1); }
+.tui-appear button:last-child { border-radius: 0 var(--tui-r-1) var(--tui-r-1) 0; }
+.tui-appear button:hover { color: var(--tui-text); }
+.tui-appear button.on { background: var(--tui-primary-bg); border-color: var(--tui-primary-bg);
+                        color: var(--tui-primary-ink); }

@@ -1,0 +1,42 @@
+<!-- @dsCard group="Shell" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status bar</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Shell · Status bar</div>
+<p class="sp-h">The session's state, drawn as the top card of the main column.</p>
+<p class="sp-note">State at the left in sans with the dot; the session's origin (cwd · harness · profile)
+in mono; the appearance control and the controls at the right, each only when it can act.
+The page toggles <code>tui-status--dead/--warn/--error</code> — never inline colour.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">States</span>
+  <div class="sp-col">
+    <div class="sp-frame">
+      <div class="tui-bar"><span class="tui-status"><span class="tui-dot tui-dot--alive"></span> Running</span>
+        <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span><span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button">System</button><button type="button" class="on">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm tui-btn--primary" type="button">End session</button></div>
+    </div>
+    <div class="sp-frame">
+      <div class="tui-bar"><span class="tui-status tui-status--dead">session exited (code 1)</span><span class="tui-bar-sp"></span>
+        <button class="tui-btn tui-btn--sm" type="button">Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button">End session</button></div>
+    </div>
+    <div class="sp-frame">
+      <div class="tui-bar"><span class="tui-status tui-status--warn">input not sent — this session has exited</span><span class="tui-bar-sp"></span></div>
+    </div>
+    <div class="sp-frame">
+      <div class="tui-bar"><span class="tui-status tui-status--error">cannot attach: no such session</span><span class="tui-bar-sp"></span></div>
+    </div>
+    <div class="sp-frame">
+      <div class="tui-bar"><span class="tui-status">no session</span><span class="tui-bar-sp"></span></div>
+    </div>
+  </div>
+</div>
+
+</body></html>

@@ -1,0 +1,21 @@
+/* Status bar — the session's state line, drawn as the top card of the main column.
+   Direction B: a white card (dark sibling in dark mode) with the state at the left in sans,
+   the session's origin in mono, and the controls at the right. */
+
+.tui-bar { display: flex; align-items: center; gap: var(--tui-s-3); min-width: 0;
+           padding: 10px var(--tui-s-4); background: var(--tui-card);
+           border: var(--tui-hair); border-radius: var(--tui-r-2);
+           font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); color: var(--tui-dim); }
+
+.tui-status { display: flex; align-items: center; gap: var(--tui-s-2); min-width: 0;
+              font-weight: 600; color: var(--tui-text);
+              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tui-status--dead { color: var(--tui-dim); }
+.tui-status--warn { color: var(--tui-warn); }
+.tui-status--error { color: var(--tui-danger); }
+
+/* the origin of the attached session — mono, because it is data */
+.tui-origin { font: var(--tui-w) var(--tui-t-meta) var(--tui-mono); color: var(--tui-faint);
+              overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tui-bar-sp { flex: 1; }

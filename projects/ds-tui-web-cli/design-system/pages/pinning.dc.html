@@ -1,0 +1,106 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinning — the Pinned group and the row actions</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { display: block; padding: 24px; }
+  .cap { font: 600 11px var(--tui-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--tui-faint); margin: 26px 0 10px; }
+  .cap:first-of-type { margin-top: 0; }
+  .h { font: 650 16px var(--tui-sans); color: var(--tui-strong); margin: 0 0 4px; }
+  .n { font: 13px/1.6 var(--tui-sans); color: var(--tui-dim); margin: 0 0 14px; max-width: 78ch; }
+  .frame { width: 340px; max-width: 100%; border: var(--tui-hair); border-radius: var(--tui-r-2); overflow: hidden; }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+</style>
+</head>
+<body>
+
+<p class="cap">Pages · Pinning</p>
+<p class="h">A pin is one state on both surfaces, not a badge.</p>
+<p class="n">A pinned session moves into the <b>Pinned</b> group at the top of the list — it appears exactly
+once, never duplicated into both places. The row says <code>pinned</code> in its meta line immediately
+before the state word, so the line still ends with the state; the group head is the second encoding and
+<code>unpin</code> is the third. No glyph, no chip, no extra colour — and no sort by pin time: one
+ordering rule (last change, newest first) holds everywhere, so pinning moves a row once and never
+re-flows the list again.</p>
+
+<div class="row">
+  <div>
+    <p class="cap">At rest — the pinned group on top</p>
+    <div class="frame">
+      <div class="tui-list">
+        <div class="tui-sect"><span>Pinned</span><span>2</span></div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · pinned · attached</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+        <div class="tui-sect"><span>All sessions</span><span>6</span></div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">The actions — pin | unpin beside archive</p>
+    <div class="frame">
+      <div class="tui-list">
+        <div class="tui-item" style="background:var(--tui-raised)">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">BDC offline OEM signing — leaf batching</span>
+            <button class="tui-item-btn" type="button">pin</button>
+            <button class="tui-item-btn" type="button">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/BigDataConnector · 3d · 96KB</div>
+        </div>
+        <div class="tui-item" style="background:var(--tui-raised)">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+            <button class="tui-item-btn" type="button">unpin</button>
+            <button class="tui-item-btn" type="button">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · pinned · live elsewhere</div>
+        </div>
+        <div class="tui-item tui-item--archived">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span>
+            <button class="tui-item-btn" type="button" style="opacity:1">unarchive</button></div>
+          <div class="tui-meta">C:/om/Codes/scratch · 6d · 48KB · archived</div>
+        </div>
+      </div>
+    </div>
+    <p class="n" style="max-width:340px;margin-top:10px">At rest the actions are invisible but their space is
+    reserved — revealing them never reflows the title. Order is always <code>pin|unpin</code> then
+    <code>archive|unarchive</code>; an <b>archived row never offers pin/unpin</b>, because a pin on
+    something just hidden has nothing to say. A pinned session that gets archived keeps its pin on disk
+    and shows inside the Pinned group only while the archived toggle is on, dimmed and unarchivable.</p>
+  </div>
+</div>
+
+<p class="cap">The one pin — where it lives, how it travels</p>
+<p class="n"><b>It is the desktop app's own pin.</b> The app keeps its pin in the same session record this
+list reads (<code>isStarred</code> on its roster entry), and the page writes that flag back: pinning here
+pins the session in the app, and a session pinned in the app arrives here already pinned. The app reads
+its records when it starts, so its sidebar catches up on the next read — the state is written both ways,
+and nothing about the drawing changes with that.</p>
+<p class="n"><b>Written both ways, proven in the bar.</b> A pin from the page is written into every
+desktop-roster copy the app holds for that session and into the list's own store
+(<code>pinned.json</code>) — the bar then says how many roster copies were written. An unpin is stored as
+a tombstone event (<code>pinned: false</code>) with a time, never a deletion; the newest event is the pin.
+That one rule is what keeps the app, this page and the other machine agreeing.</p>
+<p class="n"><b>Every machine's page.</b> The two services exchange their pin events, so a pin made on
+one machine holds the row in Pinned on both pages within about a second. A <b>codex</b> row has no
+desktop side — the app only knows Claude sessions — so a codex pin lives with the list alone, under the
+same group, word and ordering rules.</p>
+
+</body>
+</html>

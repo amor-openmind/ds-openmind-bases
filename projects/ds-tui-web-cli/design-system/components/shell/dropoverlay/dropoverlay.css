@@ -1,0 +1,18 @@
+/* Drop overlay — while a file is dragged over the window, the window says what will happen.
+   Shown by adding .tui-drop--shown; never by inline styles. */
+
+.tui-drop { position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+            background: color-mix(in srgb, var(--tui-bg) 82%, transparent); }
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .tui-drop { background: rgba(20, 24, 31, .82); }
+}
+
+.tui-drop--shown { display: flex; }
+
+.tui-drop-in { display: flex; flex-direction: column; align-items: center; gap: var(--tui-s-2);
+               padding: var(--tui-s-5) var(--tui-s-6); background: var(--tui-card);
+               border: 1px dashed var(--tui-accent-line); border-radius: var(--tui-r-3);
+               box-shadow: var(--tui-shadow); }
+
+.tui-drop-t { font: var(--tui-w-strong) var(--tui-t-lg) var(--tui-mono); color: var(--tui-text); }
+.tui-drop-d { font: var(--tui-w) var(--tui-t-body) var(--tui-sans); color: var(--tui-dim); }

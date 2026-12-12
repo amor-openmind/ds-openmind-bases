@@ -1,0 +1,333 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Active — which lane is on screen, and how the list says so</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .ac-wrap{max-width:1100px;margin:0 auto}
+  .ac-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .ac-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 30px}
+  .ac-lede b{color:var(--tui-text)}
+  .ac-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .ac-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .ac-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0 0 16px}
+  .ac-p b{color:var(--tui-text)}
+  .ac-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .ac-cols>div{min-width:0}
+  .ac-cols>div:first-child{flex:0 1 352px}
+  .ac-cols>div:last-child{flex:1 1 320px}
+  .ac-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-bg)}
+  .ac-frame--side{background:var(--tui-panel)}
+  .ac-note{font:400 11.5px/1.65 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:820px}
+  ul.ac-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:82ch;margin:0;padding-left:18px}
+  ul.ac-rules b{color:var(--tui-text);font-weight:600}
+  .ac-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .ac-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:96ch;margin:0}
+  .ac-spec b{color:var(--tui-text);font-weight:600}
+  /* the magnified mark diagram in 01 — diagram furniture, not a product surface */
+  .ac-zoom{border:1px solid var(--tui-line-faint);border-radius:var(--tui-r-1);position:relative;
+           height:64px;width:100%;max-width:520px;background-color:var(--tui-src-6);margin-top:14px}
+  .ac-zoom::before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 9999px var(--tui-accent-tint)}
+  .ac-zoom-edge{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tui-accent)}
+  .ac-dim{position:absolute;left:18px;top:24px;font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  .ac-lab{font:400 11.5px var(--tui-mono);color:var(--tui-accent);position:absolute;left:0;top:-18px}
+  /* Direction B drafts the weight rule here only so the canvas can draw it; the rule itself is in 08 */
+  .ac-w .tui-name{color:var(--tui-text);font-weight:600}
+  .ac-w{box-shadow:inset 0 0 0 9999px var(--tui-accent-tint)}
+  /* the meta-line tail rule (direction A, spec 08) drawn here: the lead ellipsizes, the tail never */
+  .ac-metaflex{display:flex}
+  .ac-mlead{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ac-mtail{flex:none;white-space:nowrap;padding-left:1ch}
+  .ac-q{font:400 13px/1.8 var(--tui-sans);color:var(--tui-text);max-width:82ch;margin:0 0 6px}
+  .ac-q b{font-weight:600}
+  .ac-opt{font:400 12.5px/1.8 var(--tui-mono);color:var(--tui-dim);margin:0 0 12px;max-width:96ch}
+  .ac-opt b{color:var(--tui-text)}
+</style>
+</head>
+<body>
+<div class="ac-wrap">
+
+  <div class="ac-eyebrow">TUI Web CLI · Active</div>
+  <h1>Active — which lane is on screen, and how the list says so</h1>
+  <p class="ac-lede">Ali, 2026-09-18, from the live page: <b>“not possible to understand which is the
+  active session lane in the sidebar.”</b> The list was designed when one terminal existed. The pane
+  form (CLD-10195) puts <b>up to four sessions on screen at once</b>, exactly one of them focused, and
+  the list has no channel that says which lane that is: the mark is an accent edge plus a veil —
+  <b>colour alone</b> — the word <span class="ac-k">attached</span> is shared by every open lane, and
+  the state words themselves are the first thing a narrow column truncates. This canvas draws today's
+  state, the bar a direction must clear, and three directions. <b>Built and deployed 2026-09-18 on
+  A+B</b> — Ali, in chat: “deploy it in all the machines” — and this canvas stands as the record of what
+  was considered and what was refused.</p>
+
+  <span class="ac-cap">01 · Today — the mark, and why it disappears</span>
+  <div class="ac-cols">
+    <div>
+      <div class="ac-frame ac-frame--side" style="width:352px">
+        <aside class="tui-side" style="height:430px">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 99+</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list" style="max-height:340px;overflow:auto">
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">babysit and tag all the cli web sessioins of this machine</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:\om\Codes · <span class="tui-tag">#babysitter</span> · 2m · 1.8MB · pinned · live elsewhere</div>
+            </div>
+            <div class="tui-item tui-item--src-6 tui-item--active">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3080 in_progress · web6/web7 e2e · ←ecc00cc4</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:\om\Codes · <span class="tui-tag">#hbdev-3080</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span> · 1h · 4.4MB · attached</div>
+            </div>
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">?1 · WRK @om-23/alireza-claude CLD-10195 review · cliweb 4-pane split built+verified 38/38</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:\om\Codes · <span class="tui-tag">#cld-10181</span> <span class="tui-tag">#tkt-10178</span> <span class="tui-tag tui-tag--over" title="also tagged: cld-10195, claude-cli-web, wrk, review">+4</span> · 1m · 8.4MB · attached</div>
+            </div>
+            <div class="tui-item tui-item--src-3">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">?1 · WRK @om-26/gateway HBDEV-3087 in_progress · 3 spawns · dsflash/max</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-26</span></div>
+              <div class="tui-meta">…/IdeaProjects/coredaemon-v2 · <span class="tui-tag">#hbdev-3087</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span> · 9m · 9.0MB · pinned · on om-26</div>
+            </div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3067 in_progress · admin console scaffold + design injection</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:\OM\Codes\camdepot · <span class="tui-tag">#hbdev-3067</span> <span class="tui-tag">#camdepot</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span> · 5h · 9.1MB</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="ac-note">Two panes are open: <b>HBDEV-3080</b> (focused) and <b>CLD-10195</b>. Both rows
+      say <span class="ac-k">attached</span> — this drawing truncates its lines exactly as the page
+      does at a narrow column, so the words die too. Only the focused row wears the accent: a mark the
+      eye has to hunt for in a list where every row already carries a coloured wash.</p>
+    </div>
+    <div>
+      <p class="ac-h">The mark, magnified</p>
+      <div class="ac-zoom"><span class="ac-lab">border-left 3px · --tui-accent</span><span class="ac-zoom-edge"></span><span class="ac-dim">veil inset 9999px · rgba(accent, .10) light / .14 dark — over the row's own wash</span></div>
+      <p class="ac-note">Measured on the served page (scratch :7698, real store, 2026-09-18): computed
+      <span class="ac-k">border-left: 2.4–2.7px solid</span> and
+      <span class="ac-k">box-shadow: inset 0 0 0 9999px rgba(47,107,255,.10)</span> (dark:
+      <span class="ac-k">rgba(76,141,255,.14)</span>). No word, no weight, no glyph — the only state in
+      the system that is <b>colour alone</b>, and the one users need most. And the list never reveals
+      the mark: the sidebar restores its own scroll position on every refresh, so a lane opened from a
+      link or from a pane restore may not even be on screen.</p>
+      <p class="ac-note">With the pane form the gap widens: <b>only the focused pane's session</b> gets
+      the class (<span class="ac-k">active: Boolean(hx &amp;&amp; s.here.id === focusId())</span>), so the
+      other open lanes are indistinguishable from the other thousand rows.</p>
+      <p class="ac-note"><b>And the word channel is fragile.</b> The design says the meta line
+      <i>always ends with the state word</i> — but the line is one nowrap run with a tail ellipsis, so
+      the tail is what dies first. Measured on the served page, 2026-09-18: at the 260px column the
+      meta box is ≈226px while the drawn rows need 271–670px, and <b>10 of 10 rows lost their state
+      word</b>; a wide dragged column keeps it. Any direction that leans on the word must make the
+      tail survive every width.</p>
+    </div>
+  </div>
+
+  <span class="ac-cap">02 · The bar a direction must clear</span>
+  <ul class="ac-rules">
+    <li><b>Findable at a glance.</b> The active lane must be nameable from a screenshot of the sidebar alone — including a black-and-white one. Colour alone cannot clear this (rule 5; and the design already says it of every other state).</li>
+    <li><b>The open set is part of the answer.</b> “Which lane is active” presupposes which lanes are <i>open</i>; with up to four panes the list must be able to say that too.</li>
+    <li><b>The meta line keeps its own rule at every width.</b> It ends with the state word (the design's sentence, today defeated by the ellipsis): the tail — age, size, pinned, state — never truncates; the cwd and tags lead yields first. Without this, any word-based mark dies in a narrow column.</li>
+    <li><b>The house law holds.</b> One accent (rule 4), no second badge family, no glyph, no count, no animation, no new colour. Rows do not reorder or move — a group's own rule (pinning) is the only mover.</li>
+    <li><b>Nothing new server-side.</b> The page already knows its panes and its focused pane (<span class="ac-k">focusId()</span>); the answer must ride data the page has.</li>
+  </ul>
+
+  <span class="ac-cap">03 · Direction A — the lane says where it is: on screen / in a pane, and the tail survives</span>
+  <div class="ac-cols">
+    <div>
+      <div class="ac-frame ac-frame--side" style="width:352px">
+        <aside class="tui-side" style="height:430px">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 99+</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list" style="max-height:340px;overflow:auto">
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">babysit and tag all the cli web sessioins of this machine</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#babysitter</span></span><span class="ac-mtail">· 2m · 1.8MB · pinned · live elsewhere</span></div>
+            </div>
+            <div class="tui-item tui-item--src-6 tui-item--active">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3080 in_progress · web6/web7 e2e · ←ecc00cc4</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#hbdev-3080</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 1h · 4.4MB · <b>on screen</b></span></div>
+            </div>
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">?1 · WRK @om-23/alireza-claude CLD-10195 review · cliweb 4-pane split built+verified 38/38</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#cld-10181</span> <span class="tui-tag">#tkt-10178</span> <span class="tui-tag tui-tag--over" title="also tagged: cld-10195, claude-cli-web, wrk, review">+4</span></span><span class="ac-mtail">· 1m · 8.4MB · in a pane</span></div>
+            </div>
+            <div class="tui-item tui-item--src-3">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">?1 · WRK @om-26/gateway HBDEV-3087 in_progress · 3 spawns · dsflash/max</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-26</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">…/IdeaProjects/coredaemon-v2 · <span class="tui-tag">#hbdev-3087</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 9m · 9.0MB · pinned · on om-26</span></div>
+            </div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3067 in_progress · admin console scaffold + design injection</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\OM\Codes\camdepot · <span class="tui-tag">#hbdev-3067</span> <span class="tui-tag">#camdepot</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 5h · 9.1MB</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div>
+      <p class="ac-p">The state slot — the one place a row already speaks about its relationship to this
+      page — learns two words. The focused lane says <b>on screen</b>; every other lane open in a pane
+      says <b>in a pane</b>. The edge and the veil stay exactly as they are.</p>
+      <p class="ac-p">The set is now readable without colour: scanning the words tells you what is open
+      and which one has the keyboard. The words are the design's own — the pane form already calls the
+      frames panes, and <span class="ac-k">attached</span> has always meant “a pane here holds it”, so
+      this is a renaming of the same fact, not new state.</p>
+      <p class="ac-p">A also mends the line that carries it: the meta line becomes a lead and a tail —
+      the cwd and the tags ellipsize, the tail (age · size · pinned · state) never does. That is the
+      design's own sentence (“the line always ends with the state word”) finally enforced, and it is
+      what lets any word survive a 260px column.</p>
+      <p class="ac-note">Spec: the word is drawn when the row's session is the focused pane's session
+      (<span class="ac-k">focusId()</span>), whatever the pane's own liveness — an exited session left
+      on screen still says <b>on screen</b>, because the fact it states is about the view, not the
+      process. Alternate words if you prefer: <span class="ac-k">focused</span> / <span class="ac-k">open</span>
+      (more jargon), <span class="ac-k">showing</span> / <span class="ac-k">attached</span> (weaker set
+      name). One pair only; the words never coexist with the old ones.</p>
+    </div>
+  </div>
+
+  <span class="ac-cap">04 · Direction B — same words, the signal made loud (weight + edge + veil)</span>
+  <div class="ac-cols">
+    <div>
+      <div class="ac-frame ac-frame--side" style="width:352px">
+        <aside class="tui-side" style="height:430px">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 99+</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list" style="max-height:340px;overflow:auto">
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">babysit and tag all the cli web sessioins of this machine</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#babysitter</span></span><span class="ac-mtail">· 2m · 1.8MB · pinned · live elsewhere</span></div>
+            </div>
+            <div class="tui-item tui-item--src-6 tui-item--active ac-w">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3080 in_progress · web6/web7 e2e · ←ecc00cc4</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#hbdev-3080</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 1h · 4.4MB · attached</span></div>
+            </div>
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">?1 · WRK @om-23/alireza-claude CLD-10195 review · cliweb 4-pane split built+verified 38/38</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#cld-10181</span> <span class="tui-tag">#tkt-10178</span> <span class="tui-tag tui-tag--over" title="also tagged: cld-10195, claude-cli-web, wrk, review">+4</span></span><span class="ac-mtail">· 1m · 8.4MB · attached</span></div>
+            </div>
+            <div class="tui-item tui-item--src-3">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">?1 · WRK @om-26/gateway HBDEV-3087 in_progress · 3 spawns · dsflash/max</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-26</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">…/IdeaProjects/coredaemon-v2 · <span class="tui-tag">#hbdev-3087</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 9m · 9.0MB · pinned · on om-26</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div>
+      <p class="ac-p">No new words. The focused row's <b>title</b> rises to full ink and 600 weight —
+      the third leg of rule 5's triple encoding, the same weight the focused pane's strip label
+      already wears — on top of the edge and the veil it keeps. It survives a black-and-white
+      screenshot: you can point at the bold row.</p>
+      <p class="ac-p">B is silent about the open set and about the words: it sharpens the mark for a
+      row already on screen and leaves the other open lanes exactly as anonymous as today. Pair it
+      with A and the word does that half of the work.</p>
+      <p class="ac-note">Measured caution: on its own this is the quietest direction and the weakest
+      against the complaint. Spec (Section 08) if chosen; strictly CSS, the class already exists.
+      The frame's meta tail rule is drawn from A; if only B is chosen, the tail rule is a separate
+      decision.</p>
+    </div>
+  </div>
+
+  <span class="ac-cap">05 · Direction C — the open lanes get their own place: a Now group</span>
+  <div class="ac-cols">
+    <div>
+      <div class="ac-frame ac-frame--side" style="width:352px">
+        <aside class="tui-side" style="height:470px">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button">New</button><button class="tui-btn tui-btn--sm" type="button">filter · 99+</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list" style="max-height:400px;overflow:auto">
+            <div class="tui-sect"><span>Now</span><span>2</span></div>
+            <div class="tui-item tui-item--src-6 tui-item--active">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3080 in_progress · web6/web7 e2e · ←ecc00cc4</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#hbdev-3080</span> <span class="tui-tag">#coredaemon-v2</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 1h · 4.4MB · on screen</span></div>
+            </div>
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">?1 · WRK @om-23/alireza-claude CLD-10195 review · cliweb 4-pane split built+verified 38/38</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#cld-10181</span> <span class="tui-tag">#tkt-10178</span> <span class="tui-tag tui-tag--over" title="also tagged: cld-10195, claude-cli-web, wrk, review">+4</span></span><span class="ac-mtail">· 1m · 8.4MB · in a pane</span></div>
+            </div>
+            <div class="tui-sect"><span>All sessions</span><span>998</span></div>
+            <div class="tui-item tui-item--src-6">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">babysit and tag all the cli web sessioins of this machine</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\om\Codes · <span class="tui-tag">#babysitter</span></span><span class="ac-mtail">· 2m · 1.8MB · pinned · live elsewhere</span></div>
+            </div>
+            <div class="tui-item tui-item--src-8">
+              <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">WRK @om-23/gateway HBDEV-3067 in_progress · admin console scaffold + design injection</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta ac-metaflex"><span class="ac-mlead">C:\OM\Codes\camdepot · <span class="tui-tag">#hbdev-3067</span> <span class="tui-tag">#camdepot</span> <span class="tui-tag tui-tag--over" title="also tagged: wrk, in-progress">+2</span></span><span class="ac-mtail">· 5h · 9.1MB</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div>
+      <p class="ac-p">The open lanes leave where they were and live at the top, under their own head —
+      exactly the mechanics pinning already has (a session appears once; the group head counts it).
+      The focused lane wears the accent and says <b>on screen</b>; closing a pane returns its row to
+      its place.</p>
+      <p class="ac-p">This is the only direction that answers <b>all</b> of the complaint: the active
+      lane cannot scroll away, the open set is visible as a group, and the word names the focused
+      one. Cost: rows move when panes open and close, and with four panes the top of the list carries
+      four rows. Order becomes: Now · Pinned · All sessions.</p>
+      <p class="ac-note">Spec: group head <span class="ac-k">Now · n</span> above Pinned; membership is
+      the page's own <span class="ac-k">panes[]</span> in pane order; the rows keep their source
+      grounds and actions; the group is drawn only with a pane open — the empty group does not exist
+      (rule 6). Pinning an open lane is meaningless while it is in Now: to keep the canvas calm the
+      pin action is not drawn on a Now row (the row is already pinned by the view).</p>
+    </div>
+  </div>
+
+  <span class="ac-cap">06 · What does not change, and what is refused</span>
+  <ul class="ac-rules">
+    <li><b>The row's form.</b> Title line, origin chips, meta line; the source wash; the action order (tag, pin, archive, split); the hover and busy rules. A direction changes the mark, never the row.</li>
+    <li><b>One accent.</b> No second colour, no pulsing, no badge, no glyph, no count, no scrollbar marker. Anything a screen reader or a black-and-white screenshot cannot carry is refused.</li>
+    <li><b>The list never scrolls itself.</b> Revealing the active lane by moving the scroll under the reader is a behaviour, not a mark, and it fights manual scrolling on a fleet whose rows re-render every 5–15 s. It is available as a separate ask, never bundled.</li>
+    <li><b>The server serves nothing new.</b> Panes, focus and the store are the page's own facts already.</li>
+  </ul>
+
+  <span class="ac-cap">07 · The question — answered: A+B, and it is live</span>
+  <p class="ac-q"><b>Chosen: A+B</b> (Ali, chat, 2026-09-18 — “deploy it in all the machines”).</p>
+  <p class="ac-opt"><b>Landed.</b> The words, the weight/ink and the tail rule shipped to the system
+  project and both served pages, and all three services (om-23 :7681, om-26 :7682, macmini :7682) serve
+  the same page, <span class="ac-k">sha256 8355b207…</span> (150,109 bytes), read back per machine.
+  <b>One refinement the drawing could not know:</b> measured at 220–260px, a single never-truncating tail
+  of <i>age · size · pinned · state</i> still exceeded the meta box, so the landed form splits the line
+  three ways — lead (cwd · #tags) yields first, then the middle (age · size · pinned), and the state
+  word alone never truncates. Section 08 carries the landed spec.</p>
+  <p class="ac-opt"><b>Not taken, and still available:</b> B alone, C (the Now group), and the reveal-on-
+  focus behaviour the refusals above keep separate. Each is a new pass on this canvas, not a rewrite.</p>
+
+  <span class="ac-cap">08 · Spec for the implementer — written only after a choice, recorded here</span>
+  <p class="ac-spec">
+    <b>A (landed).</b> In the page's row builder, the state slot of the focused pane's session renders
+    <span class="ac-k">on screen</span>; a session open in a pane but not focused renders
+    <span class="ac-k">in a pane</span>; both follow the panes the page holds
+    (<span class="ac-k">paneShows(p, s)</span>), not liveness. The meta line becomes three parts —
+    lead (cwd · #tags; ellipsizes first), middle (age · size · pinned; ellipsizes next) and the state
+    word (never) — in the page's markup and as <span class="ac-k">.tui-meta--split</span> in
+    SessionItem.css, on every store row. <b>B (landed).</b> Two rules joined SessionItem.css:
+    <span class="ac-k">.tui-item--active .tui-name{font-weight:700}</span> and
+    <span class="ac-k">.tui-item--active .tui-meta{color:var(--tui-text)}</span> — the weight-and-ink
+    leg, no markup change. <b>C (not taken).</b> A <span class="ac-k">Now</span> group head above
+    Pinned, membership from <span class="ac-k">panes[]</span> in pane order, drawn only while a pane is
+    open. The canvas above previews the landed rules through canvas-only classes, deliberately not
+    product classes.
+  </p>
+
+</div>
+</body>
+</html>

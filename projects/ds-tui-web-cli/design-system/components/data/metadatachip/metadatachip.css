@@ -1,0 +1,19 @@
+/* MetadataChip — what a row is and where it comes from: harness, profile, serving machine.
+   Direction B: light tinted pills in light mode, dark tinted pills in dark mode — one shape, two modes,
+   through the token pairs. The harness pair (warm claude / cool codex) is the tint that makes a mixed
+   list readable at a glance. */
+
+.tui-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--tui-s-1); }
+
+.tui-chip { font: var(--tui-w) var(--tui-t-micro) / 1.6 var(--tui-mono); color: var(--tui-dim);
+            background: var(--tui-raised); border: 1px solid var(--tui-line-strong);
+            border-radius: var(--tui-r-pill); padding: 0 8px; white-space: nowrap; }
+
+.tui-chip--claude { color: var(--tui-harness-claude); background: var(--tui-harness-claude-bg);
+                    border-color: var(--tui-harness-claude-line); }
+.tui-chip--codex { color: var(--tui-harness-codex); background: var(--tui-harness-codex-bg);
+                   border-color: var(--tui-harness-codex-line); }
+.tui-chip--prof { color: var(--tui-profile-ink); background: var(--tui-profile-bg);
+                  border-color: var(--tui-profile-line); }
+.tui-chip--host { color: var(--tui-host-ink); background: var(--tui-host-bg);
+                  border-color: var(--tui-host-line); }

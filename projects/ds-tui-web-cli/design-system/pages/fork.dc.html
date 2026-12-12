@@ -1,0 +1,244 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork — continuing a session that is live elsewhere</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .fk-wrap{max-width:1040px;margin:0 auto}
+  .fk-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .fk-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0 0 30px}
+  .fk-lede b{color:var(--tui-text);font-weight:600}
+  .fk-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .fk-note{font:400 11.5px/1.65 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:860px}
+  .fk-note b{color:var(--tui-dim);font-weight:600}
+  .fk-quote{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+            border:1px solid var(--tui-line);border-left:3px solid var(--tui-warn);border-radius:var(--tui-r-1);
+            padding:14px 18px;max-width:78ch;margin:0}
+  .fk-quote em{color:var(--tui-faint);font-style:normal}
+  .fk-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-bg)}
+  .fk-frame--side{background:var(--tui-panel)}
+  .fk-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  table.fk-map{border-collapse:collapse;width:100%;font:400 12.5px/1.6 var(--tui-sans);color:var(--tui-text)}
+  table.fk-map th{font:600 10.5px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:7px 20px 7px 0;border-bottom:1px solid var(--tui-line)}
+  table.fk-map td{padding:8px 20px 8px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.fk-map td:first-child{font:600 12.5px var(--tui-sans);color:var(--tui-strong);white-space:nowrap}
+  table.fk-map .m{font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  ul.fk-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0;padding-left:18px}
+  ul.fk-rules b{color:var(--tui-text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="fk-wrap">
+
+  <div class="fk-eyebrow">TUI Web CLI · Fork</div>
+  <h1>Fork — continuing a session that is live elsewhere</h1>
+  <p class="fk-lede">A row whose process is live elsewhere wears the ringed dot and says
+  <b>live elsewhere</b> — and clicking it today opens a confirm that asks the operator to authorize a
+  second process on the same session. The honest continuations were never on the table:
+  <b>continue the running process</b> where its harness allows it
+  (<span class="fk-k">claude attach &lt;id&gt;</span>), or <b>fork the conversation</b> in place
+  (<span class="fk-k">claude --resume &lt;id&gt; --fork-session</span> ·
+  <span class="fk-k">codex fork &lt;id&gt;</span>). Another seat is a different verb — the machine's
+  same-id copy, not a fork — named as such below. Direction A —
+  <b>the main column asks</b> — is the recommendation; Direction B — the row acts — is kept as the
+  quiet alternative.</p>
+
+  <span class="fk-cap">01 · The trap this replaces</span>
+  <div class="fk-quote">“Gate 15 lock loser kills the winner” is live in another process.<br>
+  Resuming starts a second process on the same session.<br>
+  <em>Resume anyway?</em></div>
+  <p class="fk-note">A guard that must warn about its own default is not a decision — it is a missing
+  one. Resume continues the <b>same id</b>; the live process holds that id; two hosts then write one
+  transcript. The warning is honest, which is the tell: on a live session, the continuations worth
+  offering were never drawn.</p>
+
+  <span class="fk-cap">02 · The rule — what each continuation actually is</span>
+  <table class="fk-map">
+    <tr><th>continuation</th><th>the id</th><th>the running process</th><th>the transcript</th></tr>
+    <tr><td>Continue — nothing holds it</td><td class="m">same id</td><td class="m">— none</td>
+        <td>continues where it left off. Today's plain resume; stays — and is the <b>only</b> same-id continuation.</td></tr>
+    <tr><td>Continue it here — a live background session</td><td class="m">same id</td><td class="m">joined — the same process, attached</td>
+        <td>one writer from start to end. <span class="m">claude attach &lt;id&gt;</span>; offered only when the server can reach the owner.</td></tr>
+    <tr><td>Continue the conversation — any live session</td><td class="m">same id, or the CLI's own copy when it is running</td><td class="m">untouched</td>
+        <td><span class="m">claude --bg --resume &lt;id&gt;</span> — it continues as a background session and the CLI says which happened; a running process makes the CLI start the copy itself. Joinable from every surface afterwards. <i>Added 2026-09-16 by owner direction.</i></td></tr>
+    <tr><td>Fork here — the session's own combination</td><td class="m">new id</td><td class="m">untouched</td>
+        <td>carried: <span class="m">--fork-session</span> · <span class="m">codex fork</span>. The safe continuation of any live session.</td></tr>
+    <tr><td>Copy to another seat — not a fork</td><td class="m">same id</td><td class="m">untouched — the copy waits</td>
+        <td>the machine's measured profile copy: the transcript lands in that root under the <b>same id</b> and continues there once the running process stops. Same harness only — a claude session is copied by claude, a codex one by codex; the others read and report.</td></tr>
+  </table>
+  <p class="fk-note">A <b>combination</b> is the start block's own word for harness · seat — the four
+  targets the server advertises at <span class="fk-k">/api/config</span>: Claude · gateway / Claude ·
+  ali.m / Claude · alireza.morabbi / Codex · alireza.morabbi. The harnesses already know the rule this
+  canvas makes visible: <span class="fk-k">claude --bg --resume &lt;id&gt;</span> continues the session
+  — or <b>starts a copy and says so</b> when it is already running. The web list should be at least as
+  honest as its own CLI.</p>
+
+  <span class="fk-cap">03 · Direction A — the main column asks (recommended)</span>
+  <div class="fk-frame">
+    <div style="display:flex;height:460px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-23</span></header>
+        <div class="tui-list">
+          <div class="tui-sect"><span>All sessions</span><span>3</span></div>
+          <div class="tui-item tui-item--src-4 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#gate15</span> · 2h · 1.1MB · live elsewhere</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-11">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+        </div>
+      </aside>
+      <div class="tui-split" title="drag to widen the list — double-click to reset"></div>
+      <main class="tui-main">
+        <div class="tui-bar">
+          <span class="tui-status"><span class="tui-dot tui-dot--live"></span><span>live elsewhere — om-23 · gateway</span></span>
+          <span class="tui-origin">C:/om/Codes/IdeaProjects/CoreDaemon · claude · gateway</span>
+          <span class="tui-bar-sp"></span>
+          <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+          <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+          <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+        </div>
+        <div class="tui-banner"></div>
+        <div class="tui-empty">
+          <div class="tui-empty-rule"></div>
+          <p class="tui-empty-t">live elsewhere — pid 38120</p>
+          <p>This session is running in another process on <b>om-23</b> — <b>claude · gateway</b>, pid 38120.
+             This page cannot type into it. Continue it here, or start a new session from it — the running
+             one is left alone either way.</p>
+          <div class="tui-new" style="width:360px">
+            <button class="tui-btn tui-btn--primary" type="button">Continue the running session</button>
+            <div class="tui-note">the process itself — claude attach 5f2e9c1a · nothing new starts</div>
+            <span class="tui-cap">or fork it — a new session, its own combination</span>
+            <button class="tui-btn" type="button">Fork</button>
+            <div class="tui-note">new id · claude · gateway · transcript carried · pid 38120 keeps running</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="fk-note">The panel sits in the <b>empty state's seat</b> — the main column when no session is
+  attached here. The bar keeps the selection's own fact (ringed dot + the word, never colour alone); the
+  origin line keeps the source; the panel carries the decision. The note line under the select is the
+  start block's own reporting line — it says what the current choice will do <b>before</b> the button is
+  pressed. The row adds no action: pin and archive stay what they were. No target select: the only
+  fork this machine can start immediately is the session's own combination; another seat is the copy
+  mechanism — same id, same harness, waiting for this process to stop — and stays the existing
+  procedure, not a live-flow option.</p>
+
+  <div class="fk-frame" style="margin-top:26px">
+    <div style="display:flex;height:400px">
+      <aside class="tui-side">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-23</span></header>
+        <div class="tui-list">
+          <div class="tui-sect"><span>All sessions</span><span>3</span></div>
+          <div class="tui-item tui-item--src-4 tui-item--active">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#gate15</span> · 2h · 1.1MB · live elsewhere</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">ali.m</span><span class="tui-chip tui-chip--host">om-26</span></div>
+            <div class="tui-meta">C:/om/Codes · 1d · 214KB</div>
+          </div>
+        </div>
+      </aside>
+      <div class="tui-split" title="drag to widen the list — double-click to reset"></div>
+      <main class="tui-main">
+        <div class="tui-bar">
+          <span class="tui-status"><span class="tui-dot tui-dot--live"></span><span>live elsewhere — om-23</span></span>
+          <span class="tui-origin">C:/om/Codes/IdeaProjects/CoreDaemon · claude · gateway</span>
+          <span class="tui-bar-sp"></span>
+          <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+          <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+          <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+        </div>
+        <div class="tui-banner"></div>
+        <div class="tui-empty">
+          <div class="tui-empty-rule"></div>
+          <p class="tui-empty-t">live elsewhere — pid 29836</p>
+          <p>This session is running in another process on <b>om-23</b> — <b>claude · gateway</b>, pid 29836.
+             The page cannot join that process, so it cannot type into it. A new session can continue the
+             conversation; the running one is left alone.</p>
+          <div class="tui-new" style="width:360px">
+            <span class="tui-cap">fork it — a new session, its own combination</span>
+            <button class="tui-btn tui-btn--primary" type="button">Fork</button>
+            <div class="tui-note">new id · claude · gateway · transcript carried · pid 29836 keeps running</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <p class="fk-note">The same panel with the first move <b>absent</b>: a desktop-hosted owner cannot be
+  attached, so — per the rule that nothing is interactive until it can act — the move is not drawn. The
+  panel names where the session lives instead (pid, machine, seat, in mono) and offers only the forks.
+  The two variants are one component in two states, not two designs.</p>
+
+  <span class="fk-cap">04 · Direction B — the row acts (the quiet alternative)</span>
+  <div class="fk-frame fk-frame--side" style="width:380px">
+    <div class="tui-list">
+      <div class="tui-item tui-item--src-4 tui-item--active">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">continue</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">fork</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · live elsewhere</div>
+      </div>
+    </div>
+  </div>
+  <p class="fk-note">Both moves as row actions — <b>continue</b> (the running process; drawn only when
+  the daemon list says its owner is attachable) and <b>fork</b> — each one act, no target to pick. The
+  costs that keep it the fallback: a creating act with no seat for its consequence sentence, five
+  actions ellipsizing the title, and the row body left inert (a live row must not resume on a click).</p>
+
+  <span class="fk-cap">05 · Where this lands when built</span>
+  <ul class="fk-rules">
+    <li><b>Resume never twins.</b> A live row's continuation is a fork — <span class="fk-k">claude --resume &lt;id&gt; --fork-session</span> ·
+        <span class="fk-k">codex fork &lt;id&gt;</span> — new id, original untouched; the plain same-id resume survives only for sessions
+        nothing holds. The confirm() goes away: the panel replaces it.</li>
+    <li><b>Continue the running process when it can be reached.</b> A claude background session is continued with
+        <span class="fk-k">claude attach &lt;id&gt;</span> — the same process, one writer. The server advertises it per row from the
+        daemon's own list (<span class="fk-k">claude agents --json</span>: short id + sessionId, matched to the row); where it cannot act,
+        the move is not drawn and the panel says where the session lives.</li>
+    <li><b>Another seat is a copy, not a fork.</b> The machine's measured profile copy (<span class="fk-k">sessions.mjs copy</span>)
+        moves a session under the <b>same id</b>, same harness only, and it is not continued from the destination while the source host
+        is live — so no live-flow target select exists; a one-click copy to a seat can land later on top of that measured tool.</li>
+    <li><b>The consequence is said before the act</b> — in the note line the start block already owns. No dialog authorizes a default.</li>
+    <li><b>State stays triple-encoded.</b> The live selection keeps ringed dot + word + weight; after continuing in place the row reads
+        attached here (filled dot), and its <b>End session</b> means detach — the attached session keeps running — so the meta says
+        whose process is held; a fork lands as a normal row in its combination's own wash.</li>
+    <li><b>The system change is one variant, not a new component:</b> EmptyState's seat carries a decision as well as the idle text —
+        its prompt and specimen gain the variant in the design-system project first, then both mirrors. The moves are the start block's
+        vocabulary (select · button · note line).</li>
+  </ul>
+
+</div>
+</body>
+</html>

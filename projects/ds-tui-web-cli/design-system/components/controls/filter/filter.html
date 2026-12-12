@@ -1,0 +1,96 @@
+<!-- @dsCard group="Controls" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Controls · Filter</div>
+<p class="sp-h">Narrow the list — text filter plus the archived toggle, one row.</p>
+<p class="sp-note">The row form is the block's only drawn arrangement (popup.dc.html, direction A): the
+block itself is drawn only while it holds something — a query word, a <code>#tag</code> predicate, the
+archived toggle — or while its door holds focus; empty and unfocused, it folds away and the door wears
+the hidden-archived count instead (<code>filter · 3</code>). The toggle carries its count in its label
+("show archived · 3" / "hide archived · 3") and brightens to full ink when archived rows are shown, so a
+list that looks wrong is always explainable by looking at the toggle. Checked state uses the accent via
+<code>accent-color</code>.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Resting · filtering · showing archived</span>
+  <div class="sp-row" style="align-items:flex-start;gap:20px">
+    <div class="sp-frame" style="width:288px">
+      <div class="tui-filter tui-filter--row">
+        <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+        <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+      </div>
+    </div>
+    <div class="sp-frame" style="width:288px">
+      <div class="tui-filter tui-filter--row">
+        <input class="tui-field" value="gate 15" spellcheck="false">
+        <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+      </div>
+    </div>
+    <div class="sp-frame" style="width:288px">
+      <div class="tui-filter tui-filter--row">
+        <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+        <label class="tui-check on"><input type="checkbox" checked><span>hide archived · 3</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">With the clear — the field's own reset, drawn only while it has content</span>
+  <div class="sp-row" style="align-items:flex-start;gap:20px">
+    <div class="sp-frame" style="width:288px">
+      <div class="tui-filter tui-filter--row">
+        <div class="tui-find">
+          <input class="tui-field" value="gate 15" spellcheck="false">
+          <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+        </div>
+        <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+      </div>
+    </div>
+    <div class="sp-frame" style="width:288px">
+      <div class="tui-filter tui-filter--row">
+        <div class="tui-find">
+          <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+        </div>
+        <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The clear is one ASCII-safe sign — <code>×</code> U+00D7,
+  the desk's own <code>·</code> U+00B7 is its Latin-1 neighbour — drawn at the field's trailing edge,
+  inside the recess, and absent while the field is empty (nothing is interactive until it can act). It
+  clears <b>the whole query</b>: every word and every tag at once. <code>Esc</code>, while the field has
+  focus and content, is the same exit for the keyboard — the two live and die together. A per-tag remove
+  rides the tag index instead (the <code>Tags</code> component): the token owns its tag, the field owns
+  the query.<br>
+  <code>mousedown</code> on the clear is prevented so the click never moves the caret out of the field
+  being cleared, and focus returns to the field afterwards.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">With the tag index — the strip takes its own line under the row</span>
+  <div class="sp-frame" style="width:288px">
+    <div class="tui-filter tui-filter--row">
+      <div class="tui-find">
+        <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+      </div>
+      <div class="tui-tagbar">
+        <button class="tui-tagbar-t on" type="button"><span>#design</span><span class="tui-tagbar-n">3</span><span class="tui-tagbar-x">×</span></button>
+        <button class="tui-tagbar-t" type="button"><span>#coredaemon</span><span class="tui-tagbar-n">2</span></button>
+        <button class="tui-tagbar-t" type="button"><span>#pdf</span><span class="tui-tagbar-n">1</span></button>
+      </div>
+      <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The index scrolls and never wraps (a wrapped index re-flows
+  the list beneath it), so in the row form it owns a full line rather than fighting the field for one.
+  The toggle stays on the row above, at the field's end.</p>
+</div>
+
+</body></html>

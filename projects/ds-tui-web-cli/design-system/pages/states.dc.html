@@ -1,0 +1,577 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>States — every state the page can be in, in place</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .st-wrap{max-width:1000px;margin:0 auto}
+  .st-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .st-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0 0 30px}
+  .st-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .st-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .st-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0 0 16px}
+  .st-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .st-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-bg)}
+  .st-frame--side{background:var(--tui-panel)}
+  .st-note{font:400 11.5px/1.65 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:760px}
+  ul.st-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0;padding-left:18px}
+  ul.st-rules b{color:var(--tui-text);font-weight:600}
+  .st-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .st-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:92ch;margin:0}
+  .st-spec b{color:var(--tui-text);font-weight:600}
+  /* the state map — one row per state */
+  table.st-map{border-collapse:collapse;width:100%;font:400 12.5px/1.6 var(--tui-sans);color:var(--tui-text)}
+  table.st-map th{font:600 10.5px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:7px 20px 7px 0;border-bottom:1px solid var(--tui-line)}
+  table.st-map td{padding:8px 20px 8px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.st-map td:first-child{font:600 12.5px var(--tui-sans);color:var(--tui-strong);white-space:nowrap}
+  table.st-map .m{font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  /* the mocked terminal — static spans, so the canvas renders without a PTY */
+  .st-term{font:var(--tui-term-size)/1.6 var(--tui-mono);white-space:pre;color:var(--tui-term-fg)}
+  .st-cursor{background:var(--tui-term-cursor);color:var(--tui-term-bg)}
+</style>
+</head>
+<body>
+<div class="st-wrap">
+
+  <div class="st-eyebrow">TUI Web CLI · States</div>
+  <h1>States — every state the page can be in, in place</h1>
+  <p class="st-lede">One page, every state, each drawn as the <b>real composition</b> — the same bar,
+  banner, list and terminal frame the service actually serves — so the canvas and the running page
+  cannot drift. A state is never reached by inline styles: the page swaps a class on markup it already
+  has (<span class="st-k">tui-status--dead</span>, <span class="st-k">tui-banner--shown</span>,
+  <span class="st-k">hidden</span>) and the terminal's own colours come from the generated theme, not
+  from here. Appearance, pinning and tags each have a page of their own; this one is the state space
+  they hang off.</p>
+
+  <span class="st-cap">01 · The state map — every state, and the one class that carries it</span>
+  <table class="st-map">
+    <tr><th>state</th><th>the bar says</th><th>carried by</th><th>the rest of the page</th></tr>
+    <tr><td>Idle</td><td class="m">no session</td><td class="m">— (dot off)</td>
+        <td>the empty state; nothing attached, nothing running</td></tr>
+    <tr><td>Running</td><td class="m">&lt;cwd&gt; · running</td><td class="m">tui-dot--alive</td>
+        <td>live terminal; <b>End session</b> shown; no banner</td></tr>
+    <tr><td>Exited</td><td class="m">&lt;cwd&gt; · exited (code n)</td><td class="m">tui-status--dead</td>
+        <td>amber banner with the way out; scrollback stays readable</td></tr>
+    <tr><td>Input not sent</td><td class="m">input not sent — reconnecting…</td><td class="m">tui-status--warn</td>
+        <td>the one that passes: the previous line returns after 1.2 s</td></tr>
+    <tr><td>Reconnecting</td><td class="m">disconnected — retrying in Ns</td><td class="m">tui-status--dead</td>
+        <td><b>Reconnect</b> appears; the screen keeps its last paint</td></tr>
+    <tr><td>Gone</td><td class="m">cannot attach: &lt;reason&gt;</td><td class="m">tui-status--error</td>
+        <td>error banner; retrying can never fix it, so Reconnect goes away</td></tr>
+    <tr><td>Refused</td><td class="m">token required</td><td class="m">tui-status--error</td>
+        <td>error banner carries the whole instruction; the list never loads</td></tr>
+    <tr><td>Server unreachable</td><td class="m">server unreachable</td><td class="m">tui-status--error</td>
+        <td>the last list paint is left alone</td></tr>
+    <tr><td>Dragging a file</td><td class="m">unchanged</td><td class="m">tui-drop--shown</td>
+        <td>the drop overlay covers the window</td></tr>
+    <tr><td>Widening the list</td><td class="m">unchanged</td><td class="m">body.tui-dragging</td>
+        <td>col-resize cursor, accent hairline on the grip; double-click resets</td></tr>
+    <tr><td>Starting</td><td class="m">note: starting claude · gateway in C:/om/Codes…</td><td class="m">— (the word)</td>
+        <td>the start button unmade; the popover holds until it settles (dismissal deferred); the row arrives as name (starting…)</td></tr>
+    <tr><td>Attaching</td><td class="m">&lt;cwd&gt; · attaching…</td><td class="m">— (the word; the dot stays hollow)</td>
+        <td>strip and origin filled at the click; the terminal keeps its ground, blank, until the buffer replays —
+        a resumed row says attaching… while its spawn runs</td></tr>
+    <tr><td>Pinning · archiving</td><td class="m">unchanged — the row speaks</td><td class="m">— (the word; the pressed action disabled)</td>
+        <td>pinning… / archiving… in the slot the outcome lands; the row does not move until the settle</td></tr>
+    <tr><td>Ending</td><td class="m">&lt;cwd&gt; · ending…</td><td class="m">— (the word)</td>
+        <td>End session unmade; the settle is the process's own exit line</td></tr>
+    <tr><td>Popover open</td><td class="m">unchanged</td><td class="m">#newpop (hidden removed)</td>
+        <td>the start block floats under the head; Esc / click-out closes, focus returns to the door</td></tr>
+    <tr><td>Filter unfolded</td><td class="m">unchanged</td><td class="m">#find (hidden removed)</td>
+        <td>drawn only while it holds a word, a #tag or archived — or holds focus; the door wears filter · n at rest</td></tr>
+  </table>
+
+  <span class="st-cap">02 · Idle — first load, nothing attached</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:330px">
+      <div class="tui-bar">
+        <span class="tui-status"><span class="tui-dot"></span><span>no session</span></span>
+        <span class="tui-origin"></span>
+        <span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+      </div>
+      <div class="tui-banner"></div>
+      <div class="tui-empty">
+        <div class="tui-empty-rule"></div>
+        <p class="tui-empty-t">no session attached</p>
+        <p>Pick a session, or start one. New sessions run in <code class="tui-code">C:/om/Codes</code><br>on the target chosen above.</p>
+        <p class="tui-empty-hint">Attach a file by <b>dragging it onto this page</b> or <b>pasting an image</b> —
+          its path is typed into the prompt. Type a path (or <code class="tui-code">@</code> to pick one) the same way.</p>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The start form lives behind the sidebar's <span class="st-k">New</span> door (the
+  popover, §12) — the empty state names it, it is not its own form. The two session controls exist in
+  the markup from the first load and stay <span class="st-k">hidden</span> — nothing is added to the bar
+  and nothing is removed from it; visibility is the whole difference.</p>
+
+  <span class="st-cap">03 · Running — attached and healthy</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:330px">
+      <div class="tui-bar">
+        <span class="tui-status"><span class="tui-dot tui-dot--alive"></span><span>C:/om/Codes · running</span></span>
+        <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+        <span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm" type="button">End session</button>
+      </div>
+      <div class="tui-banner"></div>
+      <div class="tui-term-wrap" style="height:200px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+        <div class="tui-term st-term"><span style="color:var(--tui-ansi-blue)">❯</span> run the smoke test
+<span style="color:var(--tui-ansi-green)">●</span> Bash(node smoke.mjs)
+  <span style="color:var(--tui-ansi-bright-black)">answer received: true | occurrences of marker: 2</span>
+<span style="color:var(--tui-ansi-cyan)">✻</span> SMOKE-OK arrived twice <span style="color:var(--tui-ansi-bright-black)">(1.2s)</span>
+<span style="color:var(--tui-ansi-blue)">❯</span> <span class="st-cursor"> </span></div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The state line leads, the origin follows in mono — cwd · harness · profile. Dot,
+  state word and the active row are one fact at three levels; the healthy state is the only one that
+  paints the dot <span class="st-k">tui-dot--alive</span>.</p>
+
+  <span class="st-cap">04 · Exited — the banner with the way out</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:330px">
+      <div class="tui-bar">
+        <span class="tui-status tui-status--dead"><span class="tui-dot"></span><span>C:/om/Codes · exited (code 1)</span></span>
+        <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+        <span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm" type="button">End session</button>
+      </div>
+      <div class="tui-banner tui-banner--shown">This session has <b>exited</b> (code 1). Typing goes nowhere.
+        <button class="tui-btn tui-btn--primary tui-btn--sm" type="button">Start a new session in C:/om/Codes</button></div>
+      <div class="tui-term-wrap" style="height:170px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+        <div class="tui-term st-term" style="color:var(--tui-ansi-bright-black)">… the last output of the exited session stays on screen …</div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">Typing goes nowhere and the scrollback stays exactly as it was — no wipe, no grey-out.
+  The banner's button starts a new session in the same cwd; it is the only new-session affordance in this
+  state, and the bar's Reconnect is not here, because the socket is fine and the session is not.</p>
+
+  <span class="st-cap">05 · Reconnecting — and the input that was not sent</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:290px">
+      <div class="tui-bar">
+        <span class="tui-status tui-status--dead"><span class="tui-dot"></span><span>disconnected — retrying in 4s</span></span>
+        <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+        <span class="tui-bar-sp"></span>
+        <button class="tui-btn tui-btn--sm" type="button">Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button">End session</button>
+      </div>
+      <div class="tui-banner"></div>
+      <div class="tui-term-wrap" style="height:170px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+        <div class="tui-term st-term"><span style="color:var(--tui-ansi-blue)">❯</span> keep going
+<span style="color:var(--tui-ansi-bright-black)">… the screen keeps its last paint while the socket retries …</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The state that recovers itself: retries start at 2 s and double to 20 s, and the session
+  is re-attached with its buffer replayed — the backoff exists precisely so a flapping socket cannot wipe
+  the screen in a loop. Reconnect skips the wait.</p>
+
+  <div class="st-frame" style="margin-top:24px">
+    <div class="tui-main" style="height:200px">
+      <div class="tui-bar">
+        <span class="tui-status tui-status--warn"><span class="tui-dot"></span><span>input not sent — reconnecting…</span></span>
+        <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+        <span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm" type="button">Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button">End session</button>
+      </div>
+      <div class="tui-banner"></div>
+      <div class="tui-term-wrap" style="height:100px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+        <div class="tui-term st-term" style="color:var(--tui-ansi-bright-black)">… the keystroke was refused, not queued …</div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The one-second warning: a keystroke that could not be sent flashes
+  <span class="st-k">tui-status--warn</span> over the line and puts the previous status back after 1.2 s.
+  Server states like <span class="st-k">server unreachable</span> take the same warn-then-restore path.</p>
+
+  <span class="st-cap">06 · Gone — cannot attach, and it will not improve</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:290px">
+      <div class="tui-bar">
+        <span class="tui-status tui-status--error"><span class="tui-dot"></span><span>cannot attach: no such session</span></span>
+        <span class="tui-origin"></span>
+        <span class="tui-bar-sp"></span>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+      </div>
+      <div class="tui-banner tui-banner--shown tui-banner--error">This session is gone (<b>no such session</b>).
+        <button class="tui-btn tui-btn--primary tui-btn--sm" type="button">Start a new session in C:/om/Codes</button></div>
+      <div class="tui-term-wrap" style="height:150px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">no session attached</span></div>
+        <div class="tui-term st-term" style="color:var(--tui-ansi-bright-black)"> </div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The server refused the id itself, so the retry loop is switched off and Reconnect
+  stays hidden — a button that re-runs a hopeless attempt is worse than no button. Only a new session
+  moves this state forward.</p>
+
+  <span class="st-cap">07 · Refused — the server wants its token</span>
+  <div class="st-frame">
+    <div class="tui-main" style="height:300px">
+      <div class="tui-bar">
+        <span class="tui-status tui-status--error"><span class="tui-dot"></span><span>token required</span></span>
+        <span class="tui-bar-sp"></span>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+      </div>
+      <div class="tui-banner tui-banner--shown tui-banner--error">This server needs its token. Open this page with
+        <b>?token=…</b> (its value is in the machine's <code>config.json</code>, and printed in its log at startup).</div>
+      <div class="tui-empty">
+        <div class="tui-empty-rule"></div>
+        <p class="tui-empty-t">no session attached</p>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">The error banner carries the whole instruction — there is no second place to look. The
+  sidebar is never reached at all: the request that would fill the list is the one that was refused, so
+  the empty state is all there is behind the banner.</p>
+
+  <span class="st-cap">08 · The list, in its own states</span>
+  <div class="st-cols">
+    <div>
+      <div class="st-frame st-frame--side" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" value="gate 15">
+            <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+          </div>
+          <label class="tui-check on"><input type="checkbox" checked><span>hide archived · 3</span></label>
+        </div>
+        <div class="tui-list" style="max-height:260px;overflow:auto">
+          <div class="tui-sect">All sessions · 2</div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span>
+              <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · 2h · 1.1MB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-9 tui-item--archived">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Gate 15 2894 probe is a coin toss</span>
+              <button class="tui-item-btn" type="button">unarchive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/-SM-SystemTests · 8d · 96KB · archived</div>
+          </div>
+        </div>
+      </div>
+      <p class="st-note">Filtered, archived shown: the archived row keeps its place and its dimming, and
+      <span class="st-k">unarchive</span> is its only action.</p>
+    </div>
+    <div>
+      <div class="st-frame st-frame--side" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" value="nothing matches this" placeholder="filter — title / path / id / #tag">
+            <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list" style="max-height:260px;overflow:auto">
+          <div class="tui-item"><div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">nothing matches “nothing matches this”</span></div></div>
+        </div>
+      </div>
+      <p class="st-note">Empty because of the filter it names, and empty because the disk is quiet
+      (<span class="st-k">no sessions on disk yet</span>) — a list never just goes blank. A session started
+      a moment ago, not yet on disk, shows as <span class="st-k">name (starting…)</span>.</p>
+    </div>
+    <div>
+      <div class="st-frame st-frame--side" style="width:352px">
+        <div class="tui-filter">
+          <div class="tui-find">
+            <input class="tui-field" value="#gate15">
+            <button class="tui-find-x" type="button" title="clear the filter (Esc)">×</button>
+          </div>
+          <div class="tui-tagbar">
+            <button class="tui-tagbar-t on" type="button" title="remove #gate15 from the filter"><span>#gate15</span><span class="tui-tagbar-n">2</span><span class="tui-tagbar-x">×</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#design</span><span class="tui-tagbar-n">4</span></button>
+            <button class="tui-tagbar-t" type="button"><span>#watch</span><span class="tui-tagbar-n">1</span></button>
+          </div>
+          <label class="tui-check"><input type="checkbox"><span>show archived · 3</span></label>
+        </div>
+        <div class="tui-list" style="max-height:200px;overflow:auto">
+          <div class="tui-sect">All sessions · 2</div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#gate15</span> · 2h · 1.1MB · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-9">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Gate 15 2894 probe is a coin toss</span></div>
+            <div class="tui-meta">…/-SM-SystemTests · <span class="tui-tag">#gate15</span> · 8d · 96KB</div>
+          </div>
+        </div>
+      </div>
+      <p class="st-note">Narrowed by a tag: the lit token wears its own remove (word · count ·
+      <span class="st-k">×</span>) and the field wears its own clear — the token drops the one predicate, the
+      field drops the whole query (<span class="st-k">Esc</span> is the same exit). An idle token carries no
+      <span class="st-k">×</span>: an idle token adds, a lit token removes.</p>
+    </div>
+  </div>
+
+  <div class="st-cols" style="margin-top:26px">
+    <div>
+      <div class="st-frame st-frame--side" style="width:352px">
+        <div class="tui-list" style="max-height:560px;overflow:auto">
+          <div class="tui-sect">Pinned · 1</div>
+          <div class="tui-item tui-item--src-6">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> <span class="tui-tag tui-tag--over" title="also tagged: lockrace">+1</span> · 2h · 1.1MB · pinned · attached</div>
+          </div>
+          <div class="tui-sect">All sessions · 4</div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> <span class="tui-tag">#report</span> · 1d · 214KB</div>
+          </div>
+          <div class="tui-item tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">TUI service instability on om-26</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#om26</span></div>
+          </div>
+          <div class="tui-item tui-item--src-7">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">hivemill-dev (starting…)</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/HomeWorkspaces/hivemill-dev</div>
+          </div>
+          <div class="tui-item tui-item--src-7 tui-item--archived">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes/scratch · <span class="tui-tag">#spike</span> · 6d · 48KB · archived</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:300px">
+      <p class="st-h">The session row — one shape, five readings</p>
+      <ul class="st-rules">
+        <li><b>The store row</b> — <span class="st-k">/api/store</span> answered; the row is the disk
+        session itself: age, size, state word, and the operator's <span class="st-k">#tags</span> right
+        after the cwd.</li>
+        <li><b>The live row</b> — the fallback list, drawn when <span class="st-k">/api/store</span> does
+        not answer: this service's own sessions, no age and no size. The page keeps its last good store
+        answer, so the <span class="st-k">#tags</span> it already knew do not blank; a live row whose
+        process has exited reads <span class="st-k">· exited</span> after its tokens.</li>
+        <li><b>The starting row</b> — a session this service holds that the store has not scanned yet
+        (<span class="st-k">name (starting…)</span>). Same shape; <b>no tokens yet</b>: the store holds
+        no entry to read them from, and a placeholder would be a lie. Nothing shifts when they arrive —
+        the tokens slot in after the cwd, where every row keeps them.</li>
+        <li><b>Archived keeps its tags, pinned keeps its tags</b> — under the 0.62 or lifted into the
+        Pinned group, the meta line reads the same; one session, one place.</li>
+      </ul>
+    </div>
+  </div>
+
+  <ul class="st-rules" style="margin-top:22px">
+    <li>A row's ground is a <b>source wash, not a state</b> —
+      <span class="st-k">tui-item--src-0…11</span>, hashed from machine · harness · seat · cwd, so two
+      rows sharing a ground are one source while the chips stay the words
+      (<code>SessionItem.prompt.md</code>). A row with no source — an empty answer, <span class="st-k">nothing
+      matches “…”</span> — wears no wash at all, which is why the second frame below is flat.</li>
+    <li>The filter narrows <b>before</b> the 1000-row window, and past it the list says so —
+      <span class="st-k">+ N older — filter to narrow</span> — instead of silently hiding rows.</li>
+    <li>The archived toggle is part of the filter block, never the row; <b>an archived row never offers
+      pin</b>, and pinning itself lives in its own page.</li>
+    <li>Row tokens are ordered <b>the filter's own tags first, then ticket keys, then the rest</b>
+      (alphabetical within each group) — a key-shaped word such as <span class="st-k">#hbdev-2940</span>
+      never hides behind workstream words in the <span class="st-k">+n</span> overflow, whose hover
+      lists every word it stands for, in the same order.</li>
+    <li>Group heads are sticky: <b>Pinned · N</b> when anything is pinned, then <b>All sessions · N</b>.</li>
+  </ul>
+
+  <span class="st-cap">09 · Dragging a file over the window</span>
+  <div class="st-frame" style="position:relative;height:220px">
+    <div class="tui-drop tui-drop--shown" style="position:absolute">
+      <div class="tui-drop-in">
+        <div class="tui-drop-t">drop to attach</div>
+        <div class="tui-drop-d">the file's path is typed into the prompt — press Enter yourself</div>
+      </div>
+    </div>
+  </div>
+  <p class="st-note">Shown here confined to a frame; in the product it is <span class="st-k">position: fixed</span>
+  and covers the whole window. Dropped with nothing attached, it does not take the file — it answers with
+  the banner <b>“Attach a file after a session is running — start one first.”</b></p>
+
+  <span class="st-cap">10 · In flight — while an act is still running</span>
+  <p class="st-p">Every act the page starts — attach, start, resume, pin, archive, end — is answered twice:
+  once while it runs, once when it settles. The in-flight word is the page's own vocabulary
+  (<span class="st-k">(starting…)</span>, <span class="st-k">attaching…</span>), and it lives
+  <b>in the place its outcome will land</b>: the pressed control goes unmade
+  (<span class="st-k">disabled</span> — the Button's own law) and the row, the note line or the bar says the
+  verb. No spinner, no colour, no new class — the word is the state (canvas
+  <span class="st-k">inflight.dc.html</span>).</p>
+  <div class="st-cols">
+    <div>
+      <div class="st-frame st-frame--side" style="width:352px">
+        <div class="tui-list" style="max-height:250px;overflow:auto">
+          <div class="tui-sect">All sessions · 2</div>
+          <div class="tui-item tui-item--src-4">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span>
+              <button class="tui-item-btn" type="button" disabled>pinning…</button>
+              <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> · 2h · 1.1MB · pinning… · attached</div>
+          </div>
+          <div class="tui-item tui-item--src-0">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span>
+              <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+              <button class="tui-item-btn" type="button" disabled>archiving…</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> <span class="tui-tag">#report</span> · 1d · 214KB · attached · archiving…</div>
+          </div>
+        </div>
+      </div>
+      <p class="st-note">The pressed action says its verb and is unmade — unclickable until the server answers,
+      kept visible while busy though the pointer may leave the row. The row itself does not move: the Pinned
+      group's count never runs ahead of the fact.</p>
+    </div>
+    <div>
+      <div class="st-frame">
+        <div class="tui-main" style="height:250px">
+          <div class="tui-bar">
+            <span class="tui-status"><span class="tui-dot"></span><span>C:/om/Codes/IdeaProjects/CoreDaemon · attaching…</span></span>
+            <span class="tui-origin">C:/om/Codes/IdeaProjects/CoreDaemon · claude · alireza.morabbi</span>
+            <span class="tui-bar-sp"></span>
+            <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+            <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+          </div>
+          <div class="tui-banner"></div>
+          <div class="tui-term-wrap" style="height:150px">
+            <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes/IdeaProjects/CoreDaemon — alireza.morabbi</span></div>
+            <div class="tui-term" style="height:106px"></div>
+          </div>
+        </div>
+      </div>
+      <p class="st-note">Attaching: identity at the click (strip and origin), the bar's word, the hollow dot —
+      nothing is attached yet, and the dot only claims what the word says. The terminal keeps its own ground
+      and stays blank until the buffer replays; a reconnect to the same session is not this state (it keeps its
+      own retrying line and its last paint).</p>
+    </div>
+    <div>
+      <div class="st-frame st-frame--side" style="width:340px">
+        <div class="tui-new">
+          <span class="tui-cap">Start a session on</span>
+          <select class="tui-select">
+            <option>Claude · gateway</option><option>Claude · ali.m</option>
+            <option>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option>
+          </select>
+          <input class="tui-field" value="C:/om/Codes" spellcheck="false">
+          <button class="tui-btn tui-btn--primary" type="button" disabled>Start session</button>
+          <div class="tui-note tui-new-note">starting claude · gateway in C:/om/Codes…</div>
+        </div>
+      </div>
+      <p class="st-note">Starting: the note line (always rendered — the block never jumps) says what is running
+      while the spawn runs; the button unmade. The settle is the row reading name (starting…), then the bar's
+      cwd · running. Ending is the same shape in the bar — cwd · ending… — until the process's own exit line.</p>
+    </div>
+  </div>
+
+  <span class="st-cap">11 · The sidebar's doors — the popup's resting and opened states</span>
+  <div class="st-row" style="align-items:flex-start;gap:20px">
+    <div>
+      <div class="st-frame" style="width:312px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false">filter · 99+</button><span class="tui-host">om-23</span></header>
+          <div class="tui-list">
+            <div class="tui-sect"><span>All sessions</span><span>6</span></div>
+            <div class="tui-item">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="st-note">At rest — the door wears the hidden-archived count
+      (<span class="st-k">filter · 99+</span>, the drawn count caps at 99+; the title keeps the exact
+      number), so a list short by archived rows stays explained while the filter block is folded away.</p>
+    </div>
+    <div>
+      <div class="st-frame" style="width:312px">
+        <aside class="tui-side">
+          <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="true">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false">filter · 99+</button><span class="tui-host">om-23</span>
+            <div class="tui-pop tui-pop--head">
+              <div class="tui-new">
+                <span class="tui-cap">Start a session on</span>
+                <select class="tui-select" aria-label="Start a session on"><option selected>Claude · gateway</option></select>
+                <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+                <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+                <div class="tui-note tui-new-note"></div>
+              </div>
+            </div>
+          </header>
+          <div class="tui-list">
+            <div class="tui-sect"><span>All sessions</span><span>6</span></div>
+            <div class="tui-item">
+              <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+              <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+              <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <p class="st-note">Open — <span class="st-k">#newpop</span> loses <span class="st-k">hidden</span>;
+      the frame floats over the list and takes no column pixels. Esc or a click outside closes it and
+      focus returns to the door. A start in flight holds it (dismissal deferred); success closes it;
+      a failure keeps it until read.</p>
+    </div>
+  </div>
+  <p class="st-note" style="max-width:880px">The filter block is the same idea without the frame: it is
+  drawn exactly while it holds a word, a <span class="st-k">#tag</span> predicate or the archived toggle —
+  or while focus is inside it (the door's own transient open) — and folds away with the last thing it
+  held. Opening one door closes the other's surface. A note raised while the popover is closed (a resume
+  or an attach) routes to the banner, so a note is never hidden.</p>
+
+  <span class="st-cap">12 · For the implementer — the vocabulary a state is allowed to use</span>
+  <p class="st-spec">
+  <b>status</b> — <span class="st-k">tui-status</span> plus one of <span class="st-k">--dead</span>
+  <span class="st-k">--warn</span> <span class="st-k">--error</span>; the dot carries
+  <span class="st-k">tui-dot--alive</span> only while attached and alive. No inline colour, ever.<br>
+  <b>banner</b> — <span class="st-k">tui-banner</span> plus <span class="st-k">tui-banner--shown</span>
+  (<span class="st-k">--error</span> for refusals). The message and its one button are written into
+  <span class="st-k">#banner</span> together.<br>
+  <b>overlay</b> — <span class="st-k">tui-drop--shown</span> on <span class="st-k">#drop</span>; the
+  composition swaps, never styles: <span class="st-k">#empty</span> / <span class="st-k">#termwrap</span>,
+  <span class="st-k">#reattach</span> / <span class="st-k">#kill</span> are the <span class="st-k">hidden</span>
+  flags.<br>
+  <b>in flight</b> — <b>no class</b>: the verb + <span class="st-k">…</span> in the place the outcome will land
+  (bar, note line, meta line) with the pressed control <span class="st-k">disabled</span> — SessionItem's busy
+  law, kept visible while busy. While attaching, the bar's dot stays hollow: no status modifier is an
+  in-flight state.<br>
+  <b>the bar's hooks</b> — <span class="st-k">#status #statusDot #statusText #origin #appear #reattach #kill</span> ·
+  <b>the rest</b> — <span class="st-k">#banner #termwrap #striplab #term #empty #drop #list #filter #clear #archcount #showarch #split #note</span> ·
+  <b>the doors</b> — <span class="st-k">#newdoor #filtdoor</span>, each <span class="st-k">aria-expanded</span>
+  with <span class="st-k">aria-controls</span>; <span class="st-k">#newpop</span>
+  (<span class="st-k">tui-pop tui-pop--head</span>) and <span class="st-k">#find</span>
+  (<span class="st-k">tui-filter tui-filter--row</span>) are the <span class="st-k">hidden</span> flags.
+  A note raised while the popover is closed routes to <span class="st-k">#banner</span>.
+  </p>
+  <p class="st-p" style="margin-top:18px">A new state is added by naming its class here — and by drawing it
+  on this page in the same pass, so the canvas never lags the page. That is the whole rule: what is not on
+  this page is not a state.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In flight — the page's answer while an action is still running</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .if-wrap{max-width:1040px;margin:0 auto}
+  .if-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .if-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0 0 30px}
+  .if-lede b{color:var(--tui-text);font-weight:600}
+  .if-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .if-note{font:400 11.5px/1.65 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:880px}
+  .if-note b{color:var(--tui-dim);font-weight:600}
+  .if-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-bg)}
+  .if-frame--side{background:var(--tui-panel)}
+  .if-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  table.if-map{border-collapse:collapse;width:100%;font:400 12.5px/1.6 var(--tui-sans);color:var(--tui-text)}
+  table.if-map th{font:600 10.5px var(--tui-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tui-faint);
+                  text-align:left;padding:7px 20px 7px 0;border-bottom:1px solid var(--tui-line)}
+  table.if-map td{padding:8px 20px 8px 0;border-bottom:1px solid var(--tui-line-faint);vertical-align:top}
+  table.if-map td:first-child{font:600 12.5px var(--tui-sans);color:var(--tui-strong);white-space:nowrap}
+  table.if-map .m{font:400 11.5px var(--tui-mono);color:var(--tui-dim)}
+  ul.if-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:78ch;margin:0;padding-left:18px}
+  ul.if-rules b{color:var(--tui-text);font-weight:600}
+  /* specimen preview of the proposed SessionItem rule — the build lands it in the design system,
+     then both mirrors; drawn here so the busy rows read as the product will */
+  .if-frame .tui-item-btn:disabled{opacity:1;background:transparent;border-color:var(--tui-line);
+    color:var(--tui-faint);cursor:default}
+</style>
+</head>
+<body>
+<div class="if-wrap">
+
+  <div class="if-eyebrow">TUI Web CLI · In flight</div>
+  <h1>In flight — the page's answer while an action is still running</h1>
+  <p class="if-lede">Clicking <b>pin</b>, <b>archive</b>, <b>Start session</b> or a session row changes the chrome
+  only after the server has answered. While the round trip runs, a working click and a dead button are the same
+  picture — and the waits are real: pin and archive each POST and then re-read the whole store; archive also
+  writes every desktop-roster copy and reads it back; start and attach spawn a PTY before the page can draw one
+  byte. The vocabulary for this already exists in the product — <span class="if-k">(starting…)</span>,
+  <span class="if-k">resuming 17cbee…</span>, <span class="if-k">attaching …</span> — this canvas asks only that
+  every act speaks it. <b>Direction A — the word in the outcome's place — is the recommendation;</b> Direction B
+  — optimistic, the row moves at the click — is kept below with its costs.</p>
+
+  <span class="if-cap">01 · The acts, and the silence while they run</span>
+  <table class="if-map">
+    <tr><th>act</th><th>the click waits on</th><th>today, while it runs</th></tr>
+    <tr><td>Open a session</td><td class="m">the PTY to spawn or resume, the socket to open, the buffer to replay</td>
+        <td>nothing — the terminal is blank and the bar keeps its previous line</td></tr>
+    <tr><td>Start a session</td><td class="m">the PTY and the CLI process to spawn</td>
+        <td>a disabled button and nothing else — the note line stays empty</td></tr>
+    <tr><td>Pin / unpin</td><td class="m">the POST, then the whole store re-read</td>
+        <td>nothing — the row does not move, the button does not change</td></tr>
+    <tr><td>Archive / unarchive</td><td class="m">the roster copies written and read back, then the store re-read</td>
+        <td>nothing — the same silence</td></tr>
+    <tr><td>End session</td><td class="m">the DELETE and the process's own exit</td>
+        <td>nothing — the bar keeps the old line until the exit lands</td></tr>
+  </table>
+  <p class="if-note">None of these acts is instant, and none of them is instant by construction: the spawn, the
+  roster writes and the store re-read happen on the machine serving the page, and the page draws their result
+  only afterwards. A click that cannot be distinguished from a dead control is the one state the page never
+  designed — the fix is not a new indicator, it is the page saying what it is already doing.</p>
+
+  <span class="if-cap">02 · Direction A — the word in the outcome's place (recommended)</span>
+  <p class="if-note" style="margin-top:0;max-width:78ch"><b style="font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim)">
+  An act writes its verb — in flight — in the place its outcome will land, and the control that was pressed goes
+  <b>unmade</b> until it can act again.</b> The word is the page's existing voice; the unmade control is the
+  Button component's existing law (hairline, faint, no fill). Nothing new is drawn: no spinner, no new colour,
+  no layout shift — a word where the outcome goes.</p>
+
+  <div class="if-frame if-frame--side" style="width:388px;margin-top:16px">
+    <div class="tui-list" style="max-height:330px;overflow:auto">
+      <div class="tui-sect"><span>Pinned</span><span>1</span></div>
+      <div class="tui-item tui-item--src-2">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">TUI service instability on om-26</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">unpin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#om26</span> · 3h · 512KB · pinned · attached</div>
+      </div>
+      <div class="tui-sect"><span>All sessions</span><span>3</span></div>
+      <div class="tui-item tui-item--src-4">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span>
+          <button class="tui-item-btn" type="button" disabled>pinning…</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> <span class="tui-tag tui-tag--over" title="also tagged: lockrace">+1</span> · 2h · 1.1MB · pinning… · attached</div>
+      </div>
+      <div class="tui-item tui-item--src-0">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+          <button class="tui-item-btn" type="button" disabled>archiving…</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> <span class="tui-tag">#report</span> · 1d · 214KB · attached · archiving…</div>
+      </div>
+      <div class="tui-item tui-item--src-7">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+        <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+      </div>
+    </div>
+  </div>
+  <p class="if-note">The pressed button carries its verb and is <b>unmade</b> — a second click is impossible while
+  the first is unanswered, and the click answers where the finger is. The meta line carries the same word
+  <b>where the outcome will land</b> — <span class="if-k">pinning…</span> sits exactly where
+  <span class="if-k">pinned</span> will sit, <span class="if-k">archiving…</span> where
+  <span class="if-k">archived</span> sits last — so the row still speaks after the pointer leaves it. The row
+  itself does not move: the Pinned group's count never runs ahead of the fact.</p>
+
+  <div class="if-frame if-frame--side" style="width:388px;margin-top:26px">
+    <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-23</span></header>
+    <div class="tui-new">
+      <span class="tui-cap">Start a session on</span>
+      <select class="tui-select">
+        <option>Claude · gateway</option><option>Claude · ali.m</option>
+        <option>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option>
+      </select>
+      <input class="tui-field" value="C:/om/Codes" spellcheck="false">
+      <button class="tui-btn tui-btn--primary" type="button" disabled>Start session</button>
+      <div class="tui-note tui-new-note">starting claude · gateway in C:/om/Codes…</div>
+    </div>
+  </div>
+  <p class="if-note">The start block needed one addition only: the note line's own word. The unmade button is the
+  Button's existing disabled law — it is already what a disabled control looks like here. When the spawn lands,
+  the note goes quiet, the row appears as <span class="if-k">name (starting…)</span> until the store scans it,
+  and the bar takes over with the column's own state.</p>
+
+  <div class="if-frame" style="margin-top:26px">
+    <div class="tui-main" style="height:330px">
+      <div class="tui-bar">
+        <span class="tui-status"><span class="tui-dot"></span><span>C:/om/Codes/IdeaProjects/CoreDaemon · attaching…</span></span>
+        <span class="tui-origin">C:/om/Codes/IdeaProjects/CoreDaemon · claude · alireza.morabbi</span>
+        <span class="tui-bar-sp"></span>
+        <span class="tui-appear" role="group" aria-label="Appearance"><button type="button" class="on">System</button><button type="button">Light</button><button type="button">Dark</button></span>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>Reconnect</button>
+        <button class="tui-btn tui-btn--sm" type="button" hidden>End session</button>
+      </div>
+      <div class="tui-banner"></div>
+      <div class="tui-term-wrap" style="height:220px">
+        <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes/IdeaProjects/CoreDaemon — alireza.morabbi</span></div>
+        <div class="tui-term" style="height:176px"></div>
+      </div>
+    </div>
+  </div>
+  <p class="if-note">Opening a session: the strip and the origin line fill at the click — identity is known before
+  the socket is — and the bar says <b>what the column is doing</b>. Its dot only claims what the word says:
+  nothing is attached yet, so it stays hollow, and <span class="if-k">attaching…</span> is what hollow means
+  right now. The terminal keeps its own ground and stays blank until the buffer replays — nothing is faked into
+  it; the moment the init lands, the dot fills and the line becomes <span class="if-k">cwd · running</span>.
+  A reconnect to the same session is not this state: it keeps its last paint and its own
+  <span class="if-k">disconnected — retrying in Ns</span> line.</p>
+
+  <table class="if-map" style="margin-top:30px">
+    <tr><th>act</th><th>while it runs</th><th>settles to (unchanged)</th></tr>
+    <tr><td>Open a session</td><td class="m">row: <b>attaching…</b> in the state word's place; bar: <b>cwd · attaching…</b>; origin + strip filled</td>
+        <td class="m">bar cwd · running; the buffer replays; the row reads attached</td></tr>
+    <tr><td>Start a session</td><td class="m">note: <b>starting &lt;harness&gt; · &lt;seat&gt; in &lt;cwd&gt;…</b>; button unmade</td>
+        <td class="m">the row appears — <b>(starting…)</b> until the store scans it</td></tr>
+    <tr><td>Pin / unpin</td><td class="m">button + row tail: <b>pinning…</b> / <b>unpinning…</b> in the pinned slot</td>
+        <td class="m">the row lifts into Pinned wearing pinned; bar: pinned &lt;id8&gt; — it now lives in Pinned, above the list</td></tr>
+    <tr><td>Archive / unarchive</td><td class="m">button + row tail: <b>archiving…</b> / <b>unarchiving…</b> in the last slot</td>
+        <td class="m">the row dims to archived, or leaves the list; bar: archived &lt;id8&gt; · N roster copies…</td></tr>
+    <tr><td>End session</td><td class="m">button unmade; bar: <b>ending cwd…</b></td>
+        <td class="m">the process's own exit line + banner</td></tr>
+  </table>
+  <p class="if-note">Every failure keeps the seat it has today — <span class="if-k">pin failed: …</span> and
+  <span class="if-k">archive failed: …</span> in the bar, <span class="if-k">cannot start:</span> /
+  <span class="if-k">cannot resume:</span> in the note — and the word clears with its act. A word that could
+  outlive its act would be worse than no word at all.</p>
+
+  <span class="if-cap">03 · Direction B — optimistic, the row acts at once (the alternative)</span>
+  <div class="if-frame if-frame--side" style="width:388px">
+    <div class="tui-list">
+      <div class="tui-sect"><span>Pinned</span><span>2</span></div>
+      <div class="tui-item tui-item--src-4">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span>
+          <button class="tui-item-btn" type="button" disabled>pinning…</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">…/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> · 2h · 1.1MB · pinning… · attached</div>
+      </div>
+      <div class="tui-sect"><span>All sessions</span><span>2</span></div>
+      <div class="tui-item tui-item--src-0 tui-item--archived">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span>
+          <button class="tui-item-btn" type="button" disabled>archiving…</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> · 1d · 214KB · attached · archiving…</div>
+      </div>
+    </div>
+  </div>
+  <p class="if-note">The row takes its new place at the click — the lift into Pinned, the archived dimming, the
+  group counts, all immediately. It answers fastest of all, but it <b>claims facts the server has not
+  confirmed</b>: a failed POST must visibly undo a move the operator has already read as done (two jumps for one
+  act); the 5-second/15-second store refresh contradicts the optimistic paint mid-flight unless page state
+  overrides it — at which point this is Direction A with extra steps — and the list's honesty law (dot · word ·
+  weight, each an exact reading) has no <b>probably</b>. Kept as the alternative; the recommendation is A.</p>
+
+  <span class="if-cap">04 · Considered and refused</span>
+  <ul class="if-rules">
+    <li><b>A spinner, or dots that animate.</b> Refused — the chrome stays quieter than the terminal, and a page
+        whose instrument <i>is</i> motion does not need decoration to prove work. The page's voice is the word
+        (<span class="if-k">(starting…)</span>), and it already has one.</li>
+    <li><b>The warn tint while in flight.</b> Refused — <span class="if-k">--warn</span> is the page's
+        recovered-failure word (<i>input not sent</i>); in-flight is the normal case, not a warning. State is
+        the word, never a colour alone.</li>
+    <li><b>A toast, or an overlay.</b> Refused — the page has no toast seat, and its one overlay is the drop.
+        The answer belongs where the outcome lands, not in a corner.</li>
+    <li><b>A fourth dot reading.</b> Refused — filled · ringed · hollow are exact facts, and the meta line
+        always carries the word beside the dot. In flight the dot keeps the fact it already had; the word
+        disambiguates <i>nothing attached yet</i> from <i>exited or gone</i>.</li>
+  </ul>
+
+  <span class="if-cap">05 · Where this lands when built</span>
+  <ul class="if-rules">
+    <li><b>The page holds the map.</b> In-flight words live in page state —
+        <span class="if-k">pending[kind:id] = verb</span>, like <span class="if-k">tagEdit</span> — merged by
+        the row builder and part of the render signature, or the 5-second refresh erases the word mid-flight.
+        Every settle and every failure clears it in <span class="if-k">finally</span>; the next
+        <span class="if-k">load()</span> draws the settled truth anyway.</li>
+    <li><b>The busy control is one new rule.</b> The pressed action renders <span class="if-k">disabled</span>
+        with the verb + <span class="if-k">…</span>; <b>SessionItem</b> gains
+        <span class="if-k">.tui-item-btn:disabled</span> — unmade (Button's own law) and <b>visible while
+        busy</b> instead of hover-gated, since the pointer may have left the row. Double-submit becomes
+        impossible as a side effect. The system change lands in the design system first, then both mirrors,
+        then the pages.</li>
+    <li><b>The open path fills its chrome at the click.</b> For a fresh attach — never the same-id reconnect —
+        the page sets the bar (<span class="if-k">cwd · attaching…</span>, no status modifier, the dot as it
+        already was), the origin and the strip label synchronously from the row the click came from; identity
+        travels with the click, the socket only confirms it.</li>
+    <li><b>Start and resume speak where they were pressed.</b> The note line is the start block's own reporting
+        seat (its law: always rendered, never a jump); resume speaks in the row it was pressed on, in the state
+        word's place.</li>
+    <li><b><span class="if-k">states.dc.html</span> gains these rows in the same pass</b> — its own law: what is
+        not on that page is not a state. The map's “carried by” column reads: in flight = <b>no class</b> — the
+        word, plus the busy control's disabled state.</li>
+    <li><b>No new component.</b> Every seat already exists — the note line, the meta line, the bar, the strip,
+        <span class="if-k">hidden</span>, the Button's disabled law. Both pages share this; archive remains the
+        Claude page's alone.</li>
+  </ul>
+  <p class="if-note">Built 2026-09-16 — the system rule (SessionItem, in the design system and both mirrors), the
+  page's <span class="if-k">pending</span> map and the bar/note/row words in both pages, and these rows on
+  <span class="if-k">states.dc.html</span> §10. Verified live on a scratch service: the start note while the spawn
+  runs, <span class="if-k">cwd · attaching…</span> with the hollow dot at the click, the unmade
+  <span class="if-k">pinning…</span> / <span class="if-k">unpinning…</span> / <span class="if-k">archiving…</span>
+  actions with the word in its own slot, the row not moving until the settle, <span class="if-k">cwd · ending…</span>,
+  and an empty pending map at rest.</p>
+
+</div>
+</body>
+</html>

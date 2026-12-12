@@ -1,0 +1,216 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop handoff — a lane moves between this page and the machine's desktop app</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .hf-wrap{max-width:1060px;margin:0 auto}
+  .hf-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .hf-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 18px}
+  .hf-lede b{color:var(--tui-text);font-weight:600}
+  .hf-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .hf-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 16px}
+  .hf-p b{color:var(--tui-text);font-weight:600}
+  .hf-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .hf-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel);flex:none}
+  .hf-frame--main{background:var(--tui-bg)}
+  .hf-note{font:400 11.5px/1.62 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:520px}
+  .hf-note b{color:var(--tui-dim);font-weight:600}
+  ul.hf-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0;padding-left:18px}
+  ul.hf-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .hf-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .hf-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:92ch;margin:0}
+  .hf-spec b{color:var(--tui-text);font-weight:600}
+  /* canvas-only: the row as it is on hover, drawn statically — the action's opacity rule needs :hover */
+  .hf-hover .tui-item-btn{opacity:1}
+  .hf-hover{box-shadow:inset 0 0 0 9999px var(--tui-src-veil-hover)}
+  .hf-side{width:360px}
+</style>
+</head>
+<body>
+<div class="hf-wrap">
+
+  <div class="hf-eyebrow">TUI Web CLI · Desktop handoff</div>
+  <h1>Desktop handoff — a lane moves between this page and the machine's desktop app</h1>
+  <p class="hf-lede">The owner's ask, 2026-09-18: <b>“how to have the possibility to send a session lane
+  from cli-web to its machine desktop app and take it back from the desktop app?”</b> Both surfaces
+  already run the same CLI against the same transcript; what they never had was a way to <b>change who
+  hosts it</b>. §01 is measured, not designed. §02 fixes the contract — one writer, always. §03 is the
+  visible part: one row action, one state word. §04 draws the refusals. §05–§06 record the amendment and
+  what is reused.</p>
+
+  <span class="hf-cap">01 · What is measured (2026-09-18, macmini · Claude.app 2.110.0)</span>
+  <ul class="hf-rules">
+    <li><b>The app adopts a CLI session through its own link</b> — <span class="hf-k">claude://resume?session=&lt;cli session id&gt;</span>,
+    the same one its resume picker, Dock menu and bulk import mint. Followed on a stopped lane it imports it
+    and opens it: measured end to end (<span class="hf-k">Resume deep link: importing CLI session …</span> →
+    <span class="hf-k">Imported … as Desktop session local_…</span> → <span class="hf-k">Warming session</span>).</li>
+    <li><b>The import writes one roster entry per account/org the app holds</b>
+    (<span class="hf-k">local_&lt;cli id&gt;.json</span> beside the entries this page already writes for archive and pin),
+    marks it <span class="hf-k">adoptedFromOtherSurface: true</span>, and gives the lane a
+    <span class="hf-k">cwd</span> equal to its own <span class="hf-k">originCwd</span>. That entry — and nothing
+    else — is what makes the lane visible in the app's Code tab, and the same entry is what this page archives
+    and pins.</li>
+    <li><b>The import rewrites the mode</b>: whatever the lane ran as, the entry lands
+    <span class="hf-k">permissionMode: "acceptEdits"</span> — the reason
+    <span class="hf-k">desktop-entry-mode.mjs</span> exists in the harness. The entry governs the <b>next</b>
+    host, so the lane's own mode is written back into every copy right after the import; the host the import
+    starts is already up, in the app's mode, and the app has its own control for that.</li>
+    <li><b>The app hosts the lane itself</b>, as a child of the app running its own bundled CLI
+    (<span class="hf-k">--output-format stream-json … --resume=&lt;id&gt; --permission-mode …</span>), and the CLI's
+    own host record carries <span class="hf-k">entrypoint: "claude-desktop-3p"</span> while it does. It is not a
+    daemon background session: <span class="hf-k">claude stop</span> cannot release it, and this page cannot
+    attach to it.</li>
+    <li><b>Nothing outside the app can ask it to let go.</b> Archive is inert (measured: 20 s with
+    <span class="hf-k">isArchived: true</span>, the child and its host record unchanged, no app log line);
+    ending that one process does release it (host record gone inside the same second, no re-spawn) and the app
+    records <span class="hf-k">priorErrorMark … process_interrupted</span> on the entry. The app also arms an
+    idle timeout when it warms a session — an idle lane comes back on its own.</li>
+    <li><b>Same machine, same route.</b> The app sets <span class="hf-k">ANTHROPIC_BASE_URL</span> to the local
+    router on the child, so a lane handed over on macmini keeps the route it had. It runs its own pinned CLI
+    build, which may be older than the one this service uses.</li>
+    <li><b>Only the home store travels.</b> The app reads the CLI store of the root its own CLI runs with —
+    the home root. A lane that lives in an account seat's config root has no transcript the app can see, so
+    there is nothing to hand over and no control is drawn.</li>
+  </ul>
+
+  <span class="hf-cap">02 · The contract — one writer, always</span>
+  <p class="hf-p">A lane is a transcript <b>plus whichever process hosts it</b>. Two hosts on one id is the
+  failure this whole surface exists to prevent, so the move is never a hand-over in the middle: <b>the
+  current host stops, is proven gone, and only then does the other side open the id.</b> A lane running a
+  turn is refused rather than interrupted — the app would resume it mid-turn and finish it twice.
+  <b>Handing over</b> stops what hosts it here (this service's PTY, or the daemon's background agent, with
+  the daemon's own verb), waits for the CLI's host record to disappear, then follows the link.
+  <b>Taking back</b> asks the app to release it — and where it will not, waits for it to go idle, or ends
+  that one process.</p>
+
+  <span class="hf-cap">03 · The row — one action, one state word</span>
+  <div class="hf-cols">
+    <div class="hf-frame hf-frame--main">
+      <div class="hf-side">
+        <div class="tui-item tui-item--src-6 hf-hover">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">cli-web: hand a lane to the desktop app</span>
+            <button class="tui-item-btn" type="button">desktop</button><button class="tui-item-btn" type="button">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/claude-cli-web · 4m · 512KB · live elsewhere</div>
+        </div>
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">TKT-0572 · round trip measured</span>
+            <button class="tui-item-btn" type="button">desktop</button><button class="tui-item-btn" type="button">pin</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/claude-cli-web · 2m · 88KB · attached</div>
+        </div>
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">HBDEV-2908 · package-import copy path</span>
+            <button class="tui-item-btn" type="button">desktop</button><button class="tui-item-btn" type="button">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/om · 2d · 1.4MB</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="hf-note"><b>`desktop` — the lane this page hosts, and a stopped lane.</b> Drawn on every
+      Claude row the page can hand over: held here (the PTY stops first), or stopped (nothing to stop). It is
+      not drawn on another machine's row (that machine's app is the one that can take it), on an archived row,
+      on a lane a terminal owns, or on a lane outside the home store — a control appears only when it can act,
+      and each of those refusals is named instead.</p>
+      <p class="hf-note"><b>The verb is the destination</b>, the counterpart of `pin`/`archive`: `desktop`
+      sends the lane to the app, `take back` brings it home. No glyph, no colour, the one
+      <span class="hf-k">.tui-item-btn</span>.</p>
+    </div>
+  </div>
+
+  <div class="hf-cols" style="margin-top:26px">
+    <div class="hf-frame hf-frame--main">
+      <div class="hf-side">
+        <div class="tui-item tui-item--src-6 hf-hover">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">cli-web: hand a lane to the desktop app</span>
+            <button class="tui-item-btn" type="button">take back</button><button class="tui-item-btn" type="button">archive</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/claude-cli-web · 4m · 512KB · in the desktop app</div>
+        </div>
+        <div class="tui-item tui-item--src-6">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">cli-web: hand a lane to the desktop app</span>
+            <button class="tui-item-btn" type="button" disabled>taking back…</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/claude-cli-web · 4m · 512KB · taking back…</div>
+        </div>
+        <div class="tui-item tui-item--src-6 hf-hover">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">TKT-0572 · round trip measured</span>
+            <button class="tui-item-btn" type="button" disabled>handing over…</button></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">macmini</span></div>
+          <div class="tui-meta">…/claude-cli-web · 2m · 88KB · handing over…</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="hf-note"><b>`take back` — the row the app is hosting.</b> The one state word changes with it:
+      a lane live in another process on this machine says <b>`in the desktop app`</b> when the CLI's own host
+      record names the app, and keeps <b>`live elsewhere`</b> for anything else that holds it. The dot stays
+      the existing ringed <span class="hf-k">tui-dot--live</span> — one state, encoded as it always was.</p>
+      <p class="hf-note"><b>In flight</b> the action says its verb and goes unmade (the Button's disabled law,
+      kept visible), and the same word rides the meta line in the state word's place — handing over lands the
+      row at `in the desktop app`, taking back lands it at `attached`.</p>
+    </div>
+  </div>
+
+  <span class="hf-cap">04 · The refusals — each one names what holds the lane</span>
+  <ul class="hf-rules">
+    <li><b>A turn is running.</b> <span class="hf-k">desktop</span> is refused with the reason, and nothing is
+    stopped: <i>running a turn right now — the app would resume it mid-turn; hand it over when it is idle.</i></li>
+    <li><b>The app still holds it.</b> <span class="hf-k">take back</span> answers in the banner, naming the
+    holder, with the one act that can change it: <i>still held by the desktop app — it cannot be taken back
+    while that process runs</i>, and beside it the banner's own button <b>`End that host`</b>, whose
+    consequence is stated: <i>the app records the ended host as an interrupted session</i>. A lane that has
+    gone idle has no host at all and comes back with no refusal and no button.</li>
+    <li><b>A terminal owns it.</b> Neither act is drawn; the row says <span class="hf-k">live elsewhere</span>.
+    Ending that process is the user's, not this page's.</li>
+    <li><b>Not the home store.</b> An account seat's lane is refused by name:
+    <i>this lane lives in &lt;root&gt;, and the desktop app reads &lt;home&gt; only — it cannot see the
+    transcript there.</i></li>
+    <li><b>Another machine's lane.</b> Unchanged: the row opens on the peer's own page, and that machine's
+    service is the one that can hand its lane over.</li>
+  </ul>
+
+  <span class="hf-cap">05 · The amendment (design system first, then the copies)</span>
+  <p class="hf-spec"><b>SessionItem.prompt.md</b> — the action list gains its fifth entry, after
+  <span class="hf-k">split</span>: <b>`desktop` | `take back`</b> (a Claude row whose host can change: the
+  home store, not archived, nothing else holding it — `desktop` where this page hosts it or it is stopped,
+  `take back` where this machine's desktop app hosts it), one <span class="hf-k">.tui-item-btn</span>, no
+  colour and no glyph. The state-word rule gains <b>`in the desktop app`</b> as one more word in the set that
+  ends the meta line, beside `attached`, `on &lt;machine&gt;` and `live elsewhere`.</p>
+  <p class="hf-spec"><b>No CSS, no token, no component.</b> The bundle is unchanged, so nothing is re-copied
+  into <span class="hf-k">_ds/</span> — this canvas and the prompt are the whole system-side change.</p>
+
+  <span class="hf-cap">06 · What is reused, and what the page binds</span>
+  <ul class="hf-rules">
+    <li><span class="hf-k">.tui-item-btn</span> — the row action, the same style as tag · pin · archive ·
+    split, text only, discovered by hover, visible while busy.</li>
+    <li><span class="hf-k">.tui-dot--live</span> — unchanged; the app-hosted row is a lane live in another
+    process, which is exactly what that dot already means.</li>
+    <li><span class="hf-k">.tui-banner</span> + <span class="hf-k">.tui-btn--sm</span> — the refusal, with
+    the one act that can change it, the shape `fork` and `resume` refusals already use.</li>
+    <li><b>Rule 6</b> (a control exists only when it can act): the server decides per row between
+    <span class="hf-k">desktop</span>, <span class="hf-k">take back</span> and nothing, and the page draws
+    what it is told. <b>Rule 5</b>: the state stays triple-encoded — dot, word, weight.</li>
+    <li><b>Rules 10 and 13 untouched</b>: archive and pin still reach the app's own state, and the handoff
+    moves no row in the list.</li>
+  </ul>
+
+  <span class="hf-cap">The decision</span>
+  <p class="hf-p">One action, two labels, one new state word, no new component, and a refusal that names the
+  holder rather than guessing. The labels are the design's own voice — <b>`desktop`</b> and
+  <b>`take back`</b> — and are the cheapest thing here to change if the owner wants another word.</p>
+
+</div>
+</body>
+</html>

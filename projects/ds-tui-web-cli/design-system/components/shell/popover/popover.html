@@ -1,0 +1,68 @@
+<!-- @dsCard group="Shell" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popover</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Shell · Popover</div>
+<p class="sp-h">A raised frame anchored to the door that opened it — the start block's home.</p>
+<p class="sp-note">Since the block left the column (popup.dc.html, direction A, 2026-09-16), the start
+form lives here: card ground, one hairline, the system's one shadow, anchored under the head. It is
+<b>non-modal</b> — the desk is never dimmed and the drop overlay (z 10) stays the only surface that
+claims the window. <code>Escape</code> or a click outside dismisses it; focus enters on open and returns
+to the door on close; a start in flight holds it, because the block's note line inside is the act's
+reporting seat.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">Open — the start block in its frame, anchored under the head</span>
+  <div class="sp-frame" style="width:312px">
+    <aside class="tui-side" style="height:380px">
+      <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><button class="tui-btn tui-btn--sm" type="button" aria-expanded="true" aria-controls="newpop">New</button><button class="tui-btn tui-btn--sm" type="button" aria-expanded="false">filter</button><span class="tui-host">om-23</span>
+        <div id="newpop" class="tui-pop tui-pop--head">
+          <div class="tui-new">
+            <span class="tui-cap">Start a session on</span>
+            <select class="tui-select" aria-label="Start a session on">
+              <option>Claude · gateway</option><option>Claude · ali.m</option>
+              <option selected>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option>
+            </select>
+            <input class="tui-field" placeholder="working directory — default C:/om/Codes" spellcheck="false">
+            <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+            <div class="tui-note tui-new-note"></div>
+          </div>
+        </div>
+      </header>
+      <div class="tui-list">
+        <div class="tui-sect"><span>All sessions</span><span>3</span></div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+        </div>
+        <div class="tui-item">
+          <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Gate 15 lock loser kills the winner</span></div>
+          <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+          <div class="tui-meta">…/CoreDaemon · 2h · live elsewhere</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The frame takes no column pixels — it floats over the list.
+  The block inside drops its own padding and hairline (<code>.tui-pop .tui-new</code>): the frame owns
+  the padding and the edge. While a start runs the note line reports in place and the primary goes
+  unmade; success closes the popover by itself and the starting row carries it from there.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The frame, stated</span>
+  <div class="sp-frame" style="width:312px;padding:16px">
+    <div class="tui-pop" style="position:static;display:block">
+      <div class="tui-note" style="color:var(--tui-dim);margin:0">.tui-pop — card ground · one hairline ·
+      <code>--tui-shadow</code> · radius <code>--tui-r-2</code> · padding <code>--tui-s-3</code></div>
+    </div>
+  </div>
+</div>
+
+</body></html>

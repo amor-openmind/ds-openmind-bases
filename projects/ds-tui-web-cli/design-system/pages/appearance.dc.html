@@ -1,0 +1,214 @@
+<!-- @dsCard group="Redesign" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appearance — System / Light / Dark</title>
+<style>
+  /* APPEARANCE — the TUI gains System / Light / Dark. The control is a three-segment mono control in
+     the top bar; System follows the OS via prefers-color-scheme, the choice persists.
+     The TERMINAL FOLLOWS THE MODE: light mode gets a light terminal with its own ANSI table
+     (One-Light family). If the terminal must stay dark in light mode it is a one-line change. */
+  *{box-sizing:border-box}
+  body{margin:0;padding:20px;background:#dfe2e8;font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c2430}
+  .cap{font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#5c6675;margin:0 0 8px}
+  .row{display:flex;gap:20px;align-items:flex-start}
+  .frame{flex:1;min-width:0;border:1px solid #c9ced8;border-radius:12px;overflow:hidden;
+         box-shadow:0 2px 6px rgba(28,36,48,.08),0 14px 34px rgba(28,36,48,.10)}
+  /* ---------- LIGHT ---------- */
+  .app{height:560px;display:flex;font:13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .light{background:#f4f5f7;color:#1c2430}
+  .light .side{width:270px;flex:none;display:flex;flex-direction:column;background:#fff;border-right:1px solid #e3e6ec}
+  .light .head{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid #e3e6ec}
+  .light .mark{width:22px;height:22px;border-radius:6px;background:#16202e;color:#fff;display:flex;align-items:center;justify-content:center;font:700 10px ui-monospace,Consolas,monospace}
+  .light .brand{font:650 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;flex:1}
+  .light .pill{font:600 10px ui-monospace,Consolas,monospace;color:#274b8f;background:#e8f0fe;border:1px solid #cdddf8;border-radius:99px;padding:2px 8px}
+  .light .new{padding:12px 16px 14px;border-bottom:1px solid #e3e6ec;display:flex;flex-direction:column;gap:8px}
+  .light .lbl{font:600 10px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8a93a3}
+  .light .in,.light .sel{background:#f7f8fa;border:1px solid #dfe3ea;border-radius:8px;color:#1c2430;
+        font:12px ui-monospace,Consolas,monospace;padding:8px 10px;appearance:none;width:100%}
+  .light .btn{width:100%;background:#16202e;border:0;border-radius:8px;color:#fff;font:600 12.5px system-ui,sans-serif;padding:8px 0}
+  .light .list{flex:1;overflow:hidden}
+  .light .sect{padding:7px 16px;background:#f7f8fa;border-bottom:1px solid #e3e6ec;display:flex;justify-content:space-between;
+        font:600 10px ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#8a93a3}
+  .light .item{padding:9px 16px 10px;border-bottom:1px solid #eef0f4;border-left:3px solid transparent}
+  .light .item.on{background:#eaf1ff;border-left-color:#2f6bff}
+  .light .r1{display:flex;align-items:center;gap:8px;min-width:0}
+  .light .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px system-ui,sans-serif;letter-spacing:-.01em}
+  .light .age{font:10.5px ui-monospace,Consolas,monospace;color:#98a1b0}
+  .light .chips{margin-top:5px;display:flex;gap:4px}
+  .light .c{font:10px ui-monospace,Consolas,monospace;border-radius:99px;padding:1px 7px;border:1px solid}
+  .light .c.h{color:#8a4a17;background:#fdf0e4;border-color:#f2d9c0}
+  .light .c.x{color:#0f6d61;background:#e4f6f3;border-color:#c4e8e2}
+  .light .c.p{color:#4a5568;background:#f2f4f7;border-color:#e0e4ea}
+  .light .c.m{color:#274b8f;background:#e8f0fe;border-color:#cdddf8}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.okl{background:#2f9e63;box-shadow:0 0 0 3px rgba(47,158,99,.15)}
+  .dot.gonel{background:#fff;border:1.5px solid #b3bac6}
+  /* ---------- shared main / bar ---------- */
+  main{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px;gap:10px}
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;font:12px system-ui,sans-serif}
+  .light .bar{background:#fff;border:1px solid #e3e6ec;color:#6d7686}
+  .bar .st{display:flex;align-items:center;gap:7px;font-weight:600}
+  .light .bar .st{color:#1c2430}
+  .bar .sub{font:11px ui-monospace,Consolas,monospace}
+  .light .bar .sub{color:#98a1b0}
+  .bar .sp{flex:1}
+  .bb{border-radius:7px;font:600 11.5px system-ui,sans-serif;padding:5px 11px;cursor:pointer}
+  .light .bb{background:#fff;border:1px solid #dfe3ea;color:#1c2430}
+  .light .bb.p{background:#16202e;border-color:#16202e;color:#fff}
+  /* ---------- appearance control (both modes) ---------- */
+  .appear{display:inline-flex;border-radius:8px;overflow:hidden;flex:none}
+  .appear b{font:600 10.5px ui-monospace,Consolas,monospace;letter-spacing:.04em;padding:4px 10px;border:1px solid;border-left-width:0}
+  .appear b:first-child{border-left-width:1px;border-top-left-radius:8px;border-bottom-left-radius:8px}
+  .appear b:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
+  .light .appear b{border-color:#dfe3ea;background:#fff;color:#6d7686}
+  .light .appear b.on{background:#16202e;border-color:#16202e;color:#fff}
+  /* ---------- terminals ---------- */
+  .tw{flex:1;min-height:0;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;border:1px solid}
+  .light .tw{background:#fbfbfd;border-color:#dfe3ea;box-shadow:0 1px 2px rgba(28,36,48,.05)}
+  .light .tw .top{display:flex;gap:7px;align-items:center;padding:8px 12px;background:#f3f4f7;border-bottom:1px solid #e6e9ef}
+  .light .tw .top .t{font:11px ui-monospace,Consolas,monospace;color:#8a93a3;margin-left:5px}
+  .light .tl{width:9px;height:9px;border-radius:50%;background:#d7dbe2}
+  .light .term{flex:1;padding:12px 14px;background:#fbfbfd;font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden;color:#24292f}
+  .light .g{color:#7d8590}.light .w{color:#11161d}.light .b{color:#0969da}.light .cy{color:#116d78}.light .gn{color:#116329}
+  .light .cursor{background:#24292f;color:#fbfbfd}
+  /* ---------- DARK ---------- */
+  .dark{background:#12151b;color:#d7dbe2}
+  .dark .side{width:270px;flex:none;display:flex;flex-direction:column;background:#171b22;border-right:1px solid #232936}
+  .dark .head{display:flex;align-items:center;gap:9px;padding:14px 16px;border-bottom:1px solid #232936}
+  .dark .mark{width:22px;height:22px;border-radius:6px;background:#16202e;color:#fff;display:flex;align-items:center;justify-content:center;font:700 10px ui-monospace,Consolas,monospace}
+  .dark .brand{font:650 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;flex:1;color:#eef1f5}
+  .dark .pill{font:600 10px ui-monospace,Consolas,monospace;color:#9cc0ff;background:#1a2740;border:1px solid #2b4368;border-radius:99px;padding:2px 8px}
+  .dark .new{padding:12px 16px 14px;border-bottom:1px solid #232936;display:flex;flex-direction:column;gap:8px}
+  .dark .lbl{font:600 10px ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:#68717e}
+  .dark .in,.dark .sel{background:#0c0f14;border:1px solid #2a3242;border-radius:8px;color:#d7dbe2;
+        font:12px ui-monospace,Consolas,monospace;padding:8px 10px;appearance:none;width:100%}
+  .dark .btn{width:100%;background:#4c8dff;border:0;border-radius:8px;color:#fff;font:600 12.5px system-ui,sans-serif;padding:8px 0}
+  .dark .list{flex:1;overflow:hidden}
+  .dark .sect{padding:7px 16px;background:#1b2029;border-bottom:1px solid #232936;display:flex;justify-content:space-between;
+        font:600 10px ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:#7b8492}
+  .dark .item{padding:9px 16px 10px;border-bottom:1px solid #1b2029;border-left:3px solid transparent}
+  .dark .item.on{background:#17233a;border-left-color:#4c8dff}
+  .dark .r1{display:flex;align-items:center;gap:8px;min-width:0}
+  .dark .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 12.5px system-ui,sans-serif;letter-spacing:-.01em;color:#e6eaf0}
+  .dark .age{font:10.5px ui-monospace,Consolas,monospace;color:#5d6673}
+  .dark .chips{margin-top:5px;display:flex;gap:4px}
+  .dark .c{font:10px ui-monospace,Consolas,monospace;border-radius:99px;padding:1px 7px;border:1px solid}
+  .dark .c.h{color:#c9a274;background:#2b2119;border-color:#4a3526}
+  .dark .c.x{color:#8fd8ce;background:#152624;border-color:#274743}
+  .dark .c.p{color:#aab4c4;background:#1d222b;border-color:#2a3242}
+  .dark .c.m{color:#9cc0ff;background:#172238;border-color:#2b4368}
+  .dot.okd{background:#4ecb84;box-shadow:0 0 0 3px rgba(78,203,132,.16)}
+  .dot.goned{background:transparent;border:1.5px solid #4a525e}
+  .dark .bar{background:#171b22;border:1px solid #232936;color:#7b8492}
+  .dark .bar .st{color:#aab4c4}
+  .dark .bar .sub{color:#5d6673}
+  .dark .bb{background:#1d222b;border:1px solid #2a3242;color:#d7dbe2}
+  .dark .bb.p{background:#4c8dff;border-color:#4c8dff;color:#fff}
+  .dark .appear b{border-color:#2a3242;background:#0c0f14;color:#7b8492}
+  .dark .appear b.on{background:#4c8dff;border-color:#4c8dff;color:#fff}
+  .dark .tw{background:#0f1216;border-color:#232936}
+  .dark .tw .top{display:flex;gap:7px;align-items:center;padding:8px 12px;background:#151a21;border-bottom:1px solid #232936}
+  .dark .tw .top .t{font:11px ui-monospace,Consolas,monospace;color:#7b8492;margin-left:5px}
+  .dark .tl{width:9px;height:9px;border-radius:50%;background:#2c333d}
+  .dark .term{flex:1;padding:12px 14px;background:#0f1216;font:12.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden;color:#d7dbe2}
+  .dark .g{color:#5d6673}.dark .w{color:#eef1f5}.dark .b{color:#61afef}.dark .cy{color:#56b6c2}.dark .gn{color:#98c379}
+  .dark .cursor{background:#d7dbe2;color:#0f1216}
+</style>
+</head>
+<body>
+<p class="cap">Appearance — the switcher (System follows the OS) · Left: Light · Right: Dark</p>
+<div class="row">
+  <!-- LIGHT -->
+  <div class="frame"><div class="app light">
+    <aside class="side">
+      <header class="head"><span class="mark">&gt;_</span><span class="brand">CLI sessions</span><span class="pill">om-23</span></header>
+      <div class="new">
+        <span class="lbl">Start a session on</span>
+        <select class="sel"><option>Claude · gateway</option><option>Claude · ali.m</option><option selected>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option></select>
+        <input class="in" placeholder="working directory — default C:/om/Codes">
+        <button class="btn">Start session</button>
+      </div>
+      <div class="list">
+        <div class="sect"><span>All sessions</span><span>9</span></div>
+        <div class="item on">
+          <div class="r1"><span class="dot okl"></span><span class="nm">Real Claude/Codex CLI sessions in TUI</span><span class="age">4m</span></div>
+          <div class="chips"><span class="c h">claude</span><span class="c p">alireza.morabbi</span><span class="c m">om-23</span></div>
+        </div>
+        <div class="item">
+          <div class="r1"><span class="dot gonel"></span><span class="nm">GSI import blocked by open exe handle</span><span class="age">5h</span></div>
+          <div class="chips"><span class="c x">codex</span><span class="c p">alireza.morabbi</span><span class="c m">macmini</span></div>
+        </div>
+        <div class="item">
+          <div class="r1"><span class="dot gonel"></span><span class="nm">MDS status report HBDEV-2910 — PDF v2</span><span class="age">1d</span></div>
+          <div class="chips"><span class="c h">claude</span><span class="c p">ali.m</span><span class="c m">om-26</span></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <div class="bar"><span class="st"><span class="dot okl"></span> Running</span><span class="sub">C:/om/Codes · claude · alireza.morabbi</span><span class="sp"></span>
+        <span class="appear"><b>System</b><b class="on">Light</b><b>Dark</b></span>
+        <button class="bb p">End session</button></div>
+      <div class="tw"><div class="top"><span class="tl"></span><span class="tl"></span><span class="tl"></span><span class="t">claude — C:/om/Codes</span></div>
+        <div class="term"><span class="g">╭───────────────────────────────────────────────────────╮</span>
+<span class="g">│</span> <span class="w">✻ Welcome to the CLI</span>                                 <span class="g">│</span>
+<span class="g">╰───────────────────────────────────────────────────────╯</span>
+
+<span class="b">❯</span> give the tui an appearance setting
+<span class="cy">✻</span> Thinking… <span class="g">(2s)</span>
+<span class="gn">●</span> Edit(index.html)  <span class="g">appearance: System · Light · Dark</span>
+<span class="cy">✻</span> The terminal follows the mode — in light it carries the One-Light
+  ANSI table; the choice persists and System reads the OS.
+<span class="b">❯</span> <span class="cursor"> </span></div>
+      </div>
+    </main>
+  </div></div>
+  <!-- DARK -->
+  <div class="frame"><div class="app dark">
+    <aside class="side">
+      <header class="head"><span class="mark">&gt;_</span><span class="brand">CLI sessions</span><span class="pill">om-23</span></header>
+      <div class="new">
+        <span class="lbl">Start a session on</span>
+        <select class="sel"><option>Claude · gateway</option><option>Claude · ali.m</option><option selected>Claude · alireza.morabbi</option><option>Codex · alireza.morabbi</option></select>
+        <input class="in" placeholder="working directory — default C:/om/Codes">
+        <button class="btn">Start session</button>
+      </div>
+      <div class="list">
+        <div class="sect"><span>All sessions</span><span>9</span></div>
+        <div class="item on">
+          <div class="r1"><span class="dot okd"></span><span class="nm">Real Claude/Codex CLI sessions in TUI</span><span class="age">4m</span></div>
+          <div class="chips"><span class="c h">claude</span><span class="c p">alireza.morabbi</span><span class="c m">om-23</span></div>
+        </div>
+        <div class="item">
+          <div class="r1"><span class="dot goned"></span><span class="nm">GSI import blocked by open exe handle</span><span class="age">5h</span></div>
+          <div class="chips"><span class="c x">codex</span><span class="c p">alireza.morabbi</span><span class="c m">macmini</span></div>
+        </div>
+        <div class="item">
+          <div class="r1"><span class="dot goned"></span><span class="nm">MDS status report HBDEV-2910 — PDF v2</span><span class="age">1d</span></div>
+          <div class="chips"><span class="c h">claude</span><span class="c p">ali.m</span><span class="c m">om-26</span></div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <div class="bar"><span class="st"><span class="dot okd"></span> Running</span><span class="sub">C:/om/Codes · claude · alireza.morabbi</span><span class="sp"></span>
+        <span class="appear"><b>System</b><b>Light</b><b class="on">Dark</b></span>
+        <button class="bb p">End session</button></div>
+      <div class="tw"><div class="top"><span class="tl"></span><span class="tl"></span><span class="tl"></span><span class="t">claude — C:/om/Codes</span></div>
+        <div class="term"><span class="g">╭───────────────────────────────────────────────────────╮</span>
+<span class="g">│</span> <span class="w">✻ Welcome to the CLI</span>                                 <span class="g">│</span>
+<span class="g">╰───────────────────────────────────────────────────────╯</span>
+
+<span class="b">❯</span> give the tui an appearance setting
+<span class="cy">✻</span> Thinking… <span class="g">(2s)</span>
+<span class="gn">●</span> Edit(index.html)  <span class="g">appearance: System · Light · Dark</span>
+<span class="cy">✻</span> The terminal follows the mode — in light it carries the One-Light
+  ANSI table; the choice persists and System reads the OS.
+<span class="b">❯</span> <span class="cursor"> </span></div>
+      </div>
+    </main>
+  </div></div>
+</div>
+</body>
+</html>

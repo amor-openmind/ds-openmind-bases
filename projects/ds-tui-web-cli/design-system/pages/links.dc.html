@@ -1,0 +1,384 @@
+<!-- @dsCard group="Pages" -->
+<!doctype html>
+<html lang="en" data-tui-appearance="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session links — a URL that opens a session in the TUI web</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* canvas chrome only — layout for this document, never a product surface */
+  body{display:block;padding:32px 40px 64px;background:var(--tui-bg)}
+  .lk-wrap{max-width:1060px;margin:0 auto}
+  .lk-eyebrow{font:600 10px var(--tui-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tui-accent)}
+  h1{font:600 20px/1.3 var(--tui-mono);color:var(--tui-strong);margin:8px 0 6px;letter-spacing:-.01em}
+  .lk-lede{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 18px}
+  .lk-lede b{color:var(--tui-text);font-weight:600}
+  .lk-bar{display:flex;align-items:center;gap:14px;margin:0 0 30px}
+  .lk-bar .lk-note{margin:0}
+  .lk-cap{display:block;font:600 10.5px var(--tui-mono);letter-spacing:.12em;text-transform:uppercase;
+          color:var(--tui-faint);border-top:1px solid var(--tui-line);padding-top:12px;margin:36px 0 14px}
+  .lk-h{font:600 13px var(--tui-mono);color:var(--tui-text);margin:0 0 8px}
+  .lk-p{font:400 13px/1.7 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0 0 16px}
+  .lk-p b{color:var(--tui-text);font-weight:600}
+  .lk-cols{display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+  .lk-frame{border:1px solid var(--tui-line);border-radius:var(--tui-r-2);overflow:hidden;background:var(--tui-panel);flex:none}
+  .lk-frame--main{background:var(--tui-bg)}
+  .lk-note{font:400 11.5px/1.62 var(--tui-mono);color:var(--tui-faint);margin:10px 0 0;max-width:420px}
+  .lk-note b{color:var(--tui-dim);font-weight:600}
+  ul.lk-rules{font:400 13px/1.75 var(--tui-sans);color:var(--tui-dim);max-width:80ch;margin:0;padding-left:18px}
+  ul.lk-rules b{color:var(--tui-text);font-weight:600}
+  li{margin-bottom:4px}
+  .lk-k{font:400 11.5px var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+       border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:1px 5px;white-space:nowrap}
+  .lk-pre{font:400 12px/1.9 var(--tui-mono);color:var(--tui-text);background:var(--tui-field);
+          border:1px solid var(--tui-line);border-radius:var(--tui-r-1);padding:12px 14px;margin:0 0 14px;
+          max-width:860px;overflow:auto;white-space:pre-wrap}
+  .lk-pre i{color:var(--tui-faint);font-style:normal}
+  .lk-pre b{color:var(--tui-text);font-weight:600}
+  .lk-spec{font:400 12.5px/1.9 var(--tui-mono);color:var(--tui-dim);max-width:92ch;margin:0}
+  .lk-spec b{color:var(--tui-text);font-weight:600}
+  /* canvas-only: a row drawn mid-hover, statically (the buttons' opacity rule needs :hover) */
+  .lk-hover .tui-item-btn{opacity:1}
+  .lk-hover{box-shadow:inset 0 0 0 9999px var(--tui-src-veil-hover)}
+  /* canvas-only: the 220px minimum, drawn to scale */
+  .lk-side220{width:220px}
+  /* canvas-only: the flash frame's control already relabelled */
+  .lk-copied{color:var(--tui-warn);border-color:var(--tui-warn-line)}
+  .lk-sep{border:0;border-top:1px solid var(--tui-line-faint);margin:28px 0}
+</style>
+</head>
+<body>
+<div class="lk-wrap">
+
+  <div class="lk-eyebrow">TUI Web CLI · Session links</div>
+  <h1>Session links — a URL that opens a session in the TUI web</h1>
+  <p class="lk-lede">The owner's ask, 2026-09-16: <b>“need to have session links for session that opens it
+  in the tui web”</b>. So: one link per session, which — followed from anywhere — lands on this page with
+  that session opening. <b>§01 fixes the contract</b> (the URL, and what following it does — this part is
+  the same in every direction). <b>§02 brings three directions</b> for the one visible question: where a
+  link is minted. <b>§03 measures what each direction costs</b>; <b>§04 draws the states</b> a link can
+  land in; <b>§05–06</b> say where the work lands and what is reused. <b>Recommended: Direction A</b> —
+  the bar mints the link for the session in front, and the address bar already <i>is</i> the link. The row
+  action (B, and C on top) is the upgrade if minting an <i>unopened</i> session's link turns out to
+  matter; its measured price is in §03.</p>
+
+  <div class="lk-bar">
+    <span class="tui-appear" role="group" aria-label="Canvas appearance">
+      <button type="button" data-m="system">System</button>
+      <button type="button" data-m="light" class="on">Light</button>
+      <button type="button" data-m="dark">Dark</button>
+    </span>
+    <span class="lk-note" style="margin:0">canvas control — the product's own control is the Appearance
+    component; this one stamps <span class="lk-k">data-tui-appearance</span> on the canvas's
+    <span class="lk-k">&lt;html&gt;</span> so both modes can be judged here.</span>
+  </div>
+
+  <span class="lk-cap">01 · The link itself — the contract (every direction carries this)</span>
+  <p class="lk-p">The link is the address bar, nothing beside it: a page URL plus one parameter naming the
+  session. It follows the service's own addressing — the token is how every remote address already
+  works, and the profile root is what makes a resume find the transcript.</p>
+  <div class="lk-pre">http://om-23:7681/?session=claude:91af2c3e-8d1b-4f6a-9c2e-5b7d0e4a1f38
+http://om-23:7681/?session=claude:91af2c3e-…&amp;root=C:/Users/Ali/.claudium/profiles/ali.m/claude
+http://macmini:7680/?session=codex:01994c1e-2b7f-7c31-9a44-8e6f2d5a0b77&amp;token=…
+<i>a bare uuid reads as claude; root= only when the session lives in an isolated profile root;</i>
+<i>token= rides exactly when the page holds one (remote pages always do, loopback may not)</i></div>
+  <ul class="lk-rules">
+    <li><b>Following the link is the row click, unchanged.</b> Attach here if this service already holds
+    the session; resume it if it is on disk (in its own root, the seat chip carrying the profile); the
+    existing live-elsewhere confirm stands exactly as it does today; an id this machine does not know
+    lands in §04(c) rather than starting anything blind.</li>
+    <li><b>The address bar is the link.</b> While a session is attached the page keeps
+    <span class="lk-k">?session=…</span> in the URL (<span class="lk-k">history.replaceState</span> — no
+    history spam): a refresh re-opens the same session, a bookmark is a link, and the address bar itself
+    is copyable. This is true in every direction — the bar control in A is that same URL, one click.</li>
+    <li><b>A link names one machine, by nature.</b> The store it opens from is local to the service in
+    its host. The link says so out loud — the host is in its origin — and §04(c) says it again when the
+    id is not found here.</li>
+    <li><b>The minted link names the machine, not the tab.</b> <i>Added 2026-09-16 by owner direction A,
+    after the om-26 report.</i> A tab opened on the loopback address mints a link to the loopback
+    address — and on any other machine that address names that machine, which runs the same service with
+    its own sessions, so the link silently opens the wrong one. From a loopback tab,
+    <span class="lk-k">Copy link</span> therefore mints the <b>machine-addressed form</b>: the host is
+    the machine's portable address (the tailnet address the service itself advertises), and the token
+    the server requires rides it. The address bar stays same-origin by construction — a browser cannot
+    rewrite a tab's own origin — so from a loopback tab the bar keeps naming the session while the
+    button hands over the machine-addressed URL.</li>
+  </ul>
+
+  <span class="lk-cap">02 · Directions — where a link is minted</span>
+
+  <p class="lk-h">A · the bar mints the link for the session in front <span class="lk-k">recommended</span></p>
+  <p class="lk-p">One control in the bar, beside Reconnect and End session, present while a session is
+  attached (rule 6: it exists when it can act, and only then). It copies the address bar — which, by §01,
+  is the attached session's link; from a loopback tab it hands over §01's machine-addressed form
+  instead. The list is untouched; nothing new to learn on a row.</p>
+  <div class="lk-cols">
+    <div>
+      <div class="lk-frame" style="width:720px">
+        <div class="tui-bar" style="border-radius:0;border:0;border-bottom:var(--tui-hair)">
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span><span>Running</span></span>
+          <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+          <span class="tui-bar-sp"></span>
+          <span class="tui-appear" role="group"><button type="button">System</button><button type="button" class="on">Light</button><button type="button">Dark</button></span>
+          <button class="tui-btn tui-btn--sm" type="button">Copy link</button>
+          <button class="tui-btn tui-btn--sm" type="button">End session</button>
+        </div>
+        <div class="tui-term-wrap" style="border-radius:0;border:0">
+          <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+          <div style="height:54px;background:var(--tui-term-bg)"></div>
+        </div>
+      </div>
+      <p class="lk-note">at rest — attached, healthy. <b>Copy link</b> sits with the session's own verbs;
+      its <span class="lk-k">title</span> carries the full URL before the click ever happens.</p>
+    </div>
+    <div>
+      <div class="lk-frame" style="width:720px">
+        <div class="tui-bar" style="border-radius:0;border:0;border-bottom:var(--tui-hair)">
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span><span>Running</span></span>
+          <span class="tui-origin">C:/om/Codes · claude · alireza.morabbi</span>
+          <span class="tui-bar-sp"></span>
+          <span class="tui-appear" role="group"><button type="button">System</button><button type="button" class="on">Light</button><button type="button">Dark</button></span>
+          <button class="tui-btn tui-btn--sm lk-copied" type="button">Copied</button>
+          <button class="tui-btn tui-btn--sm" type="button">End session</button>
+        </div>
+        <div class="tui-term-wrap" style="border-radius:0;border:0">
+          <div class="tui-term-strip"><i></i><i></i><i></i><span class="t">claude — C:/om/Codes — alireza.morabbi</span></div>
+          <div style="height:54px;background:var(--tui-term-bg)"></div>
+        </div>
+      </div>
+      <p class="lk-note">after the click — the control's own label answers, <b>Copied</b>, for 1.4 s, and
+      returns. The <span class="lk-k">--warn</span> ink is the canvas marking the flash; the landed form
+      is the same label swap in the button's normal ink — no banner (success is never a notice), no toast,
+      no colour token spent.</p>
+    </div>
+  </div>
+
+  <hr class="lk-sep">
+
+  <p class="lk-h">B · the row mints any row's link</p>
+  <p class="lk-p">A fourth row action — <span class="lk-k">link</span> — so any session's URL can be taken
+  without opening it: no resume side effect, no live-elsewhere confirm in the way. The price is the title
+  line, and §03 measures it: the fourth action is paid on <b>every</b> row, hover or not, because row
+  actions reserve their space (the pinning rule: revealing them never reflows the title).</p>
+  <div class="lk-cols">
+    <div>
+      <div class="lk-frame" style="width:312px">
+        <div class="tui-list">
+          <div class="tui-item lk-hover" style="background:var(--tui-src-2)">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span>
+              <button class="tui-item-btn" type="button">tag</button><button class="tui-item-btn" type="button">link</button><button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">alireza.morabbi</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB · attached</div>
+          </div>
+          <div class="tui-item" style="background:var(--tui-src-11)">
+            <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+            <div class="tui-meta">…/GenericStructureImport · 5h · 388KB</div>
+          </div>
+        </div>
+      </div>
+      <p class="lk-note">312px (the default sidebar): the hovered row shows <b>tag · link · pin ·
+      archive</b>; at rest the space is held but the title pays for it either way — the second row, at
+      rest, keeps only the width the four actions leave.</p>
+    </div>
+    <div>
+      <div class="lk-frame lk-side220">
+        <div class="tui-list">
+          <div class="tui-item lk-hover" style="background:var(--tui-src-2)">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span>
+              <button class="tui-item-btn" type="button">tag</button><button class="tui-item-btn" type="button">link</button><button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-meta">C:/om/Codes · 4m · 512KB</div>
+          </div>
+        </div>
+      </div>
+      <p class="lk-note">220px (the sidebar's own minimum, drawn to scale): <b>the title is gone</b> — 0px,
+      measured. The row's identity line (rule 7) is what the fourth action spends. This frame is the
+      argument for A.</p>
+    </div>
+  </div>
+
+  <hr class="lk-sep">
+
+  <p class="lk-h">C · both — the bar for the session in front, the row for any row</p>
+  <div class="lk-cols">
+    <div>
+      <div class="lk-frame" style="width:312px">
+        <div class="tui-list">
+          <div class="tui-item lk-hover" style="background:var(--tui-src-2)">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Gate 15 lock loser kills the winner</span>
+              <button class="tui-item-btn" type="button">tag</button><button class="tui-item-btn" type="button">link</button><button class="tui-item-btn" type="button">pin</button><button class="tui-item-btn" type="button">archive</button></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">gateway</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">…/CoreDaemon · 2h · 1.1MB · live elsewhere</div>
+          </div>
+        </div>
+      </div>
+      <p class="lk-note">the row side — identical to B, price included.</p>
+    </div>
+    <div>
+      <div class="lk-frame" style="width:420px">
+        <div class="tui-bar" style="border-radius:0;border:0;border-bottom:var(--tui-hair)">
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span><span>Running</span></span>
+          <span class="tui-origin">C:/om/Codes · claude · gateway</span>
+          <span class="tui-bar-sp"></span>
+          <button class="tui-btn tui-btn--sm" type="button">Copy link</button>
+          <button class="tui-btn tui-btn--sm" type="button">End session</button>
+        </div>
+        <div style="height:30px;background:var(--tui-term-bg)"></div>
+      </div>
+      <p class="lk-note">the bar side — identical to A. <b>What C buys:</b> a link for a session that is
+      <i>not</i> open — say the one marked live elsewhere, where opening first would raise the resume
+      confirm. That is the whole difference from A, and §03 is its price.</p>
+    </div>
+  </div>
+
+  <span class="lk-cap">03 · The arithmetic (measured 2026-09-16, Chromium, light, the system's own CSS)</span>
+  <ul class="lk-rules">
+    <li><b>Row action widths, 10px micro:</b> <span class="lk-k">tag</span> 32 ·
+    <span class="lk-k">link</span> 33 · <span class="lk-k">pin</span> 32 · <span class="lk-k">unpin</span> 43 ·
+    <span class="lk-k">archive</span> 49 px. With the row's 8px gaps, a fourth action costs the title
+    <b>41px on every row</b> — hovered or not, because the space is reserved.</li>
+    <li><b>The title pays it directly.</b> At 312px (default sidebar, 288px of row): 132 → <b>91px</b>
+    with <span class="lk-k">link</span> in (tag·pin·archive today); with <span class="lk-k">unpin</span> in
+    the set, 121 → 80. At 220px (the sidebar's minimum, 196px of row): 40 → <b>0px</b> — the title line
+    does not survive the fourth action there.</li>
+    <li><b>The bar absorbs it.</b> A 640px column: the controls row measures 638px of 640 with
+    <span class="lk-k">Copy link</span> (62px) in place. The elastic piece is the faint origin line —
+    mono, ellipsized by design — which gives up ~74px of its clip budget; the status, Appearance and the
+    session verbs never move. At narrower columns the origin clips further; nothing wraps.</li>
+  </ul>
+
+  <span class="lk-cap">04 · What a link lands in — the states</span>
+  <div class="lk-cols">
+    <div>
+      <div class="lk-frame" style="width:312px">
+        <header class="tui-side-head"><span class="tui-mark">&gt;_</span><span class="tui-brand">CLI sessions</span><span class="tui-host">om-23</span></header>
+        <div class="tui-new">
+          <span class="tui-cap">Start a session on</span>
+          <select class="tui-select"><option selected>Claude · alireza.morabbi</option></select>
+          <input class="tui-field" placeholder="working directory">
+          <button class="tui-btn tui-btn--primary" type="button">Start session</button>
+          <div class="tui-note tui-new-note">resuming 91af2c3e…</div>
+        </div>
+        <div class="tui-list">
+          <div class="tui-sect"><span>All sessions</span><span>8</span></div>
+          <div class="tui-item tui-item--active tui-item--src-2">
+            <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+            <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+            <div class="tui-meta">C:/om/Codes · 4m · attached</div>
+          </div>
+        </div>
+      </div>
+      <p class="lk-note">(a) opening from a link — the resume path's own line, already in the start block,
+      and the row goes active. No new state: the link enters where a click enters.</p>
+    </div>
+    <div>
+      <div class="lk-frame lk-frame--main" style="width:420px">
+        <div class="tui-bar" style="border-radius:0;border:0;border-bottom:var(--tui-hair)">
+          <span class="tui-status"><span class="tui-dot"></span><span>no session</span></span>
+          <span class="tui-bar-sp"></span>
+        </div>
+        <div class="tui-banner tui-banner--shown tui-banner--error"><span>this machine (om-23) has
+        no session <b>91af2c3e</b> — a session link opens on the machine it names.</span></div>
+        <div class="tui-empty" style="min-height:150px">
+          <div class="tui-empty-rule"></div>
+          <p class="tui-empty-t">no session attached</p>
+        </div>
+      </div>
+      <p class="lk-note">(c) an unknown id — the one failure a link can have. It explains why nothing
+      opened and whose link this is (<b>om-23</b> is the page's machine); no blind resume is attempted.
+      Never both banners: one notice at a time.</p>
+    </div>
+    <div>
+      <div class="lk-frame lk-frame--main" style="width:420px">
+        <div class="tui-bar" style="border-radius:0;border:0;border-bottom:var(--tui-hair)">
+          <span class="tui-status"><span class="tui-dot tui-dot--alive"></span><span>Running</span></span>
+          <span class="tui-origin">C:/om/Codes · claude</span>
+          <span class="tui-bar-sp"></span>
+          <button class="tui-btn tui-btn--sm" type="button">End session</button>
+        </div>
+        <div class="tui-banner tui-banner--shown"><span>no clipboard on this origin (plain http, not
+        loopback) — the link:</span><code>http://om-23:7681/?session=claude:91af2c3e-…</code></div>
+        <div style="height:44px;background:var(--tui-term-bg)"></div>
+      </div>
+      <p class="lk-note">(d) copy that cannot reach a clipboard — the tailnet/LAN origin (plain http,
+      non-loopback) has no <span class="lk-k">navigator.clipboard</span>; a legacy textarea copy is tried
+      first, and only if that fails does the banner hand over the URL itself. The one case where success
+      is a notice — the notice <i>is</i> the payload.</p>
+    </div>
+  </div>
+  <p class="lk-p" style="margin-top:14px"><b>(b) the live-elsewhere link</b> — the conflict is not new and
+  gets no new picture: the existing confirm stands between the link and a second process.</p>
+  <div class="lk-pre">“Gate 15 lock loser kills the winner” is live in another process.
+Resuming starts a second process on the same session.
+Resume anyway?</div>
+
+  <span class="lk-cap">05 · What lands where</span>
+  <ul class="lk-rules">
+    <li><b>Page (both served pages, one behaviour).</b> Read <span class="lk-k">?session=kind:id</span>
+    (+<span class="lk-k">root</span>) on load; after the store's first load, find the row and enter
+    <span class="lk-k">openSession</span> — the click's own function; unknown id → the (c) banner. Keep
+    <span class="lk-k">?session=</span> in the URL via <span class="lk-k">history.replaceState</span>,
+    rewritten on every attach from the row's own kind/id/root, so the address bar always names the
+    attached session. Direction A adds <span class="lk-k">#link</span>, a
+    <span class="lk-k">.tui-btn--sm</span> in <span class="lk-k">#bar</span> between Appearance and
+    End session, shown while a session is attached, copying <span class="lk-k">location.href</span>,
+    flashing <b>Copied</b> 1.4 s; the clipboard write tries
+    <span class="lk-k">navigator.clipboard</span> → textarea + <span class="lk-k">execCommand</span> →
+    the (d) banner. Both banners are composed as the flex row they are — the sentence as one
+    <span class="lk-k">span</span> (not loose text around <span class="lk-k">&lt;b&gt;</span>, which
+    would break into separate items), and in (d) the URL as the payload item where a resolving button
+    would sit.</li>
+    <li><b>The Codex page</b> honours <span class="lk-k">?session=codex:…</span> identically on its own
+    service (macmini); a <span class="lk-k">claude:</span> link there lands on the (c) banner with the
+    page's harness named instead of starting anything. One parameter, two pages.</li>
+    <li><b>Server — one additive field pair.</b> <span class="lk-k">kind</span>, <span class="lk-k">id</span> and
+    <span class="lk-k">root</span> already ride every <span class="lk-k">/api/store</span> row, and the
+    resume path already exists. The minted host needs the server to advertise what a page cannot guess:
+    <span class="lk-k">addresses</span> — the reachable bases, token-free, because the config route is
+    public — and, to a loopback caller only, <span class="lk-k">token</span>: a localhost tab holds none,
+    and the link it mints must carry one. <i>Amended 2026-09-16 (owner direction A, om-26 report): the
+    feature was page-side until the mint had to name a machine the tab is not browsing from.</i></li>
+    <li><b>Canvases.</b> <span class="lk-k">app.dc.html</span> and
+    <span class="lk-k">app-codex.dc.html</span> gain the bar control (and, if B/C is chosen, the row's
+    fourth action); <span class="lk-k">states.dc.html</span> gains the (c) banner, the (d) banner and the
+    resuming note.</li>
+    <li><b>System — nothing new.</b> No token, no class, no component. B or C would first amend
+    <span class="lk-k">SessionItem.prompt.md</span>'s action order in the design-system project (four
+    actions, <span class="lk-k">link</span> after <span class="lk-k">tag</span>) — the two-copy rule
+    applies: system first, then <span class="lk-k">_ds/</span>.</li>
+  </ul>
+
+  <span class="lk-cap">06 · What was already in the system, reused</span>
+  <ul class="lk-rules">
+    <li><span class="lk-k">.tui-btn--sm</span> — the bar control; the bar's own secondary button.</li>
+    <li><span class="lk-k">.tui-item-btn</span> — the row action (B/C); the same style as tag · pin ·
+    archive, text only, discovered by hover.</li>
+    <li><span class="lk-k">.tui-banner--error</span> — the unknown-id state; <span class="lk-k">.tui-banner</span>
+    for the no-clipboard hand-over — the one banner whose payload is the action.</li>
+    <li><span class="lk-k">.tui-note.tui-new-note</span> — "resuming …", already the resume path's own
+    line in the start block.</li>
+    <li><b>openSession and its confirm</b> — the whole open path, unchanged; links only enter through it.</li>
+    <li><b>Rule 6</b> (a control exists only when it can act): the bar control appears with the session
+    and leaves with it. <b>Rule 3</b>: a URL shown on the page is data — mono, in a <span class="lk-k">code</span>
+    token. <b>One UI, one list</b>: the same parameter on both pages. <b>Rules 10 and 13 untouched</b> —
+    a link moves nothing in the list.</li>
+  </ul>
+
+  <span class="lk-cap">The open question</span>
+  <p class="lk-p">Pick <b>A</b> (bar + address bar — recommended), <b>B</b> (the row action alone) or
+  <b>C</b> (both). The contract in §01 and the states in §04–§06 hold whichever is chosen; the only thing
+  that changes between them is §02 — and the title line's price in §03.</p>
+
+</div>
+<script>
+  const btns = document.querySelectorAll('.tui-appear button');
+  function setMode(m) {
+    if (m === 'system') document.documentElement.removeAttribute('data-tui-appearance');
+    else document.documentElement.setAttribute('data-tui-appearance', m);
+    btns.forEach((b) => b.classList.toggle('on', b.dataset.m === m));
+  }
+  btns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.m)));
+</script>
+</body>
+</html>

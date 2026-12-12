@@ -1,0 +1,119 @@
+<!-- @dsCard group="Controls" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tags</title>
+<link rel="stylesheet" href="../../../styles.css">
+<link rel="stylesheet" href="../../../specimen.css">
+</head><body>
+
+<div class="sp-eyebrow">Controls · Tags</div>
+<p class="sp-h">The operator's own words on a session — a <code>#token</code> on the row, an index under the filter, a field in place.</p>
+<p class="sp-note">A tag is <b>text, never a chip</b>: the origin chips own harness · profile · machine, and a
+second badge family is refused. The sigil is the ASCII <code>#</code> — no glyph coverage gambled, no colour
+taxonomy to maintain. <code>tags.json</code> beside <code>archived.json</code>; tags never travel into the
+CLI's stores.</p>
+
+<div class="sp-sec">
+  <span class="sp-cap">The index — inside the filter block, under the field</span>
+  <div class="sp-row" style="align-items:flex-start;gap:20px">
+    <!-- left: at rest · right: one tag on, wearing its remove -->
+    <div class="sp-frame" style="width:352px">
+      <div class="tui-filter">
+        <input class="tui-field" placeholder="filter — title / path / id / #tag" spellcheck="false">
+        <div class="tui-tagbar">
+          <button class="tui-tagbar-t" type="button"><span>#gate15</span><span class="tui-tagbar-n">12</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#design</span><span class="tui-tagbar-n">4</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#hbdev-2990</span><span class="tui-tagbar-n">2</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#watch</span><span class="tui-tagbar-n">1</span></button>
+        </div>
+        <label class="tui-check"><input type="checkbox"><span>archived · 3</span></label>
+      </div>
+    </div>
+    <div class="sp-frame" style="width:352px">
+      <div class="tui-filter">
+        <input class="tui-field" value="#gate15" spellcheck="false">
+        <div class="tui-tagbar">
+          <button class="tui-tagbar-t on" type="button" title="remove #gate15 from the filter"><span>#gate15</span><span class="tui-tagbar-n">12</span><span class="tui-tagbar-x">×</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#design</span><span class="tui-tagbar-n">4</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#hbdev-2990</span><span class="tui-tagbar-n">2</span></button>
+          <button class="tui-tagbar-t" type="button"><span>#watch</span><span class="tui-tagbar-n">1</span></button>
+        </div>
+        <label class="tui-check"><input type="checkbox"><span>archived · 3</span></label>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The count is what the list would hold if this tag were added to the
+  current filter — the filter's own tag words set aside, the archived toggle applied; tags at count 0 are not
+  drawn, and with no tag anywhere the line does not exist at all. Clicking a token types its <code>#tag</code>
+  into the field: one filter state, one place it lives. A token that is <b>on</b> wears the remove — word ·
+  count · <code>×</code> inside the one button — so the index shows its own undo. Order: count descending, then
+  alphabetical.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">In the row — after the cwd, at most two plus +n</span>
+  <div class="sp-frame" style="width:352px">
+    <div class="tui-list">
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Gate 15 lock loser kills the winner — HBDEV-2940</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/CoreDaemon · <span class="tui-tag">#hbdev-2940</span> <span class="tui-tag">#gate15</span> <span class="tui-tag tui-tag--over" title="also tagged: lockrace">+1</span> · 2h · 1.1MB</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">MDS status report HBDEV-2910 — PDF v2 attached</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--prof">claude-secondary</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · <span class="tui-tag">#hbdev-2910</span> <span class="tui-tag">#report</span> · 1d · 214KB · attached</div>
+      </div>
+      <div class="tui-item tui-item--archived">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">Old spike — ttyd attempt</span>
+          <button class="tui-item-btn" type="button">tag</button>
+          <button class="tui-item-btn" type="button">unarchive</button></div>
+        <div class="tui-meta">C:/om/Codes/scratch · <span class="tui-tag">#spike</span> · 6d · 48KB · archived</div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--live"></span><span class="tui-name">Real Claude/Codex CLI sessions in TUI</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--claude">claude</span><span class="tui-chip tui-chip--host">om-23</span></div>
+        <div class="tui-meta">C:/om/Codes · 4m · 512KB · pinned · live elsewhere</div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">The first row is drawn mid-hover (its actions visible): <code>tag</code>,
+  then <code>pin</code>/<code>unpin</code>, then <code>archive</code>/<code>unarchive</code> — tag is editable on
+  archived rows too. Tokens are ordered <b>the filter's own tags first, then ticket keys, then the rest</b>
+  alphabetically — a key-shaped word never hides behind workstream words in the <code>+n</code> overflow, and a
+  row filtered by <code>#hbdev-2910</code> keeps that tag visible even when it is not alphabetically first. A
+  row with no tags shows no tokens at all.</p>
+</div>
+
+<div class="sp-sec">
+  <span class="sp-cap">The editor — the row action opens it in place of the meta line</span>
+  <div class="sp-frame" style="width:352px">
+    <div class="tui-list">
+      <div class="tui-item tui-item--active">
+        <div class="tui-item-row"><span class="tui-dot tui-dot--alive"></span><span class="tui-name">HBDEV-2990 array union state</span>
+          <button class="tui-item-btn" type="button" style="opacity:1">tag</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">pin</button>
+          <button class="tui-item-btn" type="button" style="opacity:1">archive</button></div>
+        <div class="tui-tagedit">
+          <input class="tui-field" value="gate15 design" spellcheck="false" placeholder="tags — space separated">
+          <span class="tui-tag tui-tag--sug" title="found in the title — click to add">#hbdev-2990</span>
+        </div>
+      </div>
+      <div class="tui-item">
+        <div class="tui-item-row"><span class="tui-dot"></span><span class="tui-name">GSI import blocked by open exe handle</span></div>
+        <div class="tui-chips"><span class="tui-chip tui-chip--codex">codex</span><span class="tui-chip tui-chip--host">macmini</span></div>
+        <div class="tui-meta">C:/om/Codes/IdeaProjects/GenericStructureImport · 5h · 388KB</div>
+      </div>
+    </div>
+  </div>
+  <p class="sp-note" style="margin-top:12px">Space-separated, spelled as stored. Enter or blur commits, Esc cancels —
+  each commit persists on its own, no dialog and no save button. The suggestion is <b>offered, never written</b>: a
+  Jira-key-shaped token found in the title, clicked to append, because the vocabulary is the operator's. An open
+  editor survives a list re-render (the editing row's id is page state, re-applied after each render).</p>
+</div>
+
+</body></html>

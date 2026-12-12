@@ -1,0 +1,17 @@
+/* Banner — a session-level notice between the bar and the terminal frame: exited, refused, token, attach.
+   Amber for state the user must know; danger for refusals. Shown by adding .tui-banner--shown. */
+
+.tui-banner { display: none; align-items: center; gap: var(--tui-s-3); padding: 9px var(--tui-s-4);
+              border: 1px solid var(--tui-warn-line); border-left-width: 3px;
+              background: var(--tui-warn-tint); border-radius: var(--tui-r-2); color: var(--tui-warn);
+              font: var(--tui-w) var(--tui-t-ui) var(--tui-sans); }
+
+.tui-banner--shown { display: flex; }
+.tui-banner--error { border-color: var(--tui-danger-line); border-left-width: 3px;
+                     background: var(--tui-danger-tint); color: var(--tui-danger); }
+
+.tui-banner b { color: inherit; }
+.tui-banner code { font: var(--tui-w) var(--tui-t-meta) var(--tui-mono);
+                   background: color-mix(in srgb, var(--tui-bg) 40%, transparent);
+                   border-radius: 4px; padding: 1px 6px; }
+.tui-banner .tui-btn { flex: none; margin-left: auto; }
